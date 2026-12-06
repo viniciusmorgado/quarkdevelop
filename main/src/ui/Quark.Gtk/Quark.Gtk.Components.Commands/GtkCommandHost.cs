@@ -112,6 +112,46 @@ namespace Quark.Gtk.Components.Commands
 		{
 			Gdk.Display.Default.GetPointer (out x, out y);
 		}
+
+		public bool ShowContextMenu (CommandManager manager, Control parent, int x, int y, CommandEntrySet entrySet, object initialCommandTarget)
+		{
+#if MAC
+			var menu = manager.CreateNSMenu (entrySet, initialCommandTarget ?? parent);
+			if (parent.nativeWidget is AppKit.NSView)
+				ContextMenuExtensionsMac.ShowContextMenu ((AppKit.NSView)parent.nativeWidget, x, y, menu);
+			else
+				ContextMenuExtensionsMac.ShowContextMenu ((Gtk.Widget)parent, x, y, menu);
+#else
+			var menu = manager.CreateMenu (entrySet);
+			if (menu != null)
+				manager.ShowContextMenu (parent, x, y, menu, initialCommandTarget);
+#endif
+
+			return true;
+		}
+
+		public bool ShowContextMenu (CommandManager manager, Xwt.Widget parent, int x, int y, CommandEntrySet entrySet, object initialCommandTarget)
+		{
+#if MAC
+			var menu = manager.CreateNSMenu (entrySet, initialCommandTarget ?? parent);
+			if (parent.Surface.NativeWidget is AppKit.NSView view)
+				ContextMenuExtensionsMac.ShowContextMenu (view, x, y, menu);
+			else
+				ContextMenuExtensionsMac.ShowContextMenu ((Gtk.Widget)parent.Surface.NativeWidget, x, y, menu);
+#else
+			var menu = manager.CreateMenu (entrySet);
+			if (menu != null)
+				manager.ShowContextMenu (((Gtk.Widget)parent.Surface.NativeWidget).ToControl (), x, y, menu, initialCommandTarget);
+#endif
+
+			return true;
+		}
+
+		public bool IsWidgetType (Type type)
+		{
+			return typeof (Gtk.Widget).IsAssignableFrom (type);
+		}
+
 	}
 
 	sealed class GtkCommandWindowTracker : ICommandWindowTracker

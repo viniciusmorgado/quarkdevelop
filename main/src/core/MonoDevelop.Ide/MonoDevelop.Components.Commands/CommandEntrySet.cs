@@ -140,43 +140,6 @@ namespace MonoDevelop.Components.Commands
 		public int Count {
 			get { return cmds.Count; }
 		}
-		
-		internal override Gtk.MenuItem CreateMenuItem (CommandManager manager)
-		{
-			Gtk.MenuItem mi;
-			if (autoHide)
-				mi = new AutoHideMenuItem (name != null ? name : "");
-			else
-				mi = new Gtk.MenuItem (name != null ? name : "");
-			mi.Submenu = new CommandMenu (manager, this);
-			return mi;
-		}
-
-		internal override Gtk.ToolItem CreateToolItem (CommandManager manager)
-		{
-			Gtk.Menu menu = manager.CreateMenu (this);
-			return new MenuToolButton (menu, icon);
-		}
-	}
-	
-	class AutoHideMenuItem: Gtk.ImageMenuItem
-	{
-		public AutoHideMenuItem (string name): base (name)
-		{
-			ShowAll ();
-		}
-		
-		public bool HasVisibleChildren {
-			get {
-				if (!Submenu.IsRealized)
-					Submenu.Realize ();
-				foreach (Gtk.Widget item in ((Gtk.Menu)Submenu).Children) {
-					if (item.Visible)
-						return true;
-				}
-				return false;
-			}
-		}
 	}
 }
 

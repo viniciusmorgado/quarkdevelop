@@ -21,6 +21,7 @@
 // OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 // THE SOFTWARE.
 
+using System;
 using System.Reflection;
 using MonoDevelop.Components;
 using MonoDevelop.Components.Commands;
@@ -40,6 +41,12 @@ namespace MonoDevelop.Ide.Presentation
 		Control GetFocusedChild (Control widget);
 
 		void GetPointerPosition (out int x, out int y);
+
+		bool ShowContextMenu (CommandManager manager, Control parent, int x, int y, CommandEntrySet entrySet, object initialCommandTarget);
+
+		bool ShowContextMenu (CommandManager manager, Xwt.Widget parent, int x, int y, CommandEntrySet entrySet, object initialCommandTarget);
+
+		bool IsWidgetType (Type type);
 	}
 
 	public interface ICommandWindowTracker

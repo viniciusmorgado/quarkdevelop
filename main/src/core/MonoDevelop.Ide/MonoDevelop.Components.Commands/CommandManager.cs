@@ -61,7 +61,6 @@ namespace MonoDevelop.Components.Commands
 
 		ICommandWindowTracker tracker;
 		KeyBindingManager bindings;
-		Gtk.AccelGroup accelGroup;
 		uint statusUpdateWait = 500;
 		DateTime lastUserInteraction;
 		KeyboardShortcut[] chords;
@@ -162,62 +161,6 @@ namespace MonoDevelop.Components.Commands
 				else
 					args.ExtensionNode.ExtensionNodeChanged -= OnExtensionChange;
 			}
-		}
-		
-		/// <summary>
-		/// Creates a menu bar from the menu definition at the provided extension path
-		/// </summary>
-		internal Gtk.MenuBar CreateMenuBar (string addinPath)
-		{
-			CommandEntrySet cset = CreateCommandEntrySet (addinPath);
-			return CreateMenuBar (addinPath, cset);
-		}
-		
-		/// <summary>
-		/// Creates a menu from the provided extension path
-		/// </summary>
-		public Gtk.Menu CreateMenu (string addinPath)
-		{
-			CommandEntrySet cset = CreateCommandEntrySet (addinPath);
-			return CreateMenu (cset);
-		}
-
-		/// <summary>
-		/// Shows a context menu.
-		/// </summary>
-		/// <param name='parent'>
-		/// Widget for which the context menu is being shown
-		/// </param>
-		/// <param name='evt'>
-		/// Current event object
-		/// </param>
-		/// <param name='addinPath'>
-		/// Extension path to the definition of the menu
-		/// </param>
-		public void ShowContextMenu (Control parent, Gdk.EventButton evt, string addinPath)
-		{
-			ShowContextMenu (parent, evt, CreateCommandEntrySet (addinPath));
-		}
-		
-		/// <summary>
-		/// Shows a context menu.
-		/// </summary>
-		/// <param name='parent'>
-		/// Widget for which the context menu is being shown
-		/// </param>
-		/// <param name='evt'>
-		/// Current event object
-		/// </param>
-		/// <param name='ctx'>
-		/// Extension context to use to query the extension path
-		/// </param>
-		/// <param name='addinPath'>
-		/// Extension path to the definition of the menu
-		/// </param>
-		public void ShowContextMenu (Control parent, Gdk.EventButton evt,
-			ExtensionContext ctx, string addinPath)
-		{
-			ShowContextMenu (parent, evt, CreateCommandEntrySet (ctx, addinPath));
 		}
 		
 		/// <summary>
@@ -1038,61 +981,6 @@ namespace MonoDevelop.Components.Commands
 				yield return cmd;
 		}
 		
-		/// <summary>
-		/// Creates a menu bar.
-		/// </summary>
-		/// <returns>
-		/// The menu bar.
-		/// </returns>
-		/// <param name='name'>
-		/// Unused
-		/// </param>
-		/// <param name='entrySet'>
-		/// Entry set with the definition of the commands to be included in the menu bar
-		/// </param>
-		internal Gtk.MenuBar CreateMenuBar (string name, CommandEntrySet entrySet)
-		{
-			Gtk.MenuBar topMenu = new CommandMenuBar (this);
-			foreach (CommandEntry entry in entrySet) {
-				Gtk.MenuItem mi = entry.CreateMenuItem (this);
-				CustomItem ci = mi.Child as CustomItem;
-				if (ci != null)
-					ci.SetMenuStyle (topMenu);
-				topMenu.Append (mi);
-			}
-			return topMenu;
-		}
-		
-/*		public Gtk.Toolbar CreateToolbar (CommandEntrySet entrySet)
-		{
-			return CreateToolbar ("", entrySet);
-		}
-		
-*/	
-		/// <summary>
-		/// Appends commands to a menu
-		/// </summary>
-		/// <returns>
-		/// The menu.
-		/// </returns>
-		/// <param name='entrySet'>
-		/// Entry set with the command definitions
-		/// </param>
-		/// <param name='menu'>
-		/// The menu where to add the commands
-		/// </param>
-		internal Gtk.Menu CreateMenu (CommandEntrySet entrySet, CommandMenu menu)
-		{
-			foreach (CommandEntry entry in entrySet) {
-				Gtk.MenuItem mi = entry.CreateMenuItem (this);
-				CustomItem ci = mi.Child as CustomItem;
-				if (ci != null)
-					ci.SetMenuStyle (menu);
-				menu.Append (mi);
-			}
-			return menu;
-		}
-
 #if MAC
 		/// <summary>
 		/// Creates a menu.
@@ -1147,135 +1035,6 @@ namespace MonoDevelop.Components.Commands
 #endif
 
 		/// <summary>
-		/// Creates a menu.
-		/// </summary>
-		/// <returns>
-		/// The menu.
-		/// </returns>
-		/// <param name='entrySet'>
-		/// Entry with the command definitions
-		/// </param>
-		public Gtk.Menu CreateMenu (CommandEntrySet entrySet)
-		{
-			return CreateMenu (entrySet, new CommandMenu (this));
-		}
-
-		/// <summary>
-		/// Creates a menu.
-		/// </summary>
-		/// <returns>
-		/// The menu.
-		/// </returns>
-		/// <param name='entrySet'>
-		/// Entry with the command definitions
-		/// </param>
-		/// <param name='closeHandler'>
-		/// EventHandler to be run when the menu closes
-		/// </param> 
-		public Gtk.Menu CreateMenu (CommandEntrySet entrySet, EventHandler closeHandler)
-		{
-			return CreateMenu (entrySet, new CommandMenu (this), closeHandler);
-		}
-
-		/// <summary>
-		/// Creates the menu.
-		/// </summary>
-		/// <returns>
-		/// The menu.
-		/// </returns>
-		/// <param name='entrySet'>
-		/// Entry with the command definitions
-		/// </param>
-		/// <param name='initialTarget'>
-		/// Initial command route target. The command handler will start looking for command handlers in this object.
-		/// </param>
-		public Gtk.Menu CreateMenu (CommandEntrySet entrySet, object initialTarget)
-		{
-			return CreateMenu (entrySet, initialTarget, null);
-		}
-		
-		/// <summary>
-		/// Creates the menu.
-		/// </summary>
-		/// <returns>
-		/// The menu.
-		/// </returns>
-		/// <param name='entrySet'>
-		/// Entry with the command definitions
-		/// </param>
-		/// <param name='initialTarget'>
-		/// Initial command route target. The command handler will start looking for command handlers in this object.
-		/// </param>
-		/// <param name='closeHandler'>
-		/// EventHandler to be run when the menu closes
-		/// </param> 
-		public Gtk.Menu CreateMenu (CommandEntrySet entrySet, object initialTarget, EventHandler closeHandler)
-		{
-			var menu = (CommandMenu) CreateMenu (entrySet, new CommandMenu (this));
-			menu.InitialCommandTarget = initialTarget;
-			if (closeHandler != null) {
-				menu.Hidden += closeHandler;
-			}
-			return menu;
-		}
-
-		/// <summary>
-		/// Shows a context menu.
-		/// </summary>
-		/// <param name='parent'>
-		/// Widget for which the context menu is being shown
-		/// </param>
-		/// <param name='evt'>
-		/// Current event
-		/// </param>
-		/// <param name='entrySet'>
-		/// Entry with the command definitions
-		/// </param>
-		/// <param name='initialCommandTarget'>
-		/// Initial command route target. The command handler will start looking for command handlers in this object.
-		/// </param>
-		public bool ShowContextMenu (Control parent, Gdk.EventButton evt, CommandEntrySet entrySet,
-			object initialCommandTarget = null)
-		{
-			return ShowContextMenu (parent, evt, entrySet, initialCommandTarget, null);
-		}
-
-		/// <summary>
-		/// Shows a context menu.
-		/// </summary>
-		/// <param name='parent'>
-		/// Widget for which the context menu is being shown
-		/// </param>
-		/// <param name='evt'>
-		/// Current event
-		/// </param>
-		/// <param name='entrySet'>
-		/// Entry with the command definitions
-		/// </param>
-		/// <param name='initialCommandTarget'>
-		/// Initial command route target. The command handler will start looking for command handlers in this object.
-		/// </param>
-		/// <param name='closeHandler'>
-		/// An event handler which will be called when the menu closes
-		/// </param>
-		public bool ShowContextMenu (Control parent, Gdk.EventButton evt, CommandEntrySet entrySet,
-			object initialCommandTarget, EventHandler closeHandler)
-		{
-#if MAC
-			var menu = CreateNSMenu (entrySet, initialCommandTarget ?? parent, closeHandler);
-			if (parent.nativeWidget is AppKit.NSView)
-				ContextMenuExtensionsMac.ShowContextMenu ((AppKit.NSView)parent.nativeWidget, evt, menu);
-			else
-				ContextMenuExtensionsMac.ShowContextMenu ((Gtk.Widget)parent, evt, menu);
-#else
-			var menu = CreateMenu (entrySet, closeHandler);
-			if (menu != null)
-				ShowContextMenu (parent, evt, menu, initialCommandTarget);
-#endif
-			return true;
-		}
-
-		/// <summary>
 		/// Shows the context menu.
 		/// </summary>
 		/// <returns><c>true</c>, if context menu was shown, <c>false</c> otherwise.</returns>
@@ -1287,54 +1046,7 @@ namespace MonoDevelop.Components.Commands
 		public bool ShowContextMenu (Control parent, int x, int y, CommandEntrySet entrySet,
 			object initialCommandTarget = null)
 		{
-#if MAC
-			var menu = CreateNSMenu (entrySet, initialCommandTarget ?? parent);
-			if (parent.nativeWidget is AppKit.NSView)
-				ContextMenuExtensionsMac.ShowContextMenu ((AppKit.NSView)parent.nativeWidget, x, y, menu);
-			else
-				ContextMenuExtensionsMac.ShowContextMenu ((Gtk.Widget)parent, x, y, menu);
-#else
-			var menu = CreateMenu (entrySet);
-			if (menu != null)
-				ShowContextMenu (parent, x, y, menu, initialCommandTarget);
-#endif
-
-			return true;
-		}
-
-		/// <summary>
-		/// Shows a context menu.
-		/// </summary>
-		/// <param name='parent'>
-		/// Widget for which the context menu is being shown
-		/// </param>
-		/// <param name='evt'>
-		/// Current event
-		/// </param>
-		/// <param name='menu'>
-		/// Menu to be shown
-		/// </param>
-		/// <param name='initialCommandTarget'>
-		/// Initial command route target. The command handler will start looking for command handlers in this object.
-		/// </param>
-		public void ShowContextMenu (Control parent, Gdk.EventButton evt, Gtk.Menu menu,
-			object initialCommandTarget = null)
-		{
-			if (menu is CommandMenu) {
-				((CommandMenu)menu).InitialCommandTarget = initialCommandTarget ?? parent;
-			}
-			
-			MonoDevelop.Components.GtkWorkarounds.ShowContextMenu (menu, parent.ToGtkWidget (), evt);
-		}
-
-		public void ShowContextMenu (Control parent, int x, int y, Gtk.Menu menu,
-			object initialCommandTarget = null)
-		{
-			if (menu is CommandMenu) {
-				((CommandMenu)menu).InitialCommandTarget = initialCommandTarget ?? parent;
-			}
-
-			MonoDevelop.Components.GtkWorkarounds.ShowContextMenu (menu, parent.ToGtkWidget (), x, y);
+			return NativeCommands.Host.ShowContextMenu (this, parent, x, y, entrySet, initialCommandTarget);
 		}
 
 		/// <summary>
@@ -1349,19 +1061,7 @@ namespace MonoDevelop.Components.Commands
 		internal bool ShowContextMenu (Xwt.Widget parent, int x, int y, CommandEntrySet entrySet,
 			object initialCommandTarget = null)
 		{
-			#if MAC
-			var menu = CreateNSMenu (entrySet, initialCommandTarget ?? parent);
-			if (parent.Surface.NativeWidget is AppKit.NSView view)
-				ContextMenuExtensionsMac.ShowContextMenu (view, x, y, menu);
-			else
-				ContextMenuExtensionsMac.ShowContextMenu ((Gtk.Widget)parent.Surface.NativeWidget, x, y, menu);
-			#else
-			var menu = CreateMenu (entrySet);
-			if (menu != null)
-				ShowContextMenu (((Gtk.Widget)parent.Surface.NativeWidget).ToControl (), x, y, menu, initialCommandTarget);
-			#endif
-
-			return true;
+			return NativeCommands.Host.ShowContextMenu (this, parent, x, y, entrySet, initialCommandTarget);
 		}
 
 		/// <summary>
@@ -1981,15 +1681,6 @@ namespace MonoDevelop.Components.Commands
 			}
 			
 			return false;
-		}
-		
-		internal Gtk.AccelGroup AccelGroup {
-			get {
-				if (accelGroup == null) {
-					accelGroup = new Gtk.AccelGroup ();
-				} 
-				return accelGroup;
-			}
 		}
 		
 		internal void NotifySelected (CommandInfo cmdInfo)

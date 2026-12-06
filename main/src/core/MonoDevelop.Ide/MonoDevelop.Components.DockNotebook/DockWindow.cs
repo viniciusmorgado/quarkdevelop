@@ -26,6 +26,7 @@
 
 using Gdk;
 using Gtk;
+using MonoDevelop.Components.Commands;
 using MonoDevelop.Components.Docking;
 using MonoDevelop.Ide;
 using System.Collections.Generic;

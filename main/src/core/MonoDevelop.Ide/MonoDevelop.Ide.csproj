@@ -289,6 +289,7 @@
     <Compile Include="MonoDevelop.Components.Commands/CommandArrayInfo.cs" />
     <Compile Include="MonoDevelop.Components.Commands/CommandCheckMenuItem.cs" />
     <Compile Include="MonoDevelop.Components.Commands/CommandEntry.cs" />
+    <Compile Include="MonoDevelop.Components.Commands/CommandEntryGtk.cs" />
     <Compile Include="MonoDevelop.Components.Commands/CommandEntrySet.cs" />
     <Compile Include="MonoDevelop.Components.Commands/CommandErrorHandler.cs" />
     <Compile Include="MonoDevelop.Components.Commands/CommandFrame.cs" />
@@ -297,6 +298,7 @@
     <Compile Include="MonoDevelop.Components.Commands/CommandInfo.cs" />
     <Compile Include="MonoDevelop.Components.Commands/CommandInfoSet.cs" />
     <Compile Include="MonoDevelop.Components.Commands/CommandManager.cs" />
+    <Compile Include="MonoDevelop.Components.Commands/CommandManagerGtk.cs" />
     <Compile Include="MonoDevelop.Components.Commands/CommandMenu.cs" />
     <Compile Include="MonoDevelop.Components.Commands/CommandMenuBar.cs" />
     <Compile Include="MonoDevelop.Components.Commands/CommandMenuItem.cs" />
