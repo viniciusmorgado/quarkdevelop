@@ -12,7 +12,7 @@ migration documents that were later removed from the repository (`specs/`, `docs
 | [0003](0003-sdk-style-in-place-conversion.md) | In-place SDK-style conversion to net10.0 | Accepted |
 | [0004](0004-central-package-management-and-feeds.md) | Central Package Management and nuget.org-only feeds | Accepted |
 | [0005](0005-third-party-dependencies.md) | Third-party dependencies: NuGet or vendored in `main/vendor/` | Accepted |
-| [0006](0006-mono-addins-on-coreclr.md) | Mono.Addins 1.4.1 on CoreCLR | Accepted |
+| [0006](0006-mono-addins-on-coreclr.md) | Mono.Addins 1.4.1 on CoreCLR | Superseded by [0030](0030-mono-addins-fork.md) |
 | [0007](0007-dotnet-target-runtime.md) | .NET SDK target runtime | Accepted |
 | [0008](0008-msbuild-hosting.md) | MSBuild hosting on .NET 10 | Accepted |
 | [0009](0009-remove-remoting-binaryformatter.md) | Remove .NET Remoting and BinaryFormatter | Accepted |
@@ -36,3 +36,4 @@ migration documents that were later removed from the repository (`specs/`, `docs
 | [0027](0027-fsharp-binding.md) | F# binding on FSharp.Compiler.Service 31 | Accepted |
 | [0028](0028-csharp-developer-scripts.md) | Developer scripts in C# on the host | Accepted |
 | [0029](0029-aspnetcore-addin.md) | ASP.NET Core add-in in the Linux build | Accepted |
+| [0030](0030-mono-addins-fork.md) | Mono.Addins forked in the repository | Accepted |

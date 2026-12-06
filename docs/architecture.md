@@ -21,8 +21,8 @@ flowchart TB
     end
     idelib["MonoDevelop.Ide<br/>workbench, pads, commands, editor model, Roslyn workspace, MEF"]
     core["MonoDevelop.Core<br/>runtime, add-in engine, project model, MSBuild evaluator, services"]
-    vendor["main/vendor<br/>Xwt + Xwt.Gtk3 · vs-editor-api · Mono.Debugging · Mono.Addins.GuiGtk3"]
-    pkgs["NuGet packages<br/>GtkSharp 3.24 · Mono.Addins · Roslyn 5.9 · VS Composition · LibGit2Sharp · …"]
+    vendor["main/vendor<br/>Mono.Addins · Xwt + Xwt.Gtk3 · vs-editor-api · Mono.Debugging · Mono.Addins.GuiGtk3"]
+    pkgs["NuGet packages<br/>GtkSharp 3.24 · Roslyn 5.9 · VS Composition · LibGit2Sharp · …"]
     sdk[".NET 10 SDK (installed)<br/>MSBuild · NuGet client · netcoredbg (debugger)"]
 
     ide --> idelib
@@ -33,6 +33,7 @@ flowchart TB
     idelib --> core
     idelib --> vendor
     core --> pkgs
+    core --> vendor
     vendor --> pkgs
     core -. "MSBuildLocator,<br/>builder process" .-> sdk
 ```
@@ -44,7 +45,7 @@ flowchart TB
 | IDE | `main/src/core/MonoDevelop.Ide` | The GTK 3 workbench (docking, pads, commands), the text editor abstraction and the VS editor API, the Roslyn workspace and MEF composition, and the theme ([ADR 0011](adr/0011-gtk3-port-strategy.md), [ADR 0012](adr/0012-text-editor.md)). |
 | Hosts | `MonoDevelop.Startup` (the IDE executable `MonoDevelop.dll`), `src/tools/mdtool` | Framework-dependent `net10.0` executables, started with `dotnet <host>.dll`. |
 | Add-ins | `main/src/addins/*` | One assembly, or a few, per feature, each with a `*.addin.xml` manifest. |
-| Vendored forks | `main/vendor/*` | Forks with an `UPSTREAM.md` each ([ADR 0005](adr/0005-third-party-dependencies.md)): Xwt and its GTK 3 backend, the VS editor API subset, Mono.Debugging, and Mono.Addins.Gui on GTK 3. |
+| Vendored forks | `main/vendor/*` | Forks with an `UPSTREAM.md` each ([ADR 0005](adr/0005-third-party-dependencies.md)): the Mono.Addins engine ([ADR 0030](adr/0030-mono-addins-fork.md)), Xwt and its GTK 3 backend, the VS editor API subset, Mono.Debugging, and Mono.Addins.Gui on GTK 3. |
 
 The Mac and Windows platforms and the legacy add-ins are removed from the repository
 ([ADR 0017](adr/0017-linux-exclusions.md)). The add-ins that serve .NET on Linux but are not ported yet stay outside
@@ -53,8 +54,9 @@ The Mac and Windows platforms and the legacy add-ins are removed from the reposi
 
 ## Add-in model
 
-MonoDevelop is a set of Mono.Addins extension points. The engine is Mono.Addins 1.4 on CoreCLR, with every
-add-in loaded in the default `AssemblyLoadContext` ([ADR 0006](adr/0006-mono-addins-on-coreclr.md)):
+MonoDevelop is a set of Mono.Addins extension points. The engine is Mono.Addins 1.4, forked in `main/vendor/mono-addins`
+([ADR 0030](adr/0030-mono-addins-fork.md)), on CoreCLR with every add-in loaded in the default `AssemblyLoadContext`
+([ADR 0006](adr/0006-mono-addins-on-coreclr.md)):
 
 - `MonoDevelop.Core` and `MonoDevelop.Ide` declare extension points in their manifests, for example
   `/MonoDevelop/Core/Runtimes`, `/MonoDevelop/ProjectModel/MSBuildItemTypes`, `/MonoDevelop/Ide/Pads`,

@@ -1,6 +1,6 @@
 # 0006 — Mono.Addins 1.4.1 on CoreCLR
 
-- Status: Accepted
+- Status: Superseded by [0030](0030-mono-addins-fork.md)
 - Date: 2026-09-23
 
 ## Context and Problem Statement

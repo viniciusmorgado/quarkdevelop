@@ -24,7 +24,7 @@ commit, license and a list of local patches. The corresponding submodule is remo
 
 | Submodule | Destination |
 |---|---|
-| mono-addins | NuGet Mono.Addins, .Setup, .CecilReflector 1.4.1; `Mono.Addins.Gui` vendored + GTK3 |
+| mono-addins | vendored `Mono.Addins`, `.Setup`, `.CecilReflector` 1.4.1 (ADR 0030; NuGet 1.4.1 before); `Mono.Addins.Gui` vendored + GTK3 |
 | xwt | vendored (`Xwt`, `Xwt.Gtk3`), ported to GtkSharp 3 NuGet (Xwt NuGet is net472-only) |
 | debugger-libs | vendored `Mono.Debugging` only (Soft debugger excluded) |
 | guiunit | replaced by NUnit + in-repo UI-thread helper |
@@ -42,6 +42,9 @@ from this repository any more.
 
 Update 2026-09-25: `main/external` is removed. Its last content, the F# binding, moved to
 `main/src/addins/FSharpBinding` (ADR 0027).
+
+Update 2026-12-06 (ADR 0030): the mono-addins engine moves from the NuGet packages to `main/vendor/mono-addins`,
+since the upstream repository is archived.
 
 Code cherry-picked from DotDevelop (github.com/dotdevelop/dotdevelop) records the source commit in
 the commit message and in `specs/001-linux-dotnet10-migration/research.md`.
