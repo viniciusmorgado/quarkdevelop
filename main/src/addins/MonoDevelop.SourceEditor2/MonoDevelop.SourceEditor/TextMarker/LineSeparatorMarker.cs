@@ -41,7 +41,7 @@ namespace MonoDevelop.SourceEditor
 		public override void Draw (MonoTextEditor editor, Cairo.Context cr, LineMetrics metrics)
 		{
 			var color = SyntaxHighlightingService.GetColor (editor.EditorTheme, EditorThemeColors.FoldLine);
-			cr.SetSourceColor (color);
+			cr.SetSourceColor (color.ToCairoColor ());
 
 			cr.LineWidth = 1 * editor.Options.Zoom;
 			var y = metrics.LineYRenderStartPosition;

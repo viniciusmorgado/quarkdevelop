@@ -36,10 +36,10 @@ namespace MonoDevelop.SourceEditor
 	{
 		HslColor MonoDevelop.Ide.Editor.IGenericTextSegmentMarker.Color {
 			get {
-				return Color;
+				return Color.ToHslColor ();
 			}
 			set {
-				Color = value;
+				Color = value.ToCairoColor ();
 			}
 		}
 

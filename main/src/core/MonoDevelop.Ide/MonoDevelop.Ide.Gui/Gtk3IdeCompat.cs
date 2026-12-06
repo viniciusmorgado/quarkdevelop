@@ -71,7 +71,7 @@ namespace MonoDevelop.Ide
 			var bg = GetThemeColor (widget, state.ToStateFlags (), null, true);
 			var hsl = new HslColor (bg.Red, bg.Green, bg.Blue);
 			hsl.L = Math.Min (1.0, hsl.L * 1.3);
-			return hsl;
+			return hsl.ToGdkColor ();
 		}
 
 		/// <summary>

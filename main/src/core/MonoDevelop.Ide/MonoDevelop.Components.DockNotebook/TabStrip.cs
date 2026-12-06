@@ -38,6 +38,7 @@ using MonoDevelop.Ide.Gui;
 using MonoDevelop.Ide;
 using System.Runtime.InteropServices;
 using MonoDevelop.Ide.Editor;
+using MonoDevelop.Ide.Fonts;
 
 namespace MonoDevelop.Components.DockNotebook
 {

@@ -91,14 +91,14 @@ namespace MonoDevelop.SourceEditor
 				}
 
 				using (var lg = new LinearGradient (@from + 1, y + 1.5, to , y + editor.LineHeight - 1)) {
-					lg.AddColorStop (0, colorStyle);
-					lg.AddColorStop (1, colorStyle);
+					lg.AddColorStop (0, colorStyle.ToCairoColor ());
+					lg.AddColorStop (1, colorStyle.ToCairoColor ());
 					cr.SetSource (lg);
 					cr.RoundedRectangle (@from - 0.5, y + 0.5, to - @from + 1, editor.LineHeight - 1, 2);
 					cr.FillPreserve ();
 				}
 				// TODO: EditorTheme : do we need the border ?!
-				cr.SetSourceColor (colorStyle);
+				cr.SetSourceColor (colorStyle.ToCairoColor ());
 				cr.Stroke ();
 			}
 		}

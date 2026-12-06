@@ -339,11 +339,11 @@ namespace MonoDevelop.VersionControl.Views
 									//	mx -= (int)x;
 									//	my -= (int)y;
 									using (var gradient = new Cairo.RadialGradient (mx, my, h, mx, my, 2)) {
-										var color = (MonoDevelop.Components.HslColor)this.GetStyleMidColor (StateType.Normal);
+										var color = this.GetStyleMidColor (StateType.Normal).ToHslColor ();
 										color.L *= 1.05;
-										gradient.AddColorStop (0, color);
+										gradient.AddColorStop (0, color.ToCairoColor ());
 										color.L *= 1.07;
-										gradient.AddColorStop (1, color);
+										gradient.AddColorStop (1, color.ToCairoColor ());
 										cr.SetSource (gradient);
 									}
 								} else {

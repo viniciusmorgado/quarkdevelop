@@ -26,6 +26,7 @@
 using Mono.TextEditor;
 using MonoDevelop.SourceEditor.Wrappers;
 using Mono.TextEditor.Highlighting;
+using MonoDevelop.Components;
 
 namespace MonoDevelop.SourceEditor
 {
@@ -34,7 +35,7 @@ namespace MonoDevelop.SourceEditor
 		internal override MonoDevelop.Ide.Editor.Highlighting.ChunkStyle GetStyle (MonoDevelop.Ide.Editor.Highlighting.ChunkStyle baseStyle)
 		{
 			var st = new MonoDevelop.Ide.Editor.Highlighting.ChunkStyle (baseStyle);
-			st.Foreground = new Cairo.Color (125, 125, 125);
+			st.Foreground = new Cairo.Color (125, 125, 125).ToHslColor ();
 			return st;
 		}
 

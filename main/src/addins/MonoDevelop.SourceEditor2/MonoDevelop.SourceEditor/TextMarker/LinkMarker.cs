@@ -29,6 +29,7 @@ using Mono.TextEditor;
 using MonoDevelop.Core;
 using MonoDevelop.Core.Text;
 using MonoDevelop.Ide.Editor.Highlighting;
+using MonoDevelop.Components;
 
 namespace MonoDevelop.SourceEditor
 {
@@ -46,7 +47,7 @@ namespace MonoDevelop.SourceEditor
 
 		public LinkMarker (int offset, int length, Action<LinkRequest> activateLink) : base (null, new TextSegment (offset, length), TextSegmentMarkerEffect.Underline)
 		{
-			this.Color = SyntaxHighlightingService.GetColor (DefaultSourceEditorOptions.Instance.GetEditorTheme (), EditorThemeColors.Link);
+			this.Color = SyntaxHighlightingService.GetColor (DefaultSourceEditorOptions.Instance.GetEditorTheme (), EditorThemeColors.Link).ToCairoColor ();
 			this.activateLink = activateLink;
 		}
 
@@ -116,7 +117,7 @@ namespace MonoDevelop.SourceEditor
 					return; 
 			}
 
-			this.Color = SyntaxHighlightingService.GetColor (editor.EditorTheme, EditorThemeColors.Link);
+			this.Color = SyntaxHighlightingService.GetColor (editor.EditorTheme, EditorThemeColors.Link).ToCairoColor ();
 
 			if (!OnlyShowLinkOnHover) {
 				if (editor.TextViewMargin.MarginCursor == textLinkCursor && editor.TextViewMargin.HoveredLine != null) {

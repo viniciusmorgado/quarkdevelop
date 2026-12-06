@@ -80,7 +80,7 @@ namespace Mono.TextEditor
 
 		internal protected override void OptionsChanged ()
 		{
-			backgroundColor = SyntaxHighlightingService.GetColor (editor.EditorTheme, EditorThemeColors.LineNumbersBackground);
+			backgroundColor = SyntaxHighlightingService.GetColor (editor.EditorTheme, EditorThemeColors.LineNumbersBackground).ToCairoColor ();
 		}
 
 		internal protected override void MousePressed (MarginMouseEventArgs args)

@@ -32,6 +32,7 @@ using MonoDevelop.Components;
 using MonoDevelop.Ide.CodeCompletion;
 using MonoDevelop.Ide.Editor.Extension;
 using System.Threading;
+using MonoDevelop.Ide.Fonts;
 
 namespace MonoDevelop.Debugger
 {

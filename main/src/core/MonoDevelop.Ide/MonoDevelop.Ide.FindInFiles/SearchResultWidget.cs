@@ -320,13 +320,13 @@ namespace MonoDevelop.Ide.FindInFiles
 			double b2 = HslColor.Brightness (baseColor);
 			double delta = Math.Abs (b1 - b2);
 			if (delta < 0.1) {
-				HslColor color1 = color;
+				HslColor color1 = color.ToHslColor ();
 				color1.L += IdeApp.Preferences.UserInterfaceTheme == Theme.Light ? -0.5 : 0.5;
 				if (Math.Abs (HslColor.Brightness (color1) - b2) < delta) {
-					color1 = color;
+					color1 = color.ToHslColor ();
 					color1.L += IdeApp.Preferences.UserInterfaceTheme == Theme.Light ? 0.5 : -0.5;
 				}
-				return color1;
+				return color1.ToGdkColor ();
 			}
 			return color;
 		}
@@ -788,7 +788,7 @@ namespace MonoDevelop.Ide.FindInFiles
 				}
 				if (i == startIndex) {
 					opened = true;
-					markupBuilder.Append ("<span background=\"").Append (ColorToPangoMarkup (searchColor)).Append ("\">");
+					markupBuilder.Append ("<span background=\"").Append (ColorToPangoMarkup (searchColor.ToGdkColor ())).Append ("\">");
 				}
 				if (ch == '&') {
 					inEntity = true;

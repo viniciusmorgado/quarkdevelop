@@ -69,24 +69,24 @@ namespace MonoDevelop.Ide
 
 	public class AlertButton 
 	{
-		public static AlertButton Ok      = new AlertButton (Gtk.Stock.Ok, true);
-		public static AlertButton Yes     = new AlertButton (Gtk.Stock.Yes, true);
-		public static AlertButton No      = new AlertButton (Gtk.Stock.No, true);
-		public static AlertButton Close   = new AlertButton (Gtk.Stock.Close, true);
-		public static AlertButton Cancel  = new AlertButton (Gtk.Stock.Cancel, true);
-		public static AlertButton Delete  = new AlertButton (Gtk.Stock.Delete, true);
-		public static AlertButton Remove  = new AlertButton (Gtk.Stock.Remove, true);
-		public static AlertButton Clear   = new AlertButton (Gtk.Stock.Clear, true);
-		public static AlertButton Reload  = new AlertButton (GettextCatalog.GetString ("_Reload"), Gtk.Stock.Refresh);
-		public static AlertButton Revert  = new AlertButton (Gtk.Stock.RevertToSaved, true );
-		public static AlertButton Copy    = new AlertButton (Gtk.Stock.Copy, true);
+		public static AlertButton Ok      = new AlertButton ("gtk-ok", true);
+		public static AlertButton Yes     = new AlertButton ("gtk-yes", true);
+		public static AlertButton No      = new AlertButton ("gtk-no", true);
+		public static AlertButton Close   = new AlertButton ("gtk-close", true);
+		public static AlertButton Cancel  = new AlertButton ("gtk-cancel", true);
+		public static AlertButton Delete  = new AlertButton ("gtk-delete", true);
+		public static AlertButton Remove  = new AlertButton ("gtk-remove", true);
+		public static AlertButton Clear   = new AlertButton ("gtk-clear", true);
+		public static AlertButton Reload  = new AlertButton (GettextCatalog.GetString ("_Reload"), "gtk-refresh");
+		public static AlertButton Revert  = new AlertButton ("gtk-revert-to-saved", true );
+		public static AlertButton Copy    = new AlertButton ("gtk-copy", true);
 		public static AlertButton Move    = new AlertButton (GettextCatalog.GetString ("_Move"));
-		public static AlertButton Save    = new AlertButton (Gtk.Stock.Save, true);
-		public static AlertButton SaveAs  = new AlertButton (Gtk.Stock.SaveAs, true);
+		public static AlertButton Save    = new AlertButton ("gtk-save", true);
+		public static AlertButton SaveAs  = new AlertButton ("gtk-save-as", true);
 		public static AlertButton CloseWithoutSave = new AlertButton (GettextCatalog.GetString ("Close _without Saving"));
 		public static AlertButton BuildWithoutSave = new AlertButton (GettextCatalog.GetString ("Build _without Saving"));
 		public static AlertButton Discard = new AlertButton (GettextCatalog.GetString ("D_iscard"));
-		public static AlertButton Stop    = new AlertButton (Gtk.Stock.Stop, true);
+		public static AlertButton Stop    = new AlertButton ("gtk-stop", true);
 		public static AlertButton Proceed = new AlertButton (GettextCatalog.GetString ("_Proceed"));
 		public static AlertButton Replace = new AlertButton (GettextCatalog.GetString ("_Replace"));
 

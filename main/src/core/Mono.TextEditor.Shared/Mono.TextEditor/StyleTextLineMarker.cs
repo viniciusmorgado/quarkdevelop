@@ -27,6 +27,7 @@
 using System;
 using Gdk;
 using Mono.TextEditor.Highlighting;
+using MonoDevelop.Components;
 
 namespace Mono.TextEditor
 {
@@ -95,10 +96,10 @@ namespace Mono.TextEditor
 		{
 			var style = new MonoDevelop.Ide.Editor.Highlighting.ChunkStyle (baseStyle);
 			if ((IncludedStyles & StyleFlag.Color) != 0)
-				style.Foreground = color;
+				style.Foreground = color.ToHslColor ();
 			
 			if ((IncludedStyles & StyleFlag.BackgroundColor) != 0) {
-				style.Background = bgColor;
+				style.Background = bgColor.ToHslColor ();
 			}
 			
 			if ((IncludedStyles & StyleFlag.Bold) != 0)

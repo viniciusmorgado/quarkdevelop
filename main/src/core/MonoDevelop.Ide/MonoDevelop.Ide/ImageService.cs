@@ -107,7 +107,7 @@ namespace MonoDevelop.Ide
 			return LoadStockIcon (iconCodon.Addin, iconCodon.StockId, iconCodon.Resource, iconCodon.File, iconCodon.IconId, iconCodon.IconSize, iconCodon.Animation, forceWildcard);
 		}
 
-		static Xwt.Drawing.Image LoadStockIcon (RuntimeAddin addin, string stockId, string resource, string imageFile, string iconId, Gtk.IconSize iconSize, string animation, bool forceWildcard)
+		static Xwt.Drawing.Image LoadStockIcon (RuntimeAddin addin, string stockId, string resource, string imageFile, string iconId, StockIconSize iconSize, string animation, bool forceWildcard)
 		{
 			try {
 				AnimatedIcon animatedIcon = null;
@@ -171,9 +171,19 @@ namespace MonoDevelop.Ide
 
 		public static Xwt.Drawing.Image GetIcon (string name, Gtk.IconSize size = IconSize.Menu)
 		{
+			return GetIcon (name, (StockIconSize)size);
+		}
+
+		public static Xwt.Drawing.Image GetIcon (string name, StockIconSize size)
+		{
 			// Converts an image spec into a real stock icon id
 			name = GetStockIdForImageSpec (name, size);
 			return GetIcon (name).WithSize (size);
+		}
+
+		public static Xwt.Drawing.Image WithSize (this Xwt.Drawing.Image image, StockIconSize size)
+		{
+			return image.WithSize ((Gtk.IconSize)size);
 		}
 
 		public static bool TryGetImage (ImageId imageId, out Xwt.Drawing.Image image) => TryGetImage (imageId, true, out image, out _);
@@ -304,7 +314,7 @@ namespace MonoDevelop.Ide
 				return CreateColorBlock (name, size);
 
 			// Converts an image spec into a real stock icon id
-			string stockid = GetStockIdForImageSpec (name, size);
+			string stockid = GetStockIdForImageSpec (name, (StockIconSize)size);
 
 			if (string.IsNullOrEmpty (stockid)) {
 				LoggingService.LogWarning ("Can't get stock id for " + name + " : " + Environment.NewLine + Environment.StackTrace);
@@ -338,7 +348,7 @@ namespace MonoDevelop.Ide
 				//determine whether there's a wildcarded image
 				bool hasWildcard = false;
 				foreach (var i in stockIcon) {
-					if (i.IconSize == Gtk.IconSize.Invalid)
+					if (i.IconSize == StockIconSize.Invalid)
 						hasWildcard = true;
 				}
 				//load all the images
@@ -483,18 +493,28 @@ namespace MonoDevelop.Ide
 
 		public static string GetStockId (string filename)
 		{
-			return GetStockId (filename, Gtk.IconSize.Invalid);
+			return GetStockId (filename, StockIconSize.Invalid);
 		}
 		public static string GetStockId (string filename, Gtk.IconSize iconSize)
+		{
+			return GetStockId (filename, (StockIconSize)iconSize);
+		}
+
+		public static string GetStockId (string filename, StockIconSize iconSize)
 		{
 			return GetStockIdForImageSpec (filename, iconSize);
 		}
 
 		public static string GetStockId (RuntimeAddin addin, string filename)
 		{
-			return GetStockId (addin, filename, Gtk.IconSize.Invalid);
+			return GetStockId (addin, filename, StockIconSize.Invalid);
 		}
 		public static string GetStockId (RuntimeAddin addin, string filename, Gtk.IconSize iconSize)
+		{
+			return GetStockId (addin, filename, (StockIconSize)iconSize);
+		}
+
+		public static string GetStockId (RuntimeAddin addin, string filename, StockIconSize iconSize)
 		{
 			return GetStockIdForImageSpec (addin, filename, iconSize);
 		}
@@ -504,7 +524,7 @@ namespace MonoDevelop.Ide
 			animationFactory [stockId] = aicon;
 		}
 
-		static string InternalGetStockIdFromResource (RuntimeAddin addin, string id, Gtk.IconSize size)
+		static string InternalGetStockIdFromResource (RuntimeAddin addin, string id, StockIconSize size)
 		{
 			if (!id.StartsWith ("res:", StringComparison.Ordinal))
 				return id;
@@ -528,7 +548,7 @@ namespace MonoDevelop.Ide
 			return stream;
 		}
 
-		static string InternalGetStockIdFromAnimation (RuntimeAddin addin, string id, Gtk.IconSize size)
+		static string InternalGetStockIdFromAnimation (RuntimeAddin addin, string id, StockIconSize size)
 		{
 			if (!id.StartsWith ("animation:", StringComparison.Ordinal))
 				return id;
@@ -547,7 +567,7 @@ namespace MonoDevelop.Ide
 
 			string stockId = "__asm" + addinId + "__" + id + "__" + size;
 			if (!hash.ContainsKey (stockId)) {
-				var aicon = new AnimatedIcon (addin, id, size);
+				var aicon = new AnimatedIcon (addin, id, (Gtk.IconSize)size);
 				AddToAnimatedIconFactory (stockId, aicon);
 				hash[stockId] = stockId;
 				icons [stockId] = aicon.FirstFrame;
@@ -566,16 +586,16 @@ namespace MonoDevelop.Ide
 			return result;
 		}
 
-		static string GetComposedIcon (string[] ids, Gtk.IconSize size)
+		static string GetComposedIcon (string[] ids, StockIconSize size)
 		{
 			string id = string.Join ("_", ids);
 			string cid;
 			if (composedIcons.TryGetValue (id, out cid))
 				return cid;
-			var col = size == Gtk.IconSize.Invalid ? Enum.GetValues (typeof(Gtk.IconSize)) : new object [] { size };
+			var col = size == StockIconSize.Invalid ? Enum.GetValues (typeof(StockIconSize)) : new object [] { size };
 			var frames = new List<Xwt.Drawing.Image> (col.Length);
-			foreach (Gtk.IconSize sz in col) {
-				if (sz == Gtk.IconSize.Invalid)
+			foreach (StockIconSize sz in col) {
+				if (sz == StockIconSize.Invalid)
 					continue;
 
 				var parts = new List <Xwt.Drawing.Image> (ids.Length);
@@ -602,12 +622,12 @@ namespace MonoDevelop.Ide
 			return id;
 		}
 
-		static string GetStockIdForImageSpec (string filename, Gtk.IconSize size)
+		static string GetStockIdForImageSpec (string filename, StockIconSize size)
 		{
 			return GetStockIdForImageSpec (null, filename, size);
 		}
 
-		static string GetStockIdForImageSpec (RuntimeAddin addin, string filename, Gtk.IconSize size)
+		static string GetStockIdForImageSpec (RuntimeAddin addin, string filename, StockIconSize size)
 		{
 			if (String.IsNullOrEmpty (filename))
 				return String.Empty;
@@ -621,7 +641,7 @@ namespace MonoDevelop.Ide
 			return GetComposedIcon (parts, size);
 		}
 
-		static string PrivGetStockId (RuntimeAddin addin, string filename, Gtk.IconSize size)
+		static string PrivGetStockId (RuntimeAddin addin, string filename, StockIconSize size)
 		{
 			if (addin != null && filename.StartsWith ("res:", StringComparison.Ordinal))
 				return InternalGetStockIdFromResource (addin, filename, size);
@@ -635,7 +655,7 @@ namespace MonoDevelop.Ide
 		public static bool IsAnimation (string iconId, Gtk.IconSize size)
 		{
 			EnsureStockIconIsLoaded (iconId);
-			string id = GetStockIdForImageSpec (iconId, size);
+			string id = GetStockIdForImageSpec (iconId, (StockIconSize)size);
 			return animationFactory.ContainsKey (id);
 		}
 
@@ -647,7 +667,7 @@ namespace MonoDevelop.Ide
 		public static AnimatedIcon GetAnimatedIcon (string iconId, Gtk.IconSize size)
 		{
 			EnsureStockIconIsLoaded (iconId);
-			string id = GetStockIdForImageSpec (iconId, size);
+			string id = GetStockIdForImageSpec (iconId, (StockIconSize)size);
 
 			AnimatedIcon aicon;
 			animationFactory.TryGetValue (id, out aicon);

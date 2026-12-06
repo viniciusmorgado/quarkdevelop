@@ -42,6 +42,7 @@ using MonoDevelop.Ide.Commands;
 using MonoDevelop.Ide.Extensions;
 using MonoDevelop.Ide.Gui.Pads;
 using MonoDevelop.Projects.Extensions;
+using MonoDevelop.Ide.Fonts;
 
 namespace MonoDevelop.Ide.Gui.Components
 {

@@ -877,7 +877,7 @@ namespace Mono.TextEditor
 	//					if (style.IncludedStyles.HasFlag (StyleTextLineMarker.StyleFlag.BackgroundColor))
 	//						bgColor = style.BackgroundColor;
 						if (style.IncludedStyles.HasFlag (StyleTextLineMarker.StyleFlag.Color))
-							fgColor = style.Color;
+							fgColor = style.Color.ToHslColor ();
 					}
 				}
 				/*
@@ -889,14 +889,14 @@ namespace Mono.TextEditor
 
 				switch (Caret.Mode) {
 				case CaretMode.Insert:
-					cr.DrawLine (color,
+					cr.DrawLine (color.ToCairoColor (),
 					             caretRectangle.X + 0.5,
 					             caretRectangle.Y + 0.5,
 					             caretRectangle.X + 0.5,
 					             caretRectangle.Y + caretRectangle.Height);
 					break;
 				case CaretMode.Block:
-					cr.SetSourceColor (color);
+					cr.SetSourceColor (color.ToCairoColor ());
 					cr.Rectangle (caretRectangle.X + 0.5, caretRectangle.Y + 0.5, caretRectangle.Width, caretRectangle.Height);
 					cr.Fill ();
 					char caretChar = GetCaretChar ();
@@ -905,13 +905,13 @@ namespace Mono.TextEditor
 							layout.FontDescription = textEditor.Options.Font;
 							layout.SetText (caretChar.ToString ());
 							cr.MoveTo (caretRectangle.X, caretRectangle.Y);
-							cr.SetSourceColor (SyntaxHighlightingService.GetColor (textEditor.EditorTheme, EditorThemeColors.Background));
+							cr.SetSourceColor (SyntaxHighlightingService.GetColor (textEditor.EditorTheme, EditorThemeColors.Background).ToCairoColor ());
 							cr.ShowLayout (layout);
 						}
 					}
 					break;
 				case CaretMode.Underscore:
-					cr.DrawLine (color,
+					cr.DrawLine (color.ToCairoColor (),
 					             caretRectangle.X + 0.5,
 					             caretRectangle.Y + caretRectangle.Height + 0.5,
 					             caretRectangle.X + caretRectangle.Width,
@@ -1164,7 +1164,7 @@ namespace Mono.TextEditor
 							}
 							var si = TranslateToUTF8Index (lineText, (uint)Math.Min (startIndex + start - chunk.Offset, lineText.Length), ref curIndex, ref byteIndex);
 							var ei = TranslateToUTF8Index (lineText, (uint)Math.Min (startIndex + end - chunk.Offset, lineText.Length), ref curIndex, ref byteIndex);
-							var color = (Cairo.Color)EditorTheme.GetForeground (chunkStyle);
+							var color = EditorTheme.GetForeground (chunkStyle).ToCairoColor ();
 							foreach (var marker in markers) {
 								var chunkMarker = marker as IChunkMarker;
 								if (chunkMarker == null)
@@ -1172,10 +1172,10 @@ namespace Mono.TextEditor
 								chunkMarker.ChangeForeColor (textEditor, chunk, ref color);
 							}
 							color = StripAlphaValue (color);
-							atts.AddForegroundAttribute ((HslColor)color, si, ei);
+							atts.AddForegroundAttribute (color.ToHslColor ().ToGdkColor (), si, ei);
 
 							if (!chunkStyle.TransparentBackground && GetPixel (SyntaxHighlightingService.GetColor (textEditor.EditorTheme, EditorThemeColors.Background)) != GetPixel (chunkStyle.Background)) {
-								wrapper.AddBackground (chunkStyle.Background, (int)si, (int)ei);
+								wrapper.AddBackground (chunkStyle.Background.ToCairoColor (), (int)si, (int)ei);
 							} /*else if (chunk.SpanStack != null && ColorStyle != null) {
 								foreach (var span in chunk.SpanStack) {
 									if (span == null || string.IsNullOrEmpty (span.Color))
@@ -1196,7 +1196,7 @@ namespace Mono.TextEditor
 							}
 							var si = TranslateToUTF8Index (lineText, (uint)Math.Min (startIndex + start - chunk.Offset, lineText.Length), ref curIndex, ref byteIndex);
 							var ei = TranslateToUTF8Index (lineText, (uint)Math.Min (startIndex + end - chunk.Offset, lineText.Length), ref curIndex, ref byteIndex);
-							var color = (Cairo.Color)EditorTheme.GetForeground (chunkStyle);
+							var color = EditorTheme.GetForeground (chunkStyle).ToCairoColor ();
 							foreach (var marker in markers) {
 								var chunkMarker = marker as IChunkMarker;
 								if (chunkMarker == null)
@@ -1204,7 +1204,7 @@ namespace Mono.TextEditor
 								chunkMarker.ChangeForeColor (textEditor, chunk, ref color);
 							}
 							color = StripAlphaValue (color);
-							atts.AddForegroundAttribute ((HslColor)color, si, ei);
+							atts.AddForegroundAttribute (color.ToHslColor ().ToGdkColor (), si, ei);
 							if (!wrapper.StartSet)
 								wrapper.SelectionStartIndex = (int)si;
 							wrapper.SelectionEndIndex = (int)ei;
@@ -1234,10 +1234,10 @@ namespace Mono.TextEditor
 						ei += len;
 					}
 
-					atts.AddForegroundAttribute (SyntaxHighlightingService.GetColor (textEditor.EditorTheme, EditorThemeColors.Foreground), si, ei);
+					atts.AddForegroundAttribute (SyntaxHighlightingService.GetColor (textEditor.EditorTheme, EditorThemeColors.Foreground).ToGdkColor (), si, ei);
 					var hasBackground = wrapper.BackgroundColors.Any (bg => bg.FromIdx <= si && bg.ToIdx >= ei);
 					if (hasBackground)
-						atts.AddBackgroundAttribute (SyntaxHighlightingService.GetColor (textEditor.EditorTheme, EditorThemeColors.Background), si, ei);
+						atts.AddBackgroundAttribute (SyntaxHighlightingService.GetColor (textEditor.EditorTheme, EditorThemeColors.Background).ToGdkColor (), si, ei);
 					atts.InsertOffsetList (textEditor.preeditAttrs, si, ei);
 				}
 				wrapper.Text = lineText;
@@ -1313,7 +1313,7 @@ namespace Mono.TextEditor
 		Cairo.Color StripAlphaValue (Cairo.Color color)
 		{
 			if (color.A < 1.0) {
-				var bgc = (Cairo.Color)SyntaxHighlightingService.GetColor (EditorTheme, EditorThemeColors.Background);
+				var bgc = SyntaxHighlightingService.GetColor (EditorTheme, EditorThemeColors.Background).ToCairoColor ();
 				return new Cairo.Color (
 					color.R * color.A + bgc.R * (1.0 - color.A),
 					color.G * color.A + bgc.G * (1.0 - color.A),
@@ -1796,7 +1796,7 @@ namespace Mono.TextEditor
 				lastPosX = posX;
 				lastIndex = i + 1;
 				double xpos2 = x + posX / Pango.Scale.PangoScale;
-				var col = (Cairo.Color)foregroundColor;
+				var col = foregroundColor.ToCairoColor ();
 				if (chunks != null) {
 					while (curchunk + 1 < chunks.Count) {
 						if (offset + i < chunks [curchunk].EndOffset)
@@ -1805,7 +1805,7 @@ namespace Mono.TextEditor
 					}
 					if (curchunk < chunks.Count) {
 						var chunkStyle = EditorTheme.GetChunkStyle (chunks [curchunk].ScopeStack);
-						col = chunkStyle.Foreground;
+						col = chunkStyle.Foreground.ToCairoColor ();
 					}
 				}
 				ctx.SetSourceRGBA (col.R, col.G, col.B, whitespaceMarkerAlpha);
@@ -1844,9 +1844,9 @@ namespace Mono.TextEditor
 				return;
 			xPos = System.Math.Floor (xPos);
 			cr.Rectangle (xPos, y, width, lineHeight);
-			cr.SetSourceColor (SyntaxHighlightingService.GetColor (textEditor.EditorTheme, EditorThemeColors.Background));
+			cr.SetSourceColor (SyntaxHighlightingService.GetColor (textEditor.EditorTheme, EditorThemeColors.Background).ToCairoColor ());
 			cr.FillPreserve ();
-			cr.SetSourceColor (CurrentLineColor);
+			cr.SetSourceColor (CurrentLineColor.ToCairoColor ());
 			cr.Fill ();
 
 			//double halfLine = (cr.LineWidth / 2.0);
@@ -1892,7 +1892,7 @@ namespace Mono.TextEditor
 				cr.MoveTo (x + 0.5, top);
 				cr.LineTo (x + 0.5, bottom);
 
-				cr.SetSourceColor (SyntaxHighlightingService.GetColor (textEditor.EditorTheme, EditorThemeColors.IndentationGuide));
+				cr.SetSourceColor (SyntaxHighlightingService.GetColor (textEditor.EditorTheme, EditorThemeColors.IndentationGuide).ToCairoColor ());
 				cr.Stroke ();
 			}
 			cr.Restore ();
@@ -2030,7 +2030,7 @@ namespace Mono.TextEditor
 						cr,
 						xPos + textEditor.HAdjustment.Value - TextStartPosition,
 						new Cairo.Rectangle (xPos + startX, startY, endX - startX, LineHeight),
-						SyntaxHighlightingService.GetColor (textEditor.EditorTheme, EditorThemeColors.Selection),
+						SyntaxHighlightingService.GetColor (textEditor.EditorTheme, EditorThemeColors.Selection).ToCairoColor (),
 						true
 						);
 				} else {
@@ -2038,7 +2038,7 @@ namespace Mono.TextEditor
 						cr,
 						xPos + textEditor.HAdjustment.Value - TextStartPosition,
 						new Cairo.Rectangle (xPos + startX, startY, textEditor.Allocation.Width - xPos - startX, LineHeight),
-						SyntaxHighlightingService.GetColor (textEditor.EditorTheme, EditorThemeColors.Selection),
+						SyntaxHighlightingService.GetColor (textEditor.EditorTheme, EditorThemeColors.Selection).ToCairoColor (),
 						true
 					);
 
@@ -2047,7 +2047,7 @@ namespace Mono.TextEditor
 							cr,
 							xPos,
 							new Cairo.Rectangle (xPos, startY + LineHeight, textEditor.Allocation.Width - xPos, endY - startY - LineHeight),
-							SyntaxHighlightingService.GetColor (textEditor.EditorTheme, EditorThemeColors.Selection),
+							SyntaxHighlightingService.GetColor (textEditor.EditorTheme, EditorThemeColors.Selection).ToCairoColor (),
 							true
 						);
 					}
@@ -2056,7 +2056,7 @@ namespace Mono.TextEditor
 						cr,
 						xPos,
 						new Cairo.Rectangle (xPos, endY, endX, LineHeight),
-						SyntaxHighlightingService.GetColor (textEditor.EditorTheme, EditorThemeColors.Selection),
+						SyntaxHighlightingService.GetColor (textEditor.EditorTheme, EditorThemeColors.Selection).ToCairoColor (),
 						true
 						);
 				}
@@ -2086,7 +2086,7 @@ namespace Mono.TextEditor
 							// TODO : EditorTheme
 							// var color = MainSearchResult.IsInvalid () || MainSearchResult.Offset != firstSearch.Offset ? EditorTheme.SearchResult.Color : EditorTheme.SearchResultMain.Color;
 							var color = SyntaxHighlightingService.GetColor (textEditor.EditorTheme, EditorThemeColors.FindHighlight);
-							cr.SetSourceColor (color);
+							cr.SetSourceColor (color.ToCairoColor ());
 							FoldingScreenbackgroundRenderer.DrawRoundRectangle (cr, true, true, s, y, corner, w + 1, LineHeight);
 							cr.Fill ();
 						}
@@ -2116,7 +2116,7 @@ namespace Mono.TextEditor
 						startX = xPos;
 						endX = position + wrapper.Width + layout.Width;
 
-						DrawRectangleWithRuler (cr, xPos + textEditor.HAdjustment.Value - TextStartPosition, new Cairo.Rectangle (startX, y, endX - startX, _lineHeight), SyntaxHighlightingService.GetColor (textEditor.EditorTheme, EditorThemeColors.Selection), true);
+						DrawRectangleWithRuler (cr, xPos + textEditor.HAdjustment.Value - TextStartPosition, new Cairo.Rectangle (startX, y, endX - startX, _lineHeight), SyntaxHighlightingService.GetColor (textEditor.EditorTheme, EditorThemeColors.Selection).ToCairoColor (), true);
 
 						if (lineNumber == Caret.Line &&
 						    textEditor.Options.ShowWhitespaces == ShowWhitespaces.Selection &&
@@ -2250,7 +2250,7 @@ namespace Mono.TextEditor
 			rect = eolMarkerLayoutRect [index];
 			cr.Save ();
 			cr.Translate (x, y + System.Math.Max (0, LineHeight - rect.Height - 1));
-			var col = (Cairo.Color)SyntaxHighlightingService.GetColor (textEditor.EditorTheme, EditorThemeColors.Foreground);
+			var col = SyntaxHighlightingService.GetColor (textEditor.EditorTheme, EditorThemeColors.Foreground).ToCairoColor ();
 
 /*			if (selected && !SelectionColor.TransparentForeground) {
 				col = SelectionColor.Foreground;
@@ -2259,7 +2259,7 @@ namespace Mono.TextEditor
 					var span = textEditor.Document.SyntaxMode.GetScopeStackAsync (line.NextLine.Offset, CancellationToken.None).WaitAndGetResult (CancellationToken.None);
 					var chunkStyle = EditorTheme.GetChunkStyle (span);
 					if (chunkStyle != null)
-						col = EditorTheme.GetForeground (chunkStyle);
+						col = EditorTheme.GetForeground (chunkStyle).ToCairoColor ();
 				}
 			//}
 
@@ -2275,12 +2275,12 @@ namespace Mono.TextEditor
 
 		static internal ulong GetPixel (HslColor color)
 		{
-			return GetPixel ((Color)color);
+			return GetPixel (color.ToGdkColor ());
 		}
 
 		static internal ulong GetPixel (Cairo.Color color)
 		{
-			return GetPixel ((Gdk.Color) ((HslColor)color));
+			return GetPixel ((color.ToHslColor ()).ToGdkColor ());
 		}
 
 		internal bool InSelectionDrag;
@@ -2905,7 +2905,7 @@ namespace Mono.TextEditor
 
 					if (beforeDividerWidth > 0) {
 						cr.DrawLine (
-							SyntaxHighlightingService.GetColor (textEditor.EditorTheme, EditorThemeColors.Ruler),
+							SyntaxHighlightingService.GetColor (textEditor.EditorTheme, EditorThemeColors.Ruler).ToCairoColor (),
 							divider + 0.5, area.Y,
 							divider + 0.5, area.Y + area.Height);
 					}
@@ -3124,7 +3124,7 @@ namespace Mono.TextEditor
 				else
 					bgColor = bgColor.AddLight (-0.1);
 			}
-			defaultBgColor = bgColor;
+			defaultBgColor = bgColor.ToCairoColor ();
 			var startLineNr = lineNr;
 			// Draw the default back color for the whole line. Colors other than the default
 			// background will be drawn when rendering the text chunks.
@@ -3178,13 +3178,13 @@ namespace Mono.TextEditor
 						this.LineHeight);
 
 					if (BackgroundRenderer == null && isFoldingSelected) {
-						cr.SetSourceColor (SyntaxHighlightingService.GetColor (textEditor.EditorTheme, EditorThemeColors.Selection));
+						cr.SetSourceColor (SyntaxHighlightingService.GetColor (textEditor.EditorTheme, EditorThemeColors.Selection).ToCairoColor ());
 						cr.Rectangle (foldingRectangle);
 						cr.Fill ();
 					}
 
 					// if (isFoldingSelected && SelectionColor.TransparentForeground) {
-					cr.SetSourceColor (SyntaxHighlightingService.GetColor (textEditor.EditorTheme, EditorThemeColors.CollapsedText));
+					cr.SetSourceColor (SyntaxHighlightingService.GetColor (textEditor.EditorTheme, EditorThemeColors.CollapsedText).ToCairoColor ());
 					// } else {
 					//	cr.SetSourceColor (isFoldingSelected ? SelectionColor.Foreground : EditorTheme.CollapsedText.Foreground);
 					//}
@@ -3262,7 +3262,7 @@ namespace Mono.TextEditor
 							LineHeight);
 					}
 					if (lineNr != textEditor.MainSelection.End.Line)
-						DrawRectangleWithRuler (cr, x, lineArea, SyntaxHighlightingService.GetColor (textEditor.EditorTheme, EditorThemeColors.Selection), false);
+						DrawRectangleWithRuler (cr, x, lineArea, SyntaxHighlightingService.GetColor (textEditor.EditorTheme, EditorThemeColors.Selection).ToCairoColor (), false);
 					if (line.Length == 0)
 						DrawIndent (cr, wrapper, line, lx, y);
 				} else if (!(HighlightCaretLine || textEditor.GetTextEditorData ().HighlightCaretLine) || Caret.Line != lineNr && Caret.Line != startLineNr) {

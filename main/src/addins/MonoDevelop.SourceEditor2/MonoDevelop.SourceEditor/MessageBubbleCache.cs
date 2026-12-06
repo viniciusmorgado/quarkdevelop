@@ -164,7 +164,7 @@ namespace MonoDevelop.SourceEditor
 			protected override void OnDrawContent (Cairo.Context g)
 			{
 				g.Rectangle (0, 0, Allocation.Width, Allocation.Height);
-				g.SetSourceColor (marker.TooltipColor);
+				g.SetSourceColor (marker.TooltipColor.ToCairoColor ());
 				g.Fill ();
 
 				using (var drawingLayout = new Pango.Layout (this.PangoContext)) {
@@ -194,7 +194,7 @@ namespace MonoDevelop.SourceEditor
 						g.Save ();
 
 						g.Translate (showBulletedList ? textBorder + iconTextSpacing + icon.Width: textBorder, y + verticalTextSpace / 2);
-						g.SetSourceColor (marker.TagColor2);
+						g.SetSourceColor (marker.TagColor2.ToCairoColor ());
 						g.ShowLayout (drawingLayout);
 
 						g.Restore ();

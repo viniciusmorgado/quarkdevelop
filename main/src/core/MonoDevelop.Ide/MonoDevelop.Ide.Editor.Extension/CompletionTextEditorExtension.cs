@@ -567,7 +567,7 @@ namespace MonoDevelop.Ide.Editor.Extension
 			cp = await ParameterCompletionCommand (ctx);
 			if (cp != null) {
 				ParameterInformationWindowManager.ShowWindow (this, CompletionWidget, ctx, cp);
-				ParameterInformationWindowManager.PostProcessKeyEvent (this, CompletionWidget, KeyDescriptor.FromGtk (Gdk.Key.F, 'f', Gdk.ModifierType.None));
+				ParameterInformationWindowManager.PostProcessKeyEvent (this, CompletionWidget, KeyDescriptor.FromXwt (Xwt.Key.F, 'f', Xwt.ModifierKeys.None));
 			}
 		}
 

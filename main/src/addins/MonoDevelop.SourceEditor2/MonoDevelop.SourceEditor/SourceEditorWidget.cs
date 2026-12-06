@@ -347,7 +347,7 @@ namespace MonoDevelop.SourceEditor
 				var editor = parent?.TextEditor;
 				if (editor == null)
 					return;
-				scrolledBackground.ModifyBg (StateType.Normal, SyntaxHighlightingService.GetColor (editor.EditorTheme, EditorThemeColors.Background));
+				scrolledBackground.ModifyBg (StateType.Normal, SyntaxHighlightingService.GetColor (editor.EditorTheme, EditorThemeColors.Background).ToGdkColor ());
 			}
 			
 			void RemoveEvents ()
@@ -867,7 +867,7 @@ namespace MonoDevelop.SourceEditor
 			hbox.PackStart (image, false, false, 0);
 			var label = new Label (GettextCatalog.GetString ("This file has line endings ({0}) which differ from the policy settings ({1}).", GetEolString (DetectedEolMarker), GetEolString (textEditor.Options.DefaultEolMarker)));
 			var color = (HslColor)SyntaxHighlightingService.GetColor (textEditor.EditorTheme, EditorThemeColors.NotificationText);
-			label.ModifyFg (StateType.Normal, color);
+			label.ModifyFg (StateType.Normal, color.ToGdkColor ());
 
 			int w, h;
 			label.Layout.GetPixelSize (out w, out h);

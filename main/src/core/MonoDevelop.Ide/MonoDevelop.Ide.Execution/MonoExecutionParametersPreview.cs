@@ -47,13 +47,13 @@ namespace MonoDevelop.Ide.Execution
 			StringBuilder sb = StringBuilderCache.Allocate ();
 			
 			if (cmd.Length == 0 && vars.Count == 0) {
-				sb.AppendLine (GLib.Markup.EscapeText (GettextCatalog.GetString ("No options have been specified.")));
+				sb.AppendLine (TextMarkup.Escape (GettextCatalog.GetString ("No options have been specified.")));
 			}
 			
 			if (cmd.Length > 0) {
 				sb.Append ("<b>").Append (GettextCatalog.GetString ("Command Line Options")).Append ("</b>\n");
 				sb.AppendLine ();
-				sb.AppendLine (GLib.Markup.EscapeText (cmd));
+				sb.AppendLine (TextMarkup.Escape (cmd));
 				sb.AppendLine ();
 			}
 			
@@ -62,7 +62,7 @@ namespace MonoDevelop.Ide.Execution
 				sb.AppendLine ();
 				List<string> svars = new List<string> ();
 				foreach (KeyValuePair<string,string> var in vars)
-					svars.Add (GLib.Markup.EscapeText (var.Key) + " = " + GLib.Markup.EscapeText (var.Value));
+					svars.Add (TextMarkup.Escape (var.Key) + " = " + TextMarkup.Escape (var.Value));
 				svars.Sort ();
 				foreach (string svar in svars)
 					sb.AppendLine (svar);

@@ -39,7 +39,7 @@ namespace MonoDevelop.Components
 		
 		public new string LinkColor {
 			get {
-				var color = HslColor.GenerateHighlightColors (this.GetStyleBackgroundColor (State), this.GetStyleTextColor (State), 3)[2];
+				var color = HslColor.GenerateHighlightColors (this.GetStyleBackgroundColor (State).ToHslColor (), this.GetStyleTextColor (State).ToHslColor (), 3)[2];
 				return color.ToPangoString ();
 			}
 		}

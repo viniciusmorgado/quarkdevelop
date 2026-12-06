@@ -313,7 +313,7 @@ namespace MonoDevelop.Ide.Editor.Highlighting
 			return FontStyle.Normal;
 		}
 
-		internal Cairo.Color GetForeground (ChunkStyle chunkStyle)
+		internal HslColor GetForeground (ChunkStyle chunkStyle)
 		{
 			if (chunkStyle.TransparentForeground) {
 				return GetColor (ScopeStack.Empty).Foreground;

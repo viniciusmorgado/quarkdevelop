@@ -28,6 +28,7 @@ using System;
 using Pango;
 using MonoDevelop.Components;
 using MonoDevelop.Core;
+using MonoDevelop.Ide.Fonts;
 
 namespace MonoDevelop.Ide.Gui
 {

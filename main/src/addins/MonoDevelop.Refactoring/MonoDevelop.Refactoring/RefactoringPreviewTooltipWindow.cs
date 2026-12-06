@@ -390,7 +390,7 @@ namespace MonoDevelop.Refactoring
 			var style = editor.Options.GetEditorTheme ();
 			g.Rectangle (0, 0, Allocation.Width, Allocation.Height);
 
-			g.SetSourceColor (SyntaxHighlightingService.GetColor (style, EditorThemeColors.Background));
+			g.SetSourceColor (SyntaxHighlightingService.GetColor (style, EditorThemeColors.Background).ToCairoColor ());
 			g.Fill ();
 
 			int y = verticalTextSpace / 2;
@@ -403,16 +403,16 @@ namespace MonoDevelop.Refactoring
 				case LineKind.Removed:
 					g.Rectangle (0, y, Allocation.Width, lineHeight);
 
-					g.SetSourceColor (diff.RemovedBackground);
+					g.SetSourceColor (diff.RemovedBackground.ToCairoColor ());
 					g.Fill ();
-					g.SetSourceColor (diff.RemovedForeground);
+					g.SetSourceColor (diff.RemovedForeground.ToCairoColor ());
 					DrawLine (g, lineResult, ref y);
 					break;
 				case LineKind.Added:
 					g.Rectangle (0, y, Allocation.Width, lineHeight);
-					g.SetSourceColor (diff.AddedBackground);
+					g.SetSourceColor (diff.AddedBackground.ToCairoColor ());
 					g.Fill ();
-					g.SetSourceColor (diff.AddedForeground);
+					g.SetSourceColor (diff.AddedForeground.ToCairoColor ());
 					DrawLine (g, lineResult, ref y);
 					break;
 				}

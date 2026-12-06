@@ -29,6 +29,7 @@ using MonoDevelop.Core.Text;
 using MonoDevelop.Ide.Editor;
 using MonoDevelop.Ide.Editor.Highlighting;
 using MonoDevelop.Ide.TypeSystem;
+using MonoDevelop.Components;
 
 namespace MonoDevelop.SourceEditor
 {
@@ -45,7 +46,7 @@ namespace MonoDevelop.SourceEditor
 
 		public override void Draw (Mono.TextEditor.MonoTextEditor editor, Cairo.Context cr, LineMetrics metrics, int startOffset, int endOffset)
 		{
-			Color = SyntaxHighlightingService.GetColor (editor.EditorTheme, info.ErrorType == ErrorType.Warning ? EditorThemeColors.UnderlineWarning : EditorThemeColors.UnderlineError);
+			Color = SyntaxHighlightingService.GetColor (editor.EditorTheme, info.ErrorType == ErrorType.Warning ? EditorThemeColors.UnderlineWarning : EditorThemeColors.UnderlineError).ToCairoColor ();
 			base.Draw (editor, cr, metrics, startOffset, endOffset);
 		}
 

@@ -407,6 +407,8 @@
     <Compile Include="MonoDevelop.Ide.Desktop/RecentOpen.cs" />
     <Compile Include="MonoDevelop.Ide/GLibLogging.cs" />
     <Compile Include="MonoDevelop.Ide/ImageService.cs" />
+    <Compile Include="MonoDevelop.Ide/StockIconSize.cs" />
+    <Compile Include="MonoDevelop.Ide/TextMarkup.cs" />
     <Compile Include="MonoDevelop.Ide.Desktop/PlatformService.cs" />
     <Compile Include="MonoDevelop.Ide/MessageService.cs" />
     <Compile Include="MonoDevelop.Ide/WebBrowserService.cs" />
@@ -489,6 +491,7 @@
     <Compile Include="MonoDevelop.Ide.Fonts/FontChooserPanelWidget.cs" />
     <Compile Include="MonoDevelop.Ide.Fonts/FontChooserPanel.cs" />
     <Compile Include="MonoDevelop.Ide.Fonts/FontService.cs" />
+    <Compile Include="MonoDevelop.Ide.Fonts/FontServiceGtk.cs" />
     <Compile Include="MonoDevelop.Ide.Fonts/FontDescriptionCodon.cs" />
     <Compile Include="MonoDevelop.Components.Extensions/AlertDialog.cs" />
     <Compile Include="MonoDevelop.Ide.Gui.Dialogs/GtkAlertDialog.cs" />
@@ -679,6 +682,7 @@
     <Compile Include="MonoDevelop.Components/GtkWorkarounds.cs" />
     <Compile Include="MonoDevelop.Components/GtkToplevelReferences.cs" />
     <Compile Include="MonoDevelop.Components/PangoUtil.cs" />
+    <Compile Include="MonoDevelop.Components/ColorSpec.cs" />
     <Compile Include="MonoDevelop.Components/HslColor.cs" />
     <Compile Include="MonoDevelop.Components/HelperMethods.cs" />
     <Compile Include="MonoDevelop.Ide.Editor/SelectionMode.cs" />

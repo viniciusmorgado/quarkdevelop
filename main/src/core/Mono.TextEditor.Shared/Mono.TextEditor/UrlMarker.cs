@@ -31,6 +31,7 @@ using Gtk;
 using System.Collections.Immutable;
 using MonoDevelop.Ide.Editor.Highlighting;
 using MonoDevelop.Core.Text;
+using MonoDevelop.Components;
 
 namespace Mono.TextEditor
 {
@@ -154,12 +155,12 @@ namespace Mono.TextEditor
 				if (color == null) {
 					foreach (var chunk in layoutWrapper.Chunks) {
 						if (chunk.Contains (markerStart)) {
-							color = editor.EditorTheme.GetForeground (editor.EditorTheme.GetChunkStyle (chunk.ScopeStack));
+							color = editor.EditorTheme.GetForeground (editor.EditorTheme.GetChunkStyle (chunk.ScopeStack)).ToCairoColor ();
 							break;
 						}
 					}
 					if (color == null)
-						color = editor.EditorTheme.GetForeground (editor.EditorTheme.GetChunkStyle (new ScopeStack (style)));
+						color = editor.EditorTheme.GetForeground (editor.EditorTheme.GetChunkStyle (new ScopeStack (style))).ToCairoColor ();
 				}
 				cr.DrawLine (color.Value, x1 + 0.5, y + editor.LineHeight - 1.5, x2 + 0.5, y + editor.LineHeight - 1.5);
 			}

@@ -160,11 +160,11 @@ namespace MonoDevelop.VersionControl.Views
 
 				// FIXME: VV: Remove gradient features
 				using (var grad = new Cairo.LinearGradient (0, y, Allocation.Width, y)) {
-					var col = (HslColor)this.GetStyleBaseColor (StateType.Normal);
+					var col = this.GetStyleBaseColor (StateType.Normal).ToHslColor ();
 					col.L *= 0.95;
-					grad.AddColorStop (0, col);
+					grad.AddColorStop (0, col.ToCairoColor ());
 					grad.AddColorStop (0.7, this.GetStyleBaseColor (StateType.Normal));
-					grad.AddColorStop (1, col);
+					grad.AddColorStop (1, col.ToCairoColor ());
 					cr.SetSource (grad);
 					cr.Fill ();
 				}

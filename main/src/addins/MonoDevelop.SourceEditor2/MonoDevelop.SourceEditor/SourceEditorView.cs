@@ -887,7 +887,7 @@ namespace MonoDevelop.SourceEditor
 				using (var layout = new Pango.Layout (editor.PangoContext)) {
 					g.Save ();
 					editor.EditorTheme.TryGetColor (EditorThemeColors.Foreground, out HslColor color);
-					g.SetSourceColor (color);
+					g.SetSourceColor (color.ToCairoColor ());
 					g.Translate (lineArea.X, lineArea.Y - editor.LineHeight * 2);
 					layout.SetText ("Line " + lineNr);
 					g.ShowLayout (layout);
@@ -3169,7 +3169,7 @@ namespace MonoDevelop.SourceEditor
 						var bracketMatch = new Cairo.Rectangle (fromX + 0.5, metrics.LineYRenderStartPosition + 0.5, toX - fromX - 1, editor.LineHeight - 2);
 						if (editor.TextViewMargin.BackgroundRenderer == null) {
 
-							cr.SetSourceColor (SyntaxHighlightingService.GetColor (editor.EditorTheme, EditorThemeColors.BracketsForeground));
+							cr.SetSourceColor (SyntaxHighlightingService.GetColor (editor.EditorTheme, EditorThemeColors.BracketsForeground).ToCairoColor ());
 							cr.Rectangle (bracketMatch);
 							cr.Fill ();
 						}
@@ -3311,7 +3311,7 @@ namespace MonoDevelop.SourceEditor
 			case TextSegmentMarkerEffect.Underline: {
 					var result = new GenericUnderlineMarker (new TextSegment (offset, length), effect);
 					if (color.HasValue)
-						result.Color = color.Value;
+						result.Color = color.Value.ToCairoColor ();
 					return result;
 				}
 

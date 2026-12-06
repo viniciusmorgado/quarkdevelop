@@ -1198,7 +1198,7 @@ namespace MonoDevelop.Ide.Editor.Highlighting
 					double g = ((double)int.Parse (value.Substring (3, 2), System.Globalization.NumberStyles.HexNumber)) / 255;
 					double b = ((double)int.Parse (value.Substring (5, 2), System.Globalization.NumberStyles.HexNumber)) / 255;
 					double a = ((double)int.Parse (value.Substring (7, 2), System.Globalization.NumberStyles.HexNumber)) / 255;
-					return new Cairo.Color (r, g, b, a);
+					return new HslColor (r, g, b, a);
 				}
 				return HslColor.Parse (value);
 			}
@@ -1355,12 +1355,13 @@ namespace MonoDevelop.Ide.Editor.Highlighting
 				return result;
 			}
 
-			public static string ColorToMarkup (Cairo.Color color)
+			public static string ColorToMarkup (HslColor color)
 			{
-				var r = (byte)(color.R * byte.MaxValue);
-				var g = (byte)(color.G * byte.MaxValue);
-				var b = (byte)(color.B * byte.MaxValue);
-				var a = (byte)(color.A * byte.MaxValue);
+				color.ToRgb (out var red, out var green, out var blue);
+				var r = (byte)(red * byte.MaxValue);
+				var g = (byte)(green * byte.MaxValue);
+				var b = (byte)(blue * byte.MaxValue);
+				var a = (byte)(color.Alpha * byte.MaxValue);
 
 				if (a == 255)
 					return string.Format ("#{0:X2}{1:X2}{2:X2}", r, g, b);
@@ -1370,7 +1371,7 @@ namespace MonoDevelop.Ide.Editor.Highlighting
 			internal static HslColor ImportVsColor (string colorString)
 			{
 				if (colorString == "0x02000000")
-					return new Cairo.Color (0, 0, 0, 0);
+					return new HslColor (0, 0, 0, 0);
 				string color = string.Concat ("#", colorString.AsSpan (8, 2), colorString.AsSpan (6, 2), colorString.AsSpan (4, 2));
 				return HslColor.Parse (color);
 			}
@@ -1393,12 +1394,14 @@ namespace MonoDevelop.Ide.Editor.Highlighting
 				}
 			}
 
-			public static Cairo.Color AlphaBlend (Cairo.Color fore, Cairo.Color back, double alpha)
+			public static HslColor AlphaBlend (HslColor fore, HslColor back, double alpha)
 			{
-				return new Cairo.Color (
-					(1.0 - alpha) * back.R + alpha * fore.R,
-					(1.0 - alpha) * back.G + alpha * fore.G,
-					(1.0 - alpha) * back.B + alpha * fore.B);
+				fore.ToRgb (out var foreR, out var foreG, out var foreB);
+				back.ToRgb (out var backR, out var backG, out var backB);
+				return new HslColor (
+					(1.0 - alpha) * backR + alpha * foreR,
+					(1.0 - alpha) * backG + alpha * foreG,
+					(1.0 - alpha) * backB + alpha * foreB);
 			}
 
 			public static ColorScheme Import (string fileName, Stream stream)
@@ -1470,7 +1473,7 @@ namespace MonoDevelop.Ide.Editor.Highlighting
 					throw new StyleImportException (StyleImportException.ImportFailReason.NoValidColorsFound);
 
 				result.IndentationGuide = new AmbientColor ();
-				result.IndentationGuide.Colors.Add (Tuple.Create ("color", (HslColor)AlphaBlend (result.PlainText.Foreground, result.PlainText.Background, 0.3)));
+				result.IndentationGuide.Colors.Add (Tuple.Create ("color", AlphaBlend (result.PlainText.Foreground, result.PlainText.Background, 0.3)));
 
 				result.TooltipText = result.PlainText.Clone ();
 				var h = (HslColor)result.TooltipText.Background;
@@ -1481,7 +1484,7 @@ namespace MonoDevelop.Ide.Editor.Highlighting
 				result.TooltipPager.Colors.Add (Tuple.Create ("color", result.TooltipText.Background));
 
 				result.TooltipPagerTriangle = new AmbientColor ();
-				result.TooltipPagerTriangle.Colors.Add (Tuple.Create ("color", (HslColor)AlphaBlend (result.PlainText.Foreground, result.PlainText.Background, 0.8)));
+				result.TooltipPagerTriangle.Colors.Add (Tuple.Create ("color", AlphaBlend (result.PlainText.Foreground, result.PlainText.Background, 0.8)));
 
 				var defaultStyle = HslColor.Brightness (result.PlainText.Background) < 0.5 ? dark : light;
 				foreach (var color in textColors.Values) {
@@ -1493,7 +1496,7 @@ namespace MonoDevelop.Ide.Editor.Highlighting
 						color.Info.SetValue (result, color.Info.GetValue (defaultStyle, null), null);
 				}
 				if (result.PlainText.TransparentForeground)
-					result.PlainText.Foreground = new Cairo.Color (0, 0, 0);
+					result.PlainText.Foreground = new HslColor (0, 0, 0);
 
 				result.IndicatorMargin.Color = result.PlainText.Background;
 				result.IndicatorMarginSeparator.Color = result.PlainText.Background;
@@ -1517,7 +1520,7 @@ namespace MonoDevelop.Ide.Editor.Highlighting
 				return textColor;
 			}
 
-			public Cairo.Color GetForeground (ChunkStyle chunkStyle)
+			public HslColor GetForeground (ChunkStyle chunkStyle)
 			{
 				if (chunkStyle.TransparentForeground)
 					return PlainText.Foreground;

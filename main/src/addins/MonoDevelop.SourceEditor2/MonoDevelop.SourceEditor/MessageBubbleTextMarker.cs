@@ -278,7 +278,7 @@ namespace MonoDevelop.SourceEditor
 			if (!selected)
 				return color;
 
-			var selectionColor = (Cairo.Color)Ide.Editor.Highlighting.SyntaxHighlightingService.GetColor (editor.EditorTheme, EditorThemeColors.Selection);
+			var selectionColor = Ide.Editor.Highlighting.SyntaxHighlightingService.GetColor (editor.EditorTheme, EditorThemeColors.Selection).ToCairoColor ();
 			const double bubbleAlpha = 0.1;
 			return new Cairo.Color (
 				(color.R * bubbleAlpha + selectionColor.R * (1 - bubbleAlpha)), 
@@ -291,7 +291,7 @@ namespace MonoDevelop.SourceEditor
 		{
 			if (!highlighted)
 				return color;
-			var selectionColor = (Cairo.Color)Ide.Editor.Highlighting.SyntaxHighlightingService.GetColor (editor.EditorTheme, EditorThemeColors.Background);
+			var selectionColor = Ide.Editor.Highlighting.SyntaxHighlightingService.GetColor (editor.EditorTheme, EditorThemeColors.Background).ToCairoColor ();
 			const double bubbleAlpha = 0.7;
 			return new Cairo.Color (
 				(color.R * bubbleAlpha + selectionColor.R * (1 - bubbleAlpha)), 
@@ -302,22 +302,22 @@ namespace MonoDevelop.SourceEditor
 
 		Cairo.Color GetLineColor (bool highlighted, bool selected) 
 		{
-			return BlendSelection (Highlight (LineColor, highlighted), selected);
+			return BlendSelection (Highlight (LineColor.ToCairoColor (), highlighted), selected);
 		}
 
 		Cairo.Color GetMarkerColor (bool highlighted, bool selected) 
 		{
-			return BlendSelection (Highlight (MarkerColor, highlighted), selected);
+			return BlendSelection (Highlight (MarkerColor.ToCairoColor (), highlighted), selected);
 		}
 
 		Cairo.Color GetLineColorBottom (bool highlighted, bool selected) 
 		{
-			return BlendSelection (Highlight (LineColor2, highlighted), selected);
+			return BlendSelection (Highlight (LineColor2.ToCairoColor (), highlighted), selected);
 		}
 
 		Cairo.Color GetLineColorBorder (bool highlighted, bool selected) 
 		{
-			return BlendSelection (Highlight (BorderLineColor, highlighted), selected);
+			return BlendSelection (Highlight (BorderLineColor.ToCairoColor (), highlighted), selected);
 		}
 
 		internal IList<MessageBubbleCache.LayoutDescriptor> Layouts {
@@ -475,7 +475,7 @@ namespace MonoDevelop.SourceEditor
 			var bubbleHeight = editor.LineHeight;
 
 			g.RoundedRectangle (sx, y, width, bubbleHeight, roundingRadius);
-			g.SetSourceColor (TagColor);
+			g.SetSourceColor (TagColor.ToCairoColor ());
 			g.Fill ();
 
 			// Draw error count icon
@@ -494,8 +494,8 @@ namespace MonoDevelop.SourceEditor
 
 				// FIXME: VV: Remove gradient features
 				using (var lg = new Cairo.LinearGradient (errorCounterX, errorCounterY, errorCounterX, errorCounterY + errorCounterHeight)) {
-					lg.AddColorStop (0, CounterColor);
-					lg.AddColorStop (1, CounterColor.AddLight (-0.1));
+					lg.AddColorStop (0, CounterColor.ToCairoColor ());
+					lg.AddColorStop (1, CounterColor.AddLight (-0.1).ToCairoColor ());
 					g.SetSource (lg);
 					g.Fill ();
 				}
@@ -509,7 +509,7 @@ namespace MonoDevelop.SourceEditor
 				var ty = Math.Round (errorCounterY + (-1 + errorCounterHeight - eh) / 2);
 
 				g.Translate (tx, ty);
-				g.SetSourceColor (CounterColor2);
+				g.SetSourceColor (CounterColor2.ToCairoColor ());
 				g.ShowLayout (errorCountLayout);
 				g.Restore ();
 			}
@@ -523,7 +523,7 @@ namespace MonoDevelop.SourceEditor
 
 				for (int i = 0; i < 3; i++) {
 					g.Arc (sx, y + bubbleHeight / 2, radius, 0, Math.PI * 2);
-					g.SetSourceColor (TagColor2);
+					g.SetSourceColor (TagColor2.ToCairoColor ());
 					g.Fill ();
 					sx += radius * 2 + spacing;
 				}
@@ -535,7 +535,7 @@ namespace MonoDevelop.SourceEditor
 				g.Save ();
 				g.Translate (tx, ty);
 
-				g.SetSourceColor (TagColor2);
+				g.SetSourceColor (TagColor2.ToCairoColor ());
 				g.ShowLayout (drawLayout);
 				g.Restore ();
 			}
@@ -563,15 +563,15 @@ namespace MonoDevelop.SourceEditor
 		void DrawIconMarginBackground (MonoTextEditor ed, Cairo.Context cr, MarginDrawMetrics metrics)
 		{
 			cr.Rectangle (metrics.X, metrics.Y, metrics.Width, metrics.Height);
-			cr.SetSourceColor (IconMarginColor);
+			cr.SetSourceColor (IconMarginColor.ToCairoColor ());
 			cr.Fill ();
 			cr.MoveTo (metrics.Right - 0.5, metrics.Y);
 			cr.LineTo (metrics.Right - 0.5, metrics.Bottom);
-			cr.SetSourceColor (IconMarginBorderColor);
+			cr.SetSourceColor (IconMarginBorderColor.ToCairoColor ());
 			cr.Stroke ();
 			if (cache.CurrentSelectedTextMarker != null && cache.CurrentSelectedTextMarker != this) {
 				cr.Rectangle (metrics.X, metrics.Y, metrics.Width, metrics.Height);
-				var color = (Cairo.Color)IconMarginColor;
+				var color = IconMarginColor.ToCairoColor ();
 				cr.SetSourceRGBA (color.R, color.G, color.B, 0.5);
 				cr.Fill ();
 			}
@@ -604,7 +604,7 @@ namespace MonoDevelop.SourceEditor
 			if (cache.CurrentSelectedTextMarker != null && cache.CurrentSelectedTextMarker != this)
 				return false;
 			cr.Rectangle (x, y, margin.Width, lineHeight);
-			cr.SetSourceColor (LineColor);
+			cr.SetSourceColor (LineColor.ToCairoColor ());
 			cr.Fill ();
 			return true;
 		}
@@ -640,7 +640,7 @@ namespace MonoDevelop.SourceEditor
 			// draw background
 			if (!markerShouldDrawnAsHidden) {
 				DrawRectangle (g, x, y, right, editor.LineHeight);
-				g.SetSourceColor (LineColor);
+				g.SetSourceColor (LineColor.ToCairoColor ());
 				g.Fill ();
 
 				if (metrics.Layout.StartSet || metrics.SelectionStart == metrics.TextEndOffset) {

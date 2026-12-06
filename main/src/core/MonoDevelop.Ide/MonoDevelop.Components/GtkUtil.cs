@@ -91,6 +91,47 @@ namespace MonoDevelop.Components
 			return new Xwt.Drawing.Color (color.R, color.G, color.B, color.A);
 		}
 
+		public static Cairo.Color ToCairoColor (this HslColor color)
+		{
+			color.ToRgb (out var r, out var g, out var b);
+			return new Cairo.Color (r, g, b, color.Alpha);
+		}
+
+		public static Gdk.Color ToGdkColor (this HslColor color)
+		{
+			color.ToRgb (out var r, out var g, out var b);
+			return new Gdk.Color ((byte)(255 * r), (byte)(255 * g), (byte)(255 * b));
+		}
+
+		public static HslColor ToHslColor (this Cairo.Color color)
+		{
+			return new HslColor (color.R, color.G, color.B, color.A);
+		}
+
+		public static HslColor ToHslColor (this Gdk.Color color)
+		{
+			return new HslColor (color.Red / (double)ushort.MaxValue, color.Green / (double)ushort.MaxValue, color.Blue / (double)ushort.MaxValue);
+		}
+
+		extension (HslColor)
+		{
+			public static double Brightness (Cairo.Color c)
+			{
+				double r = c.R;
+				double g = c.G;
+				double b = c.B;
+				return System.Math.Sqrt (r * .241 + g * .691 + b * .068);
+			}
+
+			public static double Brightness (Gdk.Color c)
+			{
+				double r = c.Red / (double)ushort.MaxValue;
+				double g = c.Green / (double)ushort.MaxValue;
+				double b = c.Blue / (double)ushort.MaxValue;
+				return System.Math.Sqrt (r * .241 + g * .691 + b * .068);
+			}
+		}
+
 		/// <summary>
 		/// Makes a color lighter or darker
 		/// </summary>

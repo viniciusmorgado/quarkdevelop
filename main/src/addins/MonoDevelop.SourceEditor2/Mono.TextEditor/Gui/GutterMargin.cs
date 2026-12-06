@@ -189,8 +189,8 @@ namespace Mono.TextEditor
 		internal protected override void OptionsChanged ()
 		{
 
-			lineNumberBgGC = SyntaxHighlightingService.GetColor (editor.EditorTheme, EditorThemeColors.LineNumbersBackground);
-			lineNumberGC = SyntaxHighlightingService.GetColor (editor.EditorTheme, EditorThemeColors.LineNumbers);
+			lineNumberBgGC = SyntaxHighlightingService.GetColor (editor.EditorTheme, EditorThemeColors.LineNumbersBackground).ToCairoColor ();
+			lineNumberGC = SyntaxHighlightingService.GetColor (editor.EditorTheme, EditorThemeColors.LineNumbers).ToCairoColor ();
 			gutterFont = editor.Options.GutterFont;
 			//			gutterFont.Weight = (Pango.Weight)editor.ColorStyle.LineNumbers.FontWeight;
 			//			gutterFont.Style = (Pango.Style)editor.ColorStyle.LineNumbers.FontStyle;

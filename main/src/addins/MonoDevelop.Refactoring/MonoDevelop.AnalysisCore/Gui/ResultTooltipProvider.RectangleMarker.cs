@@ -30,6 +30,7 @@
 using MonoDevelop.Components;
 #endif
 
+using MonoDevelop.Components;
 using MonoDevelop.Ide.Editor;
 using MonoDevelop.Ide.Editor.Highlighting;
 
@@ -51,7 +52,7 @@ namespace MonoDevelop.AnalysisCore.Gui
 					const int triangleWidth = 8;
 					const int triangleHeight = 4;
 
-					cr.SetSourceColor (SyntaxHighlightingService.GetColor (DefaultSourceEditorOptions.Instance.GetEditorTheme (), EditorThemeColors.LineNumbers));
+					cr.SetSourceColor (SyntaxHighlightingService.GetColor (DefaultSourceEditorOptions.Instance.GetEditorTheme (), EditorThemeColors.LineNumbers).ToCairoColor ());
 					var topPosition = Allocation.Height / 2 - triangleHeight / 2;
 
 					cr.MoveTo (Allocation.Width / 2 + triangleWidth / 2, topPosition);

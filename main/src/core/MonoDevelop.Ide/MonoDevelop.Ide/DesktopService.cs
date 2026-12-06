@@ -264,12 +264,22 @@ namespace MonoDevelop.Ide
 			return PlatformService.GetIconForFile (filename).WithSize (size);
 		}
 
+		public Xwt.Drawing.Image GetIconForFile (string filename, StockIconSize size)
+		{
+			return PlatformService.GetIconForFile (filename).WithSize (size);
+		}
+
 		public Xwt.Drawing.Image GetIconForType (string mimeType)
 		{
 			return PlatformService.GetIconForType (mimeType);
 		}
 
 		public Xwt.Drawing.Image GetIconForType (string mimeType, Gtk.IconSize size)
+		{
+			return PlatformService.GetIconForType (mimeType).WithSize (size);
+		}
+
+		public Xwt.Drawing.Image GetIconForType (string mimeType, StockIconSize size)
 		{
 			return PlatformService.GetIconForType (mimeType).WithSize (size);
 		}

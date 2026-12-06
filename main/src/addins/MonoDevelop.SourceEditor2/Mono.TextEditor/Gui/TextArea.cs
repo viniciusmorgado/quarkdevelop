@@ -999,9 +999,9 @@ namespace Mono.TextEditor
 
 				// set additionally the real parent background for gtk themes that use the content background
 				// to draw the scrollbar slider trough.
-				this.Parent.ModifyBg (StateType.Normal, SyntaxHighlightingService.GetColor (textEditorData.ColorStyle, EditorThemeColors.Background));
+				this.Parent.ModifyBg (StateType.Normal, SyntaxHighlightingService.GetColor (textEditorData.ColorStyle, EditorThemeColors.Background).ToGdkColor ());
 
-				this.ModifyBg (StateType.Normal, SyntaxHighlightingService.GetColor (textEditorData.ColorStyle, EditorThemeColors.Background));
+				this.ModifyBg (StateType.Normal, SyntaxHighlightingService.GetColor (textEditorData.ColorStyle, EditorThemeColors.Background).ToGdkColor ());
 				settingWidgetBg = false;
 			}
 		}
@@ -2855,7 +2855,7 @@ namespace Mono.TextEditor
 				                                                    System.Math.Min (editor.TextViewMargin.charWidth / 2, width), 
 				                                                    width,
 				                                                    editor.LineHeight + 2 * extend * editor.Options.Zoom);
-				Cairo.Color color = SyntaxHighlightingService.GetColor (editor.EditorTheme, EditorThemeColors.Foreground);
+				Cairo.Color color = SyntaxHighlightingService.GetColor (editor.EditorTheme, EditorThemeColors.Foreground).ToCairoColor ();
 				color.A = 0.8;
 				cr.LineWidth = editor.Options.Zoom;
 				cr.SetSourceColor (color);
@@ -2920,7 +2920,7 @@ namespace Mono.TextEditor
 				                                                    System.Math.Min (editor.TextViewMargin.charWidth / 2, width), 
 				                                                    width,
 				                                                    (int)(region.Height + 2 * animationPosition * editor.Options.Zoom));
-				Cairo.Color color = SyntaxHighlightingService.GetColor (editor.EditorTheme, EditorThemeColors.Foreground);
+				Cairo.Color color = SyntaxHighlightingService.GetColor (editor.EditorTheme, EditorThemeColors.Foreground).ToCairoColor ();
 				color.A = 0.8;
 				cr.LineWidth = editor.Options.Zoom;
 				cr.SetSourceColor (color);
@@ -3121,7 +3121,7 @@ namespace Mono.TextEditor
 					shadowOffset, shadowOffset, corner, width, height);
 				// TODO: EditorTheme : searchResultMainColor? 
 				var searchResultMainColor = SyntaxHighlightingService.GetColor (Editor.EditorTheme, EditorThemeColors.FindHighlight);
-				var color = TextViewMargin.DimColor (searchResultMainColor, 0.3);
+				var color = TextViewMargin.DimColor (searchResultMainColor.ToCairoColor (), 0.3);
 				color.A = 0.5 * opacity * opacity;
 				cr.SetSourceColor (color);
 				cr.Fill ();
@@ -3132,13 +3132,13 @@ namespace Mono.TextEditor
 				// FIXME: VV: Remove gradient features
 				using (var gradient = new Cairo.LinearGradient (0, 0, 0, height)) {
 					color = ColorLerp (
-						TextViewMargin.DimColor (searchResultMainColor, 1.1),
-						searchResultMainColor,
+						TextViewMargin.DimColor (searchResultMainColor.ToCairoColor (), 1.1),
+						searchResultMainColor.ToCairoColor (),
 						1 - opacity);
 					gradient.AddColorStop (0, color);
 					color = ColorLerp (
-						TextViewMargin.DimColor (searchResultMainColor, 0.9),
-						searchResultMainColor,
+						TextViewMargin.DimColor (searchResultMainColor.ToCairoColor (), 0.9),
+						searchResultMainColor.ToCairoColor (),
 						1 - opacity);
 					gradient.AddColorStop (1, color);
 					cr.SetSource (gradient);

@@ -241,7 +241,7 @@ namespace MonoDevelop.SourceEditor.QuickTasks
 				if (TextEditor.EditorTheme != null) {
 					using (var cr = new Cairo.Context (backgroundPixbuf)) {
 						cr.Rectangle (0, 0, curWidth * displayScale, curHeight * displayScale);
-						cr.SetSourceColor (SyntaxHighlightingService.GetColor (TextEditor.EditorTheme, EditorThemeColors.Background));
+						cr.SetSourceColor (SyntaxHighlightingService.GetColor (TextEditor.EditorTheme, EditorThemeColors.Background).ToCairoColor ());
 						cr.Fill ();
 					}
 				}
@@ -272,7 +272,7 @@ namespace MonoDevelop.SourceEditor.QuickTasks
 					int h = mode.backgroundBuffer.Height;
 					cr.Rectangle (0, 0, w, h);
 					if (mode.TextEditor.EditorTheme != null)
-						cr.SetSourceColor (SyntaxHighlightingService.GetColor (mode.TextEditor.EditorTheme, EditorThemeColors.Background));
+						cr.SetSourceColor (SyntaxHighlightingService.GetColor (mode.TextEditor.EditorTheme, EditorThemeColors.Background).ToCairoColor ());
 					cr.Fill ();
 
 					maxLine = mode.TextEditor.GetTextEditorData ().VisibleLineCount;
@@ -358,7 +358,7 @@ namespace MonoDevelop.SourceEditor.QuickTasks
 					} else {
 						cr.Rectangle (0, 0, Allocation.Width, Allocation.Height);
 						if (TextEditor.EditorTheme != null)
-							cr.SetSourceColor (SyntaxHighlightingService.GetColor (TextEditor.EditorTheme, EditorThemeColors.Background));
+							cr.SetSourceColor (SyntaxHighlightingService.GetColor (TextEditor.EditorTheme, EditorThemeColors.Background).ToCairoColor ());
 						cr.Fill ();
 					}
 					/*

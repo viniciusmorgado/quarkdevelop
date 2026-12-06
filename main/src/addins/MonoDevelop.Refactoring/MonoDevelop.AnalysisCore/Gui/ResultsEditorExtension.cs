@@ -42,6 +42,7 @@ using MonoDevelop.AnalysisCore;
 using MonoDevelop.AnalysisCore.Gui;
 using MonoDevelop.CodeActions;
 using MonoDevelop.CodeIssues;
+using MonoDevelop.Components;
 using MonoDevelop.Core;
 using MonoDevelop.Core.Text;
 using MonoDevelop.Ide.Editor;
@@ -313,13 +314,13 @@ namespace MonoDevelop.AnalysisCore.Gui
 			{
 				switch (result.Level) {
 				case DiagnosticSeverity.Hidden:
-					return SyntaxHighlightingService.GetColor (DefaultSourceEditorOptions.Instance.GetEditorTheme (), EditorThemeColors.Background);
+					return SyntaxHighlightingService.GetColor (DefaultSourceEditorOptions.Instance.GetEditorTheme (), EditorThemeColors.Background).ToCairoColor ();
 				case DiagnosticSeverity.Error:
-					return SyntaxHighlightingService.GetColor (DefaultSourceEditorOptions.Instance.GetEditorTheme (), EditorThemeColors.UnderlineError);
+					return SyntaxHighlightingService.GetColor (DefaultSourceEditorOptions.Instance.GetEditorTheme (), EditorThemeColors.UnderlineError).ToCairoColor ();
 				case DiagnosticSeverity.Warning:
-					return SyntaxHighlightingService.GetColor (DefaultSourceEditorOptions.Instance.GetEditorTheme (), EditorThemeColors.UnderlineWarning);
+					return SyntaxHighlightingService.GetColor (DefaultSourceEditorOptions.Instance.GetEditorTheme (), EditorThemeColors.UnderlineWarning).ToCairoColor ();
 				case DiagnosticSeverity.Info:
-					return SyntaxHighlightingService.GetColor (DefaultSourceEditorOptions.Instance.GetEditorTheme (), EditorThemeColors.UnderlineSuggestion);
+					return SyntaxHighlightingService.GetColor (DefaultSourceEditorOptions.Instance.GetEditorTheme (), EditorThemeColors.UnderlineSuggestion).ToCairoColor ();
 				default:
 					throw new System.ArgumentOutOfRangeException ();
 				}
@@ -400,7 +401,7 @@ namespace MonoDevelop.AnalysisCore.Gui
 							marker.IsVisible = currentResult.Underline;
 
 							if (currentResult.InspectionMark != IssueMarker.GrayOut) {
-								marker.Color = GetColor (editor, currentResult);
+								marker.Color = GetColor (editor, currentResult).ToHslColor ();
 								marker.IsVisible &= currentResult.Level != DiagnosticSeverity.Hidden;
 							}
 							editor.AddMarker (marker);

@@ -136,7 +136,7 @@ namespace MonoDevelop.SourceEditor
 					
 						var atts = ResetAttributes ();
 
-						var foreground = (Cairo.Color)chunkStyle.Foreground;
+						var foreground = chunkStyle.Foreground.ToCairoColor ();
 						atts.Insert (new Pango.AttrForeground ((ushort)(foreground.R * ushort.MaxValue), (ushort)(foreground.G * ushort.MaxValue), (ushort)(foreground.B * ushort.MaxValue)));
 					
 						if (chunkStyle.FontWeight != Xwt.Drawing.FontWeight.Normal) {
