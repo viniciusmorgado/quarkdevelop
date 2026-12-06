@@ -1,6 +1,7 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using MonoDevelop.Components;
 
 namespace MonoDevelop.VersionControl.Dialogs
 {
@@ -21,7 +22,7 @@ namespace MonoDevelop.VersionControl.Dialogs
 				versionControlType.Active = 0;
 				
 				editor = repo.VersionControlSystem.CreateRepositoryEditor (repo);
-				repoEditorContainer.Add (editor.Widget);
+				repoEditorContainer.Add (editor.Widget.ToGtkWidget ());
 				editor.Show ();
 			}
 			else {
@@ -64,7 +65,7 @@ namespace MonoDevelop.VersionControl.Dialogs
 			repo.Name = oldname;
 			repo.NameChanged += OnNameChanged;
 			editor = vcs.CreateRepositoryEditor (repo);
-			repoEditorContainer.Add (editor.Widget);
+			repoEditorContainer.Add (editor.Widget.ToGtkWidget ());
 			editor.Show ();
 			entryName.Sensitive = true;
 		}

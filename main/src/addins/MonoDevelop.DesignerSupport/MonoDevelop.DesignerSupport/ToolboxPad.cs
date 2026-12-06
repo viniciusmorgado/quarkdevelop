@@ -173,7 +173,7 @@ namespace MonoDevelop.DesignerSupport
 #region AbstractPadContent implementations
 		
 		public override Control Control {
-			get { return widget; }
+			get { return widget.ToControl (); }
 		}
 		
 #endregion

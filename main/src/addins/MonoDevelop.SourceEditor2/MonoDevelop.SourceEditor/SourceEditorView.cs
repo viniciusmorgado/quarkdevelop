@@ -111,7 +111,7 @@ namespace MonoDevelop.SourceEditor
 
 		public Control Control {
 			get {
-				return widget != null ? widget.Vbox : null;
+				return (widget != null ? widget.Vbox : null).ToControl ();
 			}
 		}
 
@@ -433,7 +433,7 @@ namespace MonoDevelop.SourceEditor
 		{
 			if (extension is TopLevelWidgetExtension) {
 				var widgetExtension = (TopLevelWidgetExtension)extension;
-				Widget w = widgetExtension.CreateWidget ();
+				Widget w = widgetExtension.CreateWidget ().ToGtkWidget ();
 				w.SizeAllocated += (o, args) => UpdateWidgetPosition (widgetExtension, w);
 				int x, y;
 				if (!CalcWidgetPosition (widgetExtension, w, out x, out y)) {
@@ -1492,7 +1492,7 @@ namespace MonoDevelop.SourceEditor
 				}
 
 				IdeApp.CommandService.ShowContextMenu (
-					TextEditor,
+					TextEditor.ToControl (),
 					args.RawEvent as Gdk.EventButton,
 					GetExtensionContext (),
 					"/MonoDevelop/SourceEditor2/IconContextMenu/Editor");

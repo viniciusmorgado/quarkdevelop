@@ -27,6 +27,7 @@
 using System;
 using Mono.Debugging.Client;
 using MonoDevelop.Ide;
+using MonoDevelop.Components;
 
 namespace MonoDevelop.Debugger
 {
@@ -63,7 +64,7 @@ namespace MonoDevelop.Debugger
 			//dialog open or press "Stop Debugger" button
 			DeleteEvent += (o, args) => args.RetVal = true;
 			Modal = true;
-			TransientFor = MessageService.RootWindow;
+			TransientFor = MessageService.RootWindow.ToGtkWindow ();
 			DestroyWithParent = true;
 		}
 

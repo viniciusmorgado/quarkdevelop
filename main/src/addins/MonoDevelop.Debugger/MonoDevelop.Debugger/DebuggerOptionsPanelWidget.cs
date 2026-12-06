@@ -47,7 +47,7 @@ namespace MonoDevelop.Debugger
 		{
 			w = new DebuggerOptionsPanelWidget ();
 
-			return (Gtk.Widget)Toolkit.CurrentEngine.GetNativeWidget (w);
+			return ((Gtk.Widget)Toolkit.CurrentEngine.GetNativeWidget (w)).ToControl ();
 		}
 
 		public override void ApplyChanges ()

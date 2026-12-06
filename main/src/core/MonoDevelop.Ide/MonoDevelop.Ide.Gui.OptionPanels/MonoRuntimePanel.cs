@@ -44,7 +44,7 @@ namespace MonoDevelop.Ide.Gui.OptionPanels
 		
 		public override Control CreatePanelWidget ()
 		{
-			return widget = new MonoRuntimePanelWidget ();
+			return (widget = new MonoRuntimePanelWidget ()).ToControl ();
 		}
 		
 		public override void ApplyChanges ()
@@ -144,7 +144,7 @@ namespace MonoDevelop.Ide.Gui.OptionPanels
 		protected virtual void OnButtonAddClicked (object sender, System.EventArgs e)
 		{
 			var dlg = new SelectFolderDialog (GettextCatalog.GetString ("Select the mono installation prefix")) {
-				TransientFor = this.Toplevel as Gtk.Window,
+				TransientFor = (this.Toplevel as Gtk.Window).ToWindow (),
 			};
 			
 			//set a platform-dependent default folder for the dialog if possible

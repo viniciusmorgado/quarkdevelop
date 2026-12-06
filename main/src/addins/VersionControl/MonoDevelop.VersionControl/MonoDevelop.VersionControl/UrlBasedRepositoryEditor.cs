@@ -40,7 +40,7 @@ namespace MonoDevelop.VersionControl
 		}
 
 		Control IRepositoryEditor.Widget {
-			get { return this; }
+			get { return this.ToControl (); }
 		}
 
 		void SetupAccessibility ()

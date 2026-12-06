@@ -203,7 +203,7 @@ namespace MonoDevelop.DesignerSupport.Toolbox
 		{
 			var dialog = new SelectFileDialog (GettextCatalog.GetString ("Add items to toolbox")) {
 				SelectMultiple = true,
-				TransientFor = this,
+				TransientFor = this.ToWindow (),
 			};
 			dialog.AddFilter (null, "*.dll");
 			if (dialog.Run ()) {

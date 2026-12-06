@@ -42,7 +42,7 @@ namespace MonoDevelop.DotNetCore
 
 		public override Control CreatePanelWidget ()
 		{
-			return new VBox ();
+			return new VBox ().ToControl ();
 		}
 
 		public override bool IsVisible ()

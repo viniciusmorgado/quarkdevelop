@@ -244,8 +244,8 @@ namespace MonoDevelop.Gettext
 			scrolledwindowOriginal.ReplaceWithWidget (CreateEditorFrame (texteditorOriginal)).ShowAll ();
 			scrolledwindowPlural.ReplaceWithWidget (CreateEditorFrame (texteditorPlural)).ShowAll ();
 			var insensitiveBase = this.GetStyleBaseColor (Gtk.StateType.Insensitive).ToGdkColor ();
-			Gtk3BaseColor.Set (texteditorOriginal, insensitiveBase);
-			Gtk3BaseColor.Set (texteditorPlural, insensitiveBase);
+			Gtk3BaseColor.Set (texteditorOriginal.ToGtkWidget (), insensitiveBase);
+			Gtk3BaseColor.Set (texteditorPlural.ToGtkWidget (), insensitiveBase);
 			this.texteditorOriginal.Options = DefaultSourceEditorOptions.PlainEditor;
 			this.texteditorPlural.Options = DefaultSourceEditorOptions.PlainEditor;
 			this.texteditorOriginal.IsReadOnly = true;
@@ -260,7 +260,7 @@ namespace MonoDevelop.Gettext
 		static Frame CreateEditorFrame (TextEditor editor)
 		{
 			var frame = new Frame { ShadowType = ShadowType.In };
-			frame.Add (editor);
+			frame.Add (editor.ToGtkWidget ());
 			return frame;
 		}
 

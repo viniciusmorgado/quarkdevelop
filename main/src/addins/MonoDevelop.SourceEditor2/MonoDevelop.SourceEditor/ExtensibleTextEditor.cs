@@ -492,9 +492,9 @@ namespace MonoDevelop.SourceEditor
 				if (evt == null) {
 					var pt = LocationToPoint (this.Caret.Location);
 
-					IdeApp.CommandService.ShowContextMenu (this, pt.X, pt.Y, cset, this);
+					IdeApp.CommandService.ShowContextMenu (this.ToControl (), pt.X, pt.Y, cset, this);
 				} else {
-					IdeApp.CommandService.ShowContextMenu (this, evt, cset, this);
+					IdeApp.CommandService.ShowContextMenu (this.ToControl (), evt, cset, this);
 				}
 			} else {
 				Gtk.Menu menu = IdeApp.CommandService.CreateMenu (cset);

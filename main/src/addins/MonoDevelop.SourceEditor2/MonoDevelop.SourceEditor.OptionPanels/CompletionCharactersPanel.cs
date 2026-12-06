@@ -90,7 +90,7 @@ namespace MonoDevelop.SourceEditor.OptionPanels
 
 		Control IOptionsPanel.CreatePanelWidget ()
 		{
-			return (Gtk.Widget)Xwt.Toolkit.CurrentEngine.GetNativeWidget (this);
+			return ((Gtk.Widget)Xwt.Toolkit.CurrentEngine.GetNativeWidget (this)).ToControl ();
 		}
 
 		bool IOptionsPanel.IsVisible ()

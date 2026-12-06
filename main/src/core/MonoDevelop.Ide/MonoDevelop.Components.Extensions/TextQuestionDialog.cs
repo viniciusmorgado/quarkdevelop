@@ -67,7 +67,7 @@ namespace MonoDevelop.Components.Extensions
 		{
 			Gtk.Dialog md = null;
 			try {
-				md = new Gtk.Dialog (Caption, TransientFor, DialogFlags.Modal | DialogFlags.DestroyWithParent) {
+				md = new Gtk.Dialog (Caption, TransientFor.ToGtkWindow (), DialogFlags.Modal | DialogFlags.DestroyWithParent) {
 					BorderWidth = 6,
 				};
 				
@@ -92,7 +92,7 @@ namespace MonoDevelop.Components.Extensions
 				
 				md.Child.ShowAll ();
 				
-				var response = (ResponseType) MonoDevelop.Ide.MessageService.RunCustomDialog (md, TransientFor);
+				var response = (ResponseType) MonoDevelop.Ide.MessageService.RunCustomDialog (md.ToDialog (), TransientFor);
 				if (response == ResponseType.Ok) {
 					Value = responseEntry.Text;
 					return true;

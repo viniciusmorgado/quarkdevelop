@@ -49,7 +49,7 @@ namespace MonoDevelop.SourceEditor.OptionPanels
 		Control IOptionsPanel.CreatePanelWidget ()
 		{
 			filterByBrowsableCheckbutton.Active = !IdeApp.Preferences.CompletionOptionsHideAdvancedMembers;
-			return this;
+			return this.ToControl ();
 		}
 
 		bool IOptionsPanel.IsVisible ()

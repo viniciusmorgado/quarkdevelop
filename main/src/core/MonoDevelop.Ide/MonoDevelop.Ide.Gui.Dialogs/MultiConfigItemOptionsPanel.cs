@@ -146,7 +146,7 @@ namespace MonoDevelop.Ide.Gui.Dialogs
 			platformCombo.Changed += OnConfigChanged;
 			
 			bool oldMixed = allowMixedConfigurations;
-			Gtk.Widget child = CreatePanelWidget ();
+			Gtk.Widget child = CreatePanelWidget ().ToGtkWidget ();
 			
 			//HACK: work around bug 469427 - broken themes match on widget names
 			if (child.Name.IndexOf ("Panel") > 0)
@@ -169,7 +169,7 @@ namespace MonoDevelop.Ide.Gui.Dialogs
 			else
 				panelWidget.Sensitive = false;
 			
-			return cbox;
+			return cbox.ToControl ();
 		}
 		
 		void FillConfigurations ()

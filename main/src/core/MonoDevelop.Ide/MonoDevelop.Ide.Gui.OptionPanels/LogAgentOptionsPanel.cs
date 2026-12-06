@@ -39,7 +39,7 @@ namespace MonoDevelop.Ide.Gui.OptionPanels
 
 		public override Control CreatePanelWidget ()
 		{
-			return widget = new  LogAgentPanelWidget ();
+			return (widget = new  LogAgentPanelWidget ()).ToControl ();
 		}
 
 		public override void ApplyChanges ()

@@ -65,7 +65,7 @@ namespace MonoDevelop.VersionControl.Views
 		{
 			CreateWiget ();
 			widget.SetToolbar (view.GetToolbar ());
-			return widget;
+			return widget.ToControl ();
 		}
 
 		public ComparisonWidget ComparisonWidget {

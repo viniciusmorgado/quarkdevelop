@@ -40,11 +40,11 @@ namespace MonoDevelop.AnalysisCore.Gui
 		
 		public override Control CreatePanelWidget ()
 		{
-			return widget = new AnalysisOptionsWidget (LanguageNames.CSharp) {
+			return (widget = new AnalysisOptionsWidget (LanguageNames.CSharp) {
 				AnalysisEnabled = AnalysisOptions.AnalysisEnabled,
 				UnitTestIntegrationEnabled = AnalysisOptions.EnableUnitTestEditorIntegration,
 				FullAnalysisEnabled = IdeApp.Preferences.Roslyn.For (LanguageNames.CSharp).SolutionCrawlerClosedFileDiagnostic && IdeApp.Preferences.Roslyn.FullSolutionAnalysisRuntimeEnabled,
-			};
+			}).ToControl ();
 		}
 		
 		public override void ApplyChanges ()

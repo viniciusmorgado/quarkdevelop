@@ -36,7 +36,7 @@ namespace MonoDevelop.Ide.Gui.OptionPanels
 		
 		public override Control CreatePanelWidget ()
 		{
-			return widget = new MaintenanceOptionsPanelWidget ();
+			return (widget = new MaintenanceOptionsPanelWidget ()).ToControl ();
 		}
 		
 		public override void ApplyChanges ()

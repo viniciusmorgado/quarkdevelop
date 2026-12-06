@@ -384,7 +384,7 @@ namespace MonoDevelop.Ide
 			try {
 				dlg = new ExportSolutionDialog (item, format);
 
-				if (MessageService.RunCustomDialog (dlg) == (int) Gtk.ResponseType.Ok) {
+				if (MessageService.RunCustomDialog (dlg.ToDialog ()) == (int) Gtk.ResponseType.Ok) {
 					using (ProgressMonitor monitor = IdeServices.ProgressMonitorManager.GetToolOutputProgressMonitor (true)) {
 						await Services.ProjectService.Export (monitor, item.FileName, dlg.TargetFolder, dlg.Format);
 					}
@@ -603,7 +603,7 @@ namespace MonoDevelop.Ide
 		{
 			var dlg = new SelectFileFormatDialog (item);
 			try {
-				if (MessageService.RunCustomDialog (dlg) == (int) Gtk.ResponseType.Ok && dlg.Format != null) {
+				if (MessageService.RunCustomDialog (dlg.ToDialog ()) == (int) Gtk.ResponseType.Ok && dlg.Format != null) {
 					item.ConvertToFormat (dlg.Format);
 					return true;
 				}
@@ -635,7 +635,7 @@ namespace MonoDevelop.Ide
 			if (entry is SolutionItem) {
 				var selectedProject = (SolutionItem) entry;
 				
-				var optionsDialog = new ProjectOptionsDialog (IdeApp.Workbench.RootWindow, selectedProject);
+				var optionsDialog = new ProjectOptionsDialog (IdeApp.Workbench.RootWindow.ToWindow (), selectedProject);
 				var conf = selectedProject.GetConfiguration (workspace.ActiveConfiguration);
 				optionsDialog.CurrentConfig = conf != null ? conf.Name : null;
 				optionsDialog.CurrentPlatform = conf != null ? conf.Platform : null;
@@ -643,7 +643,7 @@ namespace MonoDevelop.Ide
 					if (panelId != null)
 						optionsDialog.SelectPanel (panelId);
 					
-					if (MessageService.RunCustomDialog (optionsDialog) == (int)Gtk.ResponseType.Ok) {
+					if (MessageService.RunCustomDialog (optionsDialog.ToDialog ()) == (int)Gtk.ResponseType.Ok) {
 						foreach (object ob in optionsDialog.ModifiedObjects) {
 							if (ob is Solution) {
 								await SaveAsync ((Solution)ob);
@@ -661,12 +661,12 @@ namespace MonoDevelop.Ide
 			} else if (entry is Solution) {
 				Solution solution = (Solution) entry;
 				
-				var optionsDialog = new CombineOptionsDialog (IdeApp.Workbench.RootWindow, solution);
+				var optionsDialog = new CombineOptionsDialog (IdeApp.Workbench.RootWindow.ToWindow (), solution);
 				optionsDialog.CurrentConfig = workspace.ActiveConfigurationId;
 				try {
 					if (panelId != null)
 						optionsDialog.SelectPanel (panelId);
-					if (MessageService.RunCustomDialog (optionsDialog) == (int) Gtk.ResponseType.Ok) {
+					if (MessageService.RunCustomDialog (optionsDialog.ToDialog ()) == (int) Gtk.ResponseType.Ok) {
 						await SaveAsync (solution);
 						await workspace.SavePreferences (solution);
 					}
@@ -676,11 +676,11 @@ namespace MonoDevelop.Ide
 				}
 			}
 			else {
-				ItemOptionsDialog optionsDialog = new ItemOptionsDialog (IdeApp.Workbench.RootWindow, entry);
+				ItemOptionsDialog optionsDialog = new ItemOptionsDialog (IdeApp.Workbench.RootWindow.ToWindow (), entry);
 				try {
 					if (panelId != null)
 						optionsDialog.SelectPanel (panelId);
-					if (MessageService.RunCustomDialog (optionsDialog) == (int) Gtk.ResponseType.Ok) {
+					if (MessageService.RunCustomDialog (optionsDialog.ToDialog ()) == (int) Gtk.ResponseType.Ok) {
 						if (entry is IWorkspaceFileObject)
 							await SaveAsync ((IWorkspaceFileObject) entry);
 						else {
@@ -699,7 +699,7 @@ namespace MonoDevelop.Ide
 
 		public async void ShowRunConfiguration (Solution solution, MultiItemSolutionRunConfiguration runConfiguration)
 		{
-			var optionsDialog = new CombineOptionsDialog (IdeApp.Workbench.RootWindow, solution);
+			var optionsDialog = new CombineOptionsDialog (IdeApp.Workbench.RootWindow.ToWindow (), solution);
 			optionsDialog.CurrentConfig = IdeApp.Workspace.ActiveConfigurationId;
 			try {
 				optionsDialog.SelectPanel ("Run");
@@ -716,7 +716,7 @@ namespace MonoDevelop.Ide
 					optionsDialog.Shown += shownCallback;
 				}
 
-				if (MessageService.RunCustomDialog (optionsDialog) == (int)Gtk.ResponseType.Ok) {
+				if (MessageService.RunCustomDialog (optionsDialog.ToDialog ()) == (int)Gtk.ResponseType.Ok) {
 					await SaveAsync (solution);
 					await IdeApp.Workspace.SavePreferences (solution);
 				}
@@ -913,7 +913,7 @@ namespace MonoDevelop.Ide
 			using (var nfd = new NewFileDialog (parentProject, basePath)) {
 				if (selectedTemplateId != null)
 					nfd.SelectTemplate (selectedTemplateId);
-				return MessageService.ShowCustomDialog (nfd) == (int)Gtk.ResponseType.Ok;
+				return MessageService.ShowCustomDialog (nfd.ToDialog ()) == (int)Gtk.ResponseType.Ok;
 			}
 		}
 
@@ -943,7 +943,7 @@ namespace MonoDevelop.Ide
 			using (var nfd = new NewFileDialog (null, parentSolutionFolder.BaseDirectory, parentSolutionFolder)) {
 				if (selectedTemplateId != null)
 					nfd.SelectTemplate (selectedTemplateId);
-				return MessageService.ShowCustomDialog (nfd) == (int)Gtk.ResponseType.Ok;
+				return MessageService.ShowCustomDialog (nfd.ToDialog ()) == (int)Gtk.ResponseType.Ok;
 			}
 		}
 
@@ -952,12 +952,12 @@ namespace MonoDevelop.Ide
 			try {
 				if (selDialog == null) {
 					selDialog = new SelectReferenceDialog ();
-					selDialog.TransientFor = MessageService.RootWindow;
+					selDialog.TransientFor = MessageService.RootWindow.ToGtkWindow ();
 				}
 				
 				selDialog.SetProject (project);
 
-				if (MessageService.RunCustomDialog (selDialog) == (int)Gtk.ResponseType.Ok) {
+				if (MessageService.RunCustomDialog (selDialog.ToDialog ()) == (int)Gtk.ResponseType.Ok) {
 					var newRefs = selDialog.ReferenceInformations;
 					
 					var editEventArgs = new EditReferencesEventArgs (project);
@@ -1011,7 +1011,7 @@ namespace MonoDevelop.Ide
 					return;
 				ConfirmProjectDeleteDialog dlg = new ConfirmProjectDeleteDialog (prj);
 				try {
-					if (MessageService.RunCustomDialog (dlg) == (int) Gtk.ResponseType.Ok) {
+					if (MessageService.RunCustomDialog (dlg.ToDialog ()) == (int) Gtk.ResponseType.Ok) {
 
 						// Remove the project before removing the files to avoid unnecessary events
 						RemoveItemFromSolution (prj).Ignore();
@@ -2095,7 +2095,7 @@ namespace MonoDevelop.Ide
 					
 					try {
 						if (!dialogShown || !applyToAll) {
-							int response = MessageService.RunCustomDialog (addExternalDialog);
+							int response = MessageService.RunCustomDialog (addExternalDialog.ToDialog ());
 							// A dialog emits DeleteEvent rather than Cancel in response to Escape being pressed
 							if (response == (int) Gtk.ResponseType.Cancel || response == (int) Gtk.ResponseType.DeleteEvent) {
 								project.Files.AddRange (newFileList.Where (f => f != null));

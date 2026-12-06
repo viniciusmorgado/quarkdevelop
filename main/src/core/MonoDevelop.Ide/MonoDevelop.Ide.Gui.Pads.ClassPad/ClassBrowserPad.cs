@@ -42,7 +42,7 @@ namespace MonoDevelop.Ide.Gui.Pads.ClassBrowser
 		
 		public override Control Control {
 			get {
-				return widget;
+				return widget.ToControl ();
 			}
 		}
 		

@@ -125,7 +125,7 @@ namespace MonoDevelop.Ide.Gui.Dialogs
 					var parent = IdeServices.DesktopService.GetFocusedTopLevelWindow ();
 					instance = new CommonAboutDialog ();
 					instance.ShowAll ();
-					MessageService.PlaceDialog (instance, parent);
+					MessageService.PlaceDialog (instance.ToWindow (), parent);
 					instance.Response += delegate {
 						instance.Destroy ();
 						instance.Dispose ();
@@ -138,7 +138,7 @@ namespace MonoDevelop.Ide.Gui.Dialogs
 			}
 
 			using (var dlg = new CommonAboutDialog ())
-				MessageService.ShowCustomDialog (dlg);
+				MessageService.ShowCustomDialog (dlg.ToDialog ());
 		}
 	}
 }

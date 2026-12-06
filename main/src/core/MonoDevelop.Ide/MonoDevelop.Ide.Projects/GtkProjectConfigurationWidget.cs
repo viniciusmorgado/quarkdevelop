@@ -229,7 +229,7 @@ namespace MonoDevelop.Ide.Projects
 			if (startingFolder != null)
 				dialog.CurrentFolder = startingFolder;
 
-			dialog.TransientFor = Toplevel as Gtk.Window;
+			dialog.TransientFor = (Toplevel as Gtk.Window).ToWindow ();
 
 			if (dialog.Run ())
 				return dialog.SelectedFile;
@@ -353,7 +353,7 @@ namespace MonoDevelop.Ide.Projects
 					Xalign = 1,
 					Justify = Justification.Left
 				},
-				MainWidget = (Widget)control
+				MainWidget = control.ToGtkWidget ()
 			};
 
 			CreateTooltip (control, extraRow);

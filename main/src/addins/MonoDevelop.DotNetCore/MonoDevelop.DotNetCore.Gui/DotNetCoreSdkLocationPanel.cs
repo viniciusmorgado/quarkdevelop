@@ -42,7 +42,7 @@ namespace MonoDevelop.DotNetCore.Gui
 		public override Control CreatePanelWidget ()
 		{
 			widget = new DotNetCoreSdkLocationWidget (this);
-			return widget.ToGtkWidget ();
+			return widget.ToGtkWidget ().ToControl ();
 		}
 
 		public FilePath LoadSdkLocationSetting ()

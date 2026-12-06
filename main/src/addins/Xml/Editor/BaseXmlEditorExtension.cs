@@ -872,7 +872,7 @@ namespace MonoDevelop.Xml.Editor
 				window.FixedRowHeight = 22;
 				window.MaxVisibleRows = 14;
 				window.SelectItem (currentPath [index].Tag);
-				return (MonoDevelop.Components.Window)window;
+				return window.ToWindow ();
 			} else {
 				if (ownerProjects.Count > 1)
 					index--;
@@ -888,7 +888,7 @@ namespace MonoDevelop.Xml.Editor
 				};
 				menu.Add (mi);
 				menu.ShowAll ();
-				return menu;
+				return menu.ToControl ();
 			}
 		}
 

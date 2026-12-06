@@ -268,7 +268,7 @@ namespace MonoDevelop.Ide.Gui.OptionPanels
 		{
 			widget = new TasksPanelWidget ();
 			widget.Load ();
-			return widget;
+			return widget.ToControl ();
 		}
 
 		public override void ApplyChanges ()

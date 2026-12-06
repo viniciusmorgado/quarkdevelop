@@ -368,8 +368,8 @@ namespace MonoDevelop.Ide.Tasks
 		}
 		
 		#region ITaskListView members
-		Control ITaskListView.Content { get { return view; } }
-		Control[] ITaskListView.ToolBarItems { get { return new Control[] { newButton, delButton, copyButton }; } }
+		Control ITaskListView.Content { get { return view.ToControl (); } }
+		Control[] ITaskListView.ToolBarItems { get { return new Control[] { newButton.ToControl (), delButton.ToControl (), copyButton.ToControl () }; } }
 		#endregion
 	}
 }

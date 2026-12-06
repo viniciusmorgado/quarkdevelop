@@ -139,7 +139,7 @@ namespace MonoDevelop.VersionControl.Git
 			if (s != null) {
 				var dlg = new EditBranchDialog (repository);
 				try {
-					if (MessageService.RunCustomDialog (dlg) == (int) ResponseType.Ok) {
+					if (MessageService.RunCustomDialog (dlg.ToDialog ()) == (int) ResponseType.Ok) {
 						await repository.CreateBranchFromCommitAsync (dlg.BranchName, s.Base);
 						if (await GitService.SwitchToBranchAsync (repository, dlg.BranchName))
 							await ApplyStashAndRemove (stashIndex);

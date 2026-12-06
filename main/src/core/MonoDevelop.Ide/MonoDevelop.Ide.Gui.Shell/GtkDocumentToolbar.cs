@@ -51,7 +51,7 @@ namespace MonoDevelop.Ide.Gui.Shell
 		}
 
 		internal Control Container {
-			get { return frame; }
+			get { return frame.ToControl (); }
 		}
 
 		public void Insert (Control w, int index)
@@ -68,7 +68,7 @@ namespace MonoDevelop.Ide.Gui.Shell
 		{
 			int defaultPadding = 3;
 
-			Gtk.Widget widget = control;
+			Gtk.Widget widget = control.ToGtkWidget ();
 			if (widget is Button) {
 				((Button)widget).Relief = ReliefStyle.None;
 				((Button)widget).FocusOnClick = false;
@@ -102,7 +102,7 @@ namespace MonoDevelop.Ide.Gui.Shell
 		{
 			var spacer = new HBox ();
 			spacer.Accessible.SetShouldIgnore (true);
-			Add (spacer, true, 0, -1);
+			Add (spacer.ToControl (), true, 0, -1);
 		}
 
 		void ChangeColor (Gtk.Widget w)
@@ -126,7 +126,7 @@ namespace MonoDevelop.Ide.Gui.Shell
 
 		public void Remove (Control widget)
 		{
-			box.Remove (widget);
+			box.Remove (widget.ToGtkWidget ());
 		}
 
 		public bool Visible {
@@ -149,7 +149,7 @@ namespace MonoDevelop.Ide.Gui.Shell
 		}
 
 		public Control [] Children {
-			get { return box.Children.Select (w => (Control)w).ToArray (); }
+			get { return box.Children.Select (w => w.ToControl ()).ToArray (); }
 		}
 
 		class ToolbarBox : Gtk.Alignment

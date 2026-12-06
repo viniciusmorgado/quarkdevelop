@@ -34,6 +34,7 @@ using MonoDevelop.Core;
 using MonoDevelop.Ide.Gui.Dialogs;
 using MonoDevelop.Projects;
 using MonoDevelop.Projects.Policies;
+using MonoDevelop.Components;
 
 namespace MonoDevelop.Ide.Gui.Dialogs
 {
@@ -255,7 +256,7 @@ namespace MonoDevelop.Ide.Gui.Dialogs
 
 		Widget IMimeTypePolicyOptionsPanel.CreateMimePanelWidget ()
 		{
-			panelWidget = CreatePanelWidget ();
+			panelWidget = CreatePanelWidget ().ToGtkWidget ();
 			//HACK: work around bug 469427 - broken themes match on widget names
 			if (panelWidget.Name.IndexOf ("Panel") > 0)
 				panelWidget.Name = panelWidget.Name.Replace ("Panel", "_");

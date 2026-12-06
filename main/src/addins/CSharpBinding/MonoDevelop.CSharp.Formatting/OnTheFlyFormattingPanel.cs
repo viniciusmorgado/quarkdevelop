@@ -53,7 +53,7 @@ namespace MonoDevelop.SourceEditor.OptionPanels
 				LoggingService.LogError ("OnTheFlyFormattingPanel: Xwt.Toolkit.CurrentEngine.Type != Xwt.ToolkitType.Gtk - currently unsupported");
 				return null;
 			}
-			return (Gtk.Widget)Xwt.Toolkit.CurrentEngine.GetNativeWidget (widget);
+			return ((Gtk.Widget)Xwt.Toolkit.CurrentEngine.GetNativeWidget (widget)).ToControl ();
 		}
 
 		class OnTheFlyFormattingPanelWidget : VBox

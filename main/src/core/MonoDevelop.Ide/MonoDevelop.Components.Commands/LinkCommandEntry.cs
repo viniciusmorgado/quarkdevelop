@@ -69,7 +69,7 @@ namespace MonoDevelop.Components.Commands
 				System.Diagnostics.Process.Start (url);
 			} catch (Exception) {
 				string msg = AddinManager.CurrentLocalizer.GetString ("Could not open the url {0}", url);
-				MonoDevelop.Ide.MessageService.ShowError (((Gtk.Widget)sender).Toplevel as Gtk.Window, msg);
+				MonoDevelop.Ide.MessageService.ShowError ((((Gtk.Widget)sender).Toplevel as Gtk.Window).ToWindow (), msg);
 			}
 		}
 		

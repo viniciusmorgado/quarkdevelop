@@ -40,7 +40,7 @@ namespace MonoDevelop.Refactoring
 		{
 			widget = new CodeGenerationPanelWidget (LanguageNames.CSharp);
 
-			return (Gtk.Widget)Toolkit.CurrentEngine.GetNativeWidget (widget);
+			return ((Gtk.Widget)Toolkit.CurrentEngine.GetNativeWidget (widget)).ToControl ();
 		}
 
 		public override void ApplyChanges ()

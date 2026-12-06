@@ -325,7 +325,7 @@ namespace MonoDevelop.Ide
 		
 		public static int ShowCustomDialog (Dialog dlg, Window parent)
 		{
-			Gtk.Dialog dialog = dlg;
+			Gtk.Dialog dialog = dlg.ToGtkDialog ();
 			try {
 				return RunCustomDialog (dlg, parent);
 			} finally {
@@ -344,7 +344,7 @@ namespace MonoDevelop.Ide
 		public static int RunCustomDialog (Dialog dlg, Window parent)
 		{
 			// if dialog is modal, make sure it's parented on any existing modal dialog
-			Gtk.Dialog dialog = dlg;
+			Gtk.Dialog dialog = dlg.ToGtkDialog ();
 			if (dialog.Modal) {
 				parent = IdeServices.DesktopService.GetParentForModalWindow ();
 			}
@@ -352,14 +352,14 @@ namespace MonoDevelop.Ide
 			//ensure the dialog has a parent
 			if (parent == null) {
 				if (dialog.TransientFor != null)
-					parent = dialog.TransientFor;
+					parent = dialog.TransientFor.ToWindow ();
 				else
 					parent = IdeServices.DesktopService.GetFocusedTopLevelWindow ();
 			}
 
 			//TODO: use native parenting API for native windows
 			if (parent?.nativeWidget is Gtk.Window) {
-				dialog.TransientFor = parent;
+				dialog.TransientFor = parent.ToGtkWindow ();
 				dialog.DestroyWithParent = true;
 			}
 
@@ -394,7 +394,7 @@ namespace MonoDevelop.Ide
 			try {
 				Xwt.MessageDialog.RootWindow = Xwt.Toolkit.CurrentEngine.WrapWindow (dialog);
 				IdeApp.DisableIdleActions ();
-				IdeApp.CommandService.RegisterTopWindow (dialog);
+				IdeApp.CommandService.RegisterTopWindow (dialog.ToWindow ());
 				int result = GtkWorkarounds.RunDialogWithNotification (dialog);
 				// Focus parent window once the dialog is ran, as focus gets lost
 				if (parent != null) {

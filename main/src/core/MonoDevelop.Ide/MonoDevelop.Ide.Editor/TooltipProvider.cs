@@ -117,7 +117,7 @@ namespace MonoDevelop.Ide.Editor
 			if (tipWindow is XwtWindowControl)
 				requiredWidth = (int)tipWindow.GetNativeWidget<Xwt.WindowFrame> ().Width;
 			else
-				requiredWidth = ((Gtk.Window)tipWindow).SizeRequest ().Width;
+				requiredWidth = (tipWindow.ToGtkWindow ()).SizeRequest ().Width;
 			xalign = 0.5;
 		}
 
@@ -133,7 +133,7 @@ namespace MonoDevelop.Ide.Editor
 
 		void ShowTipInfoWindow (TextEditor editor, TooltipInformationWindow tipWindow, TooltipItem item, Xwt.ModifierKeys modifierState, int mouseX, int mouseY)
 		{
-			Gtk.Widget editorWidget = editor;
+			Gtk.Widget editorWidget = editor.ToGtkWidget ();
 
 			var startLoc = editor.OffsetToLocation (item.Offset);
 			var endLoc = editor.OffsetToLocation (item.EndOffset);
@@ -172,7 +172,7 @@ namespace MonoDevelop.Ide.Editor
 			var gtkWindow = Xwt.Toolkit.Load (Xwt.ToolkitType.Gtk3).GetNativeWindow (xwtWindow) as Gtk.Window;
 			if (gtkWindow != null) {
 				// Without a transient parent, GTK on Wayland maps the popup as a separate top-level window
-				gtkWindow.TransientFor = ((Gtk.Widget)editor).Toplevel as Gtk.Window;
+				gtkWindow.TransientFor = (editor.ToGtkWidget ()).Toplevel as Gtk.Window;
 				gtkWindow.ShowAll ();
 			}
 			else
@@ -189,7 +189,7 @@ namespace MonoDevelop.Ide.Editor
 			var allocation = GetAllocation (editor);
 			int x = (int)(mouseX + origin.X + allocation.X);
 			int y = (int)(mouseY + origin.Y + allocation.Y);
-			Gtk.Widget widget = editor;
+			Gtk.Widget widget = editor.ToGtkWidget ();
 			var geometry = widget.Screen.GetUsableMonitorGeometry (widget.Screen.GetMonitorAtPoint (x, y));
 
 			x -= (int)((double)w * xalign);

@@ -396,13 +396,13 @@ namespace MonoDevelop.Ide
 
 		public void RemoveWindowShadow (Window window)
 		{
-			PlatformService.RemoveWindowShadow (window);
+			PlatformService.RemoveWindowShadow (window.ToGtkWindow ());
 		}
 
 
 		public void SetMainWindowDecorations (Window window)
 		{
-			PlatformService.SetMainWindowDecorations (window);
+			PlatformService.SetMainWindowDecorations (window.ToGtkWindow ());
 		}
 
 		internal MainToolbarController CreateMainToolbar (Gtk.Window window)

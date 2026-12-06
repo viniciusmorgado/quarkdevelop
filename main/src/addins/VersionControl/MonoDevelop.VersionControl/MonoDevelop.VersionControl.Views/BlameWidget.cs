@@ -512,7 +512,7 @@ namespace MonoDevelop.VersionControl.Views
 				opset.AddItem (Command.Separator);
 				opset.AddItem (BlameCommands.CopyRevision);
 			
-				IdeApp.CommandService.ShowContextMenu (this, x, y, opset, this);
+				IdeApp.CommandService.ShowContextMenu (this.ToControl (), x, y, opset, this);
 			}
 
 			[CommandHandler (BlameCommands.CopyRevision)]

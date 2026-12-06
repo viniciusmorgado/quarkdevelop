@@ -45,7 +45,7 @@ namespace MonoDevelop.VersionControl
 			};
 			box.PackStart (disableVersionControl);
 			box.Show ();
-			return box.ToGtkWidget ();
+			return box.ToGtkWidget ().ToControl ();
 		}
 
 		public override void ApplyChanges ()

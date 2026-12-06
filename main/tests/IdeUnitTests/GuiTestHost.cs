@@ -75,6 +75,7 @@ namespace IdeUnitTests
 				registry.Update (null);
 
 			MonoDevelop.Ide.DispatchService.Initialize (new Quark.Gtk.GtkMainLoop ());
+			MonoDevelop.Ide.Presentation.NativeWidgets.Initialize (MonoDevelop.Components.GtkNativeWidgetHost.Instance);
 			mainContext = new System.Windows.Forms.WindowsFormsSynchronizationContext (MonoDevelop.Ide.DispatchService.SynchronizationContext);
 			SynchronizationContext.SetSynchronizationContext (mainContext);
 			Runtime.MainSynchronizationContext = mainContext;

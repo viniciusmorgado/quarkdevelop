@@ -42,7 +42,7 @@ namespace MonoDevelop.Ide.Gui.OptionPanels
 		
 		public override Control CreatePanelWidget ()
 		{
-			return w = new SdkLocationWidget (this);
+			return (w = new SdkLocationWidget (this)).ToControl ();
 		}
 		
 		public override void ApplyChanges ()

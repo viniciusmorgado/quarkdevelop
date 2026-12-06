@@ -89,7 +89,7 @@ namespace MonoDevelop.Ide.Projects
 			int result;
 			
 			try {
-				result = MessageService.RunCustomDialog (fdiag, data.TransientFor ?? MessageService.RootWindow);
+				result = MessageService.RunCustomDialog (fdiag.ToDialog (), data.TransientFor ?? MessageService.RootWindow);
 				GetDefaultProperties (fdiag);
 				if (check.Active)
 					data.OverrideAction = combo.GetActiveText ();

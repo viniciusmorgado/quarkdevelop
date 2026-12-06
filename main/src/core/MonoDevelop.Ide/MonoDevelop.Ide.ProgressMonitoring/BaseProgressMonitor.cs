@@ -35,6 +35,7 @@ using MonoDevelop.Core;
 using MonoDevelop.Core.ProgressMonitoring;
 using MonoDevelop.Ide.Gui;
 using MonoDevelop.Ide.Gui.Dialogs;
+using MonoDevelop.Components;
 
 namespace MonoDevelop.Ide.ProgressMonitoring
 {
@@ -58,7 +59,7 @@ namespace MonoDevelop.Ide.ProgressMonitoring
 						resultDialog.AddError (m.DisplayMessage);
 					foreach (var m in monitor.Warnings)
 						resultDialog.AddWarning (m);
-					MessageService.ShowCustomDialog (resultDialog, parent);
+					MessageService.ShowCustomDialog (resultDialog.ToDialog (), parent);
 				}
 			}
 		}

@@ -73,7 +73,7 @@ namespace MonoDevelop.Components.PropertyGrid.PropertyEditors
 			if (s > bounds.Width)
 				s = bounds.Width;
 
-			RenderCheck (Container, ctx, state, (bool) Value, bounds.X + indicatorSpacing - 1, bounds.Y + (bounds.Height - s) / 2, s);
+			RenderCheck (Container.ToGtkWidget (), ctx, state, (bool) Value, bounds.X + indicatorSpacing - 1, bounds.Y + (bounds.Height - s) / 2, s);
 		}
 
 		/// <summary>Draws a check box the way GtkCellRendererToggle does (GTK2 used Style.PaintCheck).</summary>

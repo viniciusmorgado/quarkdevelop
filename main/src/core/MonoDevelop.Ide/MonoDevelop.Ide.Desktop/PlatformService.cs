@@ -392,7 +392,7 @@ namespace MonoDevelop.Ide.Desktop
 		{
 			foreach (var w in Gtk.Window.ListToplevels ())
 				if (w.Visible && w.HasToplevelFocus && w.Modal)
-					return w;
+					return w.ToWindow ();
 
 			return GetFocusedTopLevelWindow ();
 		}
@@ -403,8 +403,8 @@ namespace MonoDevelop.Ide.Desktop
 			Window gtkToplevel = Gtk.Window.ListToplevels ().FirstOrDefault (w => w.Visible && w.HasToplevelFocus &&
 																(w.TypeHint == Gdk.WindowTypeHint.Dialog ||
 																 w.TypeHint == Gdk.WindowTypeHint.Normal ||
-																 w.TypeHint == Gdk.WindowTypeHint.Utility));
-			return gtkToplevel ?? IdeApp.Workbench.RootWindow;
+																 w.TypeHint == Gdk.WindowTypeHint.Utility)).ToWindow ();
+			return gtkToplevel ?? IdeApp.Workbench.RootWindow.ToWindow ();
 		}
 
 		public virtual void FocusWindow (Window window)
@@ -444,7 +444,7 @@ namespace MonoDevelop.Ide.Desktop
 
 		public virtual void SetIsFullscreen (Window window, bool isFullscreen)
 		{
-			Gtk.Window windowControl = window;
+			Gtk.Window windowControl = window.ToGtkWindow ();
 			windowControl.Data ["isFullScreen"] = isFullscreen;
 			if (isFullscreen) {
 				windowControl.Fullscreen ();

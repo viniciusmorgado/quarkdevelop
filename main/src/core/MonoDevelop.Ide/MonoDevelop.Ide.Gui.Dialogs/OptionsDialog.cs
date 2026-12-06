@@ -268,7 +268,7 @@ namespace MonoDevelop.Ide.Gui.Dialogs
 		}
 		
 		protected Control MainBox {
-			get { return pageFrame; }
+			get { return pageFrame.ToControl (); }
 		}
 		
 		protected void ExpandCategories ()
@@ -692,7 +692,7 @@ namespace MonoDevelop.Ide.Gui.Dialogs
 			foreach (PanelInstance pi in page.Panels) {
 				if (pi.Widget == null) {
 					try {
-						pi.Widget = pi.Panel.CreatePanelWidget ();
+						pi.Widget = pi.Panel.CreatePanelWidget ().ToGtkWidget ();
 					} catch (Exception e) {
 						LoggingService.LogInternalError ("Error while creating panel widget for: " + pi.Node.Id, e);
 						continue;

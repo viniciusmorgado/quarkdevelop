@@ -30,6 +30,7 @@ using MonoDevelop.Projects;
 using MonoDevelop.Ide.Projects;
 using MonoDevelop.Core;
 using MonoDevelop.Components.AtkCocoaHelper;
+using MonoDevelop.Components;
 
 namespace MonoDevelop.Ide.Gui.Components
 {
@@ -111,7 +112,7 @@ namespace MonoDevelop.Ide.Gui.Components
 			try {
 				if (DialogTitle != null)
 					dialog.Title = DialogTitle;
-				int response = MessageService.RunCustomDialog (dialog);
+				int response = MessageService.RunCustomDialog (dialog.ToDialog ());
 				if (response == (int)Gtk.ResponseType.Ok && dialog.SelectedFile != null) {
 					entry.Text = dialog.SelectedFile.ProjectVirtualPath;
 				}

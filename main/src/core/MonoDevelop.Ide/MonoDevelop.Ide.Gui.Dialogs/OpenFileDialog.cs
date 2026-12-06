@@ -120,7 +120,7 @@ namespace MonoDevelop.Ide.Gui.Dialogs
 			SetDefaultProperties (win);
 			
 			try {
-				var result = MessageService.RunCustomDialog (win, TransientFor ?? MessageService.RootWindow);
+				var result = MessageService.RunCustomDialog (win.ToDialog (), TransientFor ?? MessageService.RootWindow);
 				if (result == (int)Gtk.ResponseType.Ok) {
 					GetDefaultProperties (win);
 					data.Encoding = win.SelectedEncoding?.Encoding;

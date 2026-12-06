@@ -100,7 +100,7 @@ namespace MonoDevelop.UnitTesting
 			buttonRunAll.Clicked += new EventHandler (OnRunAllClicked);
 			buttonRunAll.Sensitive = true;
 			buttonRunAll.TooltipText = GettextCatalog.GetString ("Run all tests");
-			topToolbar.Add (buttonRunAll);
+			topToolbar.Add (buttonRunAll.ToControl ());
 			
 			buttonDebugAll = new Button (new ImageView (ImageService.GetIcon ("md-debug-all", IconSize.Menu)));
 			buttonDebugAll.Accessible.Name = "TestPad.DebugAll";
@@ -108,7 +108,7 @@ namespace MonoDevelop.UnitTesting
 			buttonDebugAll.Clicked += new EventHandler (OnDebugAllClicked);
 			buttonDebugAll.Sensitive = true;
 			buttonDebugAll.TooltipText = GettextCatalog.GetString ("Debug all tests");
-			topToolbar.Add (buttonDebugAll);
+			topToolbar.Add (buttonDebugAll.ToControl ());
 
 			buttonStop = new Button (new ImageView (Ide.Gui.Stock.Stop, IconSize.Menu));
 			buttonStop.Clicked += new EventHandler (OnStopClicked);
@@ -117,11 +117,11 @@ namespace MonoDevelop.UnitTesting
 			buttonStop.Accessible.Name = "TestPad.StopAll";
 			buttonStop.Accessible.SetTitle (GettextCatalog.GetString (("Cancel")));
 			buttonStop.Accessible.Description = GettextCatalog.GetString ("Stops the current test run");
-			topToolbar.Add (buttonStop);
+			topToolbar.Add (buttonStop.ToControl ());
 			topToolbar.ShowAll ();
 			
-			vbox.PackEnd (base.Control, true, true, 0);
-			vbox.FocusChain = new Gtk.Widget [] { base.Control };
+			vbox.PackEnd (base.Control.ToGtkWidget (), true, true, 0);
+			vbox.FocusChain = new Gtk.Widget [] { base.Control.ToGtkWidget () };
 			
 			paned.Pack1 (vbox, true, true);
 			
@@ -185,7 +185,7 @@ namespace MonoDevelop.UnitTesting
 			toolbar.Insert (but, -1);
 			
 			boxPaned1.PackStart (toolbar, false, false, 0);
-			boxPaned1.PackStart (chart, true, true, 0);
+			boxPaned1.PackStart (chart.ToGtkWidget (), true, true, 0);
 			
 			panedDetails.Pack1 (boxPaned1, false, false);
 			
@@ -403,7 +403,7 @@ namespace MonoDevelop.UnitTesting
 		
 		public override Control Control {
 			get {
-				return paned;
+				return paned.ToControl ();
 			}
 		}
 		

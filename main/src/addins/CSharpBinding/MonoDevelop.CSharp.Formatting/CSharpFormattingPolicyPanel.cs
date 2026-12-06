@@ -37,7 +37,7 @@ namespace MonoDevelop.CSharp.Formatting
 		
 		public override Control CreatePanelWidget ()
 		{
-			return panel = new CSharpFormattingPolicyPanelWidget ();
+			return (panel = new CSharpFormattingPolicyPanelWidget ()).ToControl ();
 		}
 		
 		protected override void LoadFrom (CSharpFormattingPolicy policy)

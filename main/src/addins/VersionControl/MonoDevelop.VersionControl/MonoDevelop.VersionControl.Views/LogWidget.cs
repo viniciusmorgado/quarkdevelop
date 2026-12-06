@@ -413,7 +413,7 @@ namespace MonoDevelop.VersionControl.Views
 
 			Gtk.HBox a = new Gtk.HBox ();
 			a.PackEnd (searchEntry, false, false, 0);
-			toolbar.Add (a, true);
+			toolbar.Add (a.ToControl (), true);
 
 			toolbar.ShowAll ();
 		}

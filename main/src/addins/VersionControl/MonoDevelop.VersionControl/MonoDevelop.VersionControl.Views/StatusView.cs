@@ -299,7 +299,7 @@ namespace MonoDevelop.VersionControl.Views
 		void SetupToolbar (DocumentToolbar toolbar)
 		{
 			buttonCommit.Clicked += new EventHandler (OnCommitClicked);
-			toolbar.Add (buttonCommit);
+			toolbar.Add (buttonCommit.ToControl ());
 
 			var btnRefresh = new Gtk.Button () {
 				Label = GettextCatalog.GetString ("Refresh"),
@@ -308,14 +308,14 @@ namespace MonoDevelop.VersionControl.Views
 			btnRefresh.Image.Show ();
 
 			btnRefresh.Clicked += new EventHandler (OnRefresh);
-			toolbar.Add (btnRefresh);
+			toolbar.Add (btnRefresh.ToControl ());
 
 			buttonRevert.Clicked += new EventHandler (OnRevert);
-			toolbar.Add (buttonRevert);
+			toolbar.Add (buttonRevert.ToControl ());
 
 			showRemoteStatus.Clicked += new EventHandler(OnShowRemoteStatusClicked);
 			if (vc.SupportsRemoteStatus)
-				toolbar.Add (showRemoteStatus);
+				toolbar.Add (showRemoteStatus.ToControl ());
 
 			var btnCreatePatch = new Gtk.Button () {
 				Image = new Xwt.ImageView (Xwt.Drawing.Image.FromResource ("diff-16.png")).ToGtkWidget (),
@@ -323,9 +323,9 @@ namespace MonoDevelop.VersionControl.Views
 			};
 			btnCreatePatch.Image.Show ();
 			btnCreatePatch.Clicked += new EventHandler (OnCreatePatch);
-			toolbar.Add (btnCreatePatch);
+			toolbar.Add (btnCreatePatch.ToControl ());
 
-			toolbar.Add (new Gtk.SeparatorToolItem ());
+			toolbar.Add (new Gtk.SeparatorToolItem ().ToControl ());
 
 			var btnOpen = new Gtk.Button () {
 				Image = new Xwt.ImageView (ImageService.GetIcon (Gtk.Stock.Open, IconSize.Menu)).ToGtkWidget (),
@@ -333,27 +333,27 @@ namespace MonoDevelop.VersionControl.Views
 			};
 			btnOpen.Image.Show ();
 			btnOpen.Clicked += new EventHandler (OnOpen);
-			toolbar.Add (btnOpen);
+			toolbar.Add (btnOpen.ToControl ());
 
-			toolbar.Add (new Gtk.SeparatorToolItem ());
+			toolbar.Add (new Gtk.SeparatorToolItem ().ToControl ());
 
 			var btnExpand = new Gtk.Button (GettextCatalog.GetString ("Expand All"));
 			btnExpand.Clicked += new EventHandler (OnExpandAll);
-			toolbar.Add (btnExpand);
+			toolbar.Add (btnExpand.ToControl ());
 
 			var btnCollapse = new Gtk.Button (GettextCatalog.GetString ("Collapse All"));
 			btnCollapse.Clicked += new EventHandler (OnCollapseAll);
-			toolbar.Add (btnCollapse);
+			toolbar.Add (btnCollapse.ToControl ());
 
-			toolbar.Add (new Gtk.SeparatorToolItem ());
+			toolbar.Add (new Gtk.SeparatorToolItem ().ToControl ());
 
 			var btnSelectAll = new Gtk.Button (GettextCatalog.GetString ("Select All"));
 			btnSelectAll.Clicked += new EventHandler (OnSelectAll);
-			toolbar.Add (btnSelectAll);
+			toolbar.Add (btnSelectAll.ToControl ());
 
 			var btnSelectNone = new Gtk.Button (GettextCatalog.GetString ("Select None"));
 			btnSelectNone.Clicked += new EventHandler (OnSelectNone);
-			toolbar.Add (btnSelectNone);
+			toolbar.Add (btnSelectNone.ToControl ());
 			toolbar.ShowAll ();
 		}
 
@@ -431,7 +431,7 @@ namespace MonoDevelop.VersionControl.Views
 		protected override Control OnGetViewControl (DocumentViewContent view)
 		{
 			SetupToolbar (view.GetToolbar ());
-			return widget;
+			return widget.ToControl ();
 		}
 		object updateLock = new object ();
 

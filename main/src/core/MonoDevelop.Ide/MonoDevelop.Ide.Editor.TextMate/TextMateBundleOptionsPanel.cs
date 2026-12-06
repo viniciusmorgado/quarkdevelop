@@ -43,7 +43,7 @@ namespace MonoDevelop.Ide.Editor.TextMate
 
 		Control IOptionsPanel.CreatePanelWidget ()
 		{
-			return widget;
+			return widget.ToControl ();
 		}
 
 		void IOptionsPanel.Initialize (OptionsDialog dialog, object dataObject)

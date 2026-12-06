@@ -482,7 +482,7 @@ namespace MonoDevelop.Ide.Tasks
 		Control ITaskListView.Content {
 			get {
 				CreateView ();
-				return view; 
+				return view.ToControl (); 
 			} 
 		}
 		

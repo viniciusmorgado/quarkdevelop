@@ -53,7 +53,7 @@ namespace MonoDevelop.AssemblyBrowser
 		protected override Control OnGetViewControl (DocumentViewContent view)
 		{
 			widget.SetToolbar (view.GetToolbar ());
-			return widget;
+			return widget.ToControl ();
 		}
 
 		internal AssemblyBrowserWidget Widget {

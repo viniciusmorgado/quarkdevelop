@@ -226,7 +226,7 @@ namespace MonoDevelop.CSharp.ClassOutline
 			};
 			preferencesButton.Clicked += delegate {
 				using (var dialog = new OutlineSortingPreferencesDialog (settings)) {
-					if (MonoDevelop.Ide.MessageService.ShowCustomDialog (dialog) == (int)Gtk.ResponseType.Ok) {
+					if (MonoDevelop.Ide.MessageService.ShowCustomDialog (dialog.ToDialog ()) == (int)Gtk.ResponseType.Ok) {
 						dialog.SaveSettings ();
 						comparer = new OutlineNodeComparer (new AstAmbience (IdeApp.TypeSystemService.Workspace.Options), settings, outlineTreeModelSort);
 						UpdateSorting ();
@@ -238,7 +238,7 @@ namespace MonoDevelop.CSharp.ClassOutline
 				groupToggleButton,
 				sortAlphabeticallyToggleButton,
 				new VSeparator (),
-				preferencesButton,
+				preferencesButton.ToGtkWidget (),
 			};
 		}
 

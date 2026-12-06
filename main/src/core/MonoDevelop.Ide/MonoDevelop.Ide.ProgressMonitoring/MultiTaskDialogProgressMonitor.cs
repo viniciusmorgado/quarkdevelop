@@ -72,9 +72,9 @@ namespace MonoDevelop.Ide.ProgressMonitoring
 				dialog = new MultiTaskProgressDialog (allowCancel, showDetails, taskLabelAliases) {
 					DestroyWithParent = true,
 					Modal = true,
-					TransientFor = parent,
+					TransientFor = parent.ToGtkWindow (),
 				};
-				MessageService.PlaceDialog (dialog, parent);
+				MessageService.PlaceDialog (dialog.ToWindow (), parent);
 				GtkWorkarounds.PresentWindowWithNotification (dialog);
 				dialog.CancellationTokenSource = CancellationTokenSource;
 				DispatchService.RunPendingEvents ();

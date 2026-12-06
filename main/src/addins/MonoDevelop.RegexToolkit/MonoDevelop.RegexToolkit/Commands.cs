@@ -66,10 +66,10 @@ namespace MonoDevelop.RegexToolkit
 			var container = new DocumentViewContainer ();
 			container.SupportedModes = DocumentViewContainerMode.Tabs;
 
-			var regexView = new DocumentViewContent (() => RegexToolkit);
+			var regexView = new DocumentViewContent (() => RegexToolkit.ToControl ());
 			regexView.Title = GettextCatalog.GetString ("Regex Toolkit");
 
-			var elementHelpView = new DocumentViewContent (() => new ElementHelpWidget (regexView, RegexToolkit));
+			var elementHelpView = new DocumentViewContent (() => new ElementHelpWidget (regexView, RegexToolkit).ToControl ());
 			elementHelpView.Title = GettextCatalog.GetString ("Elements");
 
 			container.Views.Add (regexView);

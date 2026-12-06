@@ -159,7 +159,7 @@ namespace MonoDevelop.Ide.Gui
 		public bool FullScreen {
 			get {
 				if (Visible)
-					return IdeServices.DesktopService.GetIsFullscreen (this);
+					return IdeServices.DesktopService.GetIsFullscreen (this.ToWindow ());
 				return fullScreenState ?? false;
 			}
 			set {
@@ -167,7 +167,7 @@ namespace MonoDevelop.Ide.Gui
 				// until it is, as that would conflict with other windows we
 				// might be opening before (Start Window, for instance)
 				if (Visible) {
-					IdeServices.DesktopService.SetIsFullscreen (this, value);
+					IdeServices.DesktopService.SetIsFullscreen (this.ToWindow (), value);
 				} else {
 					fullScreenState = value;
 				}
@@ -229,7 +229,7 @@ namespace MonoDevelop.Ide.Gui
 			SetAppIcons ();
 
 			var commandService = await Runtime.GetService<CommandManager> ();
-			commandService.SetRootWindow (this);
+			commandService.SetRootWindow (this.ToWindow ());
 
 			DockNotebook.NotebookChanged += NotebookPagesChanged;
 
@@ -613,10 +613,10 @@ namespace MonoDevelop.Ide.Gui
 		protected override void OnShown ()
 		{
 			base.OnShown ();
-			bool isFullscreen = IdeServices.DesktopService.GetIsFullscreen (this);
+			bool isFullscreen = IdeServices.DesktopService.GetIsFullscreen (this.ToWindow ());
 			if (fullScreenState != null && fullScreenState != isFullscreen) {
 				isFullscreen = (bool)fullScreenState;
-				IdeServices.DesktopService.SetIsFullscreen (this, isFullscreen);
+				IdeServices.DesktopService.SetIsFullscreen (this.ToWindow (), isFullscreen);
 				fullScreenState = null;
 			}
 			if (Platform.IsMac && !isFullscreen) {
@@ -822,7 +822,7 @@ namespace MonoDevelop.Ide.Gui
 			InstallMenuBar ();
 			Realize ();
 			toolbar = IdeServices.DesktopService.CreateMainToolbar (this);
-			IdeServices.DesktopService.SetMainWindowDecorations (this);
+			IdeServices.DesktopService.SetMainWindowDecorations (this.ToWindow ());
 			IdeServices.DesktopService.AttachMainToolbar (fullViewVBox, toolbar);
 
 
@@ -888,7 +888,7 @@ namespace MonoDevelop.Ide.Gui
 			documentDockItem.Expand = true;
 			documentDockItem.DrawFrame = false;
 			documentDockItem.Label = GettextCatalog.GetString ("Documents");
-			documentDockItem.Content = new DockNotebookContainer (tabControl, true);
+			documentDockItem.Content = new DockNotebookContainer (tabControl, true).ToControl ();
 
 			LoadDockStyles ();
 			Styles.Changed += (sender, e) => LoadDockStyles ();
@@ -1043,7 +1043,7 @@ namespace MonoDevelop.Ide.Gui
 		{
 			notebook.CurrentTabIndex = tabIndex;
 			var entrySet = IdeApp.CommandService.CreateCommandEntrySet ("/MonoDevelop/Ide/ContextMenu/DocumentTab");
-			IdeApp.CommandService.ShowContextMenu (notebook, evt, entrySet, notebook.CurrentTab.Content);
+			IdeApp.CommandService.ShowContextMenu (notebook.ToControl (), evt, entrySet, notebook.CurrentTab.Content);
 		}
 		
 		internal void OnTabsReordered (DockNotebookTab widget, int oldPlacement, int newPlacement)
@@ -1364,12 +1364,12 @@ namespace MonoDevelop.Ide.Gui
 			if (force || item.Content == null) {
 				PadContent newContent = padCodon.InitializePadContent (window);
 
-				Gtk.Widget crc = new PadCommandRouterContainer (window, newContent.Control, newContent, true);
+				Gtk.Widget crc = new PadCommandRouterContainer (window, newContent.Control.ToGtkWidget (), newContent, true);
 				crc.Show ();
 
 				Gtk.Widget router = new PadCommandRouterContainer (window, crc, toolbarFrame, false);
 				router.Show ();
-				item.Content = router;
+				item.Content = router.ToControl ();
 			}
 		}
 		
@@ -1556,7 +1556,7 @@ namespace MonoDevelop.Ide.Gui
 
 	class PadCommandRouterContainer: CommandRouterContainer
 	{
-		public PadCommandRouterContainer (PadWindow window, Gtk.Widget child, object target, bool continueToParent): base (child, target, continueToParent)
+		public PadCommandRouterContainer (PadWindow window, Gtk.Widget child, object target, bool continueToParent): base (child.ToControl (), target, continueToParent)
 		{
 		}
 	}

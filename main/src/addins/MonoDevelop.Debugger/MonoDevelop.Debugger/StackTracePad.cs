@@ -67,7 +67,7 @@ namespace MonoDevelop.Debugger
 
 		public override Control Control {
 			get {
-				return control;
+				return control.ToControl ();
 			}
 		}
 	}

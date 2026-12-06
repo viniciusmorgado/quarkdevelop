@@ -100,7 +100,7 @@ namespace MonoDevelop.SourceEditor.OptionPanels
 			EnableHighlightingCheckbuttonToggled (this, EventArgs.Empty);
 			ShowStyles ();
 			HandleStyleTreeviewSelectionChanged (null, null);
-			return this;
+			return this.ToControl ();
 		}
 
 		void HandleStyleTreeviewSelectionChanged (object sender, EventArgs e)
@@ -198,7 +198,7 @@ namespace MonoDevelop.SourceEditor.OptionPanels
 		void AddColorScheme (object sender, EventArgs args)
 		{
 			var dialog = new SelectFileDialog (GettextCatalog.GetString ("Import Color Theme"), MonoDevelop.Components.FileChooserAction.Open) {
-				TransientFor = this.Toplevel as Gtk.Window,
+				TransientFor = (this.Toplevel as Gtk.Window).ToWindow (),
 			};
 
 			dialog.AddFilter (GettextCatalog.GetString ("Color themes (Visual Studio, Xamarin Studio, TextMate) "), "*.json", "*.vssettings", "*.tmTheme");

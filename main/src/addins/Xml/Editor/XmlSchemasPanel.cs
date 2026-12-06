@@ -41,7 +41,7 @@ namespace MonoDevelop.Xml.Editor
 			widget = new XmlSchemasPanelWidget ();
 			widget.LoadUserSchemas (XmlSchemaManager.UserSchemas);
 			widget.AddFileExtensions (XmlFileAssociationManager.GetAssociations ());
-			return widget;
+			return widget.ToControl ();
 		}
 		
 		public override void ApplyChanges ()

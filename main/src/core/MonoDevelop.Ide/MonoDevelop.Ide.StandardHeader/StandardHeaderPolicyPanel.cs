@@ -50,7 +50,7 @@ namespace MonoDevelop.Ide.StandardHeader
 		{
 			panel = new StandardHeaderPolicyPanelWidget (this);
 			panel.ShowAll ();
-			return panel;
+			return panel.ToControl ();
 		}
 		
 		protected override void LoadFrom (StandardHeaderPolicy policy)

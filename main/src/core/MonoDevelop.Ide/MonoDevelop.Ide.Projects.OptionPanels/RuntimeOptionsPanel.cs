@@ -50,7 +50,7 @@ namespace MonoDevelop.Ide.Projects.OptionPanels
 
 		public override Control CreatePanelWidget()
 		{
-			return (widget = new RuntimeOptionsPanelWidget ((DotNetProject)ConfiguredProject, ItemConfigurations));
+			return ((widget = new RuntimeOptionsPanelWidget ((DotNetProject)ConfiguredProject, ItemConfigurations)).ToControl ());
 		}
 		
 		public override void ApplyChanges()

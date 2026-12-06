@@ -88,7 +88,7 @@ namespace MonoDevelop.Ide.Execution
 			var dlg = new CustomExecutionModeDialog ();
 			try {
 				dlg.Initialize (ctx, null, null);
-				if (MessageService.RunCustomDialog (dlg, this) == (int) Gtk.ResponseType.Ok) {
+				if (MessageService.RunCustomDialog (dlg.ToDialog (), this.ToWindow ()) == (int) Gtk.ResponseType.Ok) {
 					ExecutionModeCommandService.SaveCustomCommand (ctx.Project, dlg.GetConfigurationData ());
 					Fill ();
 				}
@@ -113,7 +113,7 @@ namespace MonoDevelop.Ide.Execution
 			var dlg = new CustomExecutionModeDialog ();
 			try {
 				dlg.Initialize (ctx, null, mode);
-				if (MessageService.RunCustomDialog (dlg, this) == (int) Gtk.ResponseType.Ok) {
+				if (MessageService.RunCustomDialog (dlg.ToDialog (), this.ToWindow ()) == (int) Gtk.ResponseType.Ok) {
 					CustomExecutionMode newMode = dlg.GetConfigurationData ();
 					ExecutionModeCommandService.SaveCustomCommand (ctx.Project, newMode);
 					if (newMode.Scope != mode.Scope)

@@ -64,7 +64,7 @@ namespace MonoDevelop.Ide.CodeTemplates
 			checkbuttonExpansion.Active = (template.CodeTemplateType & CodeTemplateType.Expansion) == CodeTemplateType.Expansion;
 			checkbuttonSurroundWith.Active = (template.CodeTemplateType & CodeTemplateType.SurroundsWith) == CodeTemplateType.SurroundsWith;
 			
-			Gtk.Widget control = textEditor;
+			Gtk.Widget control = textEditor.ToGtkWidget ();
 			scrolledwindow1.AddWithViewport (control);
 			control.ShowAll ();
 			textEditor.CaretPositionChanged += CaretPositionChanged;

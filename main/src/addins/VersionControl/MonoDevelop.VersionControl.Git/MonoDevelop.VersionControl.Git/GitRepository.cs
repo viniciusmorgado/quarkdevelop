@@ -39,6 +39,7 @@ using Microsoft.TemplateEngine.Core.Util;
 using MonoDevelop.Core;
 using MonoDevelop.Core.Text;
 using MonoDevelop.Ide;
+using MonoDevelop.Components;
 using ProgressMonitor = MonoDevelop.Core.ProgressMonitor;
 
 namespace MonoDevelop.VersionControl.Git
@@ -1484,7 +1485,7 @@ namespace MonoDevelop.VersionControl.Git
 				var dlg = new ConflictResolutionDialog ();
 				try {
 					dlg.Load (file);
-					var dres = (Gtk.ResponseType) MessageService.RunCustomDialog (dlg);
+					var dres = (Gtk.ResponseType) MessageService.RunCustomDialog (dlg.ToDialog ());
 					dlg.Hide ();
 					switch (dres) {
 					case Gtk.ResponseType.Cancel:
@@ -1598,7 +1599,7 @@ namespace MonoDevelop.VersionControl.Git
 				Runtime.RunInMainThread (() => {
 					var dlg = new UserGitConfigDialog ();
 					try {
-						if ((Gtk.ResponseType)MessageService.RunCustomDialog (dlg, parent) == Gtk.ResponseType.Ok) {
+						if ((Gtk.ResponseType)MessageService.RunCustomDialog (dlg.ToDialog (), parent) == Gtk.ResponseType.Ok) {
 							dlgName = dlg.UserText;
 							dlgEmail = dlg.EmailText;
 							SetUserInfo (dlgName, dlgEmail);

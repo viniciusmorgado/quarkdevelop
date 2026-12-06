@@ -216,7 +216,7 @@ namespace MonoDevelop.CSharp.Project
 		
 		public override Control CreatePanelWidget()
 		{
-			return widget = new  CodeGenerationPanelWidget ();
+			return (widget = new  CodeGenerationPanelWidget ()).ToControl ();
 		}
 		
 		public override void LoadConfigData ()

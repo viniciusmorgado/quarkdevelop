@@ -88,7 +88,7 @@ namespace MonoDevelop.Components.PropertyGrid.PropertyEditors
 			dialog.DefaultWidth = 500;
 			dialog.DefaultHeight = 400;
 			dialog.ShowAll ();
-			return MonoDevelop.Ide.MessageService.ShowCustomDialog (dialog, parent);
+			return MonoDevelop.Ide.MessageService.ShowCustomDialog (dialog.ToDialog (), parent.ToWindow ());
 		}
 		
 		public void Dispose ()

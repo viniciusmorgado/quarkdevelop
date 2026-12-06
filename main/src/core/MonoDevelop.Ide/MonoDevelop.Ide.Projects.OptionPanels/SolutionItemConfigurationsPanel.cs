@@ -46,7 +46,7 @@ namespace MonoDevelop.Ide.Projects.OptionPanels
 		public override Control CreatePanelWidget ()
 		{
 			MultiConfigItemOptionsDialog dlg = (MultiConfigItemOptionsDialog) ParentDialog;
-			return (widget = new CombineEntryConfigurationsPanelWidget (dlg));
+			return ((widget = new CombineEntryConfigurationsPanelWidget (dlg)).ToControl ());
 		}
 
 		public override void ApplyChanges()
@@ -140,7 +140,7 @@ namespace MonoDevelop.Ide.Projects.OptionPanels
 			var dlg = new DeleteConfigDialog ();
 			
 			try {
-				if (MessageService.RunCustomDialog (dlg, Toplevel as Gtk.Window)== (int) Gtk.ResponseType.Yes) {
+				if (MessageService.RunCustomDialog (dlg.ToDialog (), (Toplevel as Gtk.Window).ToWindow ())== (int) Gtk.ResponseType.Yes) {
 					configData.RemoveConfiguration (cc.Id, dlg.DeleteChildren);
 					store.Remove (ref iter);
 				}
@@ -164,7 +164,7 @@ namespace MonoDevelop.Ide.Projects.OptionPanels
 			try {
 				bool done = false;
 				do {
-					if (MessageService.RunCustomDialog (dlg, Toplevel as Gtk.Window) == (int) Gtk.ResponseType.Ok) {
+					if (MessageService.RunCustomDialog (dlg.ToDialog (), (Toplevel as Gtk.Window).ToWindow ()) == (int) Gtk.ResponseType.Ok) {
 						var newConf = configData.RenameConfiguration (cc.Id, dlg.ConfigName, dlg.RenameChildren);
 						store.SetValue (iter, 0, newConf);
 						store.SetValue (iter, 1, newConf.Id);

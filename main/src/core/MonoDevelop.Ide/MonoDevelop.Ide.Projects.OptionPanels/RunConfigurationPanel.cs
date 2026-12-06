@@ -84,10 +84,10 @@ namespace MonoDevelop.Ide.Projects.OptionPanels
 				var c = editor.CreateControl ();
 				box.PackStart (c.GetNativeWidget<Gtk.Widget> (), true, true, 0); 
 				userConf.Active = config.EditedConfig.StoreInUserFile;
-				return box;
+				return box.ToControl ();
 			}
 
-			return new Gtk.Label ("");
+			return new Gtk.Label ("").ToControl ();
 		}
 
 		void Editor_Changed (object sender, EventArgs e)

@@ -44,7 +44,7 @@ namespace MonoDevelop.Components.DockNotebook
 
 		public DockWindow () : base (Gtk.WindowType.Toplevel)
 		{
-			IdeApp.CommandService.RegisterTopWindow (this);
+			IdeApp.CommandService.RegisterTopWindow (this.ToWindow ());
 			AddAccelGroup (IdeApp.CommandService.AccelGroup);
 
 			allWindows.Add (this);
@@ -82,7 +82,7 @@ namespace MonoDevelop.Components.DockNotebook
 			if (howManyDirtyFiles > 1) {
 				using (var dlg = new DirtyFilesDialog (documents, closeWorkspace: false, groupByProject: false)) {
 					dlg.Modal = true;
-					if (MessageService.ShowCustomDialog (dlg) != (int)Gtk.ResponseType.Ok)
+					if (MessageService.ShowCustomDialog (dlg.ToDialog ()) != (int)Gtk.ResponseType.Ok)
 						return true;
 				}
 			} else if (howManyDirtyFiles == 1) {

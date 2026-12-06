@@ -165,7 +165,7 @@ namespace MonoDevelop.SourceEditor.OptionPanels
 
 			this.showProcedureLineSeparatorsCheckbutton.Active = showProcedureLineSeparators = DefaultSourceEditorOptions.Instance.ShowProcedureLineSeparators;
 
-			return this;
+			return this.ToControl ();
 		}
 
 		void CheckbuttonSpaces_Toggled (object sender, EventArgs e)

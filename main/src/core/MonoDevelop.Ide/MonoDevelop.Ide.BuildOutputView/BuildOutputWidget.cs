@@ -186,15 +186,15 @@ namespace MonoDevelop.Ide.BuildOutputView
 
 			box = new Gtk.VBox ();
 			box.Spacing = 0;
-			toolbar.Add (box, true);
+			toolbar.Add (box.ToControl (), true);
 
 			toolbar.AddSpace ();
-			toolbar.Add (showDiagnosticsButton.ToGtkWidget ());
-			toolbar.Add (saveButton.ToGtkWidget ());
+			toolbar.Add (showDiagnosticsButton.ToGtkWidget ().ToControl ());
+			toolbar.Add (saveButton.ToGtkWidget ().ToControl ());
 			toolbar.AddSpace ();
-			toolbar.Add (searchEntry, false);
-			toolbar.Add (buttonSearchBackward.ToGtkWidget ());
-			toolbar.Add (buttonSearchForward.ToGtkWidget ());
+			toolbar.Add (searchEntry.ToControl (), false);
+			toolbar.Add (buttonSearchBackward.ToGtkWidget ().ToControl ());
+			toolbar.Add (buttonSearchForward.ToGtkWidget ().ToControl ());
 
 			treeView = new TreeView ();
 			treeView.HeadersVisible = false;
@@ -320,7 +320,7 @@ namespace MonoDevelop.Ide.BuildOutputView
 		public async Task SaveAs ()
 		{
 			var dlg = new Gui.Dialogs.OpenFileDialog (GettextCatalog.GetString ("Save as..."), MonoDevelop.Components.FileChooserAction.Save) {
-				TransientFor = IdeApp.Workbench.RootWindow,
+				TransientFor = IdeApp.Workbench.RootWindow.ToWindow (),
 				InitialFileName = ViewContentName
 			};
 			if (dlg.Run ()) {
@@ -713,7 +713,7 @@ namespace MonoDevelop.Ide.BuildOutputView
 			window.MaxVisibleRows = 14;
 			if (path [index].Tag != null)
 				window.SelectItem (path [index].Tag);
-			return (Components.Window)window;
+			return window.ToWindow ();
 		}
 
 		protected override void Dispose (bool disposing)

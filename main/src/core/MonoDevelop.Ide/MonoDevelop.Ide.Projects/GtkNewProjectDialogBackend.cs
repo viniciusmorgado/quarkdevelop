@@ -82,7 +82,7 @@ namespace MonoDevelop.Ide.Projects
 
 		public void ShowDialog ()
 		{
-			MessageService.ShowCustomDialog (this, IdeServices.DesktopService.GetFocusedTopLevelWindow ());
+			MessageService.ShowCustomDialog (this.ToDialog (), IdeServices.DesktopService.GetFocusedTopLevelWindow ());
 		}
 
 		public void CloseDialog ()
@@ -666,7 +666,7 @@ namespace MonoDevelop.Ide.Projects
 				projectConfigurationWidget.Load (controller.FinalConfiguration, controller.GetFinalPageControls ());
 				return projectConfigurationWidget;
 			} else {
-				return controller.CurrentWizardPage;
+				return controller.CurrentWizardPage.ToGtkWidget ();
 			}
 		}
 

@@ -37,7 +37,7 @@ namespace MonoDevelop.Xml.Formatting
 		public override Control CreatePanelWidget ()
 		{
 			panel = new XmlFormattingPolicyPanelWidget ();
-			return panel;
+			return panel.ToControl ();
 		}
 		
 		XmlFormattingPolicy policy;

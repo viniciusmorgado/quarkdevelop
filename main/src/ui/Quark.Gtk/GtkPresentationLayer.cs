@@ -87,6 +87,8 @@ namespace Quark.Gtk
 			return new GtkMainLoop ();
 		}
 
+		public INativeWidgetHost NativeWidgetHost => GtkNativeWidgetHost.Instance;
+
 		public void RegisterServices ()
 		{
 			Runtime.RegisterServiceType<ProgressMonitorManager, IdeProgressMonitorManager> ();
@@ -120,7 +122,7 @@ namespace Quark.Gtk
 
 		public void AttachDialogsToWorkbench ()
 		{
-			MessageService.RootWindow = IdeApp.Workbench.RootWindow;
+			MessageService.RootWindow = IdeApp.Workbench.RootWindow.ToWindow ();
 			Xwt.MessageDialog.RootWindow = Xwt.Toolkit.CurrentEngine.WrapWindow (IdeApp.Workbench.RootWindow);
 		}
 

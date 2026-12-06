@@ -51,7 +51,7 @@ namespace MonoDevelop.Ide.Gui.Pads.ClassBrowser
 		public ClassBrowserPadWidget (ExtensibleTreeView treeView, IPadWindow window)
 		{
 			this.treeView = treeView;
-			PackStart (treeView, true, true, 0);
+			PackStart (treeView.ToGtkWidget (), true, true, 0);
 
 			IdeApp.Workspace.WorkspaceItemOpened += OnOpenCombine;
 			IdeApp.Workspace.WorkspaceItemClosed += OnCloseCombine;

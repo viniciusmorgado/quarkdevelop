@@ -208,7 +208,7 @@ namespace MonoDevelop.Ide.Gui.Components
 			protected override bool OnButtonPressEvent (Gdk.EventButton evnt)
 			{
 				if (evnt.Type == Gdk.EventType.ButtonPress && evnt.Button == 3) {
-					IdeApp.CommandService.ShowContextMenu (this, evnt, menuSet, this);
+					IdeApp.CommandService.ShowContextMenu (this.ToControl (), evnt, menuSet, this);
 
 					return false;
 				} else if (evnt.Type == Gdk.EventType.TwoButtonPress) {

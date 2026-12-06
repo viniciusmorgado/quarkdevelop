@@ -81,7 +81,7 @@ namespace MonoDevelop.Ide.Gui
 					IdeApp.CommandService.DispatchCommand (entry.CommandId, null, initialTarget, CommandSource.MainToolbar);
 				};
 			}
-			toolbar.Add (w);
+			toolbar.Add (w.ToControl ());
 		}
 		
 		public void Update (object activeTarget)

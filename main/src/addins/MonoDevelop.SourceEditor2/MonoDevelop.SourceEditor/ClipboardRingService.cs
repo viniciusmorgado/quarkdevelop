@@ -161,7 +161,7 @@ namespace MonoDevelop.SourceEditor
 				}
 
 				var w = parent.GetNativeWidget<Widget> ()?.GdkWindow;
-				return new CodePreviewWindow (w) { Text = Text };
+				return new CodePreviewWindow (w) { Text = Text }.ToWindow ();
 			}
 		}
 	}

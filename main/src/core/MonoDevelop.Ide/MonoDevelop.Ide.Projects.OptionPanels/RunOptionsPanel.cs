@@ -44,7 +44,7 @@ namespace MonoDevelop.Ide.Projects.OptionPanels
 		
 		public override Control CreatePanelWidget()
 		{
-			return (widget = new RunOptionsPanelWidget ());
+			return ((widget = new RunOptionsPanelWidget ()).ToControl ());
 		}
 		
 		public override bool ValidateChanges ()

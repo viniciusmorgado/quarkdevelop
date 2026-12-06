@@ -141,7 +141,7 @@ namespace MonoDevelop.Ide.Projects.OptionPanels
 		public override Control CreatePanelWidget ()
 		{
 			AllowMixedConfigurations = true;
-			return (widget = new CommonAssemblySigningPreferences ());
+			return ((widget = new CommonAssemblySigningPreferences ()).ToControl ());
 		}
 		
 		protected override bool ConfigurationsAreEqual (IEnumerable<ItemConfiguration> configs)

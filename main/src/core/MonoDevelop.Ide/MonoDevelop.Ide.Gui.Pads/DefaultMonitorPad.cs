@@ -87,19 +87,19 @@ namespace MonoDevelop.Ide.Gui.Pads
 			buttonStop = new Button (new ImageView (Stock.Stop, IconSize.Menu));
 			buttonStop.Clicked += new EventHandler (OnButtonStopClick);
 			buttonStop.TooltipText = GettextCatalog.GetString ("Stop");
-			toolbar.Add (buttonStop);
+			toolbar.Add (buttonStop.ToControl ());
 
 			buttonClear = new Button (new ImageView (Stock.Broom, IconSize.Menu));
 			buttonClear.Clicked += new EventHandler (OnButtonClearClick);
 			buttonClear.TooltipText = GettextCatalog.GetString ("Clear console");
-			toolbar.Add (buttonClear);
+			toolbar.Add (buttonClear.ToControl ());
 
 			buttonPin = new ToggleButton ();
 			buttonPin.Image = new ImageView (Stock.PinUp, IconSize.Menu);
 			buttonPin.Image.ShowAll ();
 			buttonPin.Clicked += new EventHandler (OnButtonPinClick);
 			buttonPin.TooltipText = GettextCatalog.GetString ("Pin output pad");
-			toolbar.Add (buttonPin);
+			toolbar.Add (buttonPin.ToControl ());
 			toolbar.ShowAll ();
 		}
 		
@@ -207,7 +207,7 @@ namespace MonoDevelop.Ide.Gui.Pads
 		}
 	
 		public override Control Control {
-			get { return logView; }
+			get { return logView.ToControl (); }
 		}
 		
 		public string DefaultPlacement {

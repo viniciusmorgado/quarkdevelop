@@ -33,6 +33,7 @@ using MonoDevelop.Ide.Gui.Dialogs;
 using System;
 using MonoDevelop.Ide.Updater;
 using System.Threading.Tasks;
+using MonoDevelop.Components;
 
 namespace MonoDevelop.Ide.Commands
 {
@@ -130,7 +131,7 @@ namespace MonoDevelop.Ide.Commands
 			} else {
 				var selector = new FileSelectorDialog ("Save session as...", Gtk.FileChooserAction.Save);
 				try {
-					var result = MessageService.RunCustomDialog (selector, MessageService.RootWindow);
+					var result = MessageService.RunCustomDialog (selector.ToDialog (), MessageService.RootWindow);
 
 					if (result == (int)Gtk.ResponseType.Cancel) {
 						return;
@@ -157,7 +158,7 @@ namespace MonoDevelop.Ide.Commands
 			var selector = new FileSelectorDialog ("Open session");
 			string filename = null;
 			try {
-				var result = MessageService.RunCustomDialog (selector, MessageService.RootWindow);
+				var result = MessageService.RunCustomDialog (selector.ToDialog (), MessageService.RootWindow);
 
 				if (result == (int)Gtk.ResponseType.Cancel) {
 					return;

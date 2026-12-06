@@ -62,7 +62,7 @@ namespace MonoDevelop.Ide.Gui.Pads
 		
 		public override Control Control {
 			get {
-				return control;
+				return control.ToControl ();
 			}
 		}
 
@@ -126,7 +126,7 @@ namespace MonoDevelop.Ide.Gui.Pads
 		{
 			separator = new VSeparator ();
 			toolbar = window.GetToolbar (DockPositionType.Top);
-			toolbar.Add (switcherCombo);
+			toolbar.Add (switcherCombo.ToControl ());
 			toolbar.ShowAll ();
 			switcherCombo.Changed += new EventHandler (OnContentSwitched);
 			OnContentSwitched (null, null);
@@ -140,20 +140,20 @@ namespace MonoDevelop.Ide.Gui.Pads
 				if (sw.Children.Length > 0)
 					sw.Remove (sw.Children[0]);
 				ITaskListView view = (ITaskListView)switcherCombo.Model.GetValue (iter, 1);
-				sw.Add (view.Content);
+				sw.Add (view.Content.ToGtkWidget ());
 				
 				if (activeView != null && activeView.ToolBarItems != null && activeView.ToolBarItems.Length > 0)
 				{
-					foreach (Widget w in activeView.ToolBarItems)
-						toolbar.Remove (w);
-					toolbar.Remove (separator);
+					foreach (var item in activeView.ToolBarItems)
+						toolbar.Remove (item.ToGtkWidget ().ToControl ());
+					toolbar.Remove (separator.ToControl ());
 				}
 				
 				if (view != null && view.ToolBarItems != null && view.ToolBarItems.Length > 0)
 				{
-					toolbar.Add (separator);
-					foreach (Widget w in view.ToolBarItems)
-						toolbar.Add (w);
+					toolbar.Add (separator.ToControl ());
+					foreach (var item in view.ToolBarItems)
+						toolbar.Add (item.ToGtkWidget ().ToControl ());
 				}
 				if (toolbar != null)
 					toolbar.ShowAll ();

@@ -209,7 +209,7 @@ namespace MonoDevelop.Debugger
 		// Linux: GetMacControl (the macOS NSOutlineView tree view) was removed.
 		public Control GetControl (ObjectValueTreeViewFlags flags)
 		{
-			return GetGtkControl (flags);
+			return GetGtkControl (flags).ToControl ();
 		}
 
 		public void CancelAsyncTasks ()

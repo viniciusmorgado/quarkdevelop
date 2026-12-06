@@ -28,6 +28,7 @@ using System.Linq;
 using MonoDevelop.Core;
 using MonoDevelop.Ide.Gui;
 using MonoDevelop.Ide.Gui.Documents;
+using MonoDevelop.Components;
 
 namespace MonoDevelop.VersionControl.Views
 {
@@ -107,8 +108,8 @@ namespace MonoDevelop.VersionControl.Views
 
 		internal void SetToolbar (DocumentToolbar toolbar)
 		{
-			toolbar.Add (labelOverview, true);
-			toolbar.Add (buttonDiff);
+			toolbar.Add (labelOverview.ToControl (), true);
+			toolbar.Add (buttonDiff.ToControl ());
 			toolbar.Add (buttonPrev);
 			toolbar.Add (buttonNext);
 			toolbar.ShowAll ();

@@ -50,7 +50,7 @@ namespace MonoDevelop.Ide.Projects.OptionPanels
 
 		public override Control CreatePanelWidget()
 		{
-			return (widget = new OutputOptionsPanelWidget ());
+			return ((widget = new OutputOptionsPanelWidget ()).ToControl ());
 		}
 		
 		public override bool ValidateChanges ()

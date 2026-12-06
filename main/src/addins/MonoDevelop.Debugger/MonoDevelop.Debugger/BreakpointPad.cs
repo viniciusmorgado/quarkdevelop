@@ -182,7 +182,7 @@ namespace MonoDevelop.Debugger
 			tree.RowActivated += OnRowActivated;
 			
 			var toolbar = window.GetToolbar (DockPositionType.Top);
-			toolbar.Add (toolbarSet, sw);
+			toolbar.Add (toolbarSet, sw.ToControl ());
 			toolbar.ShowAll ();
 		}
 		
@@ -502,7 +502,7 @@ namespace MonoDevelop.Debugger
 		
 		public override Control Control {
 			get {
-				return control;
+				return control.ToControl ();
 			}
 		}
 

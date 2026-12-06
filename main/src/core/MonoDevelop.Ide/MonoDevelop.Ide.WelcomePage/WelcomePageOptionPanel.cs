@@ -55,7 +55,7 @@ namespace MonoDevelop.Ide.WelcomePage
 			vbox.PackStart(closeOnOpenSlnCheckButton, false, false, 0);
 			
 			vbox.ShowAll ();
-			return vbox;
+			return vbox.ToControl ();
 		}
 		
 		public override void ApplyChanges ()

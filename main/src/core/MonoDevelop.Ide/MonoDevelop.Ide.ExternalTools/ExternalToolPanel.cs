@@ -49,7 +49,7 @@ namespace MonoDevelop.Ide.ExternalTools
 
 		public override Control CreatePanelWidget ()
 		{
-			return widget = new ExternalToolPanelWidget ();
+			return (widget = new ExternalToolPanelWidget ()).ToControl ();
 		}
 		
 		public override bool ValidateChanges ()

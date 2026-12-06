@@ -424,7 +424,7 @@ namespace MonoDevelop.Components
 			Move (x, y);
 			Show ();
 			if (!ShowWindowShadow && !IsDestroyed)
-				IdeServices.DesktopService.RemoveWindowShadow (this);
+				IdeServices.DesktopService.RemoveWindowShadow (this.ToWindow ());
 		}
 		
 		public bool SupportsAlpha {

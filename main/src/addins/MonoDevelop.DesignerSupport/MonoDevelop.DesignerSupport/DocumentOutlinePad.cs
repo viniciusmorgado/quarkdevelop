@@ -87,7 +87,7 @@ namespace MonoDevelop.DesignerSupport
 		}
 
 		public override Control Control {
-			get { return box; }
+			get { return box.ToControl (); }
 		}
 
 		void ViewChangedHandler (object sender, EventArgs args)
@@ -150,7 +150,7 @@ namespace MonoDevelop.DesignerSupport
 			if (toolbarWidgets != null) {
 				foreach (var w in toolbarWidgets) {
 					w.Show ();
-					toolbar.Add (w);
+					toolbar.Add (w.ToControl ());
 					any = true;
 				}
 			}

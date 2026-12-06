@@ -49,7 +49,7 @@ namespace MonoDevelop.Ide.Projects.OptionPanels
 
 		public override Control CreatePanelWidget ()
 		{
-			return (widget = new CodeAnalysisPanelWidget ());
+			return ((widget = new CodeAnalysisPanelWidget ()).ToControl ());
 		}
 
 		public override bool ValidateChanges ()

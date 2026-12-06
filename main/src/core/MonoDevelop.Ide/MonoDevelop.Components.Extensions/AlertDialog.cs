@@ -95,7 +95,7 @@ namespace MonoDevelop.Components.Extensions
 			
 			if (!data.Message.CancellationToken.IsCancellationRequested) {
 				using (alertDialog) {
-					MessageService.ShowCustomDialog (alertDialog, data.TransientFor);
+					MessageService.ShowCustomDialog (alertDialog.ToDialog (), data.TransientFor);
 					if (alertDialog.ApplyToAll)
 						data.ApplyToAll = true;
 					data.ResultButton = alertDialog.ResultButton;

@@ -57,7 +57,7 @@ namespace MonoDevelop.VersionControl.Views
 			RefreshContent ();
 			RefreshMergeEditor ();
 			FileService.FileChanged += FileService_FileChanged;
-			return widgetContainer;
+			return widgetContainer.ToControl ();
 		}
 
 		void RefreshContent ()

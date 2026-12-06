@@ -50,7 +50,7 @@ namespace MonoDevelop.VersionControl.Views
 		{
 			if (widget == null)
 				widget = new BlameWidget (info);
-			return widget;
+			return widget.ToControl ();
 		}
 
 		public BlameView (VersionControlDocumentInfo info)

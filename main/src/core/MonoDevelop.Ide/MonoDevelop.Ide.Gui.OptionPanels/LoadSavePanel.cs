@@ -56,7 +56,7 @@ namespace MonoDevelop.Ide.Gui.OptionPanels
 		
 		public override Control CreatePanelWidget ()
 		{
-			return widget = new LoadSavePanelWidget ();
+			return (widget = new LoadSavePanelWidget ()).ToControl ();
 		}
 		
 		public override bool ValidateChanges ()

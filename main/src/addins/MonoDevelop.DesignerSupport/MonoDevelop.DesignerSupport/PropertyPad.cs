@@ -356,7 +356,7 @@ namespace MonoDevelop.DesignerSupport
 #region AbstractPadContent implementations
 		
 		public override Control Control {
-			get { return frame; }
+			get { return frame.ToControl (); }
 		}
 		
 		public override void Dispose()
@@ -507,7 +507,7 @@ namespace MonoDevelop.DesignerSupport
 				foreach (var c in tb.Children)
 					tb.Remove (c);
 				foreach (var b in buttons)
-					tb.Add (b);
+					tb.Add (b.ToControl ());
 			}
 		}
 		
@@ -515,7 +515,7 @@ namespace MonoDevelop.DesignerSupport
 		public void Insert (Gtk.Widget w, int pos)
 		{
 			if (tb != null)
-				tb.Insert (w, pos);
+				tb.Insert (w.ToControl (), pos);
 			
 			if (pos == -1)
 				buttons.Add (w);

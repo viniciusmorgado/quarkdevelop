@@ -38,6 +38,7 @@ using System.Collections.Generic;
 using MonoDevelop.Ide.Gui.Shell;
 using Microsoft.VisualStudio.Text.Editor;
 using Microsoft.VisualStudio.Text;
+using MonoDevelop.Components;
 
 namespace MonoDevelop.Ide.Commands
 {
@@ -184,7 +185,7 @@ namespace MonoDevelop.Ide.Commands
 			string newLayoutName = null;
 			var dlg = new NewLayoutDialog();
 			try {
-				if (MessageService.RunCustomDialog (dlg) == (int)Gtk.ResponseType.Ok) 
+				if (MessageService.RunCustomDialog (dlg.ToDialog ()) == (int)Gtk.ResponseType.Ok) 
 					newLayoutName = dlg.LayoutName; 
 			} finally {
 				dlg.Destroy ();

@@ -134,7 +134,7 @@ namespace MonoDevelop.Ide.WelcomePage
 				visible = true;
 				if (welcomePage == null) {
 					var provider = AddinManager.GetExtensionObjects<IWelcomePageProvider> ().FirstOrDefault ();
-					welcomePage = new WelcomePageFrame (provider != null ? provider.CreateWidget () : new DefaultWelcomePage ());
+					welcomePage = new WelcomePageFrame ((provider != null ? provider.CreateWidget () : new DefaultWelcomePage ().ToControl ()).ToGtkWidget ());
 				}
 				WelcomePageShown?.Invoke (welcomePage, EventArgs.Empty);
 				welcomePage.UpdateProjectBar ();

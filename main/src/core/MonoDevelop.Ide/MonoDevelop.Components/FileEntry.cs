@@ -50,7 +50,7 @@ namespace MonoDevelop.Components
 				fd.CurrentFolder = startIn;
 
 			fd.SetFilters (FileFilters);
-			fd.TransientFor = GetTransientFor ();
+			fd.TransientFor = GetTransientFor ().ToWindow ();
 
 			if (fd.Run ())
 				return fd.SelectedFile;

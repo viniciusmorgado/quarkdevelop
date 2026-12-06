@@ -182,7 +182,7 @@ namespace MonoDevelop.Ide.Gui
 			if (RootWindow.Visible) {
 				IdeApp.Preferences.WorkbenchMemento.Value = (Properties)workbench.Memento;
 				// FIXME: On mac the window can not be hidden while in fullscreen, we should unllscreen first and then hide
-				if (Platform.IsMac && IdeServices.DesktopService.GetIsFullscreen (RootWindow)) {
+				if (Platform.IsMac && IdeServices.DesktopService.GetIsFullscreen (RootWindow.ToWindow ())) {
 					return;
 				}
 				RootWindow.Hide ();
@@ -208,7 +208,7 @@ namespace MonoDevelop.Ide.Gui
 			if (showDirtyDialog) {
 				using (var dlg = new DirtyFilesDialog ()) {
 					dlg.Modal = true;
-					if (MessageService.ShowCustomDialog (dlg, workbench) != (int)Gtk.ResponseType.Ok)
+					if (MessageService.ShowCustomDialog (dlg.ToDialog (), workbench.ToWindow ()) != (int)Gtk.ResponseType.Ok)
 						return false;
 				}
 			}
@@ -658,7 +658,7 @@ namespace MonoDevelop.Ide.Gui
 
 		public void ShowGlobalPreferencesDialog (Gtk.Window parentWindow)
 		{
-			ShowGlobalPreferencesDialog (parentWindow, null);
+			ShowGlobalPreferencesDialog (parentWindow.ToWindow (), null);
 		}
 		
 		static Properties properties = ((Properties) PropertyService.Get (
@@ -668,7 +668,7 @@ namespace MonoDevelop.Ide.Gui
 		public void ShowGlobalPreferencesDialog (Window parentWindow, string panelId, Action<OptionsDialog> configurationAction = null)
 		{
 			if (parentWindow == null && IdeApp.Workbench.RootWindow.Visible)
-				parentWindow = IdeApp.Workbench.RootWindow;
+				parentWindow = IdeApp.Workbench.RootWindow.ToWindow ();
 
 			OptionsDialog ops = new OptionsDialog (
 				parentWindow,
@@ -684,7 +684,7 @@ namespace MonoDevelop.Ide.Gui
 					ops.SelectPanel (panelId);
 				if (configurationAction != null)
 					configurationAction (ops);
-				if (MessageService.RunCustomDialog (ops, parentWindow) == (int) Gtk.ResponseType.Ok) {
+				if (MessageService.RunCustomDialog (ops.ToDialog (), parentWindow) == (int) Gtk.ResponseType.Ok) {
 					PropertyService.SaveProperties ();
 					MonoDevelop.Projects.Policies.PolicyService.SavePolicies ();
 				}
@@ -710,7 +710,7 @@ namespace MonoDevelop.Ide.Gui
 				if (panelId != null)
 					ops.SelectPanel (panelId);
 				
-				MessageService.RunCustomDialog (ops, parentWindow);
+				MessageService.RunCustomDialog (ops.ToDialog (), parentWindow);
 			} finally {
 				ops.Destroy ();
 				ops.Dispose ();

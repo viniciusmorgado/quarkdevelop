@@ -26,6 +26,7 @@ using System.Linq;
 using System.Threading;
 using MonoDevelop.Ide.Editor;
 using NUnit.Framework;
+using MonoDevelop.Components;
 
 // Embedded editors use the legacy (pre-VS-editor) TextEditor API.
 #pragma warning disable CS0618
@@ -68,7 +69,7 @@ namespace Quark.Gtk.Tests
 			try {
 				window.SetDefaultSize (400, 300);
 				var frame = new Gtk.Frame ();
-				frame.Add (editor);
+				frame.Add (editor.ToGtkWidget ());
 				window.Add (frame);
 				window.ShowAll ();
 				Iterate (300);
@@ -77,7 +78,7 @@ namespace Quark.Gtk.Tests
 				editor.Text = string.Join ("\n", Enumerable.Range (0, 200).Select (i => "line " + i));
 				Iterate (1000);
 
-				Gtk.Widget widget = editor;
+				Gtk.Widget widget = editor.ToGtkWidget ();
 				Assert.IsTrue (widget.IsRealized);
 				Assert.IsTrue (window.GdkWindow.IsVisible);
 				Assert.AreEqual (200, editor.LineCount);

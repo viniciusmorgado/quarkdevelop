@@ -207,7 +207,7 @@ namespace MonoDevelop.VersionControl.Git
 		{
 			var dlg = new EditBranchDialog (repo);
 			try {
-				if (MessageService.RunCustomDialog (dlg) == (int)ResponseType.Ok) {
+				if (MessageService.RunCustomDialog (dlg.ToDialog ()) == (int)ResponseType.Ok) {
 					var token = destroyTokenSource.Token;
 					await repo.CreateBranchAsync (dlg.BranchName, dlg.TrackSource, dlg.TrackRef);
 					if (!token.IsCancellationRequested)
@@ -230,7 +230,7 @@ namespace MonoDevelop.VersionControl.Git
 			var dlg = new EditBranchDialog (repo, b.FriendlyName, b.IsTracking ? b.TrackedBranch.FriendlyName : String.Empty);
 			try {
 				var token = destroyTokenSource.Token;
-				if (MessageService.RunCustomDialog (dlg) == (int) ResponseType.Ok) {
+				if (MessageService.RunCustomDialog (dlg.ToDialog ()) == (int) ResponseType.Ok) {
 					if (dlg.BranchName != b.FriendlyName) {
 						try {
 							await repo.RenameBranchAsync (b.FriendlyName, dlg.BranchName);
@@ -284,7 +284,7 @@ namespace MonoDevelop.VersionControl.Git
 		{
 			var dlg = new EditRemoteDialog (repo, null);
 			try {
-				if (MessageService.RunCustomDialog (dlg) == (int) ResponseType.Ok) {
+				if (MessageService.RunCustomDialog (dlg.ToDialog ()) == (int) ResponseType.Ok) {
 					var token = destroyTokenSource.Token;
 					await repo.AddRemoteAsync (dlg.RemoteName, dlg.RemoteUrl, dlg.ImportTags);
 					if (!token.IsCancellationRequested)
@@ -308,7 +308,7 @@ namespace MonoDevelop.VersionControl.Git
 
 			var dlg = new EditRemoteDialog (repo, remote);
 			try {
-				if (MessageService.RunCustomDialog (dlg) == (int) ResponseType.Ok) {
+				if (MessageService.RunCustomDialog (dlg.ToDialog ()) == (int) ResponseType.Ok) {
 					var token = destroyTokenSource.Token;
 					if (remote.Url != dlg.RemoteUrl)
 						await repo.ChangeRemoteUrlAsync (remote.Name, dlg.RemoteUrl);
@@ -371,7 +371,7 @@ namespace MonoDevelop.VersionControl.Git
 
 			var dlg = new EditBranchDialog (repo, branchName, remote.Name + "/" + branchName);
 			try {
-				if (MessageService.RunCustomDialog (dlg) == (int) ResponseType.Ok) {
+				if (MessageService.RunCustomDialog (dlg.ToDialog ()) == (int) ResponseType.Ok) {
 					var token = destroyTokenSource.Token;
 					await repo.CreateBranchAsync (dlg.BranchName, dlg.TrackSource, dlg.TrackRef);
 					if (!token.IsCancellationRequested)

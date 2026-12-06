@@ -56,7 +56,7 @@ namespace MonoDevelop.Components.PropertyGrid
 		}
 		
 		public Control Container {
-			get { return container; }
+			get { return container.ToControl (); }
 		}
 		
 		internal EditorManager EditorManager {
@@ -267,7 +267,7 @@ namespace MonoDevelop.Components.PropertyGrid
 		}
 		
 		public Control Container {
-			get { return container; }
+			get { return container.ToControl (); }
 		}
 		
 		public IPropertyEditor Editor {

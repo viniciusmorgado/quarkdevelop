@@ -53,8 +53,8 @@ namespace MonoDevelop.Ide.Gui.Shell
 			if (kind == DocumentToolbarKind.Top) {
 				if (topToolbar == null) {
 					topToolbar = new GtkDocumentToolbar ();
-					box.PackStart (topToolbar.Container, false, false, 0);
-					box.ReorderChild (topToolbar.Container, 0);
+					box.PackStart (topToolbar.Container.ToGtkWidget (), false, false, 0);
+					box.ReorderChild (topToolbar.Container.ToGtkWidget (), 0);
 					topToolbar.Visible = true;
 					HidePathBar ();
 				}
@@ -62,7 +62,7 @@ namespace MonoDevelop.Ide.Gui.Shell
 			} else {
 				if (bottomToolbar == null) {
 					bottomToolbar = new GtkDocumentToolbar ();
-					box.PackStart (bottomToolbar.Container, false, false, 0);
+					box.PackStart (bottomToolbar.Container.ToGtkWidget (), false, false, 0);
 					bottomToolbar.Visible = true;
 				}
 				return bottomToolbar;
@@ -93,7 +93,7 @@ namespace MonoDevelop.Ide.Gui.Shell
 				viewControl = control.GetNativeWidget<Gtk.Widget> ();
 				box.PackStart (viewControl, true, true, 0);
 				if (bottomToolbar != null)
-					box.ReorderChild (bottomToolbar.Container, box.Children.Length - 1);
+					box.ReorderChild (bottomToolbar.Container.ToGtkWidget (), box.Children.Length - 1);
 			}
 			if (pathDocPending != null) {
 				ShowPathBar (pathDocPending);

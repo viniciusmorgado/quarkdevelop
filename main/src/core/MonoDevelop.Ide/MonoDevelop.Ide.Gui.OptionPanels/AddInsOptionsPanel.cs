@@ -52,7 +52,7 @@ namespace MonoDevelop.Ide.Gui.OptionPanels
 
 		public override Control CreatePanelWidget ()
 		{
-			return widget = new  AddInsPanelWidget ();
+			return (widget = new  AddInsPanelWidget ()).ToControl ();
 		}
 
 		public override void ApplyChanges ()

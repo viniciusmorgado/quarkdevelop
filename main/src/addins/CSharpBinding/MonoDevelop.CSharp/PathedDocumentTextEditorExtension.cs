@@ -654,7 +654,7 @@ namespace MonoDevelop.CSharp
 			window.FixedRowHeight = 22;
 			window.MaxVisibleRows = 14;
 			window.SelectItem (path [index].Tag);
-			return (Window)window;
+			return window.ToWindow ();
 		}
 
 		PathEntry[] currentPath;

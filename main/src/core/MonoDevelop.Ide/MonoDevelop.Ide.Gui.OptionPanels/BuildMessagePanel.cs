@@ -39,7 +39,7 @@ namespace MonoDevelop.Ide.Gui.OptionPanels
 
 		public override Control CreatePanelWidget ()
 		{
-			return widget = new BuildMessagePanelWidget ();
+			return (widget = new BuildMessagePanelWidget ()).ToControl ();
 		}
 
 		public override void ApplyChanges ()

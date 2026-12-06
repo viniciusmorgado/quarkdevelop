@@ -141,6 +141,7 @@ namespace Quark.Gtk.Tests
 			using (var registry = new Mono.Addins.AddinRegistry (configRoot, AppContext.BaseDirectory))
 				registry.Update (null);
 			DispatchService.Initialize (new GtkMainLoop ());
+			MonoDevelop.Ide.Presentation.NativeWidgets.Initialize (MonoDevelop.Components.GtkNativeWidgetHost.Instance);
 			var testContext = System.Threading.SynchronizationContext.Current;
 			System.Threading.SynchronizationContext.SetSynchronizationContext (DispatchService.SynchronizationContext);
 			MonoDevelop.Core.Runtime.MainSynchronizationContext = DispatchService.SynchronizationContext;

@@ -163,12 +163,12 @@ namespace MonoDevelop.AnalysisCore.Gui
 			};
 			if (window.IsEmpty)
 				return null;
-			return window;
+			return window.ToWindow ();
 		}
 
 		public override void GetRequiredPosition (Ide.Editor.TextEditor editor, Window tipWindow, out int requiredWidth, out double xalign)
 		{
-			var win = (LanguageItemWindow)tipWindow;
+			var win = (LanguageItemWindow)tipWindow.ToGtkWindow ();
 			requiredWidth = win.SetMaxWidth (win.Screen.Width / 4);
 			xalign = 0.5;
 		}
@@ -192,7 +192,7 @@ namespace MonoDevelop.AnalysisCore.Gui
 			int x = (int)(p.X +  origin.X + allocation.X + xPadding);
 			int y = (int)(p.Y + view.TextEditor.GetLineHeight (loc.Line) + origin.Y + allocation.Y + yPadding);
 
-			Gtk.Widget widget = editor;
+			Gtk.Widget widget = editor.ToGtkWidget ();
 			var geometry = widget.Screen.GetUsableMonitorGeometry (widget.Screen.GetMonitorAtPoint (x, y));
 
 			if (x + w >= geometry.X + geometry.Width)
@@ -223,7 +223,7 @@ namespace MonoDevelop.AnalysisCore.Gui
 			if (info.Tag?.FloatingWidgetShown == true) {
 				var point = sourceEditorView.TextEditor.TextArea.LocationToPoint (loc.Line, loc.Column);
 				point.Y += (int)editor.GetLineHeight (loc.Line);
-				var window = (LanguageItemWindow)tipWindow;
+				var window = (LanguageItemWindow)tipWindow.ToGtkWindow ();
 				if (floatingWidget != null) {
 					floatingWidget.Destroy ();
 					floatingWidget = null;
@@ -244,7 +244,7 @@ namespace MonoDevelop.AnalysisCore.Gui
 		static FloatingQuickFixIconWidget floatingWidget;
 		public override bool TryCloseTooltipWindow (Window tipWindow, TooltipCloseReason reason)
 		{
-			var window = (LanguageItemWindow)tipWindow;
+			var window = (LanguageItemWindow)tipWindow.ToGtkWindow ();
 			if (window.Tag is FloatingQuickFixIconWidget iconWidget) {
 				if (reason != TooltipCloseReason.Force && iconWidget.IsMouseNear ()) {
 					return false;

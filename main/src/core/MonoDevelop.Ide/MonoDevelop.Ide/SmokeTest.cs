@@ -32,6 +32,7 @@ using Microsoft.CodeAnalysis.CSharp;
 using MonoDevelop.Core;
 using MonoDevelop.Core.Logging;
 using MonoDevelop.Projects;
+using MonoDevelop.Components;
 
 namespace MonoDevelop.Ide
 {
@@ -545,7 +546,7 @@ namespace MonoDevelop.Ide
 					WhenShown<MonoDevelop.Ide.Projects.NewFileDialog> (d => {
 						LoggingService.LogInfo ("Smoke test: New File dialog shown for {0}", project?.Name);
 					}, "new-file.png");
-					MessageService.ShowCustomDialog (dialog);
+					MessageService.ShowCustomDialog (dialog.ToDialog ());
 				}
 			}
 			return failure;

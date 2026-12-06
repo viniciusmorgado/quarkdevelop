@@ -567,7 +567,7 @@ namespace MonoDevelop.Components.MainToolbar
 					tooltipWindow = TooltipPopoverWindow.Create ();
 					tooltipWindow.ShowArrow = true;
 					tooltipWindow.Text = tip;
-					tooltipWindow.ShowPopup (box, PopupPosition.Top);
+					tooltipWindow.ShowPopup (box.ToControl (), PopupPosition.Top);
 				}
 				return false;
 			}

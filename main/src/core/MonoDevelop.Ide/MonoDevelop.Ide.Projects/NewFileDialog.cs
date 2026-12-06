@@ -436,7 +436,7 @@ namespace MonoDevelop.Ide.Projects
 				created = await DotNetNewItemTemplates.CreateAsync (titem.Template, titem.Language, directory,
 					titem.Template.UsesName ? filename : null, project, CancellationToken.None);
 			} catch (UserException ex) {
-				MessageService.ShowError (this, ex.Message, ex.Details);
+				MessageService.ShowError (this.ToWindow (), ex.Message, ex.Details);
 				return;
 			} catch (Exception ex) {
 				LoggingService.LogError ("Error creating file", ex);

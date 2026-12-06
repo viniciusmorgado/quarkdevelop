@@ -105,7 +105,7 @@ namespace MonoDevelop.Ide.Gui.Dialogs
 			warningMessage.Visible = false;
 			vbox.PackEnd (warningMessage, false, false, 0);
 			
-			policyPanel = CreatePanelWidget ();
+			policyPanel = CreatePanelWidget ().ToGtkWidget ();
 			//HACK: work around bug 469427 - broken themes match on widget names
 			if (policyPanel.Name.IndexOf ("Panel") > 0)
 				policyPanel.Name = policyPanel.Name.Replace ("Panel", "_");
@@ -125,7 +125,7 @@ namespace MonoDevelop.Ide.Gui.Dialogs
 			policyCombo.Changed += HandlePolicyComboChanged;
 
 			var widget = new PolicyOptionsWidgetContainer (vbox);
-			return widget;
+			return widget.ToControl ();
 		}
 		
 		void LoadPolicy (T policy)

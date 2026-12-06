@@ -72,7 +72,7 @@ namespace MonoDevelop.Gettext.Editor
 			poEditorWidget.Catalog = catalog;
 			poEditorWidget.POFileName = fileName;
 			poEditorWidget.UpdateRules (System.IO.Path.GetFileNameWithoutExtension (fileName));
-			return poEditorWidget;
+			return poEditorWidget.ToControl ();
 		}
 
 		protected override Task OnSave ()

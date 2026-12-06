@@ -49,7 +49,7 @@ namespace MonoDevelop.Ide.FindInFiles
 		
 		public override Control Control {
 			get {
-				return widget;
+				return widget.ToControl ();
 			}
 		}
 		

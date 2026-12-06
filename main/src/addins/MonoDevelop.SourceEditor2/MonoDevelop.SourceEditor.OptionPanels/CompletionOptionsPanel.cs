@@ -71,7 +71,7 @@ namespace MonoDevelop.SourceEditor.OptionPanels
 
 			InsertParensToggled (this, EventArgs.Empty);
 			AutomaticCompletionToggled (this, EventArgs.Empty);
-			return this;
+			return this.ToControl ();
 		}
 
 		void AutomaticCompletionToggled (object sender, EventArgs e)

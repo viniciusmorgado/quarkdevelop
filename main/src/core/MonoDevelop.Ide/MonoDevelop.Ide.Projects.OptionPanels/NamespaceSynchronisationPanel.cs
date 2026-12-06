@@ -61,7 +61,7 @@ namespace MonoDevelop.Ide.Projects.OptionPanels
 		{
 			widget = new NamespaceSynchronisationPanelWidget (this);
 			widget.Show ();
-			return widget;
+			return widget.ToControl ();
 		}
 		
 		protected override string PolicyTitleWithMnemonic {

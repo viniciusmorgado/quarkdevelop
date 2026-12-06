@@ -265,7 +265,7 @@ namespace MonoDevelop.CodeActions
 			if (menuAction != null)
 				menuAction (menu);
 			Gdk.Rectangle rect;
-			Widget widget = Editor;
+			Widget widget = Editor.ToGtkWidget ();
 
 			if (!point.HasValue) {
 				var p = Editor.LocationToPoint (Editor.CaretLocation);

@@ -46,6 +46,7 @@ using MonoDevelop.Ide.Projects;
 using MonoDevelop.Projects.Policies;
 using MonoDevelop.Core.FeatureConfiguration;
 using MonoDevelop.Ide.Projects.FileNesting;
+using MonoDevelop.Components;
 
 namespace MonoDevelop.Ide.Commands
 {
@@ -539,7 +540,7 @@ namespace MonoDevelop.Ide.Commands
 			Project project = IdeApp.ProjectOperations.CurrentSelectedProject;
 			Solution solution = IdeApp.ProjectOperations.CurrentSelectedSolution;
 			using (var dlg = new ApplyPolicyDialog ((IPolicyProvider)IdeApp.ProjectOperations.CurrentSelectedSolutionItem ?? (IPolicyProvider)solution)) {
-				if (MessageService.ShowCustomDialog (dlg) == (int)Gtk.ResponseType.Ok) {
+				if (MessageService.ShowCustomDialog (dlg.ToDialog ()) == (int)Gtk.ResponseType.Ok) {
 					if (project != null)
 						IdeApp.ProjectOperations.SaveAsync (project);
 					else
@@ -559,7 +560,7 @@ namespace MonoDevelop.Ide.Commands
 		protected override void Run ()
 		{
 			using (ExportProjectPolicyDialog dlg = new ExportProjectPolicyDialog ((IPolicyProvider)IdeApp.ProjectOperations.CurrentSelectedSolutionItem ?? (IPolicyProvider)IdeApp.ProjectOperations.CurrentSelectedSolution))
-				MessageService.ShowCustomDialog (dlg);
+				MessageService.ShowCustomDialog (dlg.ToDialog ());
 		}
 	}
 

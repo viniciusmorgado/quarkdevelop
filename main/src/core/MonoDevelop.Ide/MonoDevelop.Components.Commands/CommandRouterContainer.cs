@@ -53,7 +53,7 @@ namespace MonoDevelop.Components.Commands
 		{
 			Accessible.SetShouldIgnore (true);
 			if (child != null) {
-				PackStart (child, true, true, 0);
+				PackStart (child.ToGtkWidget (), true, true, 0);
 				child = null;
 			}
 			Delegated = target;

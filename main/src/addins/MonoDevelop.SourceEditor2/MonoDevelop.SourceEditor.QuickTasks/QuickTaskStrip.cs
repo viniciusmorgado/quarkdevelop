@@ -271,7 +271,7 @@ namespace MonoDevelop.SourceEditor.QuickTasks
 		{
 			int x, y;
 			TranslateCoordinates (Toplevel, 0, 0, out x, out y);
-			IdeApp.CommandService.ShowContextMenu (this, x, y, IdeApp.CommandService.CreateCommandEntrySet ("/MonoDevelop/SourceEditor2/ContextMenu/Scrollbar"), this);
+			IdeApp.CommandService.ShowContextMenu (this.ToControl (), x, y, IdeApp.CommandService.CreateCommandEntrySet ("/MonoDevelop/SourceEditor2/ContextMenu/Scrollbar"), this);
 		}
 
 		void PerformShowMenu (object sender, EventArgs e)
@@ -282,7 +282,7 @@ namespace MonoDevelop.SourceEditor.QuickTasks
 		protected override bool OnButtonPressEvent (EventButton evnt)
 		{
 			if (evnt.Button == 3) {
-				IdeApp.CommandService.ShowContextMenu (this, evnt, IdeApp.CommandService.CreateCommandEntrySet ("/MonoDevelop/SourceEditor2/ContextMenu/Scrollbar"), this);
+				IdeApp.CommandService.ShowContextMenu (this.ToControl (), evnt, IdeApp.CommandService.CreateCommandEntrySet ("/MonoDevelop/SourceEditor2/ContextMenu/Scrollbar"), this);
 			}
 			return base.OnButtonPressEvent (evnt);
 		}

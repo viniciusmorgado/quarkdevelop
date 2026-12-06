@@ -8,6 +8,7 @@ using System.Threading.Tasks;
 using MonoDevelop.VersionControl.Dialogs;
 using System.Linq;
 using System.Threading;
+using MonoDevelop.Components;
 
 namespace MonoDevelop.VersionControl
 {
@@ -21,7 +22,7 @@ namespace MonoDevelop.VersionControl
 					return;
 				CommitDialog dlg = new CommitDialog (vc, changeSet);
 				try {
-					MessageService.RunCustomDialog (dlg);
+					MessageService.RunCustomDialog (dlg.ToDialog ());
 				} finally {
 					dlg.Destroy ();
 					dlg.Dispose ();

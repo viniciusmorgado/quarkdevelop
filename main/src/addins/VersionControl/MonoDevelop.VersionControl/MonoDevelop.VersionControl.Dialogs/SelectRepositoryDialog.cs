@@ -149,7 +149,7 @@ namespace MonoDevelop.VersionControl.Dialogs
 			VersionControlSystem vcs = systems [repCombo.Active];
 			repo = vcs.CreateRepositoryInstance ();
 			currentEditor = vcs.CreateRepositoryEditor (repo);
-			repoContainer.Add (currentEditor.Widget);
+			repoContainer.Add (currentEditor.Widget.ToGtkWidget ());
 			currentEditor.Show ();
 			UrlBasedRepositoryEditor edit = currentEditor as UrlBasedRepositoryEditor;
 			if (edit != null) {
@@ -197,7 +197,7 @@ namespace MonoDevelop.VersionControl.Dialogs
 		{
 			EditRepositoryDialog dlg = new EditRepositoryDialog (null);
 			try {
-				if (MessageService.RunCustomDialog (dlg) == (int) Gtk.ResponseType.Ok && dlg.Repository != null) {
+				if (MessageService.RunCustomDialog (dlg.ToDialog ()) == (int) Gtk.ResponseType.Ok && dlg.Repository != null) {
 					VersionControlService.AddRepository (dlg.Repository);
 					VersionControlService.SaveConfiguration ();
 					LoadRepositories (dlg.Repository, Gtk.TreeIter.Zero);
@@ -228,7 +228,7 @@ namespace MonoDevelop.VersionControl.Dialogs
 				Repository repCopy = rep.Clone ();
 				EditRepositoryDialog dlg = new EditRepositoryDialog (repCopy);
 				try {
-					if (MessageService.RunCustomDialog (dlg, this) != (int) Gtk.ResponseType.Ok) {
+					if (MessageService.RunCustomDialog (dlg.ToDialog (), this.ToWindow ()) != (int) Gtk.ResponseType.Ok) {
 						VersionControlService.ResetConfiguration ();
 						return;
 					}

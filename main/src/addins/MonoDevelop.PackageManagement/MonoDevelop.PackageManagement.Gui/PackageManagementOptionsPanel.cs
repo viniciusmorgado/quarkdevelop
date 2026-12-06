@@ -38,7 +38,7 @@ namespace MonoDevelop.PackageManagement.Gui
 		public override Control CreatePanelWidget()
 		{
 			optionsViewModel = new PackageManagementOptionsViewModel ();
-			return new PackageManagementOptionsWidget (optionsViewModel);
+			return new PackageManagementOptionsWidget (optionsViewModel).ToControl ();
 		}
 		
 		public override void ApplyChanges()

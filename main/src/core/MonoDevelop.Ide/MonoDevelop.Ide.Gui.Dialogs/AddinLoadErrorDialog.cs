@@ -93,7 +93,7 @@ namespace MonoDevelop.Ide.Gui.Dialogs
 		
 		public new bool Run ()
 		{
-			return MessageService.ShowCustomDialog (this) == (int)ResponseType.Yes;
+			return MessageService.ShowCustomDialog (this.ToDialog ()) == (int)ResponseType.Yes;
 		}
 	}
 

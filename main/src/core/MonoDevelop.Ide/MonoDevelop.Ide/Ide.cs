@@ -54,6 +54,7 @@ using MonoDevelop.Ide.Navigation;
 using MonoDevelop.Ide.Fonts;
 using MonoDevelop.Ide.Composition;
 using System.Diagnostics;
+using MonoDevelop.Components;
 
 namespace MonoDevelop.Ide
 {
@@ -269,7 +270,7 @@ namespace MonoDevelop.Ide
 			await workbench.Initialize (monitor);
 			monitor.Step (1);
 
-			MessageService.RootWindow = workbench.RootWindow;
+			MessageService.RootWindow = workbench.RootWindow.ToWindow ();
 			Xwt.MessageDialog.RootWindow = Xwt.Toolkit.CurrentEngine.WrapWindow (workbench.RootWindow);
 		
 			commandService.EnableIdleUpdate = true;

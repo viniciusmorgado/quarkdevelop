@@ -127,7 +127,7 @@ namespace MonoDevelop.Ide.Gui.Pads
 			get {
 				if (control == null)
 					CreateControl ();
-				return control;
+				return control.ToControl ();
 			}
 		}
 
@@ -187,7 +187,7 @@ namespace MonoDevelop.Ide.Gui.Pads
 			errorBtn.TooltipText = GettextCatalog.GetString ("Show Errors");
 			errorBtn.Accessible.Description = GettextCatalog.GetString ("Show Errors");
 			UpdateErrorsNum ();
-			toolbar.Add (errorBtn);
+			toolbar.Add (errorBtn.ToControl ());
 
 			warnBtn = MakeButton (Stock.Warning, "toggleWarnings", ShowWarnings, out warnBtnLbl);
 			warnBtn.Accessible.Name = "ErrorPad.WarningButton";
@@ -195,7 +195,7 @@ namespace MonoDevelop.Ide.Gui.Pads
 			warnBtn.TooltipText = GettextCatalog.GetString ("Show Warnings");
 			warnBtn.Accessible.Description = GettextCatalog.GetString ("Show Warnings");
 			UpdateWarningsNum ();
-			toolbar.Add (warnBtn);
+			toolbar.Add (warnBtn.ToControl ());
 
 			msgBtn = MakeButton (Stock.Information, "toggleMessages", ShowMessages, out msgBtnLbl);
 			msgBtn.Accessible.Name = "ErrorPad.MessageButton";
@@ -203,11 +203,11 @@ namespace MonoDevelop.Ide.Gui.Pads
 			msgBtn.TooltipText = GettextCatalog.GetString ("Show Messages");
 			msgBtn.Accessible.Description = GettextCatalog.GetString ("Show Messages");
 			UpdateMessagesNum ();
-			toolbar.Add (msgBtn);
+			toolbar.Add (msgBtn.ToControl ());
 
 			var sep = new SeparatorToolItem ();
 			sep.Accessible.SetShouldIgnore (true);
-			toolbar.Add (sep);
+			toolbar.Add (sep.ToControl ());
 
 			logBtn = MakeButton ("md-message-log", "toggleBuildOutput", false, out logBtnLbl);
 			logBtn.Accessible.Name = "ErrorPad.LogButton";
@@ -216,7 +216,7 @@ namespace MonoDevelop.Ide.Gui.Pads
 			logBtnLbl.Text = GettextCatalog.GetString ("Build Output");
 			logBtn.Accessible.SetTitle (logBtnLbl.Text);
 			logBtn.Toggled += HandleTextLogToggled;
-			toolbar.Add (logBtn);
+			toolbar.Add (logBtn.ToControl ());
 
 			if (BuildOutput.IsFeatureEnabled) {
 				buildLogBtn = MakeButton ("md-message-log", "toggleBuildOutput", out logBtnLbl);
@@ -228,7 +228,7 @@ namespace MonoDevelop.Ide.Gui.Pads
 				buildLogBtn.Accessible.SetTitle (logBtnLbl.Text);
 
 				buildLogBtn.Clicked += HandleBinLogClicked;
-				toolbar.Add (buildLogBtn);
+				toolbar.Add (buildLogBtn.ToControl ());
 			}
 
 			buildOutput = new BuildOutput ();
@@ -236,7 +236,7 @@ namespace MonoDevelop.Ide.Gui.Pads
 			//Dummy widget to take all space between "Build Output" button and SearchEntry
 			var spacer = new HBox ();
 			spacer.Accessible.SetShouldIgnore (true);
-			toolbar.Add (spacer, true);
+			toolbar.Add (spacer.ToControl (), true);
 
 			searchEntry = new SearchEntry ();
 			searchEntry.Accessible.SetLabel (GettextCatalog.GetString ("Search"));
@@ -245,7 +245,7 @@ namespace MonoDevelop.Ide.Gui.Pads
 			searchEntry.Entry.Changed += searchPatternChanged;
 			searchEntry.WidthRequest = 200;
 			searchEntry.Visible = true;
-			toolbar.Add (searchEntry);
+			toolbar.Add (searchEntry.ToControl ());
 
 			toolbar.ShowAll ();
 

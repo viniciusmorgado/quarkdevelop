@@ -628,7 +628,7 @@ namespace MonoDevelop.Ide.FindInFiles
 		void ButtonBrowsePathsClicked (object sender, EventArgs e)
 		{
 			var dlg = new SelectFolderDialog (GettextCatalog.GetString ("Select directory")) {
-				TransientFor = this,
+				TransientFor = this.ToWindow (),
 			};
 			
 			string defaultFolder = comboboxentryPath.Entry.Text;
@@ -771,7 +771,7 @@ namespace MonoDevelop.Ide.FindInFiles
 			}
 			newDialog.Destroyed += (sender, e) => currentFindDialog = null;
 			currentFindDialog = newDialog;
-			MessageService.PlaceDialog (currentFindDialog, null);
+			MessageService.PlaceDialog (currentFindDialog.ToWindow (), null);
 			currentFindDialog.Present ();
 		}
 

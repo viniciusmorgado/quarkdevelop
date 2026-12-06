@@ -58,7 +58,7 @@ namespace MonoDevelop.DocFood.Options
 		public override Control CreatePanelWidget ()
 		{
 			panel = new ExpansionsPanelWidget (DocConfig.Instance);
-			return panel;
+			return panel.ToControl ();
 		}
 		
 		public override void ApplyChanges ()

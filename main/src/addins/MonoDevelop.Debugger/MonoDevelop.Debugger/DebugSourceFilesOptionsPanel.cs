@@ -40,7 +40,7 @@ namespace MonoDevelop.Debugger
 
 		public override Control CreatePanelWidget ()
 		{
-			return widget = new DebugSourceFilesOptionsPanelWidget (this.ConfiguredSolution);
+			return (widget = new DebugSourceFilesOptionsPanelWidget (this.ConfiguredSolution)).ToControl ();
 		}
 
 		public override void ApplyChanges ()

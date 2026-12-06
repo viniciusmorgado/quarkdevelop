@@ -50,7 +50,7 @@ namespace MonoDevelop.Ide.Projects.OptionPanels
 		{
 			widget = new PortableRuntimeOptionsPanelWidget ((DotNetProject)ConfiguredProject, ItemConfigurations);
 
-			return widget;
+			return widget.ToControl ();
 		}
 
 		public override void ApplyChanges ()
@@ -234,7 +234,7 @@ namespace MonoDevelop.Ide.Projects.OptionPanels
 		{
 			var dlg = new PortableRuntimeSelectorDialog (target);
 			try {
-				var result = MessageService.RunCustomDialog (dlg, (Gtk.Window)Toplevel);
+				var result = MessageService.RunCustomDialog (dlg.ToDialog (), ((Gtk.Window)Toplevel).ToWindow ());
 				if (result == (int)Gtk.ResponseType.Ok) {
 					TargetFramework = dlg.TargetFramework;
 				}

@@ -44,7 +44,7 @@ namespace MonoDevelop.Ide.Gui.OptionPanels
 		{
 			widget = new TextStylePolicyPanelWidget (this);
 			widget.Show ();
-			return widget;
+			return widget.ToControl ();
 		}
 		
 		protected override void LoadFrom (TextStylePolicy policy)

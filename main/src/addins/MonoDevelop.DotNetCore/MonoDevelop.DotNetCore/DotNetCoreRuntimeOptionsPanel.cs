@@ -38,7 +38,7 @@ namespace MonoDevelop.DotNetCore
 		public override Control CreatePanelWidget ()
 		{
 			widget = new DotNetCoreRuntimeOptionsPanelWidget ((DotNetProject)ConfiguredProject);
-			return widget;
+			return widget.ToControl ();
 		}
 
 		public override void ApplyChanges()

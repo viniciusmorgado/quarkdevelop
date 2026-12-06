@@ -192,7 +192,7 @@ namespace MonoDevelop.Ide.Projects.OptionPanels
 		
 		public override Control CreatePanelWidget ()
 		{
-			return widget = new CodeFormattingPanelWidget (this, ParentDialog);
+			return (widget = new CodeFormattingPanelWidget (this, ParentDialog)).ToControl ();
 		}
 		
 		public override void ApplyChanges ()
@@ -420,7 +420,7 @@ namespace MonoDevelop.Ide.Projects.OptionPanels
 		{
 			AddMimeTypeDialog dlg = new AddMimeTypeDialog (panel.GetItemMimeTypes ());
 			try {
-				if (MessageService.RunCustomDialog (dlg, this.Toplevel as Gtk.Window) == (int) Gtk.ResponseType.Ok) {
+				if (MessageService.RunCustomDialog (dlg.ToDialog (), (this.Toplevel as Gtk.Window).ToWindow ()) == (int) Gtk.ResponseType.Ok) {
 					MimeTypePanelData mt = panel.AddGlobalMimeType (dlg.MimeType);
 					store.AppendValues (mt, IdeServices.DesktopService.GetIconForType (mt.MimeType, Gtk.IconSize.Menu), mt.TypeDescription);
 				}

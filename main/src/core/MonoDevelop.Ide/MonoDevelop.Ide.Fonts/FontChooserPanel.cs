@@ -36,7 +36,7 @@ namespace MonoDevelop.Ide.Fonts
 		public override Control CreatePanelWidget ()
 		{
 			
-			return widget = new FontChooserPanelWidget ();
+			return (widget = new FontChooserPanelWidget ()).ToControl ();
 		}
 		
 		public override void ApplyChanges ()

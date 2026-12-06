@@ -48,7 +48,7 @@ namespace MonoDevelop.DocFood.Options
 		public override Control CreatePanelWidget ()
 		{
 			panel = new OfTheReorderingWidget (DocConfig.Instance);
-			return panel;
+			return panel.ToControl ();
 		}
 		
 		public override void ApplyChanges ()

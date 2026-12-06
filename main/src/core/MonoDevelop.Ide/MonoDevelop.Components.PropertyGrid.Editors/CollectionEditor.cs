@@ -270,7 +270,7 @@ namespace MonoDevelop.Components.PropertyGrid.PropertyEditors
 			
 			//if 'OK' put items back in collection
 			using (dialog) {
-				if (MonoDevelop.Ide.MessageService.ShowCustomDialog (dialog, toplevel) == (int)ResponseType.Ok) {
+				if (MonoDevelop.Ide.MessageService.ShowCustomDialog (dialog.ToDialog (), toplevel.ToWindow ()) == (int)ResponseType.Ok) {
 					DesignerTransaction tran = CreateTransaction (Instance);
 					object old = collection;
 			

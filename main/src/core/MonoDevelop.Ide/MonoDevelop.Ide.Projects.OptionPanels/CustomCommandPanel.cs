@@ -47,7 +47,7 @@ namespace MonoDevelop.Ide.Projects.OptionPanels
 		
 		public override Control CreatePanelWidget ()
 		{
-			return (widget = new CustomCommandPanelWidget ());
+			return ((widget = new CustomCommandPanelWidget ()).ToControl ());
 		}
 		
 		public override void LoadConfigData ()

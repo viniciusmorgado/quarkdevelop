@@ -73,7 +73,7 @@ namespace MonoDevelop.VersionControl.Views
 		protected override Task<Control> OnGetViewControlAsync (CancellationToken token, DocumentViewContent view)
 		{
 			LogWidget.SetToolbar (view.GetToolbar ());
-			return Task.FromResult<Control> (LogWidget);
+			return Task.FromResult<Control> (LogWidget.ToControl ());
 		}
 
 		protected override void OnDispose ()

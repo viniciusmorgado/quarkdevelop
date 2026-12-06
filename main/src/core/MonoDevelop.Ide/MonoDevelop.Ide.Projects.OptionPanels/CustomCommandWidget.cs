@@ -157,7 +157,7 @@ namespace MonoDevelop.Ide.Projects.OptionPanels
 			var dlg = new SelectFileDialog (GettextCatalog.GetString ("Select File")) {
 				CurrentFolder = entry.BaseDirectory,
 				SelectMultiple = false,
-				TransientFor = this.Toplevel as Gtk.Window,
+				TransientFor = (this.Toplevel as Gtk.Window).ToWindow (),
 			};
 			if (!dlg.Run ())
 				return;

@@ -29,6 +29,7 @@
 using System;
 using MonoDevelop.Core;
 using MonoDevelop.Ide.Gui.Dialogs;
+using MonoDevelop.Components;
 
 namespace MonoDevelop.Ide.ProgressMonitoring
 {
@@ -71,7 +72,7 @@ namespace MonoDevelop.Ide.ProgressMonitoring
 				var parentWindow = parent ?? IdeServices.DesktopService.GetFocusedTopLevelWindow ();
 				dialog = new ProgressDialog (parentWindow, allowCancel, showDetails);
 				dialog.Message = "";
-				MessageService.PlaceDialog (dialog, parentWindow);
+				MessageService.PlaceDialog (dialog.ToWindow (), parentWindow);
 				dialog.Show ();
 				dialog.CancellationTokenSource = CancellationTokenSource;
 				DispatchService.RunPendingEvents ();
@@ -147,7 +148,7 @@ namespace MonoDevelop.Ide.ProgressMonitoring
 			if (showDetails)
 				return;
 
-			this.ShowResultDialog (hideWhenDone ? MessageService.RootWindow : dialog);
+			this.ShowResultDialog (hideWhenDone ? MessageService.RootWindow : dialog.ToWindow ());
 		}
 	}
 }

@@ -370,7 +370,7 @@ namespace MonoDevelop.Ide.FindInFiles
 		}
 		void DoPopupMenu (Gdk.EventButton evt)
 		{ 
-			IdeApp.CommandService.ShowContextMenu (this.treeviewSearchResults, evt, new CommandEntrySet {
+			IdeApp.CommandService.ShowContextMenu (this.treeviewSearchResults.ToControl (), evt, new CommandEntrySet {
 				new CommandEntry (ViewCommands.Open),
 				new CommandEntry (EditCommands.Copy),
 				new CommandEntry (EditCommands.SelectAll),

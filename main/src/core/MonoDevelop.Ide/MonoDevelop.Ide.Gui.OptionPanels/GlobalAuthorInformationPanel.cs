@@ -41,7 +41,7 @@ namespace MonoDevelop.Ide.Gui.OptionPanels
 
 		public override Control CreatePanelWidget ()
 		{
-			return widget = new GlobalAuthorInformationPanelWidget ();
+			return (widget = new GlobalAuthorInformationPanelWidget ()).ToControl ();
 		}
 
 		public override void ApplyChanges ()

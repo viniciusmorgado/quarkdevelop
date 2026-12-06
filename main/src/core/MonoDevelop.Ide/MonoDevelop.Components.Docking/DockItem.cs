@@ -439,7 +439,7 @@ namespace MonoDevelop.Components.Docking
 				SetRegionStyle (frame.GetRegionStyleForItem (this));
 
 				floatingWindow = new DockFloatingWindow ((Gtk.Window)frame.Toplevel, GetWindowTitle ());
-				Ide.IdeApp.CommandService.RegisterTopWindow (floatingWindow);
+				Ide.IdeApp.CommandService.RegisterTopWindow (floatingWindow.ToWindow ());
 
 				Gtk.VBox box = new Gtk.VBox ();
 				box.Show ();

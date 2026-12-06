@@ -274,7 +274,7 @@ namespace MonoDevelop.Debugger
 
 		public override Control Control {
 			get {
-				return view;
+				return view.ToControl ();
 			}
 		}
 

@@ -87,7 +87,7 @@ namespace MonoDevelop.Components.PropertyGrid.PropertyEditors {
 			if (values.Length < MaxCheckCount) {
 				InitializeStyle ();
 
-				var container = (Widget)Container;
+				var container = Container.ToGtkWidget ();
 				using (var layout = new Pango.Layout (container.PangoContext)) {
 					layout.Width = -1;
 					layout.FontDescription = IdeServices.FontService.SansFont.CopyModified (Ide.Gui.Styles.FontScale11);

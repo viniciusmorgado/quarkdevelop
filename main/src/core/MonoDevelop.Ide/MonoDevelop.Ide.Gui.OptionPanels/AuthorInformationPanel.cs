@@ -43,7 +43,7 @@ namespace MonoDevelop.Ide.Gui.OptionPanels
 
 		public override Control CreatePanelWidget ()
 		{
-			return widget = new AuthorInformationPanelWidget (solution.LocalAuthorInformation);
+			return (widget = new AuthorInformationPanelWidget (solution.LocalAuthorInformation)).ToControl ();
 		}
 
 		public override void ApplyChanges ()

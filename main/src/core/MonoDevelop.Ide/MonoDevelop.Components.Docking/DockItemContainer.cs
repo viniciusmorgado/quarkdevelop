@@ -108,7 +108,7 @@ namespace MonoDevelop.Components.Docking
 		{
 			if (widget != null)
 				((Gtk.Container)widget.Parent).Remove (widget);
-			widget = item.Content;
+			widget = item.Content.ToGtkWidget ();
 
 			if (item.DrawFrame) {
 				if (borderFrame == null) {

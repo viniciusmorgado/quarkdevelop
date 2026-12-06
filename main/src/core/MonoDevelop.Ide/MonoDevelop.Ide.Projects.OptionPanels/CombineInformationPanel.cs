@@ -45,7 +45,7 @@ namespace MonoDevelop.Ide.Projects.OptionPanels
 
 		public override Control CreatePanelWidget()
 		{
-			return widget = new  CombineInformationWidget (ConfiguredSolution);
+			return (widget = new  CombineInformationWidget (ConfiguredSolution)).ToControl ();
 		}
 		
 		public override void ApplyChanges()

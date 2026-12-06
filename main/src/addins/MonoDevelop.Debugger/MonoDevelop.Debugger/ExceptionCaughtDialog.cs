@@ -945,10 +945,10 @@ namespace MonoDevelop.Debugger
 		{
 			if (dialog == null) {
 				dialog = new ExceptionCaughtDialog (ex, this);
-				IdeApp.CommandService.RegisterTopWindow (dialog);
+				IdeApp.CommandService.RegisterTopWindow (dialog.ToWindow ());
 				dialog.TransientFor = IdeApp.Workbench.RootWindow;
 				dialog.Show ();
-				MessageService.PlaceDialog (dialog, IdeApp.Workbench.RootWindow);
+				MessageService.PlaceDialog (dialog.ToWindow (), IdeApp.Workbench.RootWindow.ToWindow ());
 				dialog.Destroyed += Dialog_Destroyed;
 			}
 		}
@@ -1111,7 +1111,7 @@ namespace MonoDevelop.Debugger
 			eb.PopupPosition = PopupPosition.Left;
 			eb.ContentBox.Add (box);
 			eb.ShowAll ();
-			return eb;
+			return eb.ToControl ();
 		}
 
 		void LoadData ()
@@ -1168,7 +1168,7 @@ namespace MonoDevelop.Debugger
 			eb.PopupPosition = PopupPosition.Left;
 			eb.ContentBox.Add (box);
 			eb.ShowAll ();
-			return eb;
+			return eb.ToControl ();
 		}
 	}
 

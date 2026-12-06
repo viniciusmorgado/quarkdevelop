@@ -178,7 +178,7 @@ namespace MonoDevelop.Ide.Gui.Dialogs
 		{
 			if (selectOption >= 0 && encodingMenu.Active == selectOption) {
 				using (var dlg = new SelectEncodingsDialog ())
-					MessageService.ShowCustomDialog (dlg, this);
+					MessageService.ShowCustomDialog (dlg.ToDialog (), this.ToWindow ());
 				FillEncodings ();
 			}
 		}

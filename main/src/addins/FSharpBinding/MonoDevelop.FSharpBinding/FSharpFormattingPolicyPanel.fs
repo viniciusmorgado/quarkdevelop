@@ -11,7 +11,7 @@ type FSharpFormattingPolicyPanel() =
         let widget = new FSharpFormattingPolicyPanelWidget()
         panel <- widget |> Some
         widget.Initialize()
-        Control.op_Implicit widget
+        GtkControlExtensions.ToControl widget
 
     override __.LoadFrom(p : FSharpFormattingPolicy) =
         let formats = p.Formats |> function null -> ResizeArray<FSharpFormattingSettings>() | _ -> ResizeArray<FSharpFormattingSettings>(p.Formats)

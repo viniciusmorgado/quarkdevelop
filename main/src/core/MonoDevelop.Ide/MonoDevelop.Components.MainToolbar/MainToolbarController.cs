@@ -667,7 +667,7 @@ namespace MonoDevelop.Components.MainToolbar
 
 			var anchor = ToolbarView.PopupAnchor;
 			if (IdeApp.Workbench.RootWindow.Visible)
-				popup.ShowPopup (anchor, PopupPosition.TopRight);
+				popup.ShowPopup (anchor.ToControl (), PopupPosition.TopRight);
 
 			if (anchor.GdkWindow == null) {
 				var location = new Xwt.Point (anchor.Allocation.X + anchor.Allocation.Width - popup.Size.Width, anchor.Allocation.Y);

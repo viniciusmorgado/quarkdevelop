@@ -175,7 +175,7 @@ namespace MonoDevelop.Ide.Gui.Dialogs
 			
 			policyCombo.Changed += HandlePolicyComboChanged;
 			
-			return vbox;
+			return vbox.ToControl ();
 		}
 
 		void HandlePolicyComboChanged (object sender, EventArgs e)

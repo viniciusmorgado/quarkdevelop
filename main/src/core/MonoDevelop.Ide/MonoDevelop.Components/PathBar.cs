@@ -607,7 +607,7 @@ namespace MonoDevelop.Components
 
 			HideMenu ();
 			menuIndex = hoverIndex;
-			menuWidget = createMenuForItem (hoverIndex);
+			menuWidget = createMenuForItem (hoverIndex).ToGtkWidget ();
 			if (menuWidget == null)
 				return;
 			menuWidget.Hidden += delegate {

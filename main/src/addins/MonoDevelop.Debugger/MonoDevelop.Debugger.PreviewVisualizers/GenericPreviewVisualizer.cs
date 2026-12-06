@@ -92,7 +92,7 @@ namespace MonoDevelop.Debugger.PreviewVisualizers
 			label.CanFocus = false;
 			label.Show ();
 
-			return label;
+			return label.ToControl ();
 		}
 
 		#endregion

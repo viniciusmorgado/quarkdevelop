@@ -84,7 +84,7 @@ namespace MonoDevelop.Ide.Gui.Dialogs
 				scrolled.VscrollbarPolicy = PolicyType.Never;
 				this.Resize (10, 10);
 			}
-			return MessageService.ShowCustomDialog (this, null);
+			return MessageService.ShowCustomDialog (this.ToDialog (), null);
 		}
 	}
 }

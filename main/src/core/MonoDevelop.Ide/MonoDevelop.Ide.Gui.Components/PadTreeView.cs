@@ -64,7 +64,7 @@ namespace MonoDevelop.Ide.Gui.Components
 
 		void Init ()
 		{
-			changer = new PadFontChanger (this,
+			changer = new PadFontChanger (this.ToControl (),
 				delegate (Pango.FontDescription desc) {
 					textRenderer.FontDesc = desc;
 					foreach (var renderer in renderers)

@@ -279,7 +279,7 @@ namespace MonoDevelop.Components.Extensions
 			fdiag.Action = Action.ToGtkAction ();
 			fdiag.LocalOnly = true;
 			fdiag.SelectMultiple = SelectMultiple;
-			fdiag.TransientFor = TransientFor;
+			fdiag.TransientFor = TransientFor.ToGtkWindow ();
 			
 			if (!CurrentFolder.IsNullOrEmpty)
 				fdiag.SetCurrentFolder (CurrentFolder);
@@ -326,7 +326,7 @@ namespace MonoDevelop.Components.Extensions
 			var fdiag = new FileSelector ();
 			SetDefaultProperties (fdiag);
 			try {
-				int result = MessageService.RunCustomDialog (fdiag, data.TransientFor ?? MessageService.RootWindow);
+				int result = MessageService.RunCustomDialog (fdiag.ToDialog (), data.TransientFor ?? MessageService.RootWindow);
 				GetDefaultProperties (fdiag);
 				return result == (int) Gtk.ResponseType.Ok;
 			} finally {

@@ -408,7 +408,7 @@ namespace MonoDevelop.Ide.Gui.Pads.ProjectPad
 			AddFileDialog fdiag  = new AddFileDialog (GettextCatalog.GetString ("Add files"));
 			fdiag.CurrentFolder = !PreviousFolderPath.IsNullOrEmpty && !PreviousFolderPath.IsChildPathOf (project.ParentSolution.BaseDirectory) ? PreviousFolderPath : targetRoot;
 			fdiag.SelectMultiple = true;
-			fdiag.TransientFor = IdeApp.Workbench.RootWindow;
+			fdiag.TransientFor = IdeApp.Workbench.RootWindow.ToWindow ();
 			fdiag.BuildActions = project.GetBuildActions ();	
 			
 			string overrideAction = null;
@@ -500,7 +500,7 @@ namespace MonoDevelop.Ide.Gui.Pads.ProjectPad
 
 			using (var impdlg = new IncludeNewFilesDialog (GettextCatalog.GetString ("Select files to add from {0}", srcRoot.FileName), srcRoot)) {
 				impdlg.AddFiles (foundFiles);
-				if (MessageService.ShowCustomDialog (impdlg) != (int) ResponseType.Ok)
+				if (MessageService.ShowCustomDialog (impdlg.ToDialog ()) != (int) ResponseType.Ok)
 					return;
 					
 				var srcFiles = impdlg.SelectedFiles;
@@ -555,7 +555,7 @@ namespace MonoDevelop.Ide.Gui.Pads.ProjectPad
 			
 			using (var impdlg = new IncludeNewFilesDialog (GettextCatalog.GetString ("Select files to add from {0}", srcRoot.FileName), srcRoot.ParentDirectory)) {
 				impdlg.AddFiles (foundFiles);
-				if (MessageService.ShowCustomDialog (impdlg) == (int)ResponseType.Ok) {
+				if (MessageService.ShowCustomDialog (impdlg.ToDialog ()) == (int)ResponseType.Ok) {
 					var srcFiles = impdlg.SelectedFiles;
 					var targetFiles = srcFiles.Select (f => targetRoot.Combine (f.ToRelative (srcRoot)));
 					if (IdeApp.ProjectOperations.AddFilesToProject (project, srcFiles.ToArray (), targetFiles.ToArray (), null).Any ())

@@ -977,7 +977,7 @@ namespace MonoDevelop.DesignerSupport.Toolbox
 			HideTooltipWindow ();
 
 			if (tipItem.Node is ICustomTooltipToolboxNode custom) {
-				tooltipWindow = custom.CreateTooltipWindow (this);
+				tooltipWindow = custom.CreateTooltipWindow (this.ToControl ()).ToGtkWindow ();
 			} else {
 				tooltipWindow = new CustomTooltipWindow  {
 					Tooltip = tipItem.Tooltip,

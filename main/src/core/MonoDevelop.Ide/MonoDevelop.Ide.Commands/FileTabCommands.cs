@@ -42,6 +42,7 @@ using MonoDevelop.Ide.Gui.Shell;
 using MonoDevelop.Components.DockNotebook;
 using System.Collections.Immutable;
 using MonoDevelop.Core;
+using MonoDevelop.Components;
 
 namespace MonoDevelop.Ide.Commands
 {
@@ -106,7 +107,7 @@ namespace MonoDevelop.Ide.Commands
 			if (dirtyDialogShown)
 				using (var dlg = new DirtyFilesDialog (docs, closeWorkspace: false, groupByProject: false)) {
 					dlg.Modal = true;
-					if (MessageService.ShowCustomDialog (dlg) != (int)Gtk.ResponseType.Ok)
+					if (MessageService.ShowCustomDialog (dlg.ToDialog ()) != (int)Gtk.ResponseType.Ok)
 						return;
 				}
 

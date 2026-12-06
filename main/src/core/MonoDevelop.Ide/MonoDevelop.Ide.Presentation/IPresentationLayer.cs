@@ -42,6 +42,8 @@ namespace MonoDevelop.Ide.Presentation
 
 		IMainLoop CreateMainLoop ();
 
+		INativeWidgetHost NativeWidgetHost { get; }
+
 		void RegisterServices ();
 
 		void SetupTheme ();

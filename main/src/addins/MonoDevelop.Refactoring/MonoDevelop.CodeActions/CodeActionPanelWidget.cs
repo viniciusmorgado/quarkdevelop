@@ -46,7 +46,7 @@ namespace MonoDevelop.CodeActions
 		
 		public override Control CreatePanelWidget ()
 		{
-			return widget = new ContextActionPanelWidget ("text/x-csharp");
+			return (widget = new ContextActionPanelWidget ("text/x-csharp")).ToControl ();
 		}
 		
 		public override void ApplyChanges ()

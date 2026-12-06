@@ -187,7 +187,7 @@ namespace MonoDevelop.Ide.Projects
 			
 			NewPolicySetDialog dlg = new NewPolicySetDialog (new List<PolicySet> (esets));
 			try {
-				if (MessageService.RunCustomDialog (dlg, this) == (int) ResponseType.Ok) {
+				if (MessageService.RunCustomDialog (dlg.ToDialog (), this.ToWindow ()) == (int) ResponseType.Ok) {
 					PolicySet pset = new PolicySet ();
 					pset.CopyFrom (dlg.SourceSet);
 					pset.Name = GetUnusedName (dlg.PolicyName);
@@ -205,7 +205,7 @@ namespace MonoDevelop.Ide.Projects
 		{
 			ImportProjectPolicyDialog dlg = new ImportProjectPolicyDialog ();
 			try {
-				if (MessageService.RunCustomDialog (dlg, this) == (int) Gtk.ResponseType.Ok) {
+				if (MessageService.RunCustomDialog (dlg.ToDialog (), this.ToWindow ()) == (int) Gtk.ResponseType.Ok) {
 					PolicySet pset = new PolicySet ();
 					pset.CopyFrom (dlg.SelectedItem.Policies);
 					pset.Name = GetUnusedName (dlg.PolicyName);
@@ -223,7 +223,7 @@ namespace MonoDevelop.Ide.Projects
 		{
 			OpenFileDialog dlg = new OpenFileDialog (GettextCatalog.GetString ("Select Policy File"));
 			dlg.Action = MonoDevelop.Components.FileChooserAction.Open;
-			dlg.TransientFor = this;
+			dlg.TransientFor = this.ToWindow ();
 			dlg.AddFilter (BrandingService.BrandApplicationName (GettextCatalog.GetString ("MonoDevelop policy files")), "*.mdpolicy");
 			dlg.AddAllFilesFilter ();
 			dlg.CurrentFolder = ExportProjectPolicyDialog.DefaultFileDialogPolicyDir;
@@ -263,7 +263,7 @@ namespace MonoDevelop.Ide.Projects
 				dlg.RootItem = IdeApp.Workspace;
 				dlg.SelectedItem = IdeApp.ProjectOperations.CurrentSelectedObject;
 				dlg.SelectableItemTypes = new Type[] { typeof(Solution), typeof(SolutionFolderItem) };
-				if (MessageService.RunCustomDialog (dlg, this) == (int) Gtk.ResponseType.Ok) {
+				if (MessageService.RunCustomDialog (dlg.ToDialog (), this.ToWindow ()) == (int) Gtk.ResponseType.Ok) {
 					((IPolicyProvider)dlg.SelectedItem).Policies.Import (currentSet, true);
 					if (dlg.SelectedItem is IWorkspaceFileObject)
 						IdeApp.ProjectOperations.SaveAsync (dlg.SelectedItem);
@@ -279,7 +279,7 @@ namespace MonoDevelop.Ide.Projects
 		void HandleToFile (object sender, EventArgs e)
 		{
 			OpenFileDialog dlg = new OpenFileDialog (GettextCatalog.GetString ("Select Policy File"));
-			dlg.TransientFor = this;
+			dlg.TransientFor = this.ToWindow ();
 			dlg.InitialFileName = currentSet.Id + ".mdpolicy";
 			dlg.Action = MonoDevelop.Components.FileChooserAction.Save;
 			dlg.AddFilter (BrandingService.BrandApplicationName (GettextCatalog.GetString ("MonoDevelop policy files")), "*.mdpolicy");
@@ -330,7 +330,7 @@ namespace MonoDevelop.Ide.Projects
 		
 		void UpdateStatus ()
 		{
-			Gtk.Widget mainBox = MainBox;
+			Gtk.Widget mainBox = MainBox.ToGtkWidget ();
 			if (sets.Count == 0) {
 				deleteButton.Sensitive = exportButton.Sensitive = false;
 				mainBox.Sensitive = false;

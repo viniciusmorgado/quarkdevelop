@@ -945,7 +945,7 @@ namespace MonoDevelop.Components.Docking
 					t.Show ();
 				}
 
-				MonoDevelop.Ide.IdeApp.CommandService.RegisterTopWindow (win);
+				MonoDevelop.Ide.IdeApp.CommandService.RegisterTopWindow (win.ToWindow ());
 			} else {
 				w.Parent = this;
 				w.Size = new Size (width, height);

@@ -142,8 +142,8 @@ namespace MonoDevelop.SourceEditor
 			};
 
 			var window = new DebugValueWindow ((Gtk.Window)(editor.GetNativeWidget<Gtk.Widget> ()).Toplevel, location, DebuggingService.CurrentFrame, (ObjectValue)item.Item, null);
-			IdeApp.CommandService.RegisterTopWindow (window);
-			return window;
+			IdeApp.CommandService.RegisterTopWindow (window.ToWindow ());
+			return window.ToWindow ();
 		}
 
 		public override void ShowTooltipWindow (TextEditor editor, Window tipWindow, TooltipItem item, Xwt.ModifierKeys modifierState, int mouseX, int mouseY)
@@ -158,8 +158,8 @@ namespace MonoDevelop.SourceEditor
 				y += lineHeight;
 
 			var caret = new Gdk.Rectangle (mouseX, y, 1, lineHeight);
-			tooltip = (DebugValueWindow)tipWindow;
-			tooltip.ShowPopup (editor, caret, PopupPosition.TopLeft);
+			tooltip = (DebugValueWindow)tipWindow.ToGtkWindow ();
+			tooltip.ShowPopup (editor.ToGtkWidget (), caret, PopupPosition.TopLeft);
 		}
 
 		public override bool IsInteractive (TextEditor editor, Window tipWindow)

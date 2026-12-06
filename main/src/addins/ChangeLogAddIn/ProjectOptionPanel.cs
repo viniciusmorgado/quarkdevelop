@@ -38,7 +38,7 @@ namespace MonoDevelop.ChangeLogAddIn
 		
 		public override Control CreatePanelWidget ()
 		{
-			return widget = new ProjectOptionPanelWidget (this);
+			return (widget = new ProjectOptionPanelWidget (this)).ToControl ();
 		}
 		
 		protected override string PolicyTitleWithMnemonic {

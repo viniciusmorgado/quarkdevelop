@@ -34,6 +34,7 @@ using MonoDevelop.Core;
 using MonoDevelop.Projects;
 using MonoDevelop.Core.Serialization;
 using Mono.Addins;
+using MonoDevelop.Components;
 
 namespace MonoDevelop.Ide.Execution
 {
@@ -125,7 +126,7 @@ namespace MonoDevelop.Ide.Execution
 			CommandItem item = (CommandItem) data;
 			if (item.Mode == null) {
 				using (var dlg = new CustomExecutionModeManagerDialog (item.Context))
-					MessageService.ShowCustomDialog (dlg);
+					MessageService.ShowCustomDialog (dlg.ToDialog ());
 				return null;
 			}
 			
@@ -247,7 +248,7 @@ namespace MonoDevelop.Ide.Execution
 				CustomExecutionModeDialog dlg = new CustomExecutionModeDialog ();
 				try {
 					dlg.Initialize (ctx, mode, currentMode);
-					if (MessageService.RunCustomDialog (dlg) == (int) Gtk.ResponseType.Ok) {
+					if (MessageService.RunCustomDialog (dlg.ToDialog ()) == (int) Gtk.ResponseType.Ok) {
 						cmode = dlg.GetConfigurationData ();
 						cmode.Project = ctx.Project;
 						if (dlg.Save)

@@ -305,7 +305,7 @@ namespace MonoDevelop.Debugger
 		{
 			using (var dlg = new ValueVisualizerDialog ()) {
 				dlg.Show (val);
-				return MessageService.ShowCustomDialog (dlg) == (int)Gtk.ResponseType.Ok;
+				return MessageService.ShowCustomDialog (dlg.ToDialog ()) == (int)Gtk.ResponseType.Ok;
 			}
 		}
 
@@ -380,9 +380,9 @@ namespace MonoDevelop.Debugger
 			var dlg = new ExpressionEvaluatorDialog ();
 			if (expression != null)
 				dlg.Expression = expression;
-			dlg.TransientFor = MessageService.RootWindow;
+			dlg.TransientFor = MessageService.RootWindow.ToGtkWindow ();
 			dlg.Show ();
-			MessageService.PlaceDialog (dlg, MessageService.RootWindow);
+			MessageService.PlaceDialog (dlg.ToWindow (), MessageService.RootWindow);
 		}
 
 		public static void ShowExceptionCaughtDialog ()
@@ -973,13 +973,13 @@ namespace MonoDevelop.Debugger
 
 		static void OnBusyStatusIconClicked (object sender, StatusBarIconClickedEventArgs args)
 		{
-			MessageService.PlaceDialog (busyEvaluator.Dialog, MessageService.RootWindow);
+			MessageService.PlaceDialog (busyEvaluator.Dialog.ToWindow (), MessageService.RootWindow);
 		}
 
 		static bool CheckIsBusy ()
 		{
 			if (isBusy && !busyEvaluator.Dialog.Visible)
-				MessageService.PlaceDialog (busyEvaluator.Dialog, MessageService.RootWindow);
+				MessageService.PlaceDialog (busyEvaluator.Dialog.ToWindow (), MessageService.RootWindow);
 			return isBusy;
 		}
 

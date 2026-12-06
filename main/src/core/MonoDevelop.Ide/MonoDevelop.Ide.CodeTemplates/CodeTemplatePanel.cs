@@ -48,7 +48,7 @@ namespace MonoDevelop.Ide.CodeTemplates
 		public CodeTemplatePanelWidget (OptionsDialog parent)
 		{
 			this.Build();
-			Gtk.Widget control = textEditor;
+			Gtk.Widget control = textEditor.ToGtkWidget ();
 			scrolledwindow1.AddWithViewport (control);
 			control.ShowAll ();
 			
@@ -116,7 +116,7 @@ namespace MonoDevelop.Ide.CodeTemplates
 			if (template != null) {
 				templatesToSave.Add (template);
 				using (var editDialog = new EditTemplateDialog (template, false))
-					if (MessageService.ShowCustomDialog (editDialog, this.Toplevel as Gtk.Window) == (int)ResponseType.Ok)
+					if (MessageService.ShowCustomDialog (editDialog.ToDialog (), (this.Toplevel as Gtk.Window).ToWindow ()) == (int)ResponseType.Ok)
 						templatesToSave.Add (template);
 				HandleChanged (this, EventArgs.Empty);
 			}
@@ -134,7 +134,7 @@ namespace MonoDevelop.Ide.CodeTemplates
 		{
 			var newTemplate = new CodeTemplate ();
 			using (var editDialog = new EditTemplateDialog (newTemplate, true)) {
-				if (MessageService.ShowCustomDialog (editDialog, this.Toplevel as Gtk.Window) == (int)ResponseType.Ok) {
+				if (MessageService.ShowCustomDialog (editDialog.ToDialog (), (this.Toplevel as Gtk.Window).ToWindow ()) == (int)ResponseType.Ok) {
 					InsertTemplate (newTemplate);
 					templates.Add (newTemplate);
 					templatesToSave.Add (newTemplate);
@@ -225,7 +225,7 @@ namespace MonoDevelop.Ide.CodeTemplates
 		public override Control CreatePanelWidget ()
 		{
 			
-			return codeTemplatePanelWidget = new CodeTemplatePanelWidget (this.ParentDialog);
+			return (codeTemplatePanelWidget = new CodeTemplatePanelWidget (this.ParentDialog)).ToControl ();
 		}
 		
 		public override void ApplyChanges ()

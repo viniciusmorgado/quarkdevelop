@@ -162,7 +162,7 @@ namespace MonoDevelop.Debugger
 			try {
 				bool isOK;
 
-				while ((isOK = (MessageService.RunCustomDialog (dlg) == (int)Gtk.ResponseType.Ok)) 
+				while ((isOK = (MessageService.RunCustomDialog (dlg.ToDialog ()) == (int)Gtk.ResponseType.Ok)) 
 					&& !Validate (dlg));
 
 				if (isOK)
@@ -208,7 +208,7 @@ namespace MonoDevelop.Debugger
 		{
 			var dlg = new AttachToProcessDialog ();
 			try {
-				if (MessageService.RunCustomDialog (dlg) == (int) Gtk.ResponseType.Ok)
+				if (MessageService.RunCustomDialog (dlg.ToDialog ()) == (int) Gtk.ResponseType.Ok)
 					IdeApp.ProjectOperations.AttachToProcess (dlg.SelectedDebugger, dlg.SelectedProcess);
 			}
 			finally {

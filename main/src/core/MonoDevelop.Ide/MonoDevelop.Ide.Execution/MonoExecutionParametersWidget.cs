@@ -29,6 +29,7 @@ using MonoDevelop.Ide.Execution;
 using MonoDevelop.Components.PropertyGrid;
 using MonoDevelop.Core;
 using MonoDevelop.Projects;
+using MonoDevelop.Components;
 
 namespace MonoDevelop.Ide.Execution
 {
@@ -56,7 +57,7 @@ namespace MonoDevelop.Ide.Execution
 		{
 			propertyGrid.CommitPendingChanges ();
 			using (var dlg = new MonoExecutionParametersPreview (config))
-				MessageService.ShowCustomDialog (dlg, this.Toplevel as Gtk.Window);
+				MessageService.ShowCustomDialog (dlg.ToDialog (), (this.Toplevel as Gtk.Window).ToWindow ());
 		}
 
 		protected virtual void OnButtonResetClicked (object sender, System.EventArgs e)

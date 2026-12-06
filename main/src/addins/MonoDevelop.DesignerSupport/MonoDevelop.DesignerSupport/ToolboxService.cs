@@ -46,6 +46,7 @@ using MonoDevelop.Core.Serialization;
 using MonoDevelop.DesignerSupport.Toolbox;
 using MonoDevelop.Ide;
 using System.Threading.Tasks;
+using MonoDevelop.Components;
 
 namespace MonoDevelop.DesignerSupport
 {
@@ -132,7 +133,7 @@ namespace MonoDevelop.DesignerSupport
 					return;
 
 				dlg.Fill ();
-				MessageService.ShowCustomDialog (dlg);
+				MessageService.ShowCustomDialog (dlg.ToDialog ());
 			}
 		}
 		

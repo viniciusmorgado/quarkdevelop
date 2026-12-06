@@ -51,7 +51,7 @@ namespace MonoDevelop.Ide.Projects.OptionPanels
 		{
 			widget = new BaseDirectoryPanelWidget ();
 			widget.BaseDirectory = System.IO.Path.GetFullPath (obj.BaseDirectory);
-			return widget;
+			return widget.ToControl ();
 		}
 
 		public bool IsVisible ()

@@ -307,7 +307,7 @@ namespace MonoDevelop.Ide.Gui.OptionPanels
 			}
 			UpdateConflictsWarning ();
 			Refilter ();
-			return this;
+			return this.ToControl ();
 		}
 		
 		void OnKeyBindingSchemeChanged (object sender, EventArgs e)

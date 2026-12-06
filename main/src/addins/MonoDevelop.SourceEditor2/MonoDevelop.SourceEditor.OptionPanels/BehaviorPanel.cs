@@ -93,7 +93,7 @@ namespace MonoDevelop.SourceEditor.OptionPanels
 			smartBackspaceCheckbutton.Active = DefaultSourceEditorOptions.Instance.SmartBackspace;
 			
 			HandleAutoInsertBraceCheckbuttonToggled (null, null);
-			return this;
+			return this.ToControl ();
 		}
 
 		void HandleAutoInsertBraceCheckbuttonToggled (object sender, EventArgs e)

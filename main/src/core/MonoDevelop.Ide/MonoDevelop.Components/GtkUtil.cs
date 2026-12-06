@@ -856,14 +856,14 @@ namespace MonoDevelop.Components
 				var paths = tree.Selection.GetSelectedRows ();
 				if (paths != null) {
 					var area = tree.GetCellArea (paths [0], tree.Columns [0]);
-					return Ide.IdeApp.CommandService.ShowContextMenu (tree, area.Left, area.Top, entrySet, initialCommandTarget);
+					return Ide.IdeApp.CommandService.ShowContextMenu (tree.ToControl (), area.Left, area.Top, entrySet, initialCommandTarget);
 				} else
-					return Ide.IdeApp.CommandService.ShowContextMenu (tree, 0, 0, entrySet, initialCommandTarget);
+					return Ide.IdeApp.CommandService.ShowContextMenu (tree.ToControl (), 0, 0, entrySet, initialCommandTarget);
 			} else {
 				int x = (int)evt.X, y = (int)evt.Y;
 				if (Platform.IsMac && tree.BinWindow == evt.Window)
 					tree.ConvertBinWindowToWidgetCoords (x, y, out x, out y);
-				return Ide.IdeApp.CommandService.ShowContextMenu (tree, x, y, entrySet, initialCommandTarget);
+				return Ide.IdeApp.CommandService.ShowContextMenu (tree.ToControl (), x, y, entrySet, initialCommandTarget);
 			}
 		}
 	}

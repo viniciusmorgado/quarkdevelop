@@ -40,7 +40,7 @@ namespace MonoDevelop.Ide.Projects.OptionPanels
 
 		public override Control CreatePanelWidget()
 		{
-			return widget = new GeneralProjectOptionsWidget (ConfiguredProject, ParentDialog);
+			return (widget = new GeneralProjectOptionsWidget (ConfiguredProject, ParentDialog)).ToControl ();
 		}
 
 		public override void ApplyChanges()

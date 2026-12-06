@@ -204,7 +204,7 @@ namespace MonoDevelop.Debugger
 				return;
 			}
 			var dlg = new Ide.Gui.Dialogs.OpenFileDialog (GettextCatalog.GetString ("File to Open") + " " + sf.SourceLocation.FileName, FileChooserAction.Open) {
-				TransientFor = IdeApp.Workbench.RootWindow,
+				TransientFor = IdeApp.Workbench.RootWindow.ToWindow (),
 				ShowEncodingSelector = true,
 				ShowViewerSelector = true
 			};

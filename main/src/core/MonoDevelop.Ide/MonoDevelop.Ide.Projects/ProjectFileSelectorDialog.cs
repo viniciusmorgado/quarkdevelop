@@ -302,7 +302,7 @@ namespace MonoDevelop.Ide.Projects
 			var fileDialog = new AddFileDialog (GettextCatalog.GetString ("Add files")) {
 				CurrentFolder = baseDirectory,
 				SelectMultiple = true,
-				TransientFor = IdeApp.Workbench.RootWindow,
+				TransientFor = IdeApp.Workbench.RootWindow.ToWindow (),
 				BuildActions = buildActions ?? project.GetBuildActions ()
 			};
 

@@ -45,7 +45,7 @@ namespace MonoDevelop.VersionControl
 				UpdateSelectedNamedPolicy ();
 			};
 			widget.Show ();
-			return widget;
+			return widget.ToControl ();
 		}
 		
 		protected override string PolicyTitleWithMnemonic {

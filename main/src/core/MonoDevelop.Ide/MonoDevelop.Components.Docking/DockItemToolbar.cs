@@ -151,7 +151,7 @@ namespace MonoDevelop.Components.Docking
 		{
 			int defaultPadding = 3;
 
-			Widget widget = control;
+			Widget widget = control.ToGtkWidget ();
 			if (widget is Button) {
 				((Button)widget).Relief = ReliefStyle.None;
 				((Button)widget).FocusOnClick = false;
@@ -187,7 +187,7 @@ namespace MonoDevelop.Components.Docking
 		
 		public void Remove (Control widget)
 		{
-			box.Remove (widget);
+			box.Remove (widget.ToGtkWidget ());
 		}
 		
 		public bool Visible {
@@ -210,7 +210,7 @@ namespace MonoDevelop.Components.Docking
 		}
 		
 		public Control[] Children {
-			get { return box.Children.Select (child => (Control)child).ToArray (); }
+			get { return box.Children.Select (child => child.ToControl ()).ToArray (); }
 		}
 	}
 	

@@ -42,7 +42,7 @@ type FSharpProjectCompilerOptionsPanel() =
     override this.CreatePanelWidget() =
         let options = new FSharpProjectCompilerOptions(this.ConfiguredProject :?> _)
         widget <- Some options
-        Control.op_Implicit options
+        GtkControlExtensions.ToControl options
 
     override this.ApplyChanges() =
         widget |> Option.iter(fun widget' ->

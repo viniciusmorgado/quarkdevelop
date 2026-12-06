@@ -42,7 +42,7 @@ namespace MonoDevelop.Xml.Editor
 			widget.AutoCompleteElements = XmlEditorOptions.AutoCompleteElements;
 			widget.AutoInsertFragments = XmlEditorOptions.AutoInsertFragments;
 			widget.ShowSchemaAnnotation = XmlEditorOptions.ShowSchemaAnnotation;
-			return widget;
+			return widget.ToControl ();
 		}
 		
 		public override void ApplyChanges ()

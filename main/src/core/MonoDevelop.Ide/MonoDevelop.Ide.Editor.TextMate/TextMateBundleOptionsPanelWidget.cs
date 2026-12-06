@@ -70,7 +70,7 @@ namespace MonoDevelop.Ide.Editor.TextMate
 		void AddLanguageBundle (object sender, EventArgs e)
 		{
 			var dialog = new SelectFileDialog (GettextCatalog.GetString ("Language Bundles"), MonoDevelop.Components.FileChooserAction.Open) {
-				TransientFor = this.Toplevel as Gtk.Window,
+				TransientFor = (this.Toplevel as Gtk.Window).ToWindow (),
 			};
 			dialog.AddFilter (GettextCatalog.GetString ("Bundles"), "*.tmBundle", "*.sublime-package", "*.tmbundle");
 			if (!dialog.Run ())

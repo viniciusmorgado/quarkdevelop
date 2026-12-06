@@ -100,7 +100,7 @@ namespace MonoDevelop.SourceEditor.OptionPanels
 			antiAliasingCheckbutton.Visible = false;
 			GtkLabel15.Visible = false;
 
-			return this;
+			return this.ToControl ();
 		}
 		
 		public virtual void ApplyChanges ()

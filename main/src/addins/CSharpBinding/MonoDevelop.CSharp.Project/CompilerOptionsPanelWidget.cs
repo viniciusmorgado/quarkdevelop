@@ -290,7 +290,7 @@ namespace MonoDevelop.CSharp.Project
 		
 		public override Control CreatePanelWidget ()
 		{
-			return (widget = new CompilerOptionsPanelWidget ((DotNetProject) ConfiguredProject));
+			return ((widget = new CompilerOptionsPanelWidget ((DotNetProject) ConfiguredProject)).ToControl ());
 		}
 		
 		public override bool ValidateChanges ()

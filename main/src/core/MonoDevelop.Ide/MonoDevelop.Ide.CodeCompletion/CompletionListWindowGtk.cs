@@ -324,7 +324,7 @@ namespace MonoDevelop.Ide.CodeCompletion
 		void ICompletionView.Show ()
 		{
 			ShowAll ();
-			IdeServices.DesktopService.RemoveWindowShadow (this);
+			IdeServices.DesktopService.RemoveWindowShadow (this.ToWindow ());
 		}
 
 		public void ShowPreviewCompletionEntry ()

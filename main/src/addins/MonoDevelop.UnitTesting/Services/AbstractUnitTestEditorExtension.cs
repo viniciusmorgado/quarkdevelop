@@ -304,7 +304,7 @@ namespace MonoDevelop.UnitTesting
 					}
 				}
 				// FIXME: enforce public API by casting Control to Gtk.Widget, because of IVT
-				menu.Show ((Gtk.Widget)ext.Editor, x, y);
+				menu.Show (ext.Editor.ToGtkWidget (), x, y);
 			}
 
 			#endregion

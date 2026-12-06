@@ -119,7 +119,7 @@ namespace MonoDevelop.Components.Commands
 		public CommandManager (Window root)
 		{
 			if (root != null)
-				rootWidget = root;
+				rootWidget = root.ToGtkWindow ();
 			bindings = new KeyBindingManager ();
 			ActionCommand c = new ActionCommand (CommandSystemCommands.ToolbarList, "Toolbar List", null, null, ActionType.Check);
 			c.CommandArray = true;
@@ -822,9 +822,9 @@ namespace MonoDevelop.Components.Commands
 			if (rootWidget != null)
 				rootWidget.KeyPressEvent -= OnKeyPressed;
 			
-			rootWidget = root;
+			rootWidget = root.ToGtkWindow ();
 			rootWidget.AddAccelGroup (AccelGroup);
-			RegisterTopWindow (rootWidget);
+			RegisterTopWindow (rootWidget.ToWindow ());
 		}
 
 		internal IEnumerable<MonoDevelop.Components.Window> TopLevelWindowStack {
@@ -878,7 +878,7 @@ namespace MonoDevelop.Components.Commands
 			w.KeyPressEvent -= OnKeyPressed;
 			w.KeyReleaseEvent -= OnKeyReleased;
 			w.ButtonPressEvent -= HandleButtonPressEvent;
-			topLevelWindows.Remove (w);
+			topLevelWindows.Remove (w.ToWindow ());
 #if MAC
 			if (topLevelWindows.Count == 0) {
 				if (keyMonitor != null) {
@@ -1393,7 +1393,7 @@ namespace MonoDevelop.Components.Commands
 				((CommandMenu)menu).InitialCommandTarget = initialCommandTarget ?? parent;
 			}
 			
-			MonoDevelop.Components.GtkWorkarounds.ShowContextMenu (menu, parent, evt);
+			MonoDevelop.Components.GtkWorkarounds.ShowContextMenu (menu, parent.ToGtkWidget (), evt);
 		}
 
 		public void ShowContextMenu (Control parent, int x, int y, Gtk.Menu menu,
@@ -1403,7 +1403,7 @@ namespace MonoDevelop.Components.Commands
 				((CommandMenu)menu).InitialCommandTarget = initialCommandTarget ?? parent;
 			}
 
-			MonoDevelop.Components.GtkWorkarounds.ShowContextMenu (menu, parent, x, y);
+			MonoDevelop.Components.GtkWorkarounds.ShowContextMenu (menu, parent.ToGtkWidget (), x, y);
 		}
 
 		/// <summary>
@@ -1427,7 +1427,7 @@ namespace MonoDevelop.Components.Commands
 			#else
 			var menu = CreateMenu (entrySet);
 			if (menu != null)
-				ShowContextMenu ((Gtk.Widget)parent.Surface.NativeWidget, x, y, menu, initialCommandTarget);
+				ShowContextMenu (((Gtk.Widget)parent.Surface.NativeWidget).ToControl (), x, y, menu, initialCommandTarget);
 			#endif
 
 			return true;
@@ -2211,7 +2211,7 @@ namespace MonoDevelop.Components.Commands
 				if (window.HasFocus)
 					return window;
 			}
-			return rootWidget;
+			return rootWidget.ToWindow ();
 		}
 		
 		object GetFirstCommandTarget (CommandTargetRoute targetRoute)
@@ -2329,14 +2329,14 @@ namespace MonoDevelop.Components.Commands
 					}
 					if (w.IsActive && w.Type == Gtk.WindowType.Toplevel && !(w is Gtk.Dialog)) {
 						if (win == null)
-							win = w;
+							win = w.ToWindow ();
 					}
 
 					lastFocusedExists |= lastFocused?.nativeWidget == w;
 				}
 			}
 
-			lastFocused = newFocused;
+			lastFocused = newFocused.ToWindow ();
 #if MAC
 			}
 #endif
@@ -2383,7 +2383,7 @@ namespace MonoDevelop.Components.Commands
 				}
 				#endif
 
-				widget = GetFocusedChild (widget);
+				widget = GetFocusedChild (widget).ToControl ();
 			}
 
 			ChangeActiveWidget (this, widget);
@@ -2437,13 +2437,13 @@ namespace MonoDevelop.Components.Commands
 				if (container != null) {
 					Gtk.Widget child = container.FocusChild;
 					if (child != null)
-						widget = child;
+						widget = child.ToControl ();
 					else
 						break;
 				}
 			} while (container != null);
 
-			return widget?.nativeWidget is Gtk.Widget ? widget : null;
+			return (widget?.nativeWidget is Gtk.Widget ? widget : null).ToGtkWidget ();
 		}
 
 #if MAC
@@ -2613,7 +2613,7 @@ namespace MonoDevelop.Components.Commands
 			
 			commandBar.SetEnabled (guiLock == 0);
 			
-			object activeWidget = GetActiveWidget (rootWidget);
+			object activeWidget = GetActiveWidget (rootWidget.ToWindow ());
 			commandBar.Update (activeWidget);
 		}
 		
@@ -2631,7 +2631,7 @@ namespace MonoDevelop.Components.Commands
 			if (this.disposed)
 				return;
 
-			var activeWidget = GetActiveWidget (rootWidget);
+			var activeWidget = GetActiveWidget (rootWidget.ToWindow ());
 			foreach (ICommandBar toolbar in toolbars) {
 				toolbar.Update (activeWidget);
 			}

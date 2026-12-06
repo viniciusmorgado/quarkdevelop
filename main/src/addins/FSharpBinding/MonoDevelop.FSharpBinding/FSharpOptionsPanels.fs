@@ -64,7 +64,7 @@ type FSharpSettingsPanel() =
         widget.CheckCompilerUseDefault.Toggled.Add (fun _ -> setCompilerDisplay widget.CheckCompilerUseDefault.Active)
 
         widget.Show()
-        Control.op_Implicit widget
+        GtkControlExtensions.ToControl widget
 
     override x.ApplyChanges() =
         PropertyService.Set (fscPathPropName, if widget.CheckCompilerUseDefault.Active then null else widget.EntryCompilerPath.Text)
@@ -129,7 +129,7 @@ type CodeGenerationPanel() =
         debugCheckedHandler <- widget.CheckDebugInformation.Clicked.Subscribe(fun _ -> widget.ComboDebugInformation.Sensitive <- widget.CheckDebugInformation.Active )
 
         widget.Show ()
-        Control.op_Implicit widget
+        GtkControlExtensions.ToControl widget
 
     override x.LoadConfigData() =
         let config = x.CurrentConfiguration :?> DotNetProjectConfiguration

@@ -533,7 +533,7 @@ namespace MonoDevelop.Ide.Gui.Components
 			statusPopover.Text = info.StatusMessage;
 			statusPopover.Severity = info.StatusSeverity;
 			rect.Y += 2;
-			statusPopover.ShowPopup (this, rect, PopupPosition.Top);
+			statusPopover.ShowPopup (this.ToGtkWidget (), rect, PopupPosition.Top);
 		}
 
 		void HideStatusMessage ()
