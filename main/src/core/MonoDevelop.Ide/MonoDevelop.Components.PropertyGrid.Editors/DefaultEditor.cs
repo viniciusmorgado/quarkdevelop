@@ -34,7 +34,6 @@
  */
 
 using System;
-using Gtk;
 using System.ComponentModel;
 
 namespace MonoDevelop.Components.PropertyGrid.PropertyEditors

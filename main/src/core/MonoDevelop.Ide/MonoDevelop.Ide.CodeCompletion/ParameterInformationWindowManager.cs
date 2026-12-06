@@ -29,8 +29,6 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
-using Gtk;
-using Gdk;
 using MonoDevelop.Ide.Gui.Content;
 using MonoDevelop.Ide.Editor.Extension;
 using System.Threading;

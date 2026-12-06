@@ -36,7 +36,6 @@ using MonoDevelop.Ide.CodeTemplates;
 using MonoDevelop.Ide.Editor;
 using System.Threading.Tasks;
 using System.Threading;
-using Gtk;
 using MonoDevelop.Core.Instrumentation;
 
 namespace MonoDevelop.Ide.Editor.Extension

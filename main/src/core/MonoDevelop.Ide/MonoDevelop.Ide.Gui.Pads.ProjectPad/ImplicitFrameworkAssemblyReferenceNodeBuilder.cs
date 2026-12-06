@@ -27,7 +27,6 @@
 using System;
 using MonoDevelop.Ide.Gui.Components;
 using MonoDevelop.Core.Assemblies;
-using Gdk;
 
 namespace MonoDevelop.Ide.Gui.Pads.ProjectPad
 {
