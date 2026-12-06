@@ -66,6 +66,8 @@ namespace MonoDevelop.Ide
 
 		public static void RemoveSource (uint id) => mainLoop.RemoveSource (id);
 
+		internal static void QuitMainLoop () => mainLoop.Quit ();
+
 		internal static void RunPendingEvents ()
 		{
 			RunPendingEvents (500);

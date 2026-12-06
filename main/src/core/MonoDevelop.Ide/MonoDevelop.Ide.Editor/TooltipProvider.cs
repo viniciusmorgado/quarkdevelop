@@ -24,7 +24,6 @@
 // OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 // THE SOFTWARE.
 using System;
-using MonoDevelop.Core.Text;
 using MonoDevelop.Components;
 using MonoDevelop.Ide.CodeCompletion;
 using System.Threading.Tasks;
@@ -33,68 +32,8 @@ using System.Threading;
 namespace MonoDevelop.Ide.Editor
 {
 	[Obsolete ("Use the Microsoft.VisualStudio.Language.Intellisense IAsyncQuickInfo* APIs")]
-	public sealed class TooltipItem : ISegment
-	{
-		int offset;
-		int length;
-
-		#region ISegment implementation
-
-		public int Offset {
-			get {
-				return offset;
-			}
-			internal set {
-				offset = value;
-			}
-		}
-
-		public int Length {
-			get {
-				return length;
-			}
-			internal set {
-				length = value;
-			}
-		}
-
-		public int EndOffset {
-			get {
-				return offset + length;
-			}
-		}
-
-		#endregion
-
-		public object Item { get; set; }
-
-		public TooltipItem (object item, ISegment itemSegment)
-		{
-			ArgumentNullException.ThrowIfNull (itemSegment);
-			Item = item;
-			this.offset = itemSegment.Offset;
-			this.length = itemSegment.Length;
-		}
-
-		public TooltipItem (object item, int offset, int length)
-		{
-			Item = item;
-			this.offset = offset;
-			this.length = length;
-		}
-	}
-
-	[Obsolete ("Use the Microsoft.VisualStudio.Language.Intellisense IAsyncQuickInfo* APIs")]
-	public enum TooltipCloseReason
-	{
-		Force,
-		TextAreaLeft,
-		MouseMove
-	}
-
-	[Obsolete ("Use the Microsoft.VisualStudio.Language.Intellisense IAsyncQuickInfo* APIs")]
 	// TODO: Improve tooltip API - that really looks messy
-	public abstract class TooltipProvider : IDisposable
+	public abstract class TooltipProvider : ITooltipProvider
 	{
 		public abstract Task<TooltipItem> GetItem (TextEditor editor, DocumentContext ctx, int offset, CancellationToken token = default (CancellationToken));
 

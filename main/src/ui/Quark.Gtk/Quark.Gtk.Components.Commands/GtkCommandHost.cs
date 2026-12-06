@@ -49,6 +49,16 @@ namespace Quark.Gtk.Components.Commands
 			return new GtkCommandWindowTracker (manager);
 		}
 
+		public void StartAutomation (CommandManager manager, bool publishServer)
+		{
+			MonoDevelop.Components.AutoTest.AutoTestService.Start (manager, publishServer);
+		}
+
+		public void NotifyAutomationEvent (string eventName)
+		{
+			MonoDevelop.Components.AutoTest.AutoTestService.NotifyEvent (eventName);
+		}
+
 		public Assembly ToolkitAssembly => typeof (Gtk.Widget).Assembly;
 
 		public bool TryGetParentWidget (object target, out object parent)

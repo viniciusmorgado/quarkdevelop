@@ -44,59 +44,6 @@ using System.Threading.Tasks;
 
 namespace MonoDevelop.Ide.CodeCompletion
 {
-	[Obsolete ("Use the Microsoft.VisualStudio.Language.Intellisense.AsyncCompletion APIs")]
-	public class CategorizedCompletionItems
-	{
-		public CompletionCategory CompletionCategory {
-			get;
-			set;
-		}
-
-		System.Collections.Generic.List<int> items = new System.Collections.Generic.List<int> ();
-		public List<int> Items {
-			get { return items; }
-			set { items = value; }
-		}
-
-		internal IListDataProvider DataProvider { get; set; }
-	}
-
-	[Obsolete ("Use the Microsoft.VisualStudio.Language.Intellisense.AsyncCompletion APIs")]
-	public class CompletionListFilterInput
-	{
-		public ICompletionDataList DataList { get; }
-		public IReadOnlyList<int> FilteredItems { get; }
-		public string OldCompletionString { get; }
-		public string CompletionString { get; }
-		internal Action<string> Tracer { get; set; }
-
-		public CompletionListFilterInput (ICompletionDataList dataList, IReadOnlyList<int> filteredItems, string oldCompletionString, string completionString)
-		{
-			DataList = dataList;
-			FilteredItems = filteredItems;
-			OldCompletionString = oldCompletionString;
-			CompletionString = completionString;
-		}
-	}
-
-	[Obsolete ("Use the Microsoft.VisualStudio.Language.Intellisense.AsyncCompletion APIs")]
-	public class CompletionListFilterResult 
-	{
-		public readonly List<CategorizedCompletionItems> CategorizedItems;
-		public readonly List<int> FilteredItems;
-
-		public CompletionListFilterResult (List<int> filteredItems)
-		{
-			FilteredItems = filteredItems;
-		}
-
-		public CompletionListFilterResult (List<int> filteredItems, List<CategorizedCompletionItems> categorizedItems)
-		{
-			CategorizedItems = categorizedItems;
-			FilteredItems = filteredItems;
-		}
-	}
-
 	[Obsolete]
 	class ListWidget : Gtk.DrawingArea, Gtk.IScrollableImplementor
 	{

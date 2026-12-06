@@ -165,6 +165,11 @@ namespace Quark.Gtk
 			GLib.Source.Remove (id);
 		}
 
+		public void Quit ()
+		{
+			Gtk.Application.Quit ();
+		}
+
 		DateTime lastPendingEvents;
 
 		public void RunPendingEvents (int minRunInterval)

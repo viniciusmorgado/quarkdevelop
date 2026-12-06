@@ -28,6 +28,7 @@ using System;
 using System.Collections.Generic;
 using MonoDevelop.Core;
 using MonoDevelop.Core.Execution;
+using MonoDevelop.Components;
 using MonoDevelop.Components.AtkCocoaHelper;
 using MonoDevelop.Ide.Execution;
 using MonoDevelop.Projects;
@@ -54,7 +55,7 @@ namespace MonoDevelop.Ide.Execution
 		}
 		
 		#region IExecutionModeEditor implementation
-		public Gtk.Widget Load (CommandExecutionContext ctx, object data)
+		public Control Load (CommandExecutionContext ctx, object data)
 		{
 			if (data != null) {
 				CustomArgsExecutionModeData cdata = (CustomArgsExecutionModeData) data;
@@ -62,7 +63,7 @@ namespace MonoDevelop.Ide.Execution
 				folderEntry.Path = cdata.WorkingDirectory;
 				envVarList.LoadValues (cdata.EnvironmentVariables);
 			}
-			return this;
+			return this.ToControl ();
 		}
 		
 		public object Save ()

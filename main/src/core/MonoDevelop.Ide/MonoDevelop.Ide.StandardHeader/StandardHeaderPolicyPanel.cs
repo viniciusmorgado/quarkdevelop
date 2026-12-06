@@ -143,33 +143,4 @@ namespace MonoDevelop.Ide.StandardHeader
 			return new StandardHeaderPolicy (text, includeAutoCheck.Active);
 		}
 	}
-	
-	[PolicyType ("Standard header for new files")]
-	[DataItem ("StandardHeader")]
-	public class StandardHeaderPolicy : IEquatable<StandardHeaderPolicy>
-	{
-		public StandardHeaderPolicy (string text, bool includeInNewFiles)
-		{
-			this.Text = text ?? "";
-			this.IncludeInNewFiles = includeInNewFiles;
-		}
-		
-		public StandardHeaderPolicy ()
-		{
-			//sane defaults
-			IncludeInNewFiles = true;
-			Text = "";
-		}
-		
-		[ItemProperty]
-		public string Text { get; private set; }
-		
-		[ItemProperty]
-		public bool IncludeInNewFiles { get; private set; }
-		
-		public bool Equals (StandardHeaderPolicy other)
-		{
-			return other != null && IncludeInNewFiles == other.IncludeInNewFiles && other.Text == Text;
-		}
-	}
 }

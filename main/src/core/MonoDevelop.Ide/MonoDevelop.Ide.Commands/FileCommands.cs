@@ -34,7 +34,6 @@ using MonoDevelop.Ide.Gui;
 using MonoDevelop.Projects;
 using MonoDevelop.Ide.Gui.Content;
 using System.IO;
-using Gtk;
 using MonoDevelop.Ide.Projects;
 using MonoDevelop.Ide.Desktop;
 using System.Linq;
@@ -268,56 +267,8 @@ namespace MonoDevelop.Ide.Commands
 	//FIXME: on GTK 2.18.x there is an option to integrate print preview with the print dialog, which makes this unnecessary
 	// ideally we could only conditionally show it - this is why we handle the PrintingSettings here
 	// MonoDevelop.Ide.Commands.FileCommands.PrintPageSetup
-	public class PrintPageSetupHandler : CommandHandler
-	{
-		protected override void Run ()
-		{
-			var settings = PrintingSettings.Instance;
-			settings.PageSetup = Gtk.Print.RunPageSetupDialog (IdeApp.Workbench.RootWindow, settings.PageSetup, 
-			                                                   settings.PrintSettings);
-		}
-
-		protected override void Update (CommandInfo info)
-		{
-			info.Enabled = PrintHandler.CanPrint ();
-		}
-	}
 	
 	// MonoDevelop.Ide.Commands.FileCommands.RecentFileList
-	public class RecentFileListHandler : CommandHandler
-	{
-		protected override void Update (CommandArrayInfo info)
-		{
-			var files = IdeServices.DesktopService.RecentFiles.GetFiles ();
-			if (files.Count == 0)
-				return;
-			
-			int i = 0;
-			var descFormat = GettextCatalog.GetString ("Open {0}");
-			foreach (var ri in files) {
-				string commandText = ri.DisplayName.Replace ("_", "__");
-				if (!Platform.IsMac) {
-					string acceleratorKeyPrefix = i < 10 ? "_" + ((i + 1) % 10).ToString() + " " : "";
-					commandText = acceleratorKeyPrefix + commandText;
-				}
-				var cmd = new CommandInfo (commandText) {
-					Description = string.Format (descFormat, ri.FileName)
-				};
-/*				Gdk.Pixbuf icon = IdeServices.DesktopService.GetIconForFile (ri.FileName, IconSize.Menu);
-				#pragma warning disable 618
-				if (icon != null)
-					cmd.Icon = ImageService.GetStockId (icon, IconSize.Menu);
-				#pragma warning restore 618*/
-				info.Add (cmd, ri.FileName);
-				i++;
-			}
-		}
-		
-		protected override void Run (object dataItem)
-		{
-			IdeApp.Workbench.OpenDocument ((string)dataItem, project: null);
-		}
-	}
 	
 	// MonoDevelop.Ide.Commands.FileCommands.ClearRecentFiles
 	public class ClearRecentFilesHandler : CommandHandler
@@ -347,63 +298,6 @@ namespace MonoDevelop.Ide.Commands
 	}
 	
 	// MonoDevelop.Ide.Commands.FileCommands.RecentProjectList
-	public class RecentProjectListHandler : CommandHandler
-	{
-		protected override void Update (CommandArrayInfo info)
-		{
-			var projects = IdeServices.DesktopService.RecentFiles.GetProjects ();
-			if (projects.Count == 0)
-				return;
-				
-			int i = 0;
-			var solutionFormat = GettextCatalog.GetString ("Load solution {0}");
-			var ctrlModText = GettextCatalog.GetString ("Hold Control to open in current workspace.");
-			foreach (var ri in projects) {
-				//getting the icon requires probing the file, so handle IO errors
-				IconId icon;
-				try {
-					if (!File.Exists (ri.FileName))
-						continue;
-
-					icon = IdeServices.ProjectService.FileIsObjectOfType (ri.FileName, typeof(Solution)) ? "md-solution": "md-workspace";
-				}
-				catch (UnauthorizedAccessException exAccess) {
-					LoggingService.LogWarning ("Error building recent solutions list (Permissions)", exAccess);
-					continue;					
-				}
-				catch (IOException ex) {
-					LoggingService.LogWarning ("Error building recent solutions list", ex);
-					continue;
-				}
-
-				string commandText = ri.DisplayName.Replace ("_", "__");
-				if (!Platform.IsMac) {
-					string acceleratorKeyPrefix = i < 10 ? "_" + ((i + 1) % 10).ToString() + " " : "";
-					commandText = acceleratorKeyPrefix + commandText;
-				}
-
-				string str = string.Format (solutionFormat, ri.ToString ());
-				if (IdeApp.Workspace.IsOpen)
-					str += " - " + ctrlModText;
-				
-				var cmd = new CommandInfo (commandText) {
-					Icon = icon,
-					Description = str,
-				};
-				
-				info.Add (cmd, ri.FileName);
-				i++;
-			}
-		}
-		protected override void Run (object dataItem)
-		{
-			string filename = (string)dataItem;
-			Gdk.ModifierType mtype = GtkWorkarounds.GetCurrentKeyModifiers ();
-			bool inWorkspace = (mtype & Gdk.ModifierType.ControlMask) != 0;
-			OpenFileHandler.WarnIfWorkspaceItemIsAlreadyOpen (filename);
-			IdeApp.Workspace.OpenWorkspaceItem (filename, !inWorkspace);
-		}
-	}
 	
 	// MonoDevelop.Ide.Commands.FileCommands.ClearRecentProjects
 	internal class ClearRecentProjectsHandler : CommandHandler

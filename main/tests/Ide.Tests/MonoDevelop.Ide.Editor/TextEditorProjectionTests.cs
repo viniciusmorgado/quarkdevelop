@@ -232,14 +232,6 @@ namespace MonoDevelop.Ide.Editor
 				}
 			}
 
-			Gtk.Style ICompletionWidget.GtkStyle
-			{
-				get
-				{
-					return null;
-				}
-			}
-
 			int ICompletionWidget.SelectedLength
 			{
 				get

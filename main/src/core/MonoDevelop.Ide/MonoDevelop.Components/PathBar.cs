@@ -38,113 +38,6 @@ using MonoDevelop.Components.AtkCocoaHelper;
 
 namespace MonoDevelop.Components
 {
-	public enum EntryPosition
-	{
-		Left,
-		Right
-	}
-	
-	public class PathEntry : IDisposable
-	{
-		Xwt.Drawing.Image darkIcon;
-
-		public Xwt.Drawing.Image Icon {
-			get;
-			private set;
-		}
-		
-		public string Markup {
-			get;
-			private set;
-		}
-		
-		public object Tag {
-			get;
-			set;
-		}
-		
-		public bool IsPathEnd {
-			get;
-			set;
-		}
-		
-		public EntryPosition Position {
-			get;
-			set;
-		}
-
-		AtkCocoaHelper.AccessibilityElementProxy accessible;
-		internal AtkCocoaHelper.AccessibilityElementProxy Accessible {
-			get {
-				if (accessible == null && AccessibilityElementProxy.Enabled) {
-					accessible = AccessibilityElementProxy.ButtonElementProxy ();
-					accessible.SetRole (AtkCocoa.Roles.AXPopUpButton);
-					accessible.Identifier = "Breadcrumb";
-					accessible.PerformPress += OnPerformShowMenu;
-
-					// FIXME: Remove markup from this string?
-					accessible.Label = Markup;
-				}
-				return accessible;
-			}
-		}
-
-		public PathEntry (Xwt.Drawing.Image icon, string markup) : this (markup)
-		{
-			this.Icon = icon;
-		}
-		
-		public PathEntry (string markup)
-		{
-			this.Markup = markup;
-		}
-		
-		public override bool Equals (object obj)
-		{
-			if (obj == null)
-				return false;
-			if (ReferenceEquals (this, obj))
-				return true;
-			if (obj.GetType () != typeof(PathEntry))
-				return false;
-			MonoDevelop.Components.PathEntry other = (MonoDevelop.Components.PathEntry)obj;
-			return Icon == other.Icon && Markup == other.Markup;
-		}
-
-		public override int GetHashCode ()
-		{
-			unchecked {
-				return (Icon != null ? Icon.GetHashCode () : 0) ^ (Markup != null ? Markup.GetHashCode () : 0);
-			}
-		}
-
-		internal Xwt.Drawing.Image DarkIcon {
-			get {
-				if (darkIcon == null && Icon != null) {
-					darkIcon = Icon;
-/*					if (Styles.BreadcrumbGreyscaleIcons)
-						darkIcon = ImageService.MakeGrayscale (darkIcon);
-					if (Styles.BreadcrumbInvertedIcons)
-						darkIcon = ImageService.MakeInverted (darkIcon);*/
-				}
-				return darkIcon;
-			}
-		}
-
-		internal event EventHandler PerformShowMenu;
-		void OnPerformShowMenu (object sender, EventArgs e)
-		{
-			PerformShowMenu?.Invoke (this, EventArgs.Empty);
-		}
-
-		public void Dispose ()
-		{
-			if (accessible != null) {
-				accessible.PerformPress -= OnPerformShowMenu;
-				accessible = null;
-			}
-		}
-	}
 	
 	class PathBar : Gtk.DrawingArea
 	{
@@ -922,6 +815,29 @@ namespace MonoDevelop.Components
 			pressHoverIndex = focusedPathIndex;
 
 			ShowMenu ();
+		}
+	}
+
+	static class PathEntryGtkExtensions
+	{
+		extension (PathEntry entry)
+		{
+			internal AtkCocoaHelper.AccessibilityElementProxy Accessible {
+				get {
+					if (entry.accessible == null && AccessibilityElementProxy.Enabled) {
+						var accessible = AccessibilityElementProxy.ButtonElementProxy ();
+						accessible.SetRole (AtkCocoa.Roles.AXPopUpButton);
+						accessible.Identifier = "Breadcrumb";
+						accessible.PerformPress += entry.OnPerformShowMenu;
+
+						// FIXME: Remove markup from this string?
+						accessible.Label = entry.Markup;
+						entry.accessible = accessible;
+						entry.releaseAccessible = () => accessible.PerformPress -= entry.OnPerformShowMenu;
+					}
+					return (AtkCocoaHelper.AccessibilityElementProxy)entry.accessible;
+				}
+			}
 		}
 	}
 }

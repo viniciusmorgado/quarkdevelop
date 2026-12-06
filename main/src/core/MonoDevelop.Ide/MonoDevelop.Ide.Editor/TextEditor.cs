@@ -40,6 +40,7 @@ using System.ComponentModel;
 using MonoDevelop.Ide.TypeSystem;
 using System.Threading;
 using MonoDevelop.Ide.Editor.Projection;
+using MonoDevelop.Ide.Presentation;
 using Xwt;
 using System.Collections.Immutable;
 using MonoDevelop.Components.Commands;
@@ -1061,9 +1062,9 @@ namespace MonoDevelop.Ide.Editor
 			textEditorImpl.ClearTooltipProviders ();
 			foreach (var extensionNode in allProviders) {
 				if (extensionNode.IsValidFor (MimeType)) {
-					TooltipProvider provider;
+					ITooltipProvider provider;
 					try {
-						provider = (TooltipProvider)extensionNode.CreateInstance ();
+						provider = (ITooltipProvider)extensionNode.CreateInstance ();
 					} catch (Exception ex) {
 						LoggingService.LogInternalError ("Error while creating tooltip provider " + extensionNode.Id, ex);
 						continue;
@@ -1405,7 +1406,7 @@ namespace MonoDevelop.Ide.Editor
 		}
 		#endregion
 
-		List<ProjectedTooltipProvider> projectedProviders = new List<ProjectedTooltipProvider> ();
+		List<ITooltipProvider> projectedProviders = new List<ITooltipProvider> ();
 		IReadOnlyList<Editor.Projection.Projection> projections;
 
 		public void SetOrUpdateProjections (DocumentContext ctx, IReadOnlyList<Editor.Projection.Projection> projections, DisabledProjectionFeatures disabledFeatures = DisabledProjectionFeatures.None)
@@ -1437,12 +1438,12 @@ namespace MonoDevelop.Ide.Editor
 					obj.Dispose ();
 				});
 
-				projectedProviders = new List<ProjectedTooltipProvider> ();
+				projectedProviders = new List<ITooltipProvider> ();
 				foreach (var projection in projections) {
 					foreach (var tp in allProviders) {
 						if (!tp.IsValidFor (projection.ProjectedEditor.MimeType))
 							continue;
-						var newProvider = new ProjectedTooltipProvider (projection, (TooltipProvider)tp.CreateInstance ());
+						var newProvider = NativeEditor.Host.CreateProjectedTooltipProvider (projection, (ITooltipProvider)tp.CreateInstance ());
 						projectedProviders.Add (newProvider);
 						textEditorImpl.AddTooltipProvider (newProvider);
 					}

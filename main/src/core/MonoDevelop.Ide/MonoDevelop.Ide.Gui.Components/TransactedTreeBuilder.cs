@@ -380,7 +380,7 @@ namespace MonoDevelop.Ide.Gui.Components
 				NodePosition oldPos = CurrentPosition;
 				InitNavigator ();
 
-				Gtk.TreeIter piter = navigator.CurrentPosition._iter;
+				Gtk.TreeIter piter = navigator.CurrentPosition.Iter;
 				if (!navigator.MoveToObject (dataObject)) {
 					MoveToPosition (oldPos);
 					return false;
@@ -389,7 +389,7 @@ namespace MonoDevelop.Ide.Gui.Components
 				do {
 					if (!CheckNodeAndAncestors ())
 						continue;
-					if (IsChildIter (piter, navigator.CurrentPosition._iter, recursive))
+					if (IsChildIter (piter, navigator.CurrentPosition.Iter, recursive))
 						return true;
 				} while (navigator.MoveToNextObject ());
 
@@ -413,7 +413,7 @@ namespace MonoDevelop.Ide.Gui.Components
 						return IsChildIter (node.NodeIter, n.NodeIter, recursive);
 				}
 				else
-					return IsChildIter (navigator.CurrentPosition._iter, n.NodeIter, recursive);
+					return IsChildIter (navigator.CurrentPosition.Iter, n.NodeIter, recursive);
 			}
 			
 			bool IsChildIter (Gtk.TreeIter pit, Gtk.TreeIter cit, bool recursive)
@@ -599,7 +599,7 @@ namespace MonoDevelop.Ide.Gui.Components
 				n.Expanded = navigator.Expanded;
 				n.Filled = navigator.Filled;
 				n.Name = navigator.NodeName;
-				n.NodeIter = navigator.CurrentPosition._iter;
+				n.NodeIter = navigator.CurrentPosition.Iter;
 				n.Selected = navigator.Selected;
 				n.TypeNodeBuilder = navigator.TypeNodeBuilder;
 				tstore.RegisterNode (n);
@@ -609,11 +609,11 @@ namespace MonoDevelop.Ide.Gui.Components
 			bool CheckNode ()
 			{
 				// Checks that the current node is valid (it has not been deleted)
-				if (navigator.CurrentPosition._iter.Equals (Gtk.TreeIter.Zero)) {
+				if (navigator.CurrentPosition.Iter.Equals (Gtk.TreeIter.Zero)) {
 					node = null;
 					return true;
 				}
-				node = tstore.GetNode (navigator.CurrentPosition._iter);
+				node = tstore.GetNode (navigator.CurrentPosition.Iter);
 				return node == null || !node.Deleted;
 			}
 			
@@ -623,7 +623,7 @@ namespace MonoDevelop.Ide.Gui.Components
 				// and that no parent nodes have been deleted
 				if (!CheckNode ())
 					return false;
-				Gtk.TreeIter it = navigator.CurrentPosition._iter;
+				Gtk.TreeIter it = navigator.CurrentPosition.Iter;
 				while (tree.Store.IterParent (out it, it)) {
 					TreeNode n = tstore.GetNode (it);
 					if (n != null && n.Deleted)
@@ -724,7 +724,7 @@ namespace MonoDevelop.Ide.Gui.Components
 
 			public bool IsDeleted (ITreeNavigator nav)
 			{
-				TreeNode n = GetNode (nav.CurrentPosition._iter);
+				TreeNode n = GetNode (nav.CurrentPosition.Iter);
 				return n != null && n.Deleted;
 			}
 

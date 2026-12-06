@@ -33,7 +33,6 @@ using MonoDevelop.Core;
 using MonoDevelop.Ide.Gui;
 using MonoDevelop.Components.Commands;
 using MonoDevelop.Ide.Gui.Content;
-using MonoDevelop.Components.DockNotebook;
 using System.Collections.Generic;
 using MonoDevelop.Ide.Gui.Shell;
 using Microsoft.VisualStudio.Text.Editor;
@@ -81,7 +80,7 @@ namespace MonoDevelop.Ide.Commands
 				ci.UseMarkup = true;
 				ci.Description = string.Format (descFormat, pad.Title);
 				// We only want these commands enabled if the main window is visible
-				ci.Enabled = IdeApp.Workbench.RootWindow.Visible;
+				ci.Enabled = IdeApp.Workbench.Visible;
 
 				ActionCommand cmd = IdeApp.CommandService.GetActionCommand ("Pad|" + pad.Id);
 				if (cmd != null) ci.AccelKey = cmd.AccelKey; 
@@ -173,29 +172,6 @@ namespace MonoDevelop.Ide.Commands
 	}
 
 	// MonoDevelop.Ide.Commands.ViewCommands.NewLayout
-	public class NewLayoutHandler : CommandHandler
-	{
-		protected override void Update (CommandInfo info)
-		{
-			info.Visible = IdeApp.Workbench.Visible;
-		}
-
-		protected override void Run ()
-		{
-			string newLayoutName = null;
-			var dlg = new NewLayoutDialog();
-			try {
-				if (MessageService.RunCustomDialog (dlg.ToDialog ()) == (int)Gtk.ResponseType.Ok) 
-					newLayoutName = dlg.LayoutName; 
-			} finally {
-				dlg.Destroy ();
-				dlg.Dispose ();
-			}
-			if (newLayoutName != null) {
-				IdeApp.Workbench.CurrentLayout = newLayoutName;
-			}
-		}
-	}
 	// MonoDevelop.Ide.Commands.ViewCommands.DeleteCurrentLayout
 	public class DeleteCurrentLayoutHandler : CommandHandler
 	{
@@ -235,7 +211,7 @@ namespace MonoDevelop.Ide.Commands
 				info.Text = IdeApp.Workbench.FullScreen
 					? GettextCatalog.GetString ("Exit Full Screen")
 					: GettextCatalog.GetString ("Enter Full Screen");
-				info.Enabled = IdeApp.Workbench.RootWindow.Visible && !WelcomePage.WelcomePageService.WelcomeWindowVisible;
+				info.Enabled = IdeApp.Workbench.Visible && !WelcomePage.WelcomePageService.WelcomeWindowVisible;
 			} else if (Platform.IsWindows) {
 				//this is currently a no-op on Windows as it's broken, so hide it
 				info.Visible = info.Enabled = false;
@@ -341,98 +317,6 @@ namespace MonoDevelop.Ide.Commands
 		{
 			IZoomable zoom = IdeApp.Workbench.ActiveDocument.GetContent<IZoomable> (true);
 			zoom.ZoomReset ();
-		}
-	}
-
-	public class SideBySideModeHandler : CommandHandler
-	{
-		protected override void Update (CommandInfo info)
-		{
-			info.Checked = DockNotebook.ActiveNotebook?.Container?.SplitCount > 0;
-			info.Enabled = (DockNotebook.ActiveNotebook?.TabCount > 1 &&
-			                DockNotebook.ActiveNotebook?.Container?.AllowRightInsert == true) || DockNotebook.ActiveNotebook?.Container?.SplitCount > 0;
-		}
-
-		protected override void Run ()
-		{
-			// Already in 2-column mode?
-			if (DockNotebook.ActiveNotebook?.Container?.SplitCount > 0)
-				return;
-			
-			IdeApp.Workbench.LockActiveWindowChangeEvent ();
-			var container = DockNotebook.ActiveNotebook.Container;
-			var tab = DockNotebook.ActiveNotebook.CurrentTab;
-			var window = (SdiWorkspaceWindow)tab.Content;
-			DockNotebook.ActiveNotebook.RemoveTab (tab.Index, false);
-			container.InsertRight (window);
-			window.SelectWindow ();
-			IdeApp.Workbench.UnlockActiveWindowChangeEvent ();
-		}
-	}
-
-	public class SingleModeHandler : CommandHandler
-	{
-		protected override void Update (CommandInfo info)
-		{
-			info.Checked = DockNotebook.ActiveNotebook?.Container?.SplitCount < 1;
-			info.Enabled = (DockNotebook.ActiveNotebook?.TabCount > 1 &&
-			                DockNotebook.ActiveNotebook?.Container?.AllowRightInsert == true) || DockNotebook.ActiveNotebook?.Container?.SplitCount > 0;
-		}
-
-		protected override void Run ()
-		{
-			IdeApp.Workbench.LockActiveWindowChangeEvent ();
-
-			SdiWorkspaceWindow window = null;
-			if (DockNotebook.ActiveNotebook != null) {
-				var tab = DockNotebook.ActiveNotebook.CurrentTab;
-				if (tab != null)
-					window = (SdiWorkspaceWindow)tab.Content;
-			}
-			DockNotebook.ActiveNotebook.Container.SetSingleMode ();
-
-			if (window != null)
-				window.SelectWindow ();
-
-			IdeApp.Workbench.UnlockActiveWindowChangeEvent ();
-		}
-	}
-
-	public class NextNotebookHandler : CommandHandler
-	{
-		protected override void Update (CommandInfo info)
-		{
-			if (IdeApp.Workbench.ActiveDocument == null) {
-				info.Enabled = false;
-			} else {
-				var window = (SdiWorkspaceWindow)IdeApp.Workbench.ActiveDocument.Window;
-				info.Enabled = window.CanMoveToNextNotebook ();
-			}
-		}
-
-		protected override void Run ()
-		{
-			var window = (SdiWorkspaceWindow)IdeApp.Workbench.ActiveDocument.Window;
-			window.MoveToNextNotebook ();
-		}
-	}
-
-	public class PreviousNotebookHandler : CommandHandler
-	{
-		protected override void Update (CommandInfo info)
-		{
-			if (IdeApp.Workbench.ActiveDocument == null) {
-				info.Enabled = false;
-			} else {
-				var window = (SdiWorkspaceWindow)IdeApp.Workbench.ActiveDocument.Window;
-				info.Enabled = window.CanMoveToPreviousNotebook ();
-			}
-		}
-
-		protected override void Run ()
-		{
-			var window = (SdiWorkspaceWindow)IdeApp.Workbench.ActiveDocument.Window;
-			window.MoveToPreviousNotebook ();
 		}
 	}
 

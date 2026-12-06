@@ -421,7 +421,7 @@ namespace MonoDevelop.Ide.Gui.Components
 			var dragObjects = new object [navs.Length];
 			for (int n=0; n<navs.Length; n++)
 				dragObjects [n] = navs [n].DataItem;
-			icon = ((NodeInfo) store.GetValue (navs[0].CurrentPosition._iter, NodeInfoColumn)).Icon;
+			icon = ((NodeInfo) store.GetValue (navs[0].CurrentPosition.Iter, NodeInfoColumn)).Icon;
 			return dragObjects;
 		}
 
@@ -717,7 +717,7 @@ namespace MonoDevelop.Ide.Gui.Components
 			public bool RestorePositions ()
 			{
 				for (int n=0; n<Nodes.Count; n++) {
-					if (store.IterIsValid (savedPos[n]._iter))
+					if (store.IterIsValid (savedPos[n].Iter))
 						Nodes [n].MoveToPosition (savedPos [n]);
 					else
 						return false;
@@ -781,7 +781,7 @@ namespace MonoDevelop.Ide.Gui.Components
 
 		public ITreeNavigator GetNodeAtPosition (NodePosition position)
 		{
-			return new TreeNodeNavigator (this, position._iter);
+			return new TreeNodeNavigator (this, position.Iter);
 		}
 
 		public ITreeNavigator GetNodeAtObject (object dataObject)
@@ -1341,7 +1341,7 @@ namespace MonoDevelop.Ide.Gui.Components
 			if (node == null)
 				return;
 
-			Gtk.TreeIter iter = node.CurrentPosition._iter;
+			Gtk.TreeIter iter = node.CurrentPosition.Iter;
 			object dataObject = node.DataItem;
 			NodeAttributes attributes = NodeAttributes.None;
 
@@ -1466,7 +1466,7 @@ namespace MonoDevelop.Ide.Gui.Components
 				return;
 
 			// Restore the original node label
-			Gtk.TreeIter iter = node.CurrentPosition._iter;
+			Gtk.TreeIter iter = node.CurrentPosition.Iter;
 			ITreeBuilder builder = CreateBuilder (iter);
 			builder.Update ();
 		}
@@ -1844,7 +1844,7 @@ namespace MonoDevelop.Ide.Gui.Components
 
 		public void RefreshNode (ITreeNavigator nav)
 		{
-			RefreshNode (nav.CurrentPosition._iter);
+			RefreshNode (nav.CurrentPosition.Iter);
 		}
 
 		internal void ResetState (ITreeNavigator nav)
@@ -1854,7 +1854,7 @@ namespace MonoDevelop.Ide.Gui.Components
 			else if (nav is TransactedTreeBuilder)
 				((TransactedTreeBuilder)nav).ResetState ();
 			else {
-				ITreeBuilder builder = CreateBuilder (nav.CurrentPosition._iter);
+				ITreeBuilder builder = CreateBuilder (nav.CurrentPosition.Iter);
 				ResetState (builder);
 			}
 		}
@@ -1874,7 +1874,7 @@ namespace MonoDevelop.Ide.Gui.Components
 				name = name.Replace ("%%","%");
 
 				if (nav.NodeName == name) {
-					iter = nav.CurrentPosition._iter;
+					iter = nav.CurrentPosition.Iter;
 					if (++n == names.Length) return true;
 					more = nav.MoveToFirstChild ();
 				} else
@@ -1963,7 +1963,7 @@ namespace MonoDevelop.Ide.Gui.Components
 			ITreeNavigator tnav = GetSelectedNode ();
 			if (tnav == null)
 				return null;
-			TypeNodeBuilder nb = GetTypeNodeBuilder (tnav.CurrentPosition._iter);
+			TypeNodeBuilder nb = GetTypeNodeBuilder (tnav.CurrentPosition.Iter);
 			string menuPath = nb != null && nb.ContextMenuAddinPath != null ? nb.ContextMenuAddinPath : contextMenuPath;
 			if (menuPath == null) {
 				if (options.Length > 0) {
@@ -2040,7 +2040,7 @@ namespace MonoDevelop.Ide.Gui.Components
 		public void RefreshTree ()
 		{
 			foreach (TreeNodeNavigator node in GetSelectedNodes ()) {
-				Gtk.TreeIter it = node.CurrentPosition._iter;
+				Gtk.TreeIter it = node.CurrentPosition.Iter;
 				if (store.IterIsValid (it)) {
 					ITreeBuilder tb = CreateBuilder (it);
 					tb.UpdateAll ();
@@ -2247,7 +2247,7 @@ namespace MonoDevelop.Ide.Gui.Components
 
 			public ITreeBuilder GetTreeBuilder (ITreeNavigator navigator)
 			{
-				return pad.CreateBuilder (navigator.CurrentPosition._iter);
+				return pad.CreateBuilder (navigator.CurrentPosition.Iter);
 			}
 
 			public Xwt.Drawing.Image GetIcon (string id)

@@ -214,15 +214,15 @@ namespace MonoDevelop.Ide.Editor
 			set;
 		}
 
-		IEnumerable<TooltipProvider> TooltipProvider {
+		IEnumerable<ITooltipProvider> TooltipProvider {
 			get;
 		}
 
 		void ClearTooltipProviders ();
 
-		void AddTooltipProvider (TooltipProvider provider);
+		void AddTooltipProvider (ITooltipProvider provider);
 
-		void RemoveTooltipProvider (TooltipProvider provider);
+		void RemoveTooltipProvider (ITooltipProvider provider);
 
 		Xwt.Point GetEditorWindowOrigin ();
 

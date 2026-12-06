@@ -3033,7 +3033,7 @@ namespace MonoDevelop.SourceEditor
 			TextEditor.ClearTooltipProviders ();
 		}
 
-		IEnumerable<MonoDevelop.Ide.Editor.TooltipProvider> ITextEditorImpl.TooltipProvider {
+		IEnumerable<ITooltipProvider> ITextEditorImpl.TooltipProvider {
 			get {
 				foreach (var p in GetTextEditorData ().TooltipProviders) {
 					var wrapper = p as TooltipProviderWrapper;
@@ -3044,12 +3044,12 @@ namespace MonoDevelop.SourceEditor
 			}
 		}
 
-		void ITextEditorImpl.AddTooltipProvider (MonoDevelop.Ide.Editor.TooltipProvider provider)
+		void ITextEditorImpl.AddTooltipProvider (ITooltipProvider provider)
 		{
-			TextEditor.AddTooltipProvider (new TooltipProviderWrapper (provider));
+			TextEditor.AddTooltipProvider (new TooltipProviderWrapper ((MonoDevelop.Ide.Editor.TooltipProvider)provider));
 		}
 
-		void ITextEditorImpl.RemoveTooltipProvider (MonoDevelop.Ide.Editor.TooltipProvider provider)
+		void ITextEditorImpl.RemoveTooltipProvider (ITooltipProvider provider)
 		{
 			foreach (var p in GetTextEditorData ().TooltipProviders) {
 				var wrapper = p as TooltipProviderWrapper;

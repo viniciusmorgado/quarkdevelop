@@ -32,6 +32,9 @@ namespace MonoDevelop.Ide.Presentation
 			NativeKeyboard.Initialize (presentation.KeyboardHost);
 			NativeCommands.Initialize (presentation.CommandHost);
 			NativeDesktop.Initialize (presentation.DesktopHost);
+			NativeCompletion.Initialize (presentation.CompletionHost);
+			NativeEditor.Initialize (presentation.EditorHost);
+			NativeWelcomePage.Initialize (presentation.WelcomePageHost);
 		}
 	}
 }

@@ -46,5 +46,7 @@ namespace Quark.Gtk
 			key = (uint)value;
 			return parsed;
 		}
+
+		public MonoDevelop.Components.KeyModifiers GetCurrentKeyModifiers () => (MonoDevelop.Components.KeyModifiers)MonoDevelop.Components.GtkWorkarounds.GetCurrentKeyModifiers ();
 	}
 }

@@ -87,6 +87,11 @@ namespace Quark.Gtk
 			return new GtkMainLoop ();
 		}
 
+		public Func<System.Threading.Tasks.Task> StartSmokeTest (ref string[] args)
+		{
+			return SmokeTest.Start (ref args).RunAsync;
+		}
+
 		public INativeWidgetHost NativeWidgetHost => GtkNativeWidgetHost.Instance;
 
 		public IDialogHost DialogHost => GtkDialogHost.Instance;
@@ -96,6 +101,12 @@ namespace Quark.Gtk
 		public ICommandHost CommandHost => Quark.Gtk.Components.Commands.GtkCommandHost.Instance;
 
 		public IDesktopHost DesktopHost => GtkDesktopHost.Instance;
+
+		ICompletionHost IPresentationLayer.CompletionHost => GtkCompletionHost.Instance;
+
+		IEditorHost IPresentationLayer.EditorHost => GtkEditorHost.Instance;
+
+		IWelcomePageHost IPresentationLayer.WelcomePageHost => GtkWelcomePageHost.Instance;
 
 		public void RegisterServices ()
 		{

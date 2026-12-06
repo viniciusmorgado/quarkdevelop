@@ -32,5 +32,6 @@ namespace MonoDevelop.Ide.Presentation
 		uint KeyFromName (string name);
 
 		bool TryParseKeyName (string name, out uint key);
+		MonoDevelop.Components.KeyModifiers GetCurrentKeyModifiers ();
 	}
 }

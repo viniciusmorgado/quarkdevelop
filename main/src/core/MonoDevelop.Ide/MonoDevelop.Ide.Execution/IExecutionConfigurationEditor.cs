@@ -46,7 +46,7 @@ namespace MonoDevelop.Ide.Execution
 		/// This data MUST NOT be modified by the editor. The Save method should
 		/// return a new instance with the new data.
 		/// </param>
-		Gtk.Widget Load (CommandExecutionContext ctx, object data);
+		MonoDevelop.Components.Control Load (CommandExecutionContext ctx, object data);
 		
 		/// <summary>
 		/// Called to get the data entered by the user.

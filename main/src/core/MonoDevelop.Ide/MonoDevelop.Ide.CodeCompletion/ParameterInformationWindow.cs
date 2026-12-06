@@ -41,7 +41,7 @@ using MonoDevelop.Ide.Gui;
 namespace MonoDevelop.Ide.CodeCompletion
 {
 	[Obsolete]
-	class ParameterInformationWindow : XwtThemedPopup
+	class ParameterInformationWindow : XwtThemedPopup, IParameterInformationView
 	{
 		CompletionTextEditorExtension ext;
 		public CompletionTextEditorExtension Ext {
@@ -104,7 +104,7 @@ namespace MonoDevelop.Ide.CodeCompletion
 			UpdateParameterInfoLocation ();
 		}
 
-		internal async void UpdateParameterInfoLocation ()
+		public async void UpdateParameterInfoLocation ()
 		{
 			var isCompletionWindowVisible = (CompletionWindowManager.Wnd?.Visible ?? false);
 			var ctx = Widget?.CurrentCodeCompletionContext;

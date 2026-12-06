@@ -32,6 +32,10 @@ namespace MonoDevelop.Ide.Presentation
 	{
 		ICommandWindowTracker CreateWindowTracker (CommandManager manager);
 
+		void StartAutomation (CommandManager manager, bool publishServer);
+
+		void NotifyAutomationEvent (string eventName);
+
 		Assembly ToolkitAssembly { get; }
 
 		bool TryGetParentWidget (object target, out object parent);

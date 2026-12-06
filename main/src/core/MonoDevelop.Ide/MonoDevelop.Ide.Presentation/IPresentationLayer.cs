@@ -42,6 +42,8 @@ namespace MonoDevelop.Ide.Presentation
 
 		IMainLoop CreateMainLoop ();
 
+		Func<System.Threading.Tasks.Task> StartSmokeTest (ref string[] args);
+
 		INativeWidgetHost NativeWidgetHost { get; }
 
 		IDialogHost DialogHost { get; }
@@ -51,6 +53,12 @@ namespace MonoDevelop.Ide.Presentation
 		ICommandHost CommandHost { get; }
 
 		IDesktopHost DesktopHost { get; }
+
+		internal ICompletionHost CompletionHost { get; }
+
+		internal IEditorHost EditorHost { get; }
+
+		internal IWelcomePageHost WelcomePageHost { get; }
 
 		void RegisterServices ();
 

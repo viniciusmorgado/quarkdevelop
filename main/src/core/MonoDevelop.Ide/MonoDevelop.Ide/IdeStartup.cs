@@ -64,7 +64,7 @@ namespace MonoDevelop.Ide
 		bool initialized;
 		static bool hideWelcomePage;
 		static StartupInfo startupInfo;
-		static SmokeTest smokeTest;
+		static Func<Task> smokeTest;
 		readonly IPresentationLayer presentation;
 
 		IdeStartup (IPresentationLayer presentation)
@@ -133,7 +133,7 @@ namespace MonoDevelop.Ide
 
 			var args = options.RemainingArgs.ToArray ();
 			if (options.SmokeTest) {
-				smokeTest = SmokeTest.Start (ref args);
+				smokeTest = presentation.StartSmokeTest (ref args);
 				options.NoStartWindow = true;
 			}
 
@@ -331,7 +331,7 @@ namespace MonoDevelop.Ide
 				monitor.Step (1);
 
 				if (smokeTest != null)
-					smokeTest.RunAsync ().Ignore ();
+					smokeTest ().Ignore ();
 			
 			} catch (Exception e) {
 				error = e;

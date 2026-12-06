@@ -252,12 +252,6 @@ namespace MonoDevelop.Debugger
 			}
 		}
 		
-		Style ICompletionWidget.GtkStyle {
-			get {
-				return entry.Style;
-			}
-		}
-
 		double ICompletionWidget.ZoomLevel {
 			get {
 				return 1;

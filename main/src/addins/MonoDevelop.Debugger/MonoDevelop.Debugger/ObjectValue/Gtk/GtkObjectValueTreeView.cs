@@ -1788,12 +1788,6 @@ namespace MonoDevelop.Debugger
 			}
 		}
 
-		Style ICompletionWidget.GtkStyle {
-			get {
-				return editEntry.Style;
-			}
-		}
-
 		#endregion
 
 		internal void SetCustomFont (Pango.FontDescription font)

@@ -27,8 +27,6 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading;
-using Gdk;
-using Gtk;
 using MonoDevelop.Ide.Editor.Extension;
 using Xwt.Drawing;
 using MonoDevelop.Core;
@@ -88,7 +86,7 @@ namespace MonoDevelop.Ide.CodeCompletion
 
 		bool currentVisible;
 
-		TooltipInformationWindow declarationViewWindow;
+		IDeclarationView declarationViewWindow;
 		CompletionData currentData;
 		CancellationTokenSource declarationViewCancelSource;
 		bool declarationViewHidden = true;
@@ -378,12 +376,11 @@ namespace MonoDevelop.Ide.CodeCompletion
 		void EnsureDeclarationViewWindow ()
 		{
 			if (declarationViewWindow == null) {
-				declarationViewWindow = new TooltipInformationWindow ();
-				declarationViewWindow.LabelMaxWidth = 380;
+				declarationViewWindow = view.CreateDeclarationView ();
 			} else {
 				declarationViewWindow.SetDefaultScheme ();
 			}
-			declarationViewWindow.Theme.SetBackgroundColor (Gui.Styles.CodeCompletion.BackgroundColor);
+			declarationViewWindow.ApplyCompletionBackground ();
 		}
 
 		void RepositionDeclarationViewWindow ()

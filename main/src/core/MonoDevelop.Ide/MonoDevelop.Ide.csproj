@@ -12,12 +12,16 @@
     <Compile Include="MonoDevelop.Components.Commands/ICustomCommandTarget.cs" />
     <Compile Include="MonoDevelop.Ide.Commands/CustomStringTagProvider.cs" />
     <Compile Include="MonoDevelop.Ide.Commands/EditCommands.cs" />
+    <Compile Include="MonoDevelop.Ide.Commands/EditCommandsGtk.cs" />
     <Compile Include="MonoDevelop.Ide.Commands/FileCommands.cs" />
+    <Compile Include="MonoDevelop.Ide.Commands/FileCommandsGtk.cs" />
     <Compile Include="MonoDevelop.Ide.Commands/HelpCommands.cs" />
     <Compile Include="MonoDevelop.Ide.Commands/ProjectCommands.cs" />
+    <Compile Include="MonoDevelop.Ide.Commands/ProjectCommandsGtk.cs" />
     <Compile Include="MonoDevelop.Ide.Commands/SearchCommands.cs" />
     <Compile Include="MonoDevelop.Ide.Commands/ToolsCommands.cs" />
     <Compile Include="MonoDevelop.Ide.Commands/ViewCommands.cs" />
+    <Compile Include="MonoDevelop.Ide.Commands/ViewCommandsGtk.cs" />
     <Compile Include="MonoDevelop.Ide.Commands/WindowCommands.cs" />
     <Compile Include="MonoDevelop.Ide.Composition/CompositionManager.cs" />
     <Compile Include="MonoDevelop.Ide.Composition/EditorExperimentationServiceInternal.cs" />
@@ -43,6 +47,12 @@
     <Compile Include="MonoDevelop.Ide.Presentation/IKeyboardHost.cs" />
     <Compile Include="MonoDevelop.Ide.Presentation/NativeKeyboard.cs" />
     <Compile Include="MonoDevelop.Ide.Presentation/IDesktopHost.cs" />
+    <Compile Include="MonoDevelop.Ide.Presentation/NativeCompletion.cs" />
+    <Compile Include="MonoDevelop.Ide.Presentation/ICompletionHost.cs" />
+    <Compile Include="MonoDevelop.Ide.Presentation/NativeEditor.cs" />
+    <Compile Include="MonoDevelop.Ide.Presentation/IEditorHost.cs" />
+    <Compile Include="MonoDevelop.Ide.Presentation/NativeWelcomePage.cs" />
+    <Compile Include="MonoDevelop.Ide.Presentation/IWelcomePageHost.cs" />
     <Compile Include="MonoDevelop.Ide.Presentation/NativeDesktop.cs" />
     <Compile Include="MonoDevelop.Ide.Presentation/NativeHosts.cs" />
     <Compile Include="MonoDevelop.Ide.Presentation/ICommandHost.cs" />
@@ -127,6 +137,8 @@
     <Compile Include="MonoDevelop.Ide.Gui/Document.cs" />
     <Compile Include="MonoDevelop.Ide.Gui/Pad.cs" />
     <Compile Include="MonoDevelop.Ide.Gui/Workbench.cs" />
+    <Compile Include="MonoDevelop.Ide.Gui/WorkbenchGtk.cs" />
+    <Compile Include="MonoDevelop.Ide.Gui/IWorkbenchShell.cs" />
     <Compile Include="MonoDevelop.Ide.Gui/FileSaveInformation.cs" />
     <Compile Include="MonoDevelop.Ide.Gui/OpenDocumentOptions.cs" />
     <Compile Include="MonoDevelop.Ide.Gui/OpenDocumentMetadata.cs" />
@@ -179,6 +191,7 @@
     <Compile Include="MonoDevelop.Ide.Gui.Components/ITreeBuilder.cs" />
     <Compile Include="MonoDevelop.Ide.Gui.Components/ITreeBuilderContext.cs" />
     <Compile Include="MonoDevelop.Ide.Gui.Components/ITreeNavigator.cs" />
+    <Compile Include="MonoDevelop.Ide.Gui.Components/NodePositionGtk.cs" />
     <Compile Include="MonoDevelop.Ide.Gui.Components/ITreeOptions.cs" />
     <Compile Include="MonoDevelop.Ide.Gui.Components/NodeAttributes.cs" />
     <Compile Include="MonoDevelop.Ide.Gui.Components/NodeBuilder.cs" />
@@ -200,6 +213,7 @@
     <Compile Include="MonoDevelop.Ide.Gui.OptionPanels/AuthorInformationPanel.cs" />
     <Compile Include="MonoDevelop.Ide.Gui.OptionPanels/GlobalAuthorInformationPanel.cs" />
     <Compile Include="MonoDevelop.Ide.StandardHeader/StandardHeaderPolicyPanel.cs" />
+    <Compile Include="MonoDevelop.Ide.StandardHeader/StandardHeaderPolicy.cs" />
     <Compile Include="MonoDevelop.Ide.Gui.OptionPanels/TextStylePolicyPanel.cs" />
     <Compile Include="MonoDevelop.Ide.Gui.Content/TextStylePolicy.cs" />
     <Compile Include="MonoDevelop.Ide.Gui/PadFontChanger.cs" />
@@ -280,6 +294,7 @@
     <Compile Include="MonoDevelop.Components/SearchEntry.cs" />
     <Compile Include="MonoDevelop.Components/HoverImageButton.cs" />
     <Compile Include="MonoDevelop.Components/PathBar.cs" />
+    <Compile Include="MonoDevelop.Components/PathEntry.cs" />
     <Compile Include="MonoDevelop.Components/SelectFileDialog.cs" />
     <Compile Include="MonoDevelop.Components/SelectFolderDialog.cs" />
     <Compile Include="MonoDevelop.Components/RoundedFrame.cs" />
@@ -421,6 +436,7 @@
     <Compile Include="MonoDevelop.Ide.CodeCompletion/MutableCompletionDataList.cs" />
     <Compile Include="MonoDevelop.Ide.CodeCompletion/CompletionWindowManager.cs" />
     <Compile Include="MonoDevelop.Ide.CodeCompletion/ListWidget.cs" />
+    <Compile Include="MonoDevelop.Ide.CodeCompletion/CompletionListFilter.cs" />
     <Compile Include="MonoDevelop.Ide.CodeCompletion/CodeCompletionContext.cs" />
     <Compile Include="MonoDevelop.Ide.CodeCompletion/CodeCompletionContextEventArgs.cs" />
     <Compile Include="MonoDevelop.Ide/DesktopService.cs" />
@@ -502,6 +518,7 @@
     <Compile Include="MonoDevelop.Ide.Extensions/MimeTypeOptionsPanelNode.cs" />
     <Compile Include="MonoDevelop.Ide.Extensions/OptionsDialogSection.cs" />
     <Compile Include="MonoDevelop.Ide.Extensions/OptionsPanelNode.cs" />
+    <Compile Include="MonoDevelop.Ide.Extensions/OptionsPanelNodeGtk.cs" />
     <Compile Include="MonoDevelop.Ide.Extensions/StockIconCodon.cs" />
     <Compile Include="MonoDevelop.Ide.Gui.Components/StringTagSelectorButton.cs" />
     <Compile Include="MonoDevelop.Ide.Gui.Pads.ProjectPad/SolutionFolderFileNodeBuilder.cs" />
@@ -728,6 +745,8 @@
     <Compile Include="MonoDevelop.Ide.TextEditing/TextLineMarkerExtension.cs" />
     <Compile Include="MonoDevelop.Ide.Editor/ITextLineMarker.cs" />
     <Compile Include="MonoDevelop.Ide.Editor/TooltipProvider.cs" />
+    <Compile Include="MonoDevelop.Ide.Editor/TooltipItem.cs" />
+    <Compile Include="MonoDevelop.Ide.Editor/ITooltipProvider.cs" />
     <Compile Include="MonoDevelop.Ide.Editor/ITextSegmentMarker.cs" />
     <Compile Include="MonoDevelop.Ide.Editor/DocumentRegion.cs" />
     <Compile Include="MonoDevelop.Ide.Editor/TextMarkerMouseEventArgs.cs" />
@@ -757,6 +776,7 @@
     <Compile Include="MonoDevelop.Components.DockNotebook/DockNotebookContainer.cs" />
     <Compile Include="MonoDevelop.Components/CheckBoxContextMenuItem.cs" />
     <Compile Include="MonoDevelop.Components/ContextMenu.cs" />
+    <Compile Include="MonoDevelop.Components/ContextMenuGtk.cs" />
     <Compile Include="MonoDevelop.Components/ContextMenuItem.cs" />
     <Compile Include="MonoDevelop.Components/ContextMenuItemCollection.cs" />
     <Compile Include="MonoDevelop.Components/RadioButtonContextMenuItem.cs" />
@@ -832,6 +852,7 @@
     <Compile Include="MonoDevelop.Ide.Editor.Extension/ModifierKeys.cs" />
     <Compile Include="MonoDevelop.Ide.Editor.Extension/SpecialKey.cs" />
     <Compile Include="MonoDevelop.Ide.Editor.Extension/KeyDescriptor.cs" />
+    <Compile Include="MonoDevelop.Ide.Editor.Extension/KeyDescriptorGtk.cs" />
     <Compile Include="MonoDevelop.Ide.Editor/MessageBubbles/MessageBubbleCommands.cs" />
     <Compile Include="MonoDevelop.Ide.Editor/LineEventArgs.cs" />
     <Compile Include="MonoDevelop.Ide.TypeSystem/Error.cs" />
@@ -1040,6 +1061,9 @@
     <Compile Include="MonoDevelop.Ide.BuildOutputView/MSBuildOutputProcessor.cs" />
     <Compile Include="MonoDevelop.Ide.CodeCompletion/CompletionController.cs" />
     <Compile Include="MonoDevelop.Ide.CodeCompletion/ICompletionView.cs" />
+    <Compile Include="MonoDevelop.Ide.CodeCompletion/IParameterInformationView.cs" />
+    <Compile Include="MonoDevelop.Ide.CodeCompletion/DeclarationViewGtk.cs" />
+    <Compile Include="MonoDevelop.Ide.CodeCompletion/IDeclarationView.cs" />
     <Compile Include="MonoDevelop.Ide.CodeCompletion/ICompletionViewEventSink.cs" />
     <Compile Include="MonoDevelop.Ide.CodeCompletion/CompletionListWindowGtk.cs" />
     <Compile Include="MonoDevelop.Ide.CodeCompletion/KeyActions.cs" />
@@ -1204,6 +1228,7 @@
     <Compile Include="MonoDevelop.Ide.Gui.Documents/DocumentViewContainerMode.cs" />
     <Compile Include="MonoDevelop.Ide.Gui.Shell/SdiWorkspaceWindow.cs" />
     <Compile Include="MonoDevelop.Ide.Gui.Shell/DefaultWorkbench.cs" />
+    <Compile Include="MonoDevelop.Ide.Gui.Shell/DefaultWorkbenchShell.cs" />
     <Compile Include="MonoDevelop.Ide.Gui.Shell/GtkShellDocumentViewContainer.cs" />
     <Compile Include="MonoDevelop.Ide.Gui.Shell/GtkShellDocumentViewItem.cs" />
     <Compile Include="MonoDevelop.Ide.Gui.Shell/GtkShellDocumentViewContent.cs" />

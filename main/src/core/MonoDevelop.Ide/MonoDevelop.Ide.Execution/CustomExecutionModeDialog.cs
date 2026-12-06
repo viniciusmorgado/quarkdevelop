@@ -112,7 +112,7 @@ namespace MonoDevelop.Ide.Execution
 				object cdata;
 				if (!oldData.TryGetValue (customizer, out cdata))
 					cdata = data.GetCommandData (customizer.Id);
-				Gtk.Widget w = e.Load (ctx, cdata);
+				Gtk.Widget w = e.Load (ctx, cdata).GetNativeWidget<Gtk.Widget> ();
 				w.Show ();
 				notebook.AppendPage (w, new Gtk.Label (customizer.Name));
 			}
@@ -124,7 +124,7 @@ namespace MonoDevelop.Ide.Execution
 				object cdata;
 				if (!oldData.TryGetValue (mode, out cdata))
 					cdata = data.Data;
-				Gtk.Widget w = e.Load (ctx, data.Data);
+				Gtk.Widget w = e.Load (ctx, data.Data).GetNativeWidget<Gtk.Widget> ();
 				w.Show ();
 				notebook.AppendPage (w, new Gtk.Label (mode.Name));
 			}

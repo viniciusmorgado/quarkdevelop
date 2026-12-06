@@ -138,7 +138,9 @@ namespace MonoDevelop.Ide.Gui
 
 		public int Y => 0;
 
-		public Gtk.Window TransientFor { get; set; }
+		public void UpdateTransientFor (CompletionTextEditorExtension extension, ICompletionWidget completionWidget)
+		{
+		}
 
 		public void Destroy ()
 		{
@@ -183,7 +185,14 @@ namespace MonoDevelop.Ide.Gui
 		{
 		}
 
-		public bool RepositionDeclarationViewWindow (TooltipInformationWindow declarationviewwindow, int selectedItem)
+		public IDeclarationView CreateDeclarationView ()
+		{
+			var declarationViewWindow = new TooltipInformationWindow ();
+			declarationViewWindow.LabelMaxWidth = 380;
+			return new DeclarationViewGtk (declarationViewWindow);
+		}
+
+		public bool RepositionDeclarationViewWindow (IDeclarationView declarationView, int selectedItem)
 		{
 			return true;
 		}

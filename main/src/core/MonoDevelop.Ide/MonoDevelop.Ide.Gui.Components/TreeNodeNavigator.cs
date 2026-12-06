@@ -83,7 +83,7 @@ namespace MonoDevelop.Ide.Gui.Components
 			
 			public TypeNodeBuilder TypeNodeBuilder {
 				get {
-					return pad.GetTypeNodeBuilder (CurrentPosition._iter);
+					return pad.GetTypeNodeBuilder (CurrentPosition.Iter);
 				}
 			}
 			
@@ -128,7 +128,7 @@ namespace MonoDevelop.Ide.Gui.Components
 			
 			public bool MoveToPosition (NodePosition position)
 			{
-				MoveToIter ((Gtk.TreeIter) position._iter);
+				MoveToIter (position.Iter);
 				return true;
 			}
 			

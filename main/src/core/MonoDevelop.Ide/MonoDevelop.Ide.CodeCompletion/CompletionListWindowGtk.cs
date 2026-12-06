@@ -347,8 +347,31 @@ namespace MonoDevelop.Ide.CodeCompletion
 			});
 		}
 
-		public bool RepositionDeclarationViewWindow (TooltipInformationWindow declarationviewwindow, int item)
+		public void UpdateTransientFor (CompletionTextEditorExtension ext, ICompletionWidget completionWidget)
 		{
+			if (ext != null) {
+				var widget = ext.Editor.GetNativeWidget<Gtk.Widget> ();
+				TransientFor = widget?.Parent?.Toplevel as Gtk.Window;
+			} else {
+				var widget = completionWidget as Gtk.Widget;
+				if (widget != null) {
+					var window = widget.Toplevel as Gtk.Window;
+					if (window != null)
+						TransientFor = window;
+				}
+			}
+		}
+
+		public IDeclarationView CreateDeclarationView ()
+		{
+			var declarationViewWindow = new TooltipInformationWindow ();
+			declarationViewWindow.LabelMaxWidth = 380;
+			return new DeclarationViewGtk (declarationViewWindow);
+		}
+
+		public bool RepositionDeclarationViewWindow (IDeclarationView declarationView, int item)
+		{
+			var declarationviewwindow = ((DeclarationViewGtk) declarationView).Window;
 			if (base.GdkWindow == null)
 				return false;
 

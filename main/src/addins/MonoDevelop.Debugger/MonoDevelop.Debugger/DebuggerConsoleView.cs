@@ -452,12 +452,6 @@ namespace MonoDevelop.Debugger
 			}
 		}
 
-		Gtk.Style ICompletionWidget.GtkStyle {
-			get {
-				return Style;
-			}
-		}
-
 		#endregion
 
 		void OnCustomOutputPadFontChanged (object sender, EventArgs e)

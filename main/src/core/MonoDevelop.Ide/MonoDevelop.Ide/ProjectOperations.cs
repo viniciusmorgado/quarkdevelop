@@ -50,7 +50,6 @@ using MonoDevelop.Projects.MSBuild;
 using ExecutionContext = MonoDevelop.Projects.ExecutionContext;
 using MonoDevelop.Ide.Gui.Documents;
 using MonoDevelop.Ide.Presentation;
-using MonoDevelop.Ide.Projects.OptionPanels;
 using MonoDevelop.Ide.Templates;
 using MonoDevelop.Ide.Projects.FileNesting;
 

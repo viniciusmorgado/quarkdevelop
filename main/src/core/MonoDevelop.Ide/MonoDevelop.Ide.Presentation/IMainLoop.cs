@@ -39,5 +39,7 @@ namespace MonoDevelop.Ide.Presentation
 		void RemoveSource (uint id);
 
 		void RunPendingEvents (int minRunInterval);
+
+		void Quit ();
 	}
 }

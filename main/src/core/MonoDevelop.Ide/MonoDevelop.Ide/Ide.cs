@@ -31,9 +31,9 @@ using System;
 
 
 using MonoDevelop.Core;
+using MonoDevelop.Ide.Presentation;
 using MonoDevelop.Core.Instrumentation;
 using Mono.Addins;
-using Mono.Addins.GuiGtk3;
 using Mono.Addins.Setup;
 using MonoDevelop.Components.Commands;
 
@@ -42,7 +42,6 @@ using MonoDevelop.Ide.CustomTools;
 using System.Linq;
 using MonoDevelop.Ide.Gui;
 using System.Collections.Generic;
-using MonoDevelop.Components.AutoTest;
 using MonoDevelop.Ide.TypeSystem;
 using MonoDevelop.Ide.Extensions;
 using MonoDevelop.Ide.Templates;
@@ -284,8 +283,8 @@ namespace MonoDevelop.Ide
 			IdeApp.Preferences.EnableInstrumentation.Changed += delegate {
 				UpdateInstrumentationIcon ();
 			};
-			AutoTestService.Start (commandService, Preferences.EnableAutomatedTesting);
-			AutoTestService.NotifyEvent ("MonoDevelop.Ide.IdeStart");
+			NativeCommands.Host.StartAutomation (commandService, Preferences.EnableAutomatedTesting);
+			NativeCommands.Host.NotifyAutomationEvent ("MonoDevelop.Ide.IdeStart");
 
 			// GTK3 has no global LinkButton uri hook: link buttons open their uri with gtk_show_uri (the desktop default)
 
@@ -359,10 +358,10 @@ namespace MonoDevelop.Ide
 
 			var filteredFiles = new List<FileOpenInformation> ();
 
-			Gdk.ModifierType mtype = Components.GtkWorkarounds.GetCurrentKeyModifiers ();
-			bool closeCurrent = !mtype.HasFlag (Gdk.ModifierType.ControlMask);
+			Components.KeyModifiers mtype = NativeKeyboard.Host.GetCurrentKeyModifiers ();
+			bool closeCurrent = !mtype.HasFlag (Components.KeyModifiers.ControlMask);
 			if (Platform.IsMac && closeCurrent)
-				closeCurrent = !mtype.HasFlag (Gdk.ModifierType.MetaMask);
+				closeCurrent = !mtype.HasFlag (Components.KeyModifiers.MetaMask);
 
 			foreach (var file in files) {
 				if (Services.ProjectService.IsWorkspaceItemFile (file.FileName) ||
@@ -454,7 +453,7 @@ namespace MonoDevelop.Ide
 		{
 			IsExiting = true;
 			if (await workbench.Close ()) {
-				Gtk.Application.Quit ();
+				DispatchService.QuitMainLoop ();
 				return true;
 			}
 			IsExiting = false;

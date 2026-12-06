@@ -28,7 +28,7 @@
 using System;
 using System.Collections.Generic;
 
-using Gtk;
+using MonoDevelop.Ide.Presentation;
 using MonoDevelop.Core;
 using MonoDevelop.Components;
 using System.Linq;
@@ -63,7 +63,7 @@ namespace MonoDevelop.Ide.CodeCompletion
 
 		public CompletionListWindow ()
 		{
-			window = new CompletionListWindowGtk ();
+			window = NativeCompletion.Host.CreateCompletionView ();
 			controller = new CompletionController (this, window);
 		}
 
@@ -75,10 +75,7 @@ namespace MonoDevelop.Ide.CodeCompletion
 
 		internal static CompletionListWindow CreateAsDialog ()
 		{
-			var gtkWindow = new CompletionListWindowGtk (Gtk.WindowType.Toplevel);
-			gtkWindow.TypeHint = Gdk.WindowTypeHint.Dialog;
-			gtkWindow.Decorated = false;
-			return new CompletionListWindow (gtkWindow);
+			return new CompletionListWindow (NativeCompletion.Host.CreateDialogCompletionView ());
 		}
 
 		public Xwt.Rectangle Allocation {
@@ -172,9 +169,9 @@ namespace MonoDevelop.Ide.CodeCompletion
 			remove { controller.VisibleChanged -= value; }
 		}
 
-		internal Gtk.Window TransientFor {
-			get { return window.TransientFor; }
-			set { window.TransientFor = value; }
+		internal void UpdateTransientFor (CompletionTextEditorExtension extension, ICompletionWidget completionWidget)
+		{
+			window.UpdateTransientFor (extension, completionWidget);
 		}
 
 		public CompletionTextEditorExtension Extension {

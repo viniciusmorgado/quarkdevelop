@@ -528,28 +528,6 @@ namespace MonoDevelop.Ide.Commands
 		}
 	}
 	
-	class ApplyPolicyHandler: CommandHandler
-	{
-		protected override void Update (CommandInfo info)
-		{
-			info.Enabled = IdeApp.ProjectOperations.CurrentSelectedSolutionItem != null || IdeApp.ProjectOperations.CurrentSelectedSolution != null;
-		}
-		
-		protected override void Run ()
-		{
-			Project project = IdeApp.ProjectOperations.CurrentSelectedProject;
-			Solution solution = IdeApp.ProjectOperations.CurrentSelectedSolution;
-			using (var dlg = new ApplyPolicyDialog ((IPolicyProvider)IdeApp.ProjectOperations.CurrentSelectedSolutionItem ?? (IPolicyProvider)solution)) {
-				if (MessageService.ShowCustomDialog (dlg.ToDialog ()) == (int)Gtk.ResponseType.Ok) {
-					if (project != null)
-						IdeApp.ProjectOperations.SaveAsync (project);
-					else
-						IdeApp.ProjectOperations.SaveAsync (solution);
-				}
-			}
-		}
-	}
-	
 	class ExportPolicyHandler: CommandHandler
 	{
 		protected override void Update (CommandInfo info)

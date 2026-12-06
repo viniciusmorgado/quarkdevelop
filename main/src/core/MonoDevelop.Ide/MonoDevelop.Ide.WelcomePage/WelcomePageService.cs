@@ -31,13 +31,14 @@ using MonoDevelop.Components;
 using System.Threading.Tasks;
 using MonoDevelop.Core;
 using MonoDevelop.Components.Commands;
+using MonoDevelop.Ide.Presentation;
 
 namespace MonoDevelop.Ide.WelcomePage
 {
 	public static class WelcomePageService
 	{
 		static bool visible;
-		static WelcomePageFrame welcomePage;
+		static object welcomePage;
 		static IWelcomeWindowProvider welcomeWindowProvider;
 		static IWelcomeWindowProvider WelcomeWindowProvider {
 			get {
@@ -57,11 +58,11 @@ namespace MonoDevelop.Ide.WelcomePage
 		internal static async Task Initialize (bool hideWelcomePage)
 		{
 			IdeApp.Initialized += (s, args) => {
-				IdeApp.Workbench.RootWindow.Hidden += (sender, e) => {
+				NativeWelcomePage.Host.OnMainWindowHidden (() => {
 					if (!IdeApp.IsExiting && HasWindowImplementation) {
 						ShowWelcomeWindow (new WelcomeWindowShowOptions (true));
 					}
-				};
+				});
 				IdeApp.Workspace.FirstWorkspaceItemOpened += delegate {
 					HideWelcomePageOrWindow ();
 				};
@@ -133,21 +134,10 @@ namespace MonoDevelop.Ide.WelcomePage
 			if (!visible) {
 				visible = true;
 				if (welcomePage == null) {
-					var provider = AddinManager.GetExtensionObjects<IWelcomePageProvider> ().FirstOrDefault ();
-					welcomePage = new WelcomePageFrame ((provider != null ? provider.CreateWidget () : new DefaultWelcomePage ().ToControl ()).ToGtkWidget ());
+					welcomePage = NativeWelcomePage.Host.CreateWelcomePage ();
 				}
 				WelcomePageShown?.Invoke (welcomePage, EventArgs.Empty);
-				welcomePage.UpdateProjectBar ();
-				
-				var rootWindow = (DefaultWorkbench)IdeApp.Workbench.RootWindow;
-				if (rootWindow.BottomBar is MonoDevelopStatusBar statusBar) {
-					statusBar.Visible = false;
-				}
-
-				if (rootWindow.DockFrame is Components.Docking.DockFrame dockFrame) {
-					dockFrame.AddOverlayWidget (welcomePage, animate);
-				}
-				welcomePage.GrabFocus ();
+				NativeWelcomePage.Host.ShowWelcomePage (welcomePage, animate);
 			}
 		}
 
@@ -156,8 +146,7 @@ namespace MonoDevelop.Ide.WelcomePage
 			Runtime.AssertMainThread ();
 			if (visible) {
 				visible = false;
-				((DefaultWorkbench)IdeApp.Workbench.RootWindow).BottomBar.Show ();
-				((DefaultWorkbench)IdeApp.Workbench.RootWindow).DockFrame.RemoveOverlayWidget (animate);
+				NativeWelcomePage.Host.HideWelcomePage (animate);
 			}
 			WelcomePageHidden?.Invoke (welcomePage, EventArgs.Empty);
 		}

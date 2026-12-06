@@ -2541,12 +2541,6 @@ namespace MonoDevelop.Debugger
 			}
 		}
 		
-		Style ICompletionWidget.GtkStyle {
-			get {
-				return editEntry.Style;
-			}
-		}
-
 		#endregion 
 
 		ObjectValue[] GetValues (string[] names)
