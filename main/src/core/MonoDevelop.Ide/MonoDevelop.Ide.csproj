@@ -726,8 +726,6 @@
     <Compile Include="MonoDevelop.Ide.Gui/Split.cs" />
     <Compile Include="MonoDevelop.Components.DockNotebook/DockWindow.cs" />
     <Compile Include="MonoDevelop.Ide.CustomTools/MSBuildCustomTool.cs" />
-    <Compile Include="MonoDevelop.Components/Mac/GtkMacInterop.cs" />
-    <Compile Include="MonoDevelop.Components/Mac/GtkNSViewHost.cs" />
     <Compile Include="MonoDevelop.Components/Control.cs" />
     <Compile Include="MonoDevelop.Ide.Editor.Extension/TextEditorExtension.cs" />
     <Compile Include="MonoDevelop.Ide.Editor/IUnitTestMarker.cs" />
@@ -779,17 +777,6 @@
     <Compile Include="MonoDevelop.Ide.Templates/IVersionControlProjectTemplateHandler.cs" />
     <Compile Include="MonoDevelop.Ide.Templates/TemplateImageProvider.cs" />
     <Compile Include="MonoDevelop.Ide.Codons/ImageCodon.cs" />
-    <Compile Include="MonoDevelop.Components/Mac/MDLinkMenuItem.cs" />
-    <Compile Include="MonoDevelop.Components/Mac/MDMenu.cs" />
-    <Compile Include="MonoDevelop.Components/Mac/MDMenuItem.cs" />
-    <Compile Include="MonoDevelop.Components/Mac/MDMenuHeaderItem.cs" />
-    <Compile Include="MonoDevelop.Components/Mac/MDServicesMenuItem.cs" />
-    <Compile Include="MonoDevelop.Components/Mac/MDSubMenuItem.cs" />
-    <Compile Include="MonoDevelop.Components/Mac/Messaging.cs" />
-    <Compile Include="MonoDevelop.Components/Mac/Util.cs" />
-    <Compile Include="MonoDevelop.Components/Mac/NSViewContainer.cs" />
-    <Compile Include="MonoDevelop.Components/Mac/GtkEmbed.cs" />
-    <Compile Include="MonoDevelop.Components/Mac/WidgetWithNativeWindow.cs" />
     <Compile Include="MonoDevelop.Ide.Editor.Extension/IQuickTaskProvider.cs" />
     <Compile Include="MonoDevelop.Ide.Editor.Extension/QuickTask.cs" />
     <Compile Include="MonoDevelop.Ide.Editor.Highlighting/SemanticHighlighting.cs" />
@@ -861,7 +848,6 @@
     <Compile Include="MonoDevelop.Ide.Editor.Extension/BraceMatcherTextEditorExtension.cs" />
     <Compile Include="MonoDevelop.Ide.Editor.Extension/BraceMatchingResult.cs" />
     <Compile Include="MonoDevelop.Components.AutoTest.Operations/ChildrenOperation.cs" />
-    <Compile Include="MonoDevelop.Components.AutoTest.Results/NSObjectResult.cs" />
     <Compile Include="MonoDevelop.Ide.TypeSystem/WorkspaceId.cs" />
     <Compile Include="MonoDevelop.Components.AutoTest.Results/GtkNotebookResult.cs" />
     <Compile Include="MonoDevelop.Ide/TaskUtil.cs" />
@@ -875,8 +861,6 @@
     <Compile Include="MonoDevelop.Components.MainToolbar/ISearchResultCallback.cs" />
     <Compile Include="MonoDevelop.Ide.Templates/TemplateConditionEvaluator.cs" />
     <Compile Include="MonoDevelop.Components.AutoTest.Operations/SelectedOperation.cs" />
-    <Compile Include="MonoDevelop.Components/Windows/GtkWPFWidget.cs" />
-    <Compile Include="MonoDevelop.Components/Windows/GtkWin32Interop.cs" />
     <Compile Include="MonoDevelop.Ide.Editor.Extension/AbstractNavigationExtension.cs" />
     <Compile Include="MonoDevelop.Components/FileChooserAction.cs" />
     <Compile Include="MonoDevelop.Components/IdeDialog.cs" />
@@ -984,7 +968,6 @@
     <Compile Include="MonoDevelop.Components/MDSpinner.cs" />
     <Compile Include="MonoDevelop.Components/RoundedFrameBox.cs" />
     <Compile Include="MonoDevelop.Components.AtkCocoaHelper/AtkCocoaHelper.cs" />
-    <Compile Include="MonoDevelop.Components.AtkCocoaHelper/AtkCocoaHelperMac.cs" />
     <Compile Include="MonoDevelop.Components.AtkCocoaHelper/AtkCocoaHelperNoOp.cs" />
     <Compile Include="MonoDevelop.Components/Xwt/XwtPopup.cs" />
     <Compile Include="MonoDevelop.Components/Xwt/XwtPopupWindowTheme.cs" />
@@ -1004,7 +987,6 @@
     <Compile Include="MonoDevelop.Ide.CodeCompletion/SignatureHelpParameterHintingData.cs" />
     <Compile Include="MonoDevelop.Ide.CodeCompletion/RoslynCompletionData.cs" />
     <Compile Include="MonoDevelop.Ide.Gui.OptionPanels/DotNetCompileTargetSelector.cs" />
-    <Compile Include="MonoDevelop.Ide.Editor/OSXEditor.cs" />
     <Compile Include="MonoDevelop.Ide.Editor.Extension/LineSeparatorTextEditorExtension.cs" />
     <Compile Include="MonoDevelop.Ide.Templates/ProjectCapabilityFileTemplateCondition.cs" />
     <Compile Include="MonoDevelop.Ide.Templates/OrFileTemplateCondition.cs" />
@@ -1019,7 +1001,6 @@
     <Compile Include="MonoDevelop.Ide.CodeCompletion/CompletionListWindowGtk.cs" />
     <Compile Include="MonoDevelop.Ide.CodeCompletion/KeyActions.cs" />
     <Compile Include="MonoDevelop.Ide.CodeCompletion/IListDataProvider.cs" />
-    <Compile Include="MonoDevelop.Ide.Gui.OptionPanels/D152AccessibilityPanel.cs" />
     <Compile Include="MonoDevelop.Ide.Editor/EditorConfigService.cs" />
     <Compile Include="MonoDevelop.Ide.Gui/StartupAssetType.cs" />
     <Compile Include="MonoDevelop.Ide.Gui/DocumentRegistry.cs" />
@@ -1221,27 +1202,19 @@
     <Compile Include="MonoDevelop.Components.AutoTest/AppQueryRunner.Cocoa.cs" />
     <Compile Include="MonoDevelop.Ide/IdeStartupTracker.cs" />
     <Compile Include="MonoDevelop.Ide.Gui.Documents/ContentCallbackRegistry.cs" />
-    <Compile Include="MonoDevelop.Components.AutoTest.Results/WebViewResult.cs" />
     <Compile Include="MonoDevelop.Components.AutoTest/AppQueryRunner.Cocoa.Webview.cs" />
     <Compile Include="MonoDevelop.Ide.RoslynServices/MonoDevelopExtensionManager.cs" />
     <Compile Include="MonoDevelop.Components.Commands/IdeCommandManager.cs" />
     <Compile Include="MonoDevelop.Ide.Gui/WorkbenchStatusBar.cs" />
-    <Compile Include="MonoDevelop.Components.Docking/MacSplitterWidget.cs" />
     <Compile Include="MonoDevelop.Components.Docking/SplitterWidgetWrapper.cs" />
-    <Compile Include="MonoDevelop.Components.Docking/SplitterMacHostWidget.cs" />
-    <Compile Include="MonoDevelop.Components/Mac/DragEventTrapView.cs" />
-    <Compile Include="MonoDevelop.Components/Mac/NativeToolkitHelper.cs" />
-    <Compile Include="MonoDevelop.Components/Mac/NSViewExtensions.cs" />
     <Compile Include="MonoDevelop.Components/Shared/GtkWorkarounds.cs" />
     <Compile Include="MonoDevelop.Ide.Projects.FileNesting/FileNestingService.cs" />
     <Compile Include="MonoDevelop.Ide.Projects.FileNesting/NestingRule.cs" />
     <Compile Include="MonoDevelop.Ide.Projects.FileNesting/NestingRulesProvider.cs" />
     <Compile Include="MonoDevelop.Ide/TranslationCatalog.cs" />
-    <Compile Include="MonoDevelop.Components/Mac/VerticalAlignmentTextCell.cs" />
     <Compile Include="MonoDevelop.Ide.TypeSystem/TypeSystemService_WorkspaceRequestRegistration.cs" />
     <Compile Include="MonoDevelop.Ide.Gui.Dialogs/NewConfigurationDialog.cs" />
     <Compile Include="MonoDevelop.Components.AutoTest/AutoTestToolbar.cs" />
-    <Compile Include="MonoDevelop.Components/Mac/KeyCodes.cs" />
     <Compile Include="MonoDevelop.Components/Mac/NativeViewHelper.cs" />
     <Compile Include="MonoDevelop.Components/Mac/NSStackViewExtensions.cs" />
     <Compile Include="MonoDevelop.Components/Mac/NSLabel.cs" />
@@ -6047,7 +6020,8 @@
   <ItemGroup>
     <InternalsVisibleTo Include="FSharpBinding" />
     <InternalsVisibleTo Include="IdeUnitTests" />
-    <InternalsVisibleTo Include="MonoDevelop.Ide.Gtk3.Tests" />
+    <InternalsVisibleTo Include="Quark.Gtk" />
+    <InternalsVisibleTo Include="Quark.Gtk.Tests" />
     <InternalsVisibleTo Include="MonoDevelop.AspNetCore.Tests" />
     <InternalsVisibleTo Include="MonoDevelop.AssemblyBrowser" />
     <InternalsVisibleTo Include="MonoDevelop.CSharpBinding" />

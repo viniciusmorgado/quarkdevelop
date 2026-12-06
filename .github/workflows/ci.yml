@@ -178,6 +178,14 @@ jobs:
           exit "$status"
           EOF
 
+      # Every type named in an add-in manifest resolves in the assemblies of that add-in or of its dependencies
+      # (ADR 0030); the names that already did not resolve are listed in main/msbuild/Linux/manifest-types-baseline.txt.
+      - name: Manifests
+        run: |
+          in-container <<'EOF'
+          dotnet scripts/check-manifests.cs
+          EOF
+
       # The test projects in two lanes of similar length: Core, DotNetCore and PackageManagement in one, the
       # others in the second. One assembly at a time per lane, each lane with its own MonoDevelop profile. Tests in
       # the Quarantine category are excluded. Then the coverage ratchet: each assembly below keeps at least its line

@@ -4,7 +4,7 @@
     tests (T085) on .NET 10 / GTK 3, run under Xvfb. GuiUnit is replaced by NUnit (ADR 0015). GTK, the runtime and
     Xwt come from the IDE test host (IdeUnitTests.GuiTestHost: the GLib main loop on the test thread, which is the
     runtime's main thread), the editor MEF composition from EditorTestEnvironment (shared with
-    MonoDevelop.Ide.Gtk3.Tests).
+    Quark.Gtk.Tests).
     Output: main/build/tests/MonoDevelop.TextEditor.Tests/ (not the shared tests folder, whose add-in registry
     only has headless add-ins).
   -->
@@ -58,7 +58,7 @@
     <Compile Include="Mono.TextEditor.Tests/TextEditorKeyPressTimingsTests.cs" />
     <Compile Include="Mono.TextEditor.Tests/PointToLocationTests.cs" />
     <Compile Include="EditorTestSetUp.cs" />
-    <Compile Include="../../../tests/MonoDevelop.Ide.Gtk3.Tests/EditorTestEnvironment.cs" Link="EditorTestEnvironment.cs" />
+    <Compile Include="../../../tests/Quark.Gtk.Tests/EditorTestEnvironment.cs" Link="EditorTestEnvironment.cs" />
   </ItemGroup>
 
   <ItemGroup>

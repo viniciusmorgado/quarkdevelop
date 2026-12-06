@@ -121,7 +121,7 @@
   </ItemGroup>
 
   <ItemGroup>
-    <InternalsVisibleTo Include="MonoDevelop.Ide.Gtk3.Tests" />
+    <InternalsVisibleTo Include="Quark.Gtk.Tests" />
   </ItemGroup>
 
   <ItemGroup>

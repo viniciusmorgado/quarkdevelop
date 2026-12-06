@@ -1,0 +1,57 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!--
+    The GTK 3 presentation layer of the IDE (ADR 0030): windows, dialogs, pads, widgets and the GTK main loop.
+    MonoDevelop.Ide is the application layer it presents; this root add-in implements its presentation contracts.
+    Output: main/build/bin, next to MonoDevelop.Ide.
+  -->
+  <PropertyGroup>
+    <AssemblyName>Quark.Gtk</AssemblyName>
+    <RootNamespace>Quark.Gtk</RootNamespace>
+    <EnableDefaultCompileItems>true</EnableDefaultCompileItems>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <GenerateAssemblyVersionAttribute>true</GenerateAssemblyVersionAttribute>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <EmbeddedResource Include="Quark.Gtk.addin.xml" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="FSharpBinding" />
+    <InternalsVisibleTo Include="IdeUnitTests" />
+    <InternalsVisibleTo Include="Quark.Gtk.Tests" />
+    <InternalsVisibleTo Include="MonoDevelop.AspNetCore.Tests" />
+    <InternalsVisibleTo Include="MonoDevelop.AssemblyBrowser" />
+    <InternalsVisibleTo Include="MonoDevelop.CSharpBinding" />
+    <InternalsVisibleTo Include="MonoDevelop.CSharpBinding.Tests" />
+    <InternalsVisibleTo Include="MonoDevelop.Debugger" />
+    <InternalsVisibleTo Include="MonoDevelop.DesignerSupport" />
+    <InternalsVisibleTo Include="MonoDevelop.DotNetCore.Tests" />
+    <InternalsVisibleTo Include="MonoDevelop.FSharp.Tests" />
+    <InternalsVisibleTo Include="MonoDevelop.Ide.Tests" />
+    <InternalsVisibleTo Include="MonoDevelop.PackageManagement" />
+    <InternalsVisibleTo Include="MonoDevelop.Packaging" />
+    <InternalsVisibleTo Include="MonoDevelop.Packaging.Tests" />
+    <InternalsVisibleTo Include="MonoDevelop.Refactoring" />
+    <InternalsVisibleTo Include="MonoDevelop.Refactoring.Tests" />
+    <InternalsVisibleTo Include="MonoDevelop.SourceEditor" />
+    <InternalsVisibleTo Include="MonoDevelop.TextEditor.Tests" />
+    <InternalsVisibleTo Include="MonoDevelop.UnitTesting" />
+    <InternalsVisibleTo Include="MonoDevelop.Xml" />
+    <InternalsVisibleTo Include="MonoDevelop.Xml.Tests" />
+    <InternalsVisibleTo Include="MonoDevelop.VersionControl" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="../../core/MonoDevelop.Core/MonoDevelop.Core.csproj" Private="false" />
+    <ProjectReference Include="../../core/MonoDevelop.Ide/MonoDevelop.Ide.csproj" Private="false" />
+    <ProjectReference Include="../../../vendor/xwt/Xwt/Xwt.csproj" />
+    <ProjectReference Include="../../../vendor/xwt/Xwt.Gtk/Xwt.Gtk3.csproj" />
+    <ProjectReference Include="../../../vendor/mono-addins-gui/Mono.Addins.GuiGtk3.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="GtkSharp" />
+    <PackageReference Include="Mono.Addins" />
+  </ItemGroup>
+</Project>

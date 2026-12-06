@@ -346,7 +346,7 @@
     <InternalsVisibleTo Include="MonoDevelop.CSharpBinding" />
     <InternalsVisibleTo Include="MonoDevelop.CSharpBinding.Tests" />
     <InternalsVisibleTo Include="MonoDevelop.Ide.Tests" />
-    <InternalsVisibleTo Include="MonoDevelop.Ide.Gtk3.Tests" />
+    <InternalsVisibleTo Include="Quark.Gtk.Tests" />
   </ItemGroup>
 
   <ItemGroup>

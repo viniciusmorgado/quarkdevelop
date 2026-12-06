@@ -35,7 +35,7 @@
   <!--
     Removed with the add-in's templates (T152, ADR 0026): the template tests (DotNetCoreProjectTemplateTests,
     DotNetCoreProjectTemplateWizardTests, DotNetCoreProjectTemplateStringTagProviderTests, DotNetCoreSdkTemplatesTests).
-    The dotnet new templates are tested in MonoDevelop.Ide.Gtk3.Tests (DotNetNewTemplateTests) and
+    The dotnet new templates are tested in Quark.Gtk.Tests (DotNetNewTemplateTests) and
     MonoDevelop.Ide.Tests (DotNetNewTemplatingTests).
   -->
 

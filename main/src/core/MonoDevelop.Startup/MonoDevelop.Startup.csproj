@@ -21,6 +21,7 @@
   <ItemGroup>
     <ProjectReference Include="../MonoDevelop.Core/MonoDevelop.Core.csproj" />
     <ProjectReference Include="../MonoDevelop.Ide/MonoDevelop.Ide.csproj" />
+    <ProjectReference Include="../../ui/Quark.Gtk/Quark.Gtk.csproj" />
     <!-- Add-ins the IDE needs at run time (built here, loaded from build/AddIns). -->
     <ProjectReference Include="../../addins/CSharpBinding/MonoDevelop.CSharpBinding.Core/MonoDevelop.CSharpBinding.Core.csproj" ReferenceOutputAssembly="false" />
     <ProjectReference Include="../MonoDevelop.Projects.Formats.MSBuild/MonoDevelop.MSBuildBuilder.csproj" ReferenceOutputAssembly="false" />
