@@ -42,6 +42,9 @@
     <Compile Include="MonoDevelop.Ide.Presentation/IDialogPrompt.cs" />
     <Compile Include="MonoDevelop.Ide.Presentation/IKeyboardHost.cs" />
     <Compile Include="MonoDevelop.Ide.Presentation/NativeKeyboard.cs" />
+    <Compile Include="MonoDevelop.Ide.Presentation/IDesktopHost.cs" />
+    <Compile Include="MonoDevelop.Ide.Presentation/NativeDesktop.cs" />
+    <Compile Include="MonoDevelop.Ide.Presentation/NativeHosts.cs" />
     <Compile Include="MonoDevelop.Ide.Presentation/ICommandHost.cs" />
     <Compile Include="MonoDevelop.Ide.Presentation/ICommandKeyEvent.cs" />
     <Compile Include="MonoDevelop.Ide.Presentation/NativeCommands.cs" />
@@ -413,6 +416,7 @@
     <Compile Include="MonoDevelop.Ide.CodeCompletion/CodeCompletionContext.cs" />
     <Compile Include="MonoDevelop.Ide.CodeCompletion/CodeCompletionContextEventArgs.cs" />
     <Compile Include="MonoDevelop.Ide/DesktopService.cs" />
+    <Compile Include="MonoDevelop.Ide/DesktopServiceGtk.cs" />
     <Compile Include="MonoDevelop.Ide/DispatchService.cs" />
     <Compile Include="MonoDevelop.Ide/Ide.cs" />
     <Compile Include="MonoDevelop.Ide/IdePreferences.cs" />
@@ -427,6 +431,7 @@
     <Compile Include="MonoDevelop.Ide/StockIconSize.cs" />
     <Compile Include="MonoDevelop.Ide/TextMarkup.cs" />
     <Compile Include="MonoDevelop.Ide.Desktop/PlatformService.cs" />
+    <Compile Include="MonoDevelop.Ide.Desktop/PlatformServiceGtk.cs" />
     <Compile Include="MonoDevelop.Ide/MessageService.cs" />
     <Compile Include="MonoDevelop.Ide/WebBrowserService.cs" />
     <Compile Include="MonoDevelop.Ide.Gui/AsyncDispatchAttribute.cs" />

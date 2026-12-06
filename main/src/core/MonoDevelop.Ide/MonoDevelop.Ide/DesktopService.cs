@@ -31,7 +31,7 @@ using System.Threading.Tasks;
 using Microsoft.VisualStudio.Utilities;
 using Mono.Addins;
 using MonoDevelop.Components;
-using MonoDevelop.Components.MainToolbar;
+using MonoDevelop.Ide.Presentation;
 using MonoDevelop.Core;
 using MonoDevelop.Ide.Desktop;
 using MonoDevelop.Ide.Fonts;
@@ -44,7 +44,7 @@ namespace MonoDevelop.Ide
 		PlatformService platformService;
 		Xwt.Toolkit nativeToolkit;
 
-		PlatformService PlatformService {
+		internal PlatformService PlatformService {
 			get {
 				if (platformService == null)
 					throw new InvalidOperationException ("Not initialized");
@@ -259,11 +259,6 @@ namespace MonoDevelop.Ide
 			return PlatformService.GetIconForFile (filename);
 		}
 
-		public Xwt.Drawing.Image GetIconForFile (string filename, Gtk.IconSize size)
-		{
-			return PlatformService.GetIconForFile (filename).WithSize (size);
-		}
-
 		public Xwt.Drawing.Image GetIconForFile (string filename, StockIconSize size)
 		{
 			return PlatformService.GetIconForFile (filename).WithSize (size);
@@ -272,11 +267,6 @@ namespace MonoDevelop.Ide
 		public Xwt.Drawing.Image GetIconForType (string mimeType)
 		{
 			return PlatformService.GetIconForType (mimeType);
-		}
-
-		public Xwt.Drawing.Image GetIconForType (string mimeType, Gtk.IconSize size)
-		{
-			return PlatformService.GetIconForType (mimeType).WithSize (size);
 		}
 
 		public Xwt.Drawing.Image GetIconForType (string mimeType, StockIconSize size)
@@ -370,14 +360,6 @@ namespace MonoDevelop.Ide
 			PlatformService.StartUpdatesInstaller (installerDataFile, updatedInstallerPath);
 		}
 
-		/// <summary>
-		/// Grab the desktop focus for the window.
-		/// </summary>
-		internal void GrabDesktopFocus (Gtk.Window window)
-		{
-			PlatformService.GrabDesktopFocus (window);
-		}
-
 		public Window GetParentForModalWindow ()
 		{
 			return PlatformService.GetParentForModalWindow ();
@@ -396,24 +378,13 @@ namespace MonoDevelop.Ide
 
 		public void RemoveWindowShadow (Window window)
 		{
-			PlatformService.RemoveWindowShadow (window.ToGtkWindow ());
+			NativeDesktop.Host.RemoveWindowShadow (PlatformService, window);
 		}
 
 
 		public void SetMainWindowDecorations (Window window)
 		{
-			PlatformService.SetMainWindowDecorations (window.ToGtkWindow ());
-		}
-
-		internal MainToolbarController CreateMainToolbar (Gtk.Window window)
-		{
-			return new MainToolbarController (PlatformService.CreateMainToolbar (window));
-		}
-
-		internal void AttachMainToolbar (Gtk.VBox parent, MainToolbarController toolbar)
-		{
-			PlatformService.AttachMainToolbar (parent, toolbar.ToolbarView);
-			toolbar.Initialize ();
+			NativeDesktop.Host.SetMainWindowDecorations (PlatformService, window);
 		}
 
 		public bool GetIsFullscreen (Window window)
@@ -429,21 +400,6 @@ namespace MonoDevelop.Ide
 		public bool IsModalDialogRunning ()
 		{
 			return PlatformService.IsModalDialogRunning ();
-		}
-
-		internal void AddChildWindow (Gtk.Window parent, Gtk.Window child)
-		{
-			PlatformService.AddChildWindow (parent, child);
-		}
-
-		internal void RemoveChildWindow (Gtk.Window parent, Gtk.Window child)
-		{
-			PlatformService.RemoveChildWindow (parent, child);
-		}
-
-		internal void PlaceWindow (Gtk.Window window, int x, int y, int width, int height)
-		{
-			PlatformService.PlaceWindow (window, x, y, width, height);
 		}
 
 		/// <summary>

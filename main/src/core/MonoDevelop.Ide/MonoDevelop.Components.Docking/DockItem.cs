@@ -33,6 +33,7 @@ using System.Xml;
 using Mono.Unix;
 
 using MonoDevelop.Components.AtkCocoaHelper;
+using MonoDevelop.Ide;
 
 namespace MonoDevelop.Components.Docking
 {

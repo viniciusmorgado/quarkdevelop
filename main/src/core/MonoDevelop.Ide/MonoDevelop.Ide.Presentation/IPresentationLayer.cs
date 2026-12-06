@@ -50,6 +50,8 @@ namespace MonoDevelop.Ide.Presentation
 
 		ICommandHost CommandHost { get; }
 
+		IDesktopHost DesktopHost { get; }
+
 		void RegisterServices ();
 
 		void SetupTheme ();

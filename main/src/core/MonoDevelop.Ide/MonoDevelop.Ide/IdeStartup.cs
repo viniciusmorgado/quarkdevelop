@@ -138,10 +138,7 @@ namespace MonoDevelop.Ide
 			}
 
 			presentation.InitializeToolkit (BrandingService.ApplicationName, ref args);
-			NativeWidgets.Initialize (presentation.NativeWidgetHost);
-			NativeDialogs.Initialize (presentation.DialogHost);
-			NativeKeyboard.Initialize (presentation.KeyboardHost);
-			NativeCommands.Initialize (presentation.CommandHost);
+			NativeHosts.Initialize (presentation);
 			IdeStartupTracker.StartupTracker.MarkSection ("GtkInitialization");
 
 

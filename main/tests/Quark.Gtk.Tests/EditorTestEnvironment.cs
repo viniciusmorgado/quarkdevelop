@@ -141,10 +141,7 @@ namespace Quark.Gtk.Tests
 			using (var registry = new Mono.Addins.AddinRegistry (configRoot, AppContext.BaseDirectory))
 				registry.Update (null);
 			DispatchService.Initialize (new GtkMainLoop ());
-			MonoDevelop.Ide.Presentation.NativeWidgets.Initialize (MonoDevelop.Components.GtkNativeWidgetHost.Instance);
-			MonoDevelop.Ide.Presentation.NativeDialogs.Initialize (Quark.Gtk.GtkDialogHost.Instance);
-			MonoDevelop.Ide.Presentation.NativeKeyboard.Initialize (Quark.Gtk.GtkKeyboardHost.Instance);
-			MonoDevelop.Ide.Presentation.NativeCommands.Initialize (Quark.Gtk.Components.Commands.GtkCommandHost.Instance);
+			MonoDevelop.Ide.Presentation.NativeHosts.Initialize (new Quark.Gtk.GtkPresentationLayer ());
 			var testContext = System.Threading.SynchronizationContext.Current;
 			System.Threading.SynchronizationContext.SetSynchronizationContext (DispatchService.SynchronizationContext);
 			MonoDevelop.Core.Runtime.MainSynchronizationContext = DispatchService.SynchronizationContext;
