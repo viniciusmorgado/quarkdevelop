@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project Sdk="Microsoft.NET.Sdk">
+  <Import Project="..\..\TargetFrameworks.props" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProductVersion>8.0.30703</ProductVersion>
+    <ProjectGuid>{2FF5459A-495C-4FDF-81EA-D0A6C07E7C0D}</ProjectGuid>
+    <OutputType>Library</OutputType>
+    <AssemblyName>SystemInfoExtension</AssemblyName>
+    <SchemaVersion>2.0</SchemaVersion>
+    <RootNamespace>SystemInfoExtension</RootNamespace>
+    <AssemblyVersion>0.0.0.0</AssemblyVersion>
+    <TargetFrameworks>$(DotNetCoreTarget)</TargetFrameworks>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>True</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>..\lib</OutputPath>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+    <CheckForOverflowUnderflow>True</CheckForOverflowUnderflow>
+    <ConsolePause>False</ConsolePause>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="System" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\UnitTests\UnitTests.csproj">
+      <Private>False</Private>
+    </ProjectReference>
+    <ProjectReference Include="..\..\Mono.Addins\Mono.Addins.csproj">
+    </ProjectReference>
+    <ProjectReference Include="..\CommandExtension\CommandExtension.csproj">
+    </ProjectReference>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="SystemInfoExtension.addin.xml">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources.resx">
+      <LogicalName>Resources.resources</LogicalName>
+    </None>
+    <None Include="Resources.ca.resx">
+      <LogicalName>Resources.ca.resources</LogicalName>
+    </None>
+  </ItemGroup>
+</Project>
