@@ -119,7 +119,7 @@ namespace Quark.Gtk
 				dialog.DestroyWithParent = true;
 			}
 
-			MonoDevelop.Components.IdeTheme.ApplyTheme (dialog);
+			MonoDevelop.Components.IdeThemeGtkExtensions.ApplyTheme (dialog);
 
 			if (dialog.Title == null)
 				dialog.Title = BrandingService.ApplicationName;

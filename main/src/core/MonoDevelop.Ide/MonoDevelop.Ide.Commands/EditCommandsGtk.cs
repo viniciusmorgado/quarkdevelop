@@ -344,4 +344,20 @@ namespace MonoDevelop.Ide.Commands
 			info.Bypass = !info.Enabled;
 		}
 	}
+
+	internal class MonodevelopPreferencesHandler: CommandHandler
+	{
+		protected override void Run ()
+		{
+			IdeApp.Workbench.ShowGlobalPreferencesDialog (null);
+		}
+	}
+	
+	internal class DefaultPoliciesHandler: CommandHandler
+	{
+		protected override void Run ()
+		{
+			IdeApp.Workbench.ShowDefaultPoliciesDialog (null);
+		}
+	}
 }

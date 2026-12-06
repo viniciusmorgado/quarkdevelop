@@ -33,7 +33,7 @@ namespace MonoDevelop.Ide.FindInFiles
 	{
 		protected override void Update (CommandInfo info)
 		{
-			info.Enabled = IdeApp.Workbench.RootWindow.Visible;
+			info.Enabled = IdeApp.Workbench.Visible;
 		}
 	}
 

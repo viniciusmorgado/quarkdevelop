@@ -81,7 +81,7 @@ type FSharpOutlineTextEditorExtension() as x =
                     treeModel.GetValue(iter, 0)
                     |> Option.tryCast<FSharpNavigationDeclarationItem[]>
                     |> Option.iter(fun item ->
-                        pixRenderer.Image <- ImageService.GetIcon(ServiceUtils.getIcon item.[0], Gtk.IconSize.Menu))
+                        pixRenderer.Image <- ImageService.GetIcon(ServiceUtils.getIcon item.[0], StockIconSize.Menu))
 
                 let setCellText _column (cellRenderer : CellRenderer) (treeModel : ITreeModel) (iter : TreeIter) =
                     let renderer = cellRenderer :?> CellRendererText

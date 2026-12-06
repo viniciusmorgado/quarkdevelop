@@ -108,6 +108,10 @@ namespace Quark.Gtk
 
 		IWelcomePageHost IPresentationLayer.WelcomePageHost => GtkWelcomePageHost.Instance;
 
+		IImageHost IPresentationLayer.ImageHost => GtkImageHost.Instance;
+
+		IThemeHost IPresentationLayer.ThemeHost => GtkThemeHost.Instance;
+
 		public void RegisterServices ()
 		{
 			Runtime.RegisterServiceType<ProgressMonitorManager, IdeProgressMonitorManager> ();

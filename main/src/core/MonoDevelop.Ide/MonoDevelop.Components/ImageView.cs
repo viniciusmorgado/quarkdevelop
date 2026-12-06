@@ -25,6 +25,7 @@
 // THE SOFTWARE.
 using System;
 using Gdk;
+using MonoDevelop.Ide;
 
 namespace MonoDevelop.Components
 {

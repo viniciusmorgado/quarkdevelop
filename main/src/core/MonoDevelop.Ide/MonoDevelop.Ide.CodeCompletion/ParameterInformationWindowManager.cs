@@ -57,7 +57,7 @@ namespace MonoDevelop.Ide.CodeCompletion
 		static ParameterInformationWindowManager ()
 		{
 			if (IdeApp.Workbench != null)
-				IdeApp.Workbench.RootWindow.Destroyed += (sender, e) => DestroyWindow ();
+				NativeCompletion.Host.TrackMainWindowDestroyed (DestroyWindow);
 		}
 
 		static void DestroyWindow ()

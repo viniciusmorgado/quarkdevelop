@@ -52,6 +52,10 @@
     <Compile Include="MonoDevelop.Ide.Presentation/NativeEditor.cs" />
     <Compile Include="MonoDevelop.Ide.Presentation/IEditorHost.cs" />
     <Compile Include="MonoDevelop.Ide.Presentation/NativeWelcomePage.cs" />
+    <Compile Include="MonoDevelop.Ide.Presentation/NativeImages.cs" />
+    <Compile Include="MonoDevelop.Ide.Presentation/NativeTheme.cs" />
+    <Compile Include="MonoDevelop.Ide.Presentation/IThemeHost.cs" />
+    <Compile Include="MonoDevelop.Ide.Presentation/IImageHost.cs" />
     <Compile Include="MonoDevelop.Ide.Presentation/IWelcomePageHost.cs" />
     <Compile Include="MonoDevelop.Ide.Presentation/NativeDesktop.cs" />
     <Compile Include="MonoDevelop.Ide.Presentation/NativeHosts.cs" />
@@ -452,6 +456,7 @@
     <Compile Include="MonoDevelop.Ide.Desktop/RecentOpen.cs" />
     <Compile Include="MonoDevelop.Ide/GLibLogging.cs" />
     <Compile Include="MonoDevelop.Ide/ImageService.cs" />
+    <Compile Include="MonoDevelop.Ide/ImageServiceGtk.cs" />
     <Compile Include="MonoDevelop.Ide/StockIconSize.cs" />
     <Compile Include="MonoDevelop.Ide/TextMarkup.cs" />
     <Compile Include="MonoDevelop.Ide.Desktop/PlatformService.cs" />
@@ -619,6 +624,7 @@
     <Compile Include="MonoDevelop.Ide.TypeSystem/MonoDocDocumentationProvider.cs" />
     <Compile Include="MonoDevelop.Ide.Projects.OptionPanels/PortableRuntimeOptionsPanel.cs" />
     <Compile Include="MonoDevelop.Ide.Gui/Styles.cs" />
+    <Compile Include="MonoDevelop.Ide.Gui/StylesGtk.cs" />
     <Compile Include="MonoDevelop.Ide.Gui/StylesStringTagModel.cs" />
     <Compile Include="MonoDevelop.Components.MainToolbar/MainToolbar.cs" />
     <Compile Include="MonoDevelop.Components.MainToolbar/StatusArea.cs" />
@@ -930,6 +936,7 @@
     <Compile Include="MonoDevelop.Components/IdeDialog.cs" />
     <Compile Include="MonoDevelop.Components/IdeWindow.cs" />
     <Compile Include="MonoDevelop.Components/IdeTheme.cs" />
+    <Compile Include="MonoDevelop.Components/IdeThemeGtk.cs" />
     <Compile Include="MonoDevelop.Ide.Templates/PropertyDescriptionTemplate.cs" />
     <Compile Include="MonoDevelop.Ide.Templates/FileTemplateTagsModifier.cs" />
     <Compile Include="MonoDevelop.Ide.Templates/CombinedTagModel.cs" />

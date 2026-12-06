@@ -13,7 +13,7 @@ open Symbols
 [<AutoOpen>]
 module Accessibility =
 
-    let inline getImage name = ImageService.GetIcon( name, Gtk.IconSize.Menu)
+    let inline getImage name = ImageService.GetIcon( name, StockIconSize.Menu)
 
     let inline getImageFromAccessibility pub inter priv typeWithAccessibility =
         let accessibility = (^a : (member Accessibility : FSharpAccessibility) typeWithAccessibility)

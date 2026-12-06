@@ -32,7 +32,7 @@ namespace MonoDevelop.Ide.Projects
 	{
 		public AddExternalFileDialog (string file)
 		{
-			MonoDevelop.Components.IdeTheme.ApplyTheme (this);
+			MonoDevelop.Components.IdeThemeGtkExtensions.ApplyTheme (this);
 			// GTK3 dialogs have no separator (Dialog.HasSeparator is gone)
 			this.Build ();
 			radioCopy.Active = true;

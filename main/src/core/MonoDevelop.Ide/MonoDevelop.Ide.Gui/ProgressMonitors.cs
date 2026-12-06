@@ -134,7 +134,7 @@ namespace MonoDevelop.Ide.Gui
 				if (!string.IsNullOrEmpty (titleSuffix)) {
 					title += " - " + titleSuffix;
 				}
-				Pad pad = CreateMonitorPad (id, title, icon, bringToFront, allowMonitorReuse, IdeApp.Workbench.RootWindow.Visible);
+				Pad pad = CreateMonitorPad (id, title, icon, bringToFront, allowMonitorReuse, IdeApp.Workbench.Visible);
 				pad.Visible = visible;
 				return ((DefaultMonitorPad)pad.Content).BeginProgress (title);
 			}).Result;

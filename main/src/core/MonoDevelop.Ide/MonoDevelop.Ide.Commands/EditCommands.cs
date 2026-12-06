@@ -77,22 +77,6 @@ namespace MonoDevelop.Ide.Commands
 		SortSelectedLines
 	}
 	
-	internal class MonodevelopPreferencesHandler: CommandHandler
-	{
-		protected override void Run ()
-		{
-			IdeApp.Workbench.ShowGlobalPreferencesDialog (null);
-		}
-	}
-	
-	internal class DefaultPoliciesHandler: CommandHandler
-	{
-		protected override void Run ()
-		{
-			IdeApp.Workbench.ShowDefaultPoliciesDialog (null);
-		}
-	}
-	
 	internal class DefaultDeleteKeyHandler: CommandHandler
 	{
 		protected override void Run ()

@@ -492,7 +492,7 @@ namespace MonoDevelop.Ide.Gui
 			
 			if (filename == null) {
 				var dlg = new OpenFileDialog (GettextCatalog.GetString ("Save as..."), MonoDevelop.Components.FileChooserAction.Save) {
-					TransientFor = IdeApp.Workbench.RootWindow.ToWindow (),
+					TransientFor = IdeApp.Workbench.Shell.ToplevelWindow,
 					Encoding = encoding,
 					ShowEncodingSelector = fileController.SupportsEncoding,
 				};

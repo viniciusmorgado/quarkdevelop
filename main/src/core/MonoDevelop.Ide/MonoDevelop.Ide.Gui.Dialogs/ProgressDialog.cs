@@ -54,7 +54,7 @@ namespace MonoDevelop.Ide.Gui.Dialogs
 		
 		public ProgressDialog (MonoDevelop.Components.Window parent, bool allowCancel, bool showDetails)
 		{
-			MonoDevelop.Components.IdeTheme.ApplyTheme (this);
+			MonoDevelop.Components.IdeThemeGtkExtensions.ApplyTheme (this);
 			this.Build ();
 			this.Title = BrandingService.ApplicationName;
 			this.componentsWindowParent = parent; 

@@ -60,6 +60,10 @@ namespace MonoDevelop.Ide.Presentation
 
 		internal IWelcomePageHost WelcomePageHost { get; }
 
+		internal IImageHost ImageHost { get; }
+
+		internal IThemeHost ThemeHost { get; }
+
 		void RegisterServices ();
 
 		void SetupTheme ();

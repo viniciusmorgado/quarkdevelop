@@ -31,7 +31,7 @@ namespace MonoDevelop.Components
 	{
 		public IdeWindow (Gtk.WindowType type): base (type)
 		{
-			IdeTheme.ApplyTheme (this);
+			IdeThemeGtkExtensions.ApplyTheme (this);
 		}
 	}
 }

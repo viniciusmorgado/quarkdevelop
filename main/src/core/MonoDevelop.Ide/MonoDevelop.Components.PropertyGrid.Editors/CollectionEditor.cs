@@ -92,7 +92,7 @@ namespace MonoDevelop.Components.PropertyGrid.PropertyEditors
 				Modal = true,
 				Resizable = true,
 			};
-			IdeTheme.ApplyTheme (dialog);
+			IdeThemeGtkExtensions.ApplyTheme (dialog);
 			var toplevel = this.Container.GetNativeWidget<Gtk.Widget> ().Toplevel as Gtk.Window;
 			if (toplevel != null)
 				dialog.TransientFor = toplevel;

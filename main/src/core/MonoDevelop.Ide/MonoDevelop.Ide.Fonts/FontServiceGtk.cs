@@ -28,6 +28,7 @@ using System;
 using System.Collections.Generic;
 using System.Runtime.CompilerServices;
 using MonoDevelop.Core;
+using MonoDevelop.Ide.Gui;
 using Pango;
 #if MAC
 using AppKit;

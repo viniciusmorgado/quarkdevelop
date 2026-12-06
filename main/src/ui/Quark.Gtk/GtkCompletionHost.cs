@@ -68,5 +68,10 @@ namespace Quark.Gtk
 			IdeApp.Workbench.RootWindow.Destroyed += (sender, e) => destroyed ();
 			IdeApp.Workbench.RootWindow.WindowStateEvent += (o, args) => stateChanged ();
 		}
+
+		public void TrackMainWindowDestroyed (Action destroyed)
+		{
+			IdeApp.Workbench.RootWindow.Destroyed += (sender, e) => destroyed ();
+		}
 	}
 }

@@ -33,13 +33,13 @@ namespace MonoDevelop.Components
 	{
 		public IdeDialog ()
 		{
-			IdeTheme.ApplyTheme (this);
+			IdeThemeGtkExtensions.ApplyTheme (this);
 			GtkWorkarounds.DisableMinimizeMaximizeButtons (this);
 		}
 
 		public IdeDialog (string title, Gtk.Window parentWindow, DialogFlags flags): base (title, parentWindow, flags)
 		{
-			IdeTheme.ApplyTheme (this);
+			IdeThemeGtkExtensions.ApplyTheme (this);
 		}
 	}
 }

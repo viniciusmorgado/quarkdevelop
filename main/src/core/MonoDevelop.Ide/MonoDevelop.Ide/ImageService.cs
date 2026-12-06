@@ -30,14 +30,13 @@ using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using System.Text;
-using Gdk;
-using Gtk;
 using Microsoft.VisualStudio.Core.Imaging;
 using Mono.Addins;
 using MonoDevelop.Components;
 using MonoDevelop.Core;
 using MonoDevelop.Ide.Extensions;
 using MonoDevelop.Ide.Gui.Components;
+using MonoDevelop.Ide.Presentation;
 using Xwt.Backends;
 
 namespace MonoDevelop.Ide
@@ -45,8 +44,6 @@ namespace MonoDevelop.Ide
 	public static class ImageService
 	{
 		const string IconsExtensionPath = "/MonoDevelop/Core/StockIcons";
-
-		static Gtk.IconFactory iconFactory = new Gtk.IconFactory ();
 
 		// Mapping of icon spec to stock icon id.
 		static List<Dictionary<string, string>> addinIcons = new List<Dictionary<string, string>> ();
@@ -65,11 +62,11 @@ namespace MonoDevelop.Ide
 		static Dictionary<string, List<StockIconCodon>> iconStock = new Dictionary<string, List<StockIconCodon>> ();
 		static Dictionary<ImageId, string> imageIdToStockId = new Dictionary<ImageId, string> ();
 
-		static Gtk.Requisition[] iconSizes = new Gtk.Requisition[7];
+		static (int Width, int Height)[] iconSizes = new (int Width, int Height)[7];
 
 		static ImageService ()
 		{
-			iconFactory.AddDefault ();
+			NativeImages.Host.RegisterIconFactory ();
 
 			AddinManager.AddExtensionNodeHandler (IconsExtensionPath, delegate (object sender, ExtensionNodeEventArgs args) {
 				StockIconCodon iconCodon = (StockIconCodon)args.ExtensionNode;
@@ -91,14 +88,14 @@ namespace MonoDevelop.Ide
 
 			for (int i = 0; i < iconSizes.Length; i++) {
 				int w, h;
-				if (!Gtk.Icon.SizeLookup ((Gtk.IconSize)i, out w, out h))
+				if (!NativeImages.Host.LookupIconSize ((StockIconSize)i, out w, out h))
 					w = h = -1;
 				iconSizes[i].Width = w;
 				iconSizes[i].Height = h;
 			}
 			if (Platform.IsWindows) {
-				iconSizes[(int)Gtk.IconSize.Menu].Width = 16;
-				iconSizes[(int)Gtk.IconSize.Menu].Height = 16;
+				iconSizes[(int)StockIconSize.Menu].Width = 16;
+				iconSizes[(int)StockIconSize.Menu].Height = 16;
 			}
 		}
 
@@ -157,22 +154,7 @@ namespace MonoDevelop.Ide
 			//forces static constructor to run
 		}
 
-		static Gdk.Pixbuf Get2xIconVariant (Gdk.Pixbuf px)
-		{
-			return GtkWorkarounds.Get2xVariant (px);
-		}
-
-		static void Set2xIconVariant (Gdk.Pixbuf px, Gdk.Pixbuf variant2x)
-		{
-			GtkWorkarounds.Set2xVariant (px, variant2x);
-		}
-
 		static Dictionary<string,Xwt.Drawing.Image> icons = new Dictionary<string, Xwt.Drawing.Image> ();
-
-		public static Xwt.Drawing.Image GetIcon (string name, Gtk.IconSize size = IconSize.Menu)
-		{
-			return GetIcon (name, (StockIconSize)size);
-		}
 
 		public static Xwt.Drawing.Image GetIcon (string name, StockIconSize size)
 		{
@@ -183,7 +165,7 @@ namespace MonoDevelop.Ide
 
 		public static Xwt.Drawing.Image WithSize (this Xwt.Drawing.Image image, StockIconSize size)
 		{
-			return image.WithSize ((Gtk.IconSize)size);
+			return NativeImages.Host.WithSize (image, size);
 		}
 
 		public static bool TryGetImage (ImageId imageId, out Xwt.Drawing.Image image) => TryGetImage (imageId, true, out image, out _);
@@ -254,7 +236,7 @@ namespace MonoDevelop.Ide
 
 			//if an icon name begins with '#', we assume it's a hex colour
 			if (name[0] == '#') {
-				icons [name] = img = CreateColorBlock (name, Gtk.IconSize.Dialog).ToXwtImage ();
+				icons [name] = img = NativeImages.Host.CreateColorBlock (name);
 				return img;
 			}
 
@@ -285,8 +267,9 @@ namespace MonoDevelop.Ide
 				return img;
 
 			// fallback to default Gtk icon if the Gtk theme has one
-			if (Gtk.IconTheme.Default.HasIcon ("gtk-missing-image"))
-				return icons ["gtk-missing-image"] = img = GtkUtil.GtkToolkit.WrapImage ("gtk-missing-image");
+			img = NativeImages.Host.GetThemeIcon ("gtk-missing-image");
+			if (img != null)
+				return icons ["gtk-missing-image"] = img;
 
 			// we should never end up here, log an error
 			LoggingService.LogError ("Loading gtk-missing-image icon failed. Stack Trace: " + Environment.NewLine + Environment.StackTrace);
@@ -297,44 +280,6 @@ namespace MonoDevelop.Ide
 		{
 			var loader = new CustomImageLoader (addin);
 			return Xwt.Drawing.Image.FromCustomLoader (loader, resource);
-		}
-
-		static Gdk.Pixbuf GetPixbuf (string name, Gtk.IconSize size, bool generateDefaultIcon = true)
-		{
-			if (string.IsNullOrEmpty (name)) {
-				LoggingService.LogWarning ("Empty icon requested. Stack Trace: " + Environment.NewLine + Environment.StackTrace);
-				return CreateColorBlock ("#FF0000", size);
-			}
-
-			// If this name refers to an icon defined in an extension point, the images for the icon will now be laoded
-			EnsureStockIconIsLoaded (name);
-
-			//if an icon name begins with '#', we assume it's a hex colour
-			if (name[0] == '#')
-				return CreateColorBlock (name, size);
-
-			// Converts an image spec into a real stock icon id
-			string stockid = GetStockIdForImageSpec (name, (StockIconSize)size);
-
-			if (string.IsNullOrEmpty (stockid)) {
-				LoggingService.LogWarning ("Can't get stock id for " + name + " : " + Environment.NewLine + Environment.StackTrace);
-				return CreateColorBlock ("#FF0000", size);
-			}
-
-			Gtk.IconSet iconset = Gtk.IconFactory.LookupDefault (stockid);
-			if (iconset != null)
-				return iconset.RenderIcon (Gtk.Widget.DefaultStyle, Gtk.TextDirection.Ltr, Gtk.StateType.Normal, size, null, null);
-
-			if (Gtk.IconTheme.Default.HasIcon (stockid)) {
-				int h = iconSizes[(int)size].Height;
-				Gdk.Pixbuf result = Gtk.IconTheme.Default.LoadIcon (stockid, h, (Gtk.IconLookupFlags)0);
-				return result;
-			}
-			if (generateDefaultIcon) {
-				LoggingService.LogWarning ("Can't lookup icon: " + name);
-				return CreateColorBlock ("#FF0000FF", size);
-			}
-			return null;
 		}
 
 		internal static void EnsureStockIconIsLoaded (string stockId)
@@ -390,100 +335,6 @@ namespace MonoDevelop.Ide
 			}
 		}
 
-		static Gdk.Pixbuf CreateColorBlock (string name, Gtk.IconSize size)
-		{
-			int w, h;
-			if (!Gtk.Icon.SizeLookup (Gtk.IconSize.Menu, out w, out h))
-				w = h = 22;
-			Gdk.Pixbuf p = new Gdk.Pixbuf (Gdk.Colorspace.Rgb, true, 8, w, h);
-			uint color;
-			if (!TryParseColourFromHex (name, false, out color))
-				//if lookup fails, make it transparent
-				color = 0xffffff00u;
-			p.Fill (color);
-			return p;
-		}
-
-		static bool TryParseColourFromHex (string str, bool alpha, out uint val)
-		{
-			val = 0x0;
-			if (str.Length != (alpha ? 9 : 7))
-				return false;
-
-			for (int stringIndex = 1; stringIndex < str.Length; stringIndex++) {
-				uint bits;
-				switch (str[stringIndex]) {
-				case '0':
-					bits = 0;
-					break;
-				case '1':
-					bits = 1;
-					break;
-				case '2':
-					bits = 2;
-					break;
-				case '3':
-					bits = 3;
-					break;
-				case '4':
-					bits = 4;
-					break;
-				case '5':
-					bits = 5;
-					break;
-				case '6':
-					bits = 6;
-					break;
-				case '7':
-					bits = 7;
-					break;
-				case '8':
-					bits = 8;
-					break;
-				case '9':
-					bits = 9;
-					break;
-				case 'A':
-				case 'a':
-					bits = 10;
-					break;
-				case 'B':
-				case 'b':
-					bits = 11;
-					break;
-				case 'C':
-				case 'c':
-					bits = 12;
-					break;
-				case 'D':
-				case 'd':
-					bits = 13;
-					break;
-				case 'E':
-				case 'e':
-					bits = 14;
-					break;
-				case 'F':
-				case 'f':
-					bits = 15;
-					break;
-				default:
-					return false;
-				}
-
-				val = (val << 4) | bits;
-			}
-			if (!alpha)
-				val = (val << 8) | 0xff;
-			return true;
-		}
-
-		public static Gtk.Image GetImage (string name, Gtk.IconSize size)
-		{
-			var img = new Gtk.Image ();
-			img.LoadIcon (name, size);
-			return img;
-		}
 		/*
 		public static string GetStockIdFromResource (RuntimeAddin addin, string id)
 		{
@@ -495,10 +346,6 @@ namespace MonoDevelop.Ide
 		{
 			return GetStockId (filename, StockIconSize.Invalid);
 		}
-		public static string GetStockId (string filename, Gtk.IconSize iconSize)
-		{
-			return GetStockId (filename, (StockIconSize)iconSize);
-		}
 
 		public static string GetStockId (string filename, StockIconSize iconSize)
 		{
@@ -508,10 +355,6 @@ namespace MonoDevelop.Ide
 		public static string GetStockId (RuntimeAddin addin, string filename)
 		{
 			return GetStockId (addin, filename, StockIconSize.Invalid);
-		}
-		public static string GetStockId (RuntimeAddin addin, string filename, Gtk.IconSize iconSize)
-		{
-			return GetStockId (addin, filename, (StockIconSize)iconSize);
 		}
 
 		public static string GetStockId (RuntimeAddin addin, string filename, StockIconSize iconSize)
@@ -567,7 +410,7 @@ namespace MonoDevelop.Ide
 
 			string stockId = "__asm" + addinId + "__" + id + "__" + size;
 			if (!hash.ContainsKey (stockId)) {
-				var aicon = new AnimatedIcon (addin, id, (Gtk.IconSize)size);
+				var aicon = new AnimatedIcon (addin, id, size);
 				AddToAnimatedIconFactory (stockId, aicon);
 				hash[stockId] = stockId;
 				icons [stockId] = aicon.FirstFrame;
@@ -652,192 +495,26 @@ namespace MonoDevelop.Ide
 			return filename;
 		}
 
-		public static bool IsAnimation (string iconId, Gtk.IconSize size)
+		public static bool IsAnimation (string iconId, StockIconSize size)
 		{
 			EnsureStockIconIsLoaded (iconId);
-			string id = GetStockIdForImageSpec (iconId, (StockIconSize)size);
+			string id = GetStockIdForImageSpec (iconId, size);
 			return animationFactory.ContainsKey (id);
 		}
 
 		public static AnimatedIcon GetAnimatedIcon (string iconId)
 		{
-			return GetAnimatedIcon (iconId, Gtk.IconSize.Button);
+			return GetAnimatedIcon (iconId, StockIconSize.Button);
 		}
 
-		public static AnimatedIcon GetAnimatedIcon (string iconId, Gtk.IconSize size)
+		public static AnimatedIcon GetAnimatedIcon (string iconId, StockIconSize size)
 		{
 			EnsureStockIconIsLoaded (iconId);
-			string id = GetStockIdForImageSpec (iconId, (StockIconSize)size);
+			string id = GetStockIdForImageSpec (iconId, size);
 
 			AnimatedIcon aicon;
 			animationFactory.TryGetValue (id, out aicon);
 			return aicon;
-		}
-
-		static List<WeakReference> animatedImages = new List<WeakReference> ();
-
-		class AnimatedImageInfo {
-			public Gtk.Image Image;
-			public AnimatedIcon AnimatedIcon;
-			public IDisposable Animation;
-
-			public AnimatedImageInfo (Gtk.Image img, AnimatedIcon anim)
-			{
-				Image = img;
-				AnimatedIcon = anim;
-				img.Realized += HandleRealized;
-				img.Unrealized += HandleUnrealized;
-				img.Destroyed += HandleDestroyed;
-				if (img.IsRealized)
-					StartAnimation ();
-			}
-
-			void StartAnimation ()
-			{
-				if (Animation == null) {
-					Animation = AnimatedIcon.StartAnimation (delegate (Xwt.Drawing.Image pix) {
-						Image.Pixbuf = pix.ToPixbuf ();
-					});
-				}
-			}
-
-			void StopAnimation ()
-			{
-				if (Animation != null) {
-					Animation.Dispose ();
-					Animation = null;
-				}
-			}
-
-			void HandleDestroyed (object sender, EventArgs e)
-			{
-				UnregisterImageAnimation (this);
-			}
-
-			void HandleUnrealized (object sender, EventArgs e)
-			{
-				StopAnimation ();
-			}
-
-			void HandleRealized (object sender, EventArgs e)
-			{
-				StartAnimation ();
-			}
-
-			public void Dispose ()
-			{
-				StopAnimation ();
-				Image.Realized -= HandleRealized;
-				Image.Unrealized -= HandleUnrealized;
-				Image.Destroyed -= HandleDestroyed;
-			}
-		}
-
-		public static void LoadIcon (this Gtk.Image image, string iconId, Gtk.IconSize size)
-		{
-			AnimatedImageInfo ainfo = animatedImages.Select (a => (AnimatedImageInfo) a.Target).FirstOrDefault (a => a != null && a.Image == image);
-			if (ainfo != null) {
-				if (ainfo.AnimatedIcon.AnimationSpec == iconId)
-					return;
-				UnregisterImageAnimation (ainfo);
-			}
-			if (IsAnimation (iconId, size)) {
-				var anim = GetAnimatedIcon (iconId);
-				ainfo = new AnimatedImageInfo (image, anim);
-				ainfo.Animation = anim.StartAnimation (delegate (Xwt.Drawing.Image pix) {
-					image.Pixbuf = pix.ToPixbuf ();
-				});
-				animatedImages.Add (new WeakReference (ainfo));
-			} else
-				image.SetFromStock (iconId, size);
-		}
-
-		static void UnregisterImageAnimation (AnimatedImageInfo ainfo)
-		{
-			ainfo.Dispose ();
-			animatedImages.RemoveAll (a => (AnimatedImageInfo)a.Target == ainfo);
-		}
-
-		static List<WeakReference> animatedTreeStoreIconImages = new List<WeakReference> ();
-
-		class AnimatedTreeStoreIconInfo {
-			public Gtk.TreeStore TreeStore;
-			public AnimatedIcon AnimatedIcon;
-			public IDisposable Animation;
-			public string IconId;
-			public Gtk.TreeIter Iter;
-			public int Column;
-
-			public AnimatedTreeStoreIconInfo (Gtk.TreeStore treeStore, Gtk.TreeIter iter, int column, AnimatedIcon anim, string iconId)
-			{
-				TreeStore = treeStore;
-				Iter = iter;
-				Column = column;
-				AnimatedIcon = anim;
-				IconId = iconId;
-				TreeStore.RowDeleted += HandleRowDeleted;
-				StartAnimation ();
-			}
-
-			void HandleRowDeleted (object o, Gtk.RowDeletedArgs args)
-			{
-				Gtk.TreeIter outIter;
-				if (TreeStore.GetIter (out outIter, args.Path) && outIter.Equals (Iter)) {
-					UnregisterTreeAnimation (this);
-				}
-			}
-
-			void StartAnimation ()
-			{
-				if (Animation == null) {
-					Animation = AnimatedIcon.StartAnimation (delegate (Xwt.Drawing.Image pix) {
-						if (TreeStore.IterIsValid (Iter)) {
-							TreeStore.SetValue (Iter, Column, pix);
-						} else {
-							UnregisterTreeAnimation (this);
-						}
-					});
-				}
-			}
-
-			void StopAnimation ()
-			{
-				if (Animation != null) {
-					Animation.Dispose ();
-					Animation = null;
-				}
-			}
-
-			public void Dispose ()
-			{
-				TreeStore.RowDeleted -= HandleRowDeleted;
-				StopAnimation ();
-			}
-		}
-
-		public static void LoadIcon (this Gtk.TreeStore treeStore, Gtk.TreeIter iter, int column, string iconId, Gtk.IconSize size)
-		{
-			var ainfo = animatedTreeStoreIconImages.Select (a => (AnimatedTreeStoreIconInfo)a.Target).FirstOrDefault (a => a != null && a.TreeStore == treeStore && a.Iter.Equals (iter) && a.Column == column);
-			if (ainfo != null) {
-				if (ainfo.IconId == iconId)
-					return;
-				UnregisterTreeAnimation (ainfo);
-			}
-			if (iconId == null) {
-				treeStore.SetValue (iter, column, CellRendererImage.NullImage);
-			} else if (IsAnimation (iconId, size)) {
-				var anim = GetAnimatedIcon (iconId);
-				ainfo = new AnimatedTreeStoreIconInfo (treeStore, iter, column, anim, iconId);
-				animatedTreeStoreIconImages.Add (new WeakReference (ainfo));
-			} else {
-				treeStore.SetValue (iter, column, ImageService.GetIcon (iconId));
-			}
-		}
-
-		static void UnregisterTreeAnimation (AnimatedTreeStoreIconInfo ainfo)
-		{
-			ainfo.Dispose ();
-			animatedTreeStoreIconImages.RemoveAll (a => (AnimatedTreeStoreIconInfo)a.Target == ainfo);
 		}
 
 		//TODO: size-limit the in-memory cache
@@ -881,52 +558,6 @@ namespace MonoDevelop.Ide
 				sb.Append (b.ToString ("x2"));
 			return StringBuilderCache.ReturnAndFree (sb);
 		}
-
-		public static void LoadUserIcon (this Gtk.Image image, string email, int size)
-		{
-			image.WidthRequest = size;
-			image.HeightRequest = size;
-			ImageLoader gravatar = GetUserIcon (email, size);
-			gravatar.Completed += delegate {
-				if (gravatar.Image != null)
-					image.Pixbuf = gravatar.Image.ToPixbuf ();
-			};
-		}
-
-		public static Pixbuf ColorShiftPixbuf (this Pixbuf src, byte shift = 120)
-		{
-			var dest = new Gdk.Pixbuf (src.Colorspace, src.HasAlpha, src.BitsPerSample, src.Width, src.Height);
-
-			unsafe
-			{
-
-				byte* src_pixels_orig = (byte*)src.Pixels;
-				byte* dest_pixels_orig = (byte*)dest.Pixels;
-
-				for (int i = 0; i < src.Height; i++) {
-					byte* src_pixels = src_pixels_orig + i * src.Rowstride;
-					byte* dest_pixels = dest_pixels_orig + i * dest.Rowstride;
-
-					for (int j = 0; j < src.Width; j++) {
-						*(dest_pixels++) = PixelClamp (*(src_pixels++) + shift);
-						*(dest_pixels++) = PixelClamp (*(src_pixels++) + shift);
-						*(dest_pixels++) = PixelClamp (*(src_pixels++) + shift);
-
-						if (src.HasAlpha) {
-							*(dest_pixels++) = *(src_pixels++);
-						}
-					}
-				}
-			}
-			return dest;
-		}
-
-		static byte PixelClamp (int val)
-		{
-			return (byte)System.Math.Max (0, System.Math.Min (255, val));
-		}
-
-
 	}
 
 	class CustomImageLoader : Xwt.Drawing.IImageLoader

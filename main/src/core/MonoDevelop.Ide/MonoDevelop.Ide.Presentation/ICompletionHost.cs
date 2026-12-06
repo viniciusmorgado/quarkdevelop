@@ -38,5 +38,7 @@ namespace MonoDevelop.Ide.Presentation
 		IParameterInformationView CreateParameterInformationView ();
 
 		void TrackMainWindow (Action destroyed, Action stateChanged);
+
+		void TrackMainWindowDestroyed (Action destroyed);
 	}
 }

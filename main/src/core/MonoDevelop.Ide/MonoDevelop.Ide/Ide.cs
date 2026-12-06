@@ -269,8 +269,8 @@ namespace MonoDevelop.Ide
 			await workbench.Initialize (monitor);
 			monitor.Step (1);
 
-			MessageService.RootWindow = workbench.RootWindow.ToWindow ();
-			Xwt.MessageDialog.RootWindow = Xwt.Toolkit.CurrentEngine.WrapWindow (workbench.RootWindow);
+			MessageService.RootWindow = workbench.Shell.ToplevelWindow;
+			Xwt.MessageDialog.RootWindow = Xwt.Toolkit.CurrentEngine.WrapWindow (workbench.Shell);
 		
 			commandService.EnableIdleUpdate = true;
 
@@ -326,7 +326,7 @@ namespace MonoDevelop.Ide
 		public static void BringToFront ()
 		{
 			Initialized += (sender, e) => {
-				if (WelcomePage.WelcomePageService.HasWindowImplementation && !Workbench.RootWindow.Visible) {
+				if (WelcomePage.WelcomePageService.HasWindowImplementation && !Workbench.Visible) {
 					WelcomePage.WelcomePageService.ShowWelcomeWindow (new Ide.WelcomePage.WelcomeWindowShowOptions (true));
 				} else {
 					Workbench.Present ();
