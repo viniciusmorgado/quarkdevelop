@@ -35,6 +35,13 @@
     <_MDNuGetClientFromSdk Remove="@(_MDNuGetClientFromSdk)" />
   </ItemGroup>
 
+  <ItemGroup Condition="'$(MDMSBuildFromSdk)' != 'false' and ($([System.String]::Copy('$(MSBuildProjectDirectory)/').StartsWith('$(MonoDevelopRootDir)src/')) or $([System.String]::Copy('$(MSBuildProjectDirectory)/').StartsWith('$(MonoDevelopRootDir)tests/')))">
+    <_MDMSBuildFromSdk Include="Microsoft.NET.StringTools" />
+    <_MDMSBuildFromSdk Remove="@(PackageReference)" />
+    <PackageReference Include="@(_MDMSBuildFromSdk)" ExcludeAssets="runtime" PrivateAssets="all" />
+    <_MDMSBuildFromSdk Remove="@(_MDMSBuildFromSdk)" />
+  </ItemGroup>
+
   <!-- Friend assemblies are signed with the MonoDevelop public key. -->
   <ItemDefinitionGroup>
     <InternalsVisibleTo>
