@@ -1,0 +1,11 @@
+<Project>
+  <Import Project="$([MSBuild]::GetPathOfFileAbove('Directory.Build.props', '$(MSBuildThisFileDirectory)../'))" />
+  <PropertyGroup>
+    <EnableDefaultEmbeddedResourceItems>true</EnableDefaultEmbeddedResourceItems>
+    <ShortEmbeddedResourceIDs>false</ShortEmbeddedResourceIDs>
+    <SignAssembly>false</SignAssembly>
+    <PublicSign>false</PublicSign>
+    <DisableTransitiveProjectReferences>true</DisableTransitiveProjectReferences>
+    <MonoAddinsTestsDir>$(MonoDevelopBuildDir)tests/Mono.Addins.Tests/</MonoAddinsTestsDir>
+  </PropertyGroup>
+</Project>

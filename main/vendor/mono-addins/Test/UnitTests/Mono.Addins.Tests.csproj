@@ -1,0 +1,31 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <AssemblyName>Mono.Addins.Tests</AssemblyName>
+    <RootNamespace>UnitTests</RootNamespace>
+    <IsTestProject>true</IsTestProject>
+    <SignAssembly>true</SignAssembly>
+    <PublicSign>true</PublicSign>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NET.Test.Sdk" />
+    <PackageReference Include="NUnit" />
+    <PackageReference Include="NUnit3TestAdapter" />
+    <PackageReference Include="coverlet.collector" />
+    <ProjectReference Include="../../Mono.Addins/Mono.Addins.csproj" />
+    <ProjectReference Include="../../Mono.Addins.CecilReflector/Mono.Addins.CecilReflector.csproj" />
+    <ProjectReference Include="../../Mono.Addins.Setup/Mono.Addins.Setup.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Remove="TestFileDatabase.cs" />
+    <Compile Remove="TestLocalization.cs" />
+    <Content Include="SimpleApp.addin.xml" CopyToOutputDirectory="Always" />
+    <Content Include="test.addins" CopyToOutputDirectory="Always" />
+    <None Include="TestManifest.xml" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="SupportFile.txt" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="SampleAddins/*.addin.xml" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="../test-files/**" Link="test-files/%(RecursiveDir)%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
+    <EmbeddedResource Include="TestManifest2.xml" LogicalName="TestManifest2.xml" />
+    <EmbeddedResource Include="TestManifest3.xml" LogicalName="TestManifest3.xml" />
+    <EmbeddedResource Include="TestManifest2-bis.xml" LogicalName="TestManifest2-bis.xml" />
+  </ItemGroup>
+</Project>

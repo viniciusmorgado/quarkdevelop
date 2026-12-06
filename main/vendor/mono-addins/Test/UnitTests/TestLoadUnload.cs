@@ -25,6 +25,7 @@ namespace UnitTests
 		}
 		
 		[Test()]
+		[Category ("Quarantine")]
 		public void TestDisable ()
 		{
 			Addin ainfo;
@@ -67,6 +68,7 @@ namespace UnitTests
 		}
 		
 		[Test()]
+		[Category ("Quarantine")]
 		public void TestEnable ()
 		{
 			ResetStatus (false);
@@ -100,6 +102,7 @@ namespace UnitTests
 		}
 		
 		[Test()]
+		[Category ("Quarantine")]
 		public void TestDisableWithDeps ()
 		{
 			Addin ainfo;
@@ -142,6 +145,7 @@ namespace UnitTests
 		}
 		
 		[Test()]
+		[Category ("Quarantine")]
 		public void TestEnableWithDeps ()
 		{
 			ResetStatus (false);

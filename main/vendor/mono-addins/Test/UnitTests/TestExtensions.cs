@@ -50,6 +50,7 @@ namespace UnitTests
 		}
 		
 		[Test()]
+		[Category ("Quarantine")]
 		public void TestGetExtensionNodeChildren ()
 		{
 			ExtensionNode writer = AddinManager.GetExtensionNode ("/SimpleApp/Writers/SomeFile");

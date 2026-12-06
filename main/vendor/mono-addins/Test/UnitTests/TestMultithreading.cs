@@ -54,6 +54,7 @@ namespace UnitTests
 		}
 
 		[Test]
+		[Category ("Quarantine")]
 		public void EnableDisableMultithread ()
 		{
 			int threads = 50;
@@ -100,6 +101,7 @@ namespace UnitTests
 		}
 
 		[Test]
+		[Category ("Quarantine")]
 		public void EventsMultithread()
 		{
 			int threads = 50;

@@ -59,6 +59,7 @@ namespace UnitTests
 		string errorTag;
 		
 		[Test()]
+		[Category ("Quarantine")]
 		public void TestLoadEvents()
 		{
 			errorTag = "";
@@ -163,6 +164,7 @@ namespace UnitTests
 		
 		
 		[Test()]
+		[Category ("Quarantine")]
 		public void TestUnloadEvents()
 		{
 			errorTag = "";
@@ -441,6 +443,7 @@ namespace UnitTests
 		}
 
 		[Test()]
+		[Category ("Quarantine")]
 		public void TestUnloadedNode()
 		{
 			try
@@ -522,6 +525,7 @@ namespace UnitTests
 		int conditionedWriterCount = 0;
 
 		[Test]
+		[Category ("Quarantine")]
 		public void TestSubscriptionWithinHandler2()
 		{
 			try

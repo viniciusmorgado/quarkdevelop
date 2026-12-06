@@ -5,7 +5,7 @@
        version     = "0.1.0">
 
 	<Runtime>
-		<Import assembly="UnitTests.dll"/>
+		<Import assembly="Mono.Addins.Tests.dll"/>
 	</Runtime>
 	
 	<Header>
