@@ -78,6 +78,7 @@ namespace IdeUnitTests
 			MonoDevelop.Ide.Presentation.NativeWidgets.Initialize (MonoDevelop.Components.GtkNativeWidgetHost.Instance);
 			MonoDevelop.Ide.Presentation.NativeDialogs.Initialize (Quark.Gtk.GtkDialogHost.Instance);
 			MonoDevelop.Ide.Presentation.NativeKeyboard.Initialize (Quark.Gtk.GtkKeyboardHost.Instance);
+			MonoDevelop.Ide.Presentation.NativeCommands.Initialize (Quark.Gtk.Components.Commands.GtkCommandHost.Instance);
 			mainContext = new System.Windows.Forms.WindowsFormsSynchronizationContext (MonoDevelop.Ide.DispatchService.SynchronizationContext);
 			SynchronizationContext.SetSynchronizationContext (mainContext);
 			Runtime.MainSynchronizationContext = mainContext;

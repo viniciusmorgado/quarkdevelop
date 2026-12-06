@@ -144,6 +144,7 @@ namespace Quark.Gtk.Tests
 			MonoDevelop.Ide.Presentation.NativeWidgets.Initialize (MonoDevelop.Components.GtkNativeWidgetHost.Instance);
 			MonoDevelop.Ide.Presentation.NativeDialogs.Initialize (Quark.Gtk.GtkDialogHost.Instance);
 			MonoDevelop.Ide.Presentation.NativeKeyboard.Initialize (Quark.Gtk.GtkKeyboardHost.Instance);
+			MonoDevelop.Ide.Presentation.NativeCommands.Initialize (Quark.Gtk.Components.Commands.GtkCommandHost.Instance);
 			var testContext = System.Threading.SynchronizationContext.Current;
 			System.Threading.SynchronizationContext.SetSynchronizationContext (DispatchService.SynchronizationContext);
 			MonoDevelop.Core.Runtime.MainSynchronizationContext = DispatchService.SynchronizationContext;

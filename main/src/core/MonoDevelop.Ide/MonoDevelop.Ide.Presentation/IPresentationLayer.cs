@@ -48,6 +48,8 @@ namespace MonoDevelop.Ide.Presentation
 
 		IKeyboardHost KeyboardHost { get; }
 
+		ICommandHost CommandHost { get; }
+
 		void RegisterServices ();
 
 		void SetupTheme ();

@@ -83,7 +83,7 @@ namespace MonoDevelop.Debugger
 
 		static void HandleKeyPressed (object sender, KeyPressArgs e)
 		{
-			if (e.Key == Gdk.Key.Escape) {
+			if ((Gdk.Key) e.Key == Gdk.Key.Escape) {
 				DestroyWindow ();
 			}
 		}

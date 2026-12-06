@@ -42,6 +42,9 @@
     <Compile Include="MonoDevelop.Ide.Presentation/IDialogPrompt.cs" />
     <Compile Include="MonoDevelop.Ide.Presentation/IKeyboardHost.cs" />
     <Compile Include="MonoDevelop.Ide.Presentation/NativeKeyboard.cs" />
+    <Compile Include="MonoDevelop.Ide.Presentation/ICommandHost.cs" />
+    <Compile Include="MonoDevelop.Ide.Presentation/ICommandKeyEvent.cs" />
+    <Compile Include="MonoDevelop.Ide.Presentation/NativeCommands.cs" />
     <Compile Include="MonoDevelop.Ide.Presentation/IProjectOperationsPresenter.cs" />
     <Compile Include="MonoDevelop.Ide.Presentation/IExecutionModePresenter.cs" />
     <Compile Include="MonoDevelop.Ide/SmokeTest.cs" />

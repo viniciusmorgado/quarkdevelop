@@ -377,7 +377,7 @@ namespace MonoDevelop.Components.AutoTest
 		{
 			uint unicode = Gdk.Keyval.ToUnicode (e.KeyValue);
 			if (pendingText != null) {
-				if (pendingModifiers != e.Modifiers || unicode == 0) {
+				if (pendingModifiers != (Gdk.ModifierType) e.Modifiers || unicode == 0) {
 					CompleteStringEvent (pendingText.ToString (), pendingModifiers);
 				} else {
 					pendingText.Append ((char)unicode);
@@ -388,22 +388,22 @@ namespace MonoDevelop.Components.AutoTest
 				if (unicode != 0) {
 					pendingText = new StringBuilder ();
 					pendingText.Append ((char)unicode);
-					pendingModifiers = e.Modifiers;
+					pendingModifiers = (Gdk.ModifierType) e.Modifiers;
 				} else {
 					// Don't have a unicode key, so just issue a standard key event
-					events.Add (new KeyPressEvent { Key = e.Key, Modifiers = e.Modifiers });
+					events.Add (new KeyPressEvent { Key = (Gdk.Key) e.Key, Modifiers = (Gdk.ModifierType) e.Modifiers });
 					pendingText = null;
 					pendingModifiers = Gdk.ModifierType.None;
 				}
 			} else {
 				if (unicode == 0) {
-					events.Add (new KeyPressEvent () { Key = e.Key, Modifiers = e.Modifiers });
+					events.Add (new KeyPressEvent () { Key = (Gdk.Key) e.Key, Modifiers = (Gdk.ModifierType) e.Modifiers });
 					return;
 				}
 
 				pendingText = new StringBuilder ();
 				pendingText.Append ((char)unicode);
-				pendingModifiers = e.Modifiers;
+				pendingModifiers = (Gdk.ModifierType) e.Modifiers;
 			}
 		}
 

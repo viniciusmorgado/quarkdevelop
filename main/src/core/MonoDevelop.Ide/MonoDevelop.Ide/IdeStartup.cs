@@ -141,6 +141,7 @@ namespace MonoDevelop.Ide
 			NativeWidgets.Initialize (presentation.NativeWidgetHost);
 			NativeDialogs.Initialize (presentation.DialogHost);
 			NativeKeyboard.Initialize (presentation.KeyboardHost);
+			NativeCommands.Initialize (presentation.CommandHost);
 			IdeStartupTracker.StartupTracker.MarkSection ("GtkInitialization");
 
 

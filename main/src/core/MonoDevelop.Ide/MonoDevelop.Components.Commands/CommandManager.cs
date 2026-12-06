@@ -41,6 +41,7 @@ using MonoDevelop.Components.Commands.ExtensionNodes;
 using Mono.Addins;
 using MonoDevelop.Core;
 using MonoDevelop.Ide;
+using MonoDevelop.Ide.Presentation;
 using System.Threading.Tasks;
 using System.Threading;
 
@@ -58,7 +59,7 @@ namespace MonoDevelop.Components.Commands
 			Kana        = 0x68
 		}
 
-		Gtk.Window rootWidget;
+		ICommandWindowTracker tracker;
 		KeyBindingManager bindings;
 		Gtk.AccelGroup accelGroup;
 		uint statusUpdateWait = 500;
@@ -110,7 +111,11 @@ namespace MonoDevelop.Components.Commands
 		}
 
 		WeakReference lastCommandTarget;
-		internal object LastCommandTarget => lastCommandTarget?.Target; 
+		internal object LastCommandTarget => lastCommandTarget?.Target;
+
+		ICommandWindowTracker Tracker => tracker ??= NativeCommands.Host.CreateWindowTracker (this);
+
+		Window RootWindow => tracker?.RootWindow;
 
 		public CommandManager (): this (null)
 		{
@@ -119,7 +124,7 @@ namespace MonoDevelop.Components.Commands
 		public CommandManager (Window root)
 		{
 			if (root != null)
-				rootWidget = root.ToGtkWindow ();
+				Tracker.InitializeRootWindow (root);
 			bindings = new KeyBindingManager ();
 			ActionCommand c = new ActionCommand (CommandSystemCommands.ToolbarList, "Toolbar List", null, null, ActionType.Check);
 			c.CommandArray = true;
@@ -482,59 +487,7 @@ namespace MonoDevelop.Components.Commands
 
 #endif
 
-		[GLib.ConnectBefore]
-		void OnKeyPressed (object o, Gtk.KeyPressEventArgs e)
-		{
-			e.RetVal = ProcessKeyEvent (e.Event);
-		}
-
-		[GLib.ConnectBefore]
-		void OnKeyReleased (object o, Gtk.KeyReleaseEventArgs e)
-		{
-#if MAC
-			var currentEvent = AppKit.NSApplication.SharedApplication?.CurrentEvent;
-			var window = currentEvent?.Window;
-			var firstResponder = window?.FirstResponder;
-
-			bool retVal = false;
-
-			// GTK eats FlagsChanged events and this is just to inform
-			// modifier keys changed state, hence always send it to
-			// focused view
-			if (currentEvent != null &&
-				currentEvent.Type == AppKit.NSEventType.FlagsChanged &&
-				firstResponder != null &&
-				firstResponder != window.ContentView) {
-				firstResponder.FlagsChanged (currentEvent);
-			}
-#else
-			bool retVal = false;
-#endif
-			bool complete;
-			// KeyboardShortcut[] accels =
-			KeyBindingManager.AccelsFromKey (e.Event, out complete);
-
-#if MAC
-			if (currentEvent != null &&
-				currentEvent.Type == AppKit.NSEventType.KeyUp &&
-				firstResponder is AppKit.NSView view &&
-				view != window.ContentView) {
-
-				view.KeyUp (currentEvent);
-				SimulateViewKeyActionBehaviour (view, currentEvent);
-				retVal = true;
-			}
-#endif
-
-			if (!complete) {
-				// incomplete accel
-				NotifyIncompleteKeyReleased (e.Event);
-			}
-
-			e.RetVal = retVal;
-		}
-
-		internal bool ProcessKeyEvent (Gdk.EventKey ev)
+		internal bool ProcessKeyEvent (ICommandKeyEvent ev)
 		{
 #if MAC
 			var currentEvent = AppKit.NSApplication.SharedApplication?.CurrentEvent;
@@ -579,7 +532,7 @@ namespace MonoDevelop.Components.Commands
 			return false;
 		}
 
-		bool ProcessKeyEventCore (Gdk.EventKey ev)
+		bool ProcessKeyEventCore (ICommandKeyEvent ev)
 		{
 			if (!IsEnabled)
 				return true;
@@ -587,7 +540,7 @@ namespace MonoDevelop.Components.Commands
 			RegisterUserInteraction ();
 			
 			bool complete;
-			KeyboardShortcut[] accels = KeyBindingManager.AccelsFromKey (ev, out complete);
+			KeyboardShortcut[] accels = ev.GetShortcuts (out complete);
 
 			if (!complete) {
 				// incomplete accel
@@ -606,13 +559,13 @@ namespace MonoDevelop.Components.Commands
 				chords = null;
 				chord = null;
 			} else if (isChord) {
-				chord = KeyBindingManager.AccelLabelFromKey (ev);
+				chord = ev.GetLabel ();
 				chords = accels;
 				return true;
 			} else if (chords != null) {
 				// Note: The user has entered a valid chord but the accel was invalid.
 				if (KeyBindingFailed != null) {
-					string accel = KeyBindingManager.AccelLabelFromKey (ev);
+					string accel = ev.GetLabel ();
 					
 					KeyBindingFailed (this, new KeyBindingFailedEventArgs (GettextCatalog.GetString ("The key combination ({0}, {1}) is not a command.", chord, accel)));
 				}
@@ -796,22 +749,22 @@ namespace MonoDevelop.Components.Commands
 			}
 		}
 		
-		void NotifyKeyPressed (Gdk.EventKey ev)
+		void NotifyKeyPressed (ICommandKeyEvent ev)
 		{
 			if (KeyPressed != null)
-				KeyPressed (this, new KeyPressArgs () { Key = ev.Key, KeyValue = ev.KeyValue, Modifiers = ev.State });
+				KeyPressed (this, ev.CreateKeyPressArgs ());
 		}
 
-		void NotifyIncompleteKeyPressed (Gdk.EventKey ev)
+		void NotifyIncompleteKeyPressed (ICommandKeyEvent ev)
 		{
 			if (IncompleteKeyPressed != null)
-				IncompleteKeyPressed (this, new KeyPressArgs () { Key = ev.Key, KeyValue = ev.KeyValue, Modifiers = ev.State });
+				IncompleteKeyPressed (this, ev.CreateKeyPressArgs ());
 		}
 
-		void NotifyIncompleteKeyReleased (Gdk.EventKey ev)
+		internal void NotifyIncompleteKeyReleased (ICommandKeyEvent ev)
 		{
 			if (IncompleteKeyReleased != null)
-				IncompleteKeyReleased (this, new KeyPressArgs () { Key = ev.Key, KeyValue = ev.KeyValue, Modifiers = ev.State });
+				IncompleteKeyReleased (this, ev.CreateKeyPressArgs ());
 		}
 		
 		/// <summary>
@@ -819,12 +772,8 @@ namespace MonoDevelop.Components.Commands
 		/// </summary>
 		public void SetRootWindow (Window root)
 		{
-			if (rootWidget != null)
-				rootWidget.KeyPressEvent -= OnKeyPressed;
-			
-			rootWidget = root.ToGtkWindow ();
-			rootWidget.AddAccelGroup (AccelGroup);
-			RegisterTopWindow (rootWidget.ToWindow ());
+			Tracker.SetRootWindow (root);
+			RegisterTopWindow (RootWindow);
 		}
 
 		internal IEnumerable<MonoDevelop.Components.Window> TopLevelWindowStack {
@@ -854,31 +803,13 @@ namespace MonoDevelop.Components.Commands
 				}
 			} else {
 				topLevelWindows.AddFirst (win);
-				if (win.nativeWidget is Gtk.Window gtkWin) {
-					gtkWin.KeyPressEvent += OnKeyPressed;
-					gtkWin.KeyReleaseEvent += OnKeyReleased;
-					gtkWin.ButtonPressEvent += HandleButtonPressEvent;
-					gtkWin.Destroyed += TopLevelDestroyed;
-				}
+				Tracker.TrackWindow (win);
 			}
 		}
 
-		[GLib.ConnectBefore]
-		void HandleButtonPressEvent (object o, Gtk.ButtonPressEventArgs args)
+		internal void RemoveTopLevelWindow (Window window, object nativeWindow)
 		{
-			RegisterUserInteraction ();
-		}
-
-		void TopLevelDestroyed (object o, EventArgs args)
-		{
-			RegisterUserInteraction ();
-
-			Gtk.Window w = (Gtk.Window)o;
-			w.Destroyed -= TopLevelDestroyed;
-			w.KeyPressEvent -= OnKeyPressed;
-			w.KeyReleaseEvent -= OnKeyReleased;
-			w.ButtonPressEvent -= HandleButtonPressEvent;
-			topLevelWindows.Remove (w.ToWindow ());
+			topLevelWindows.Remove (window);
 #if MAC
 			if (topLevelWindows.Count == 0) {
 				if (keyMonitor != null) {
@@ -888,7 +819,7 @@ namespace MonoDevelop.Components.Commands
 			}
 #endif
 
-			if (w == lastFocused?.nativeWidget)
+			if (nativeWindow == lastFocused?.nativeWidget)
 				lastFocused = null;
 		}
 		
@@ -2090,7 +2021,7 @@ namespace MonoDevelop.Components.Commands
 			List<CommandUpdaterInfo> updaters = new List<CommandUpdaterInfo> ();
 			
 			Type curType = type;
-			while (curType != null && curType.Assembly != typeof(Gtk.Widget).Assembly && curType.Assembly != typeof(object).Assembly) {
+			while (curType != null && curType.Assembly != NativeCommands.Host.ToolkitAssembly && curType.Assembly != typeof(object).Assembly) {
 				MethodInfo[] methods = curType.GetMethods (BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.DeclaredOnly);
 				foreach (MethodInfo method in methods) {
 
@@ -2211,7 +2142,7 @@ namespace MonoDevelop.Components.Commands
 				if (window.HasFocus)
 					return window;
 			}
-			return rootWidget.ToWindow ();
+			return RootWindow;
 		}
 		
 		object GetFirstCommandTarget (CommandTargetRoute targetRoute)
@@ -2261,8 +2192,8 @@ namespace MonoDevelop.Components.Commands
 			}
 			else if (cmdTarget is ICommandRouter)
 				cmdTarget = ((ICommandRouter)cmdTarget).GetNextCommandTarget ();
-			else if (cmdTarget is Gtk.Widget)
-				cmdTarget = ((Gtk.Widget)cmdTarget).Parent;
+			else if (NativeCommands.Host.TryGetParentWidget (cmdTarget, out var parentWidget))
+				cmdTarget = parentWidget;
 			#if MAC
 			else if (cmdTarget is AppKit.NSView) {
 				var v = (AppKit.NSView) cmdTarget;
@@ -2319,24 +2250,10 @@ namespace MonoDevelop.Components.Commands
 			} else {
 #endif
 
-			Gtk.Window [] wins = Gtk.Window.ListToplevels ();
-			Gtk.Window newFocused = null;
-			foreach (Gtk.Window w in wins) {
-				if (w.Visible) {
-					if (w.HasToplevelFocus) {
-						hasFocus = true;
-						newFocused = w;
-					}
-					if (w.IsActive && w.Type == Gtk.WindowType.Toplevel && !(w is Gtk.Dialog)) {
-						if (win == null)
-							win = w.ToWindow ();
-					}
+			hasFocus = NativeCommands.Host.ScanToplevels (lastFocused, ref win, out var newFocused, out var lastFocusedVisible);
+			lastFocusedExists |= lastFocusedVisible;
 
-					lastFocusedExists |= lastFocused?.nativeWidget == w;
-				}
-			}
-
-			lastFocused = newFocused.ToWindow ();
+			lastFocused = newFocused;
 #if MAC
 			}
 #endif
@@ -2383,7 +2300,7 @@ namespace MonoDevelop.Components.Commands
 				}
 				#endif
 
-				widget = GetFocusedChild (widget).ToControl ();
+				widget = NativeCommands.Host.GetFocusedChild (widget);
 			}
 
 			ChangeActiveWidget (this, widget);
@@ -2424,27 +2341,6 @@ namespace MonoDevelop.Components.Commands
 			return widget;
 		}
 #endif
-
-		Gtk.Widget GetFocusedChild (Control widget)
-		{
-			Gtk.Container container;
-#if MAC
-			if (widget?.nativeWidget is AppKit.NSWindow window)
-				widget = Mac.GtkMacInterop.GetGtkWindow (window)?.Child;
-#endif
-			do {
-				container = widget?.nativeWidget is Gtk.Container ? widget.GetNativeWidget<Gtk.Container> () : null;
-				if (container != null) {
-					Gtk.Widget child = container.FocusChild;
-					if (child != null)
-						widget = child.ToControl ();
-					else
-						break;
-				}
-			} while (container != null);
-
-			return (widget?.nativeWidget is Gtk.Widget ? widget : null).ToGtkWidget ();
-		}
 
 #if MAC
 		class NSViewCommandRouter : ICommandDelegatorRouter
@@ -2489,7 +2385,7 @@ namespace MonoDevelop.Components.Commands
 
 			if (appHasFocus) {
 				int x, y;
-				Gdk.Display.Default.GetPointer (out x, out y);
+				NativeCommands.Host.GetPointerPosition (out x, out y);
 				if (x != lastX || y != lastY) {
 					// Mouse position has changed. The user is interacting.
 					lastX = x;
@@ -2515,7 +2411,7 @@ namespace MonoDevelop.Components.Commands
 			
 			if (newWait != statusUpdateWait && !waitingForUserInteraction) {
 				statusUpdateWait = newWait;
-				GLib.Timeout.Add (statusUpdateWait, new GLib.TimeoutHandler (UpdateStatus));
+				DispatchService.Timeout (statusUpdateWait, UpdateStatus);
 				return false;
 			}
 				
@@ -2530,7 +2426,7 @@ namespace MonoDevelop.Components.Commands
 				lastUserInteraction = DateTime.Now;
 				// Make sure the first update is done quickly
 				statusUpdateWait = 1;
-				GLib.Timeout.Add (statusUpdateWait, new GLib.TimeoutHandler (UpdateStatus));
+				DispatchService.Timeout (statusUpdateWait, UpdateStatus);
 				toolbarUpdaterRunning = true;
 			}
 		}
@@ -2558,12 +2454,8 @@ namespace MonoDevelop.Components.Commands
 			
 			waitingForUserInteraction = true;
 			toolbarUpdaterRunning = false;
-			foreach (var win in topLevelWindows) {
-				if (!(win.nativeWidget is Gtk.Window gtkWindow))
-					continue;
-				gtkWindow.MotionNotifyEvent += HandleWinMotionNotifyEvent;
-				gtkWindow.FocusInEvent += HandleFocusInEventHandler;
-			}
+			foreach (var win in topLevelWindows)
+				Tracker.TrackUserInteraction (win);
 		}
 		
 		void EndWaitingForUserInteraction ()
@@ -2571,12 +2463,8 @@ namespace MonoDevelop.Components.Commands
 			if (!waitingForUserInteraction)
 				return;
 			waitingForUserInteraction = false;
-			foreach (var win in topLevelWindows) {
-				if (!(win.nativeWidget is Gtk.Window gtkWindow))
-					continue;
-				gtkWindow.MotionNotifyEvent -= HandleWinMotionNotifyEvent;
-				gtkWindow.FocusInEvent -= HandleFocusInEventHandler;
-			}
+			foreach (var win in topLevelWindows)
+				Tracker.UntrackUserInteraction (win);
 
 			StartStatusUpdater ();
 		}
@@ -2587,16 +2475,6 @@ namespace MonoDevelop.Components.Commands
 				lastUserInteraction = DateTime.Now;
 				EndWaitingForUserInteraction ();
 			}
-		}
-
-		void HandleFocusInEventHandler (object o, Gtk.FocusInEventArgs args)
-		{
-			RegisterUserInteraction ();
-		}
-
-		void HandleWinMotionNotifyEvent (object o, Gtk.MotionNotifyEventArgs args)
-		{
-			RegisterUserInteraction ();
 		}
 
 		internal DateTime LastUserInteraction {
@@ -2613,7 +2491,7 @@ namespace MonoDevelop.Components.Commands
 			
 			commandBar.SetEnabled (guiLock == 0);
 			
-			object activeWidget = GetActiveWidget (rootWidget.ToWindow ());
+			object activeWidget = GetActiveWidget (RootWindow);
 			commandBar.Update (activeWidget);
 		}
 		
@@ -2631,7 +2509,7 @@ namespace MonoDevelop.Components.Commands
 			if (this.disposed)
 				return;
 
-			var activeWidget = GetActiveWidget (rootWidget.ToWindow ());
+			var activeWidget = GetActiveWidget (RootWindow);
 			foreach (ICommandBar toolbar in toolbars) {
 				toolbar.Update (activeWidget);
 			}
@@ -3043,54 +2921,6 @@ namespace MonoDevelop.Components.Commands
 		}
 	}
 
-	internal class ToolbarTracker
-	{
-		Gtk.IconSize lastSize;
-		 
-		public void Track (Gtk.Toolbar toolbar)
-		{
-			lastSize = toolbar.IconSize;
-			toolbar.AddNotification ("icon-size", IconSizeChanged);
-			toolbar.OrientationChanged += HandleToolbarOrientationChanged;
-			toolbar.StyleChanged += HandleToolbarStyleChanged;
-			
-			toolbar.Destroyed += delegate {
-				toolbar.StyleChanged -= HandleToolbarStyleChanged;
-				toolbar.OrientationChanged -= HandleToolbarOrientationChanged;
-				toolbar.RemoveNotification ("icon-size", IconSizeChanged);
-			};
-		}
-
-		void HandleToolbarStyleChanged (object o, Gtk.StyleChangedArgs args)
-		{
-			Gtk.Toolbar t = (Gtk.Toolbar) o;
-			if (lastSize != t.IconSize)
-				UpdateCustomItems (t);
-		}
-
-		void HandleToolbarOrientationChanged (object o, Gtk.OrientationChangedArgs args)
-		{
-			Gtk.Toolbar t = (Gtk.Toolbar) o;
-			if (lastSize != t.IconSize)
-				UpdateCustomItems (t);
-		}
-
-		void IconSizeChanged (object o, GLib.NotifyArgs args)
-		{
-			this.lastSize = ((Gtk.Toolbar) o).IconSize;
-			UpdateCustomItems ((Gtk.Toolbar) o);
-		}
-		
-		void UpdateCustomItems (Gtk.Toolbar t)
-		{
-			foreach (Gtk.ToolItem ti in t.Children) {
-				CustomItem ci = ti.Child as CustomItem;
-				if (ci != null)
-					ci.SetToolbarStyle (t);
-			}
-		}
-	}
-
 	class MultiCastDelegator: ICommandDelegatorRouter
 	{
 		IEnumerator enumerator;
@@ -3252,9 +3082,9 @@ namespace MonoDevelop.Components.Commands
 	
 	public class KeyPressArgs: EventArgs
 	{
-		public Gdk.Key Key { get; internal set; }
+		public uint Key { get; internal set; }
 		public uint KeyValue { get; internal set; }
-		public Gdk.ModifierType Modifiers { get; internal set; }
+		public KeyModifiers Modifiers { get; internal set; }
 	}
 	
 	public class KeyBindingFailedEventArgs : EventArgs

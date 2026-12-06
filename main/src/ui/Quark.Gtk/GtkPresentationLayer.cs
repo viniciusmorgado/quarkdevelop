@@ -93,6 +93,8 @@ namespace Quark.Gtk
 
 		public IKeyboardHost KeyboardHost => GtkKeyboardHost.Instance;
 
+		public ICommandHost CommandHost => Quark.Gtk.Components.Commands.GtkCommandHost.Instance;
+
 		public void RegisterServices ()
 		{
 			Runtime.RegisterServiceType<ProgressMonitorManager, IdeProgressMonitorManager> ();
