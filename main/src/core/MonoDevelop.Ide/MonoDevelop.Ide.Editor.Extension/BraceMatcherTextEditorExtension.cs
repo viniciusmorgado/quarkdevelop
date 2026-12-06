@@ -167,7 +167,7 @@ namespace MonoDevelop.Ide.Editor.Extension
 				}
 				if (token.IsCancellationRequested)
 					return;
-				Application.Invoke ((o, args) => {
+				DispatchService.Invoke (() => {
 					if (token.IsCancellationRequested)
 						return;
 					Editor.UpdateBraceMatchingResult (result);

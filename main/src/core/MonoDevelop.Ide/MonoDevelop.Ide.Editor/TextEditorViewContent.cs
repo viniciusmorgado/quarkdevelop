@@ -193,7 +193,7 @@ namespace MonoDevelop.Ide.Editor
 			if (isDisposed)
 				return;
 			RemoveAutoSaveTimer ();
-			autoSaveTimer = GLib.Timeout.Add (500, delegate {
+			autoSaveTimer = DispatchService.Timeout (500, delegate {
 				autoSaveTimer = 0;
 				if (autoSaveTask != null && !autoSaveTask.IsCompleted)
 					return false;
@@ -208,7 +208,7 @@ namespace MonoDevelop.Ide.Editor
 		{
 			if (autoSaveTimer == 0)
 				return;
-			GLib.Source.Remove (autoSaveTimer);
+			DispatchService.RemoveSource (autoSaveTimer);
 			autoSaveTimer = 0;
 		}
 

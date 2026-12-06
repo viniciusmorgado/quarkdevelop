@@ -37,165 +37,41 @@ using MonoDevelop.Ide.Gui;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
-using System.Runtime.InteropServices;
+using MonoDevelop.Ide.Presentation;
 
 namespace MonoDevelop.Ide
 {
 	public static class DispatchService
 	{
 		static GuiSyncContext guiContext;
+		static IMainLoop mainLoop;
 
-		class GtkSynchronizationContext: SynchronizationContext
-		{
-			[UnmanagedFunctionPointer (CallingConvention.Cdecl)]
-			internal delegate bool GSourceFuncInternal (IntPtr ptr);
-
-			internal class TimeoutProxy
-			{
-				internal SendOrPostCallback d;
-				object state;
-				ManualResetEventSlim resetEvent;
-
-				public TimeoutProxy (SendOrPostCallback d, object state) : this (d, state, null)
-				{
-				}
-
-				public TimeoutProxy (SendOrPostCallback d, object state, ManualResetEventSlim lockObject)
-				{
-					this.d = d;
-					this.state = state;
-					this.resetEvent = lockObject;
-				}
-
-				internal static readonly GSourceFuncInternal SourceHandler = HandlerInternal;
-
-				static bool HandlerInternal (IntPtr data)
-				{
-					var proxy = (TimeoutProxy)((GCHandle)data).Target;
-
-					try {
-						proxy.d (proxy.state);
-					} catch (Exception e) {
-						GLib.ExceptionManager.RaiseUnhandledException (e, false);
-					} finally {
-						proxy.resetEvent?.Set ();
-					}
-					return false;
-				}
-			}
-
-			const int defaultPriority = 0;
-
-			[DllImport ("libglib-2.0-0.dll", CallingConvention = CallingConvention.Cdecl)]
-			static extern uint g_timeout_add_full (int priority, uint interval, GSourceFuncInternal d, IntPtr data, GLib.DestroyNotify notify);
-
-			class ExceptionWithStackTraceWithoutThrowing : Exception
-			{
-				readonly string stacktrace;
-
-				public ExceptionWithStackTraceWithoutThrowing (string message) : base (message)
-				{
-					stacktrace = Environment.StackTrace;
-				}
-
-				public override string StackTrace => stacktrace;
-			}
-
-			static void AddTimeout (TimeoutProxy proxy)
-			{
-				if (proxy.d == null) {
-					// Create an exception without throwing it, as throwing is expensive and these exceptions can be
-					// hit a lot of times.
-
-					const string exceptionMessage = "Unexpected null delegate sent to synchronization context";
-					LoggingService.LogInternalError (exceptionMessage,
-					                                 new ExceptionWithStackTraceWithoutThrowing (exceptionMessage));
-
-					// Return here without queueing the UI operation. Async calls which await on the given callback
-					// will continue immediately, but at least we won't crash.
-					// Having a null continuation won't do anything anyway.
-					return;
-				}
-
-				var gch = GCHandle.Alloc (proxy);
-
-				g_timeout_add_full (defaultPriority, 0, TimeoutProxy.SourceHandler, (IntPtr)gch, GLib.DestroyHelper.NotifyHandler);
-			}
-
-			public override void Post (SendOrPostCallback d, object state)
-			{
-				var proxy = new TimeoutProxy (d, state);
-				AddTimeout (proxy);
-			}
-
-			public override void Send (SendOrPostCallback d, object state)
-			{
-				if (Runtime.IsMainThread) {
-					d (state);
-					return;
-				}
-
-				using (var ob = new ManualResetEventSlim (false)) {
-					var proxy = new TimeoutProxy (d, state, ob);
-
-					AddTimeout (proxy);
-					ob.Wait ();
-				}
-			}
-
-			public override SynchronizationContext CreateCopy ()
-			{
-				return new GtkSynchronizationContext ();
-			}
-		}
-
-		internal static void Initialize ()
+		internal static void Initialize (IMainLoop loop)
 		{
 			if (guiContext != null)
 				return;
-			
-			guiContext = new GuiSyncContext ();
 
-			SynchronizationContext = new GtkSynchronizationContext ();
+			guiContext = new GuiSyncContext ();
+			mainLoop = loop;
+			SynchronizationContext = loop.SynchronizationContext;
 		}
 
 		public static SynchronizationContext SynchronizationContext { get; private set; }
-		
-		static DateTime lastPendingEvents;
+
+		public static void Invoke (Action action) => mainLoop.Invoke (action);
+
+		public static uint Timeout (uint milliseconds, Func<bool> handler) => mainLoop.Timeout (milliseconds, handler);
+
+		public static uint Idle (Func<bool> handler) => mainLoop.Idle (handler);
+
+		public static void RemoveSource (uint id) => mainLoop.RemoveSource (id);
+
 		internal static void RunPendingEvents ()
 		{
 			RunPendingEvents (500);
 		}
 
-		internal static void RunPendingEvents (int minRunInterval)
-		{
-			// The loop is limited to 1000 iterations as a workaround for an issue that some users
-			// have experienced. Sometimes EventsPending starts return 'true' for all iterations,
-			// causing the loop to never end.
-			//
-			// The loop is also by default limited to running at most twice a second as some of the classes
-			// inheriting from BaseProgressMonitor call RunPendingEvents for every method invocation.
-			// This means we pump the main loop dozens of times a second resulting in many screen
-			// redraws and significantly slow down the running task.
-
-			int maxLength = 20;
-			Gdk.Threads.Enter();
-			Stopwatch sw = new Stopwatch ();
-			sw.Start ();
-
-			// Check for less than zero in case there's a system time change
-			var diff = DateTime.UtcNow - lastPendingEvents;
-			if (diff > TimeSpan.FromMilliseconds (minRunInterval) || diff < TimeSpan.Zero) {
-				lastPendingEvents = DateTime.UtcNow;
-				while (Gtk.Application.EventsPending () && sw.ElapsedMilliseconds < maxLength) {
-					Gtk.Application.RunIteration (false);
-				}
-			}
-
-			sw.Stop ();
-
-			Gdk.Threads.Leave();
-		}
+		internal static void RunPendingEvents (int minRunInterval) => mainLoop.RunPendingEvents (minRunInterval);
 
 		/// <summary>
 		/// This method executes an async method on the main thread, but does not
@@ -295,7 +171,7 @@ namespace MonoDevelop.Ide
 				return true;
 
 			currentAnimationSpan = nms;
-			animationHandle = GLib.Timeout.Add ((uint)currentAnimationSpan, ProcessAnimations);
+			animationHandle = Timeout ((uint)currentAnimationSpan, ProcessAnimations);
 			return false;
 		}
 
@@ -303,7 +179,7 @@ namespace MonoDevelop.Ide
 		{
 			activeAnimations.Remove (a);
 			if (activeAnimations.Count == 0 && animationHandle != 0) {
-				GLib.Source.Remove (animationHandle);
+				RemoveSource (animationHandle);
 				animationHandle = 0;
 			}
 		}

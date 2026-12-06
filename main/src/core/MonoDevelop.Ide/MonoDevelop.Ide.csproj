@@ -33,6 +33,8 @@
     <Compile Include="MonoDevelop.Ide.TypeSystem/MiscellaneousFilesWorkspace.cs" />
     <Compile Include="MonoDevelop.Ide/MimeTypeCatalog.cs" />
     <Compile Include="MonoDevelop.Ide/IdeNativeLibraries.cs" />
+    <Compile Include="MonoDevelop.Ide.Presentation/IMainLoop.cs" />
+    <Compile Include="MonoDevelop.Ide.Presentation/IPresentationLayer.cs" />
     <Compile Include="MonoDevelop.Ide/SmokeTest.cs" />
     <Compile Include="MonoDevelop.Ide.Editor/ITextEditorInitializationService.cs" />
     <Compile Include="MonoDevelop.Ide.Gui/DisplayBindingService.cs" />

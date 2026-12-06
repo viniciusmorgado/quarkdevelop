@@ -147,7 +147,7 @@ namespace MonoDevelop.Ide.Editor.Extension
 				}
 				var list = await GetReferencesAsync (result, token);
 				if (!token.IsCancellationRequested) {
-					Gtk.Application.Invoke ((o, args) => {
+					DispatchService.Invoke (() => {
 						if (!token.IsCancellationRequested)
 							ShowReferences (list);
 					});
@@ -164,7 +164,7 @@ namespace MonoDevelop.Ide.Editor.Extension
 		void RemoveTimer ()
 		{
 			if (popupTimer != 0) {
-				GLib.Source.Remove (popupTimer);
+				DispatchService.RemoveSource (popupTimer);
 				popupTimer = 0;
 			}
 		}
@@ -178,7 +178,7 @@ namespace MonoDevelop.Ide.Editor.Extension
 			RemoveMarkers ();
 			RemoveTimer ();
 			if (!Editor.IsSomethingSelected)
-				popupTimer = GLib.Timeout.Add (250, () => { DelayedTooltipShow (); return false; } );
+				popupTimer = DispatchService.Timeout (250, () => { DelayedTooltipShow (); return false; } );
 		}
 
 		void ClearQuickTasks ()

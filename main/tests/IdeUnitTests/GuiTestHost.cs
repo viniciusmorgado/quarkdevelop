@@ -74,7 +74,7 @@ namespace IdeUnitTests
 			using (var registry = new Mono.Addins.AddinRegistry (configRoot, AppContext.BaseDirectory))
 				registry.Update (null);
 
-			MonoDevelop.Ide.DispatchService.Initialize ();
+			MonoDevelop.Ide.DispatchService.Initialize (new Quark.Gtk.GtkMainLoop ());
 			mainContext = new System.Windows.Forms.WindowsFormsSynchronizationContext (MonoDevelop.Ide.DispatchService.SynchronizationContext);
 			SynchronizationContext.SetSynchronizationContext (mainContext);
 			Runtime.MainSynchronizationContext = mainContext;

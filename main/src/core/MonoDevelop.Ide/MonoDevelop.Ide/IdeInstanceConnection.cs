@@ -122,7 +122,7 @@ namespace MonoDevelop.Ide
 				files.Add (file);
 			}
 			if (files.Count > 0) {
-				GLib.Idle.Add (() => {
+				DispatchService.Idle (() => {
 					FileOpenRequested?.Invoke (this, new FileEventArgs (files, false));
 					return false; 
 				});

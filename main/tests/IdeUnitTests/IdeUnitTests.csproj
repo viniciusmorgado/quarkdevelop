@@ -42,6 +42,7 @@
   <ItemGroup>
     <ProjectReference Include="../../src/core/MonoDevelop.Core/MonoDevelop.Core.csproj" />
     <ProjectReference Include="../../src/core/MonoDevelop.Ide/MonoDevelop.Ide.csproj" />
+    <ProjectReference Include="../../src/ui/Quark.Gtk/Quark.Gtk.csproj" />
     <ProjectReference Include="../UnitTests/UnitTests.csproj" />
     <!--
       The editor platform implementation assemblies the Ide add-in lists for the MEF composition

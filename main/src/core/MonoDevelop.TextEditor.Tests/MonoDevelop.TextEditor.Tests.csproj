@@ -69,6 +69,7 @@
     <ProjectReference Include="../../addins/MonoDevelop.RegexToolkit/MonoDevelop.RegexToolkit.csproj" />
     <ProjectReference Include="../MonoDevelop.Core/MonoDevelop.Core.csproj" />
     <ProjectReference Include="../MonoDevelop.Ide/MonoDevelop.Ide.csproj" />
+    <ProjectReference Include="../../ui/Quark.Gtk/Quark.Gtk.csproj" />
     <ProjectReference Include="../../../tests/UnitTests/UnitTests.csproj" />
     <ProjectReference Include="../../../tests/IdeUnitTests/IdeUnitTests.csproj" />
   </ItemGroup>

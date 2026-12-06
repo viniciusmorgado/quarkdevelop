@@ -286,7 +286,7 @@ namespace MonoDevelop.Ide.CodeCompletion
 					return; // current data is up to date
 			}
 
-			declarationViewTimer = GLib.Timeout.Add (150, DelayedTooltipShow);
+			declarationViewTimer = DispatchService.Timeout (150, DelayedTooltipShow);
 		}
 
 		void HideDeclarationView ()
@@ -305,7 +305,7 @@ namespace MonoDevelop.Ide.CodeCompletion
 		void RemoveDeclarationViewTimer ()
 		{
 			if (declarationViewTimer != 0) {
-				GLib.Source.Remove (declarationViewTimer);
+				DispatchService.RemoveSource (declarationViewTimer);
 				declarationViewTimer = 0;
 			}
 		}

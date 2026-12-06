@@ -105,7 +105,7 @@ namespace MonoDevelop.Ide.Editor.Extension
 		void RemoveErrorUndelinesResetTimerId ()
 		{
 			if (resetTimerId > 0) {
-				GLib.Source.Remove (resetTimerId);
+				DispatchService.RemoveSource (resetTimerId);
 				resetTimerId = 0;
 			}
 		}
@@ -129,12 +129,12 @@ namespace MonoDevelop.Ide.Editor.Extension
 			if (parsedDocument == null || isDisposed)
 				return;
 			try {
-				Application.Invoke ((o, args) => {
+				DispatchService.Invoke (() => {
 					if (token.IsCancellationRequested || isDisposed)
 						return;
 					RemoveErrorUndelinesResetTimerId ();
 					const uint timeout = 500;
-					resetTimerId = GLib.Timeout.Add (timeout, delegate {
+					resetTimerId = DispatchService.Timeout (timeout, delegate {
 						if (token.IsCancellationRequested) {
 							resetTimerId = 0;
 							return false;
@@ -209,7 +209,7 @@ namespace MonoDevelop.Ide.Editor.Extension
 			}
 			if (token.IsCancellationRequested)
 				return;
-			Application.Invoke ((o, args) => {
+			DispatchService.Invoke (() => {
 				if (token.IsCancellationRequested || isDisposed)
 					return;
 				tasks = newTasks.ToImmutable ();

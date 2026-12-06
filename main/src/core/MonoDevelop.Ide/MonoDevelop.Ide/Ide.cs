@@ -203,9 +203,6 @@ namespace MonoDevelop.Ide
 
 		public static async Task Initialize (ProgressMonitor monitor, bool hideWelcomePage = false)
 		{
-			// Already done in IdeSetup, but called again since unit tests don't use IdeSetup.
-			DispatchService.Initialize ();
-
 			// Set initial run flags
 			Counters.InitializationTracker.Trace ("Upgrading Settings");
 

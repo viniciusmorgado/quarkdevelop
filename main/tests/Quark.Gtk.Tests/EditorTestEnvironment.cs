@@ -140,7 +140,7 @@ namespace Quark.Gtk.Tests
 			// whose assemblies are already loaded only when they are in the registry at initialization.
 			using (var registry = new Mono.Addins.AddinRegistry (configRoot, AppContext.BaseDirectory))
 				registry.Update (null);
-			DispatchService.Initialize ();
+			DispatchService.Initialize (new GtkMainLoop ());
 			var testContext = System.Threading.SynchronizationContext.Current;
 			System.Threading.SynchronizationContext.SetSynchronizationContext (DispatchService.SynchronizationContext);
 			MonoDevelop.Core.Runtime.MainSynchronizationContext = DispatchService.SynchronizationContext;

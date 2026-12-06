@@ -145,7 +145,7 @@ namespace MonoDevelop.Ide.Editor.Extension
 		{
 			RemoveTimer ();
 			if (LinksShown) {
-				timerId = GLib.Timeout.Add (250, delegate {
+				timerId = DispatchService.Timeout (250, delegate {
 					timerId = 0;
 					ShowLinks ();
 					return false;
@@ -255,7 +255,7 @@ namespace MonoDevelop.Ide.Editor.Extension
 		void RemoveTimer ()
 		{
 			if (timerId != 0) {
-				GLib.Source.Remove (timerId);
+				DispatchService.RemoveSource (timerId);
 				timerId = 0;
 			}
 		}
