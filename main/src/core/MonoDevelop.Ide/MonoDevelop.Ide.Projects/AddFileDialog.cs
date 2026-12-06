@@ -28,7 +28,6 @@ using System;
 using MonoDevelop.Components.Extensions;
 using MonoDevelop.Ide.Extensions;
 using MonoDevelop.Components;
-using Gtk;
 using MonoDevelop.Core;
 
 
@@ -59,47 +58,6 @@ namespace MonoDevelop.Ide.Projects
 		/// </summary>
 		public string OverrideAction {
 			get { return data.OverrideAction; }
-		}
-		
-		protected override bool RunDefault ()
-		{
-			FileSelector fdiag  = new FileSelector (data.Title);
-
-			fdiag.ShowHidden = data.ShowHidden;
-			
-			//add a combo that can be used to override the default build action
-			ComboBox combo = new ComboBox (data.BuildActions ?? Array.Empty<string> ());
-			combo.Sensitive = false;
-			combo.Active = 0;
-			combo.RowSeparatorFunc = delegate (ITreeModel model, TreeIter iter) {
-				return "--" == ((string) model.GetValue (iter, 0));
-			};
-			
-			CheckButton check = new CheckButton (GettextCatalog.GetString ("Override default build action"));
-			check.Toggled += delegate { combo.Sensitive = check.Active; };
-			
-			HBox box = new HBox ();
-			fdiag.ExtraWidget = box;
-			box.PackStart (check, false, false, 4);
-			box.PackStart (combo, false, false, 4);
-			box.ShowAll ();
-			
-			SetDefaultProperties (fdiag);
-			
-			int result;
-			
-			try {
-				result = MessageService.RunCustomDialog (fdiag.ToDialog (), data.TransientFor ?? MessageService.RootWindow);
-				GetDefaultProperties (fdiag);
-				if (check.Active)
-					data.OverrideAction = combo.GetActiveText ();
-				else
-					data.OverrideAction = null;
-				return result == (int) Gtk.ResponseType.Ok;
-			} finally {
-				fdiag.Destroy ();
-				fdiag.Dispose ();
-			}
 		}
 	}
 }

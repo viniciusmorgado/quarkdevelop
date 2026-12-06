@@ -37,7 +37,7 @@ using System;
 
 namespace MonoDevelop.Ide.FindInFiles
 {
-	public class SearchResultPad : PadContent
+	public class SearchResultPad : PadContent, ISearchResultView
 	{
 		readonly SearchResultWidget widget = new SearchResultWidget ();
 		
@@ -80,6 +80,10 @@ namespace MonoDevelop.Ide.FindInFiles
 			set {
 				widget.PathMode = value;
 			}
+		}
+
+		PathMode ISearchResultView.PathMode {
+			set { PathMode = value; }
 		}
 		
 		public SearchResultPad (int instanceNum)

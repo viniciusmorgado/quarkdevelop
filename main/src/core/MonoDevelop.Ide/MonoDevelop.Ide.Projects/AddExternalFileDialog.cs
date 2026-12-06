@@ -87,13 +87,5 @@ namespace MonoDevelop.Ide.Projects
 			set { checkApplyAll.Active = value; }
 		}
 	}
-	
-	enum AddAction
-	{
-		Copy,
-		Move,
-		Link,
-		Keep
-	}
 }
 

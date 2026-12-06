@@ -26,7 +26,6 @@
 
 using System;
 using MonoDevelop.Ide;
-using MonoDevelop.Ide.Gui.Dialogs;
 using System.Collections.Generic;
 
 namespace MonoDevelop.Components.Extensions
@@ -76,38 +75,6 @@ namespace MonoDevelop.Components.Extensions
 				data.Message.ApplyToAllButton = data.ResultButton;
 			
 			return data.ResultButton;
-		}
-		
-		protected override bool RunDefault ()
-		{
-			var alertDialog = new GtkAlertDialog (data.Message);
-			alertDialog.FocusButton (data.Message.DefaultButton);
-			
-			if (data.Message.CancellationToken.CanBeCanceled) {
-				data.Message.CancellationToken.Register (delegate {
-					 Gtk.Application.Invoke ((o, args) => {
-						if (alertDialog != null) {
-							alertDialog.Respond (Gtk.ResponseType.DeleteEvent);
-						}
-					});
-				});
-			}
-			
-			if (!data.Message.CancellationToken.IsCancellationRequested) {
-				using (alertDialog) {
-					MessageService.ShowCustomDialog (alertDialog.ToDialog (), data.TransientFor);
-					if (alertDialog.ApplyToAll)
-						data.ApplyToAll = true;
-					data.ResultButton = alertDialog.ResultButton;
-				}
-			}
-			alertDialog = null;
-			
-			if (data.ResultButton == null || data.Message.CancellationToken.IsCancellationRequested) {
-				data.SetResultToCancelled ();
-			}
-			
-			return true;
 		}
 	}
 }

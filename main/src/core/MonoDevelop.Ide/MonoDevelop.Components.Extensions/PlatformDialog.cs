@@ -26,6 +26,7 @@
 
 using System;
 using Mono.Addins;
+using MonoDevelop.Ide.Presentation;
 
 namespace MonoDevelop.Components.Extensions
 {
@@ -100,6 +101,9 @@ namespace MonoDevelop.Components.Extensions
 				return RunDefault ();
 		}
 		
-		protected abstract bool RunDefault ();
+		protected virtual bool RunDefault ()
+		{
+			return NativeDialogs.Host.GetDefaultHandler<T> ().Run (data);
+		}
 	}
 }

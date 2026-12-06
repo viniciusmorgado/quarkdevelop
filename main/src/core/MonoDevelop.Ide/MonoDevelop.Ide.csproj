@@ -37,6 +37,11 @@
     <Compile Include="MonoDevelop.Ide.Presentation/IPresentationLayer.cs" />
     <Compile Include="MonoDevelop.Ide.Presentation/INativeWidgetHost.cs" />
     <Compile Include="MonoDevelop.Ide.Presentation/NativeWidgets.cs" />
+    <Compile Include="MonoDevelop.Ide.Presentation/IDialogHost.cs" />
+    <Compile Include="MonoDevelop.Ide.Presentation/NativeDialogs.cs" />
+    <Compile Include="MonoDevelop.Ide.Presentation/IDialogPrompt.cs" />
+    <Compile Include="MonoDevelop.Ide.Presentation/IProjectOperationsPresenter.cs" />
+    <Compile Include="MonoDevelop.Ide.Presentation/IExecutionModePresenter.cs" />
     <Compile Include="MonoDevelop.Ide/SmokeTest.cs" />
     <Compile Include="MonoDevelop.Ide.Editor/ITextEditorInitializationService.cs" />
     <Compile Include="MonoDevelop.Ide.Gui/DisplayBindingService.cs" />
@@ -207,6 +212,8 @@
     <Compile Include="MonoDevelop.Ide.FindInFiles/FindReplace.cs" />
     <Compile Include="MonoDevelop.Ide.FindInFiles/SearchResultWidget.cs" />
     <Compile Include="MonoDevelop.Ide.FindInFiles/ISearchProgressMonitor.cs" />
+    <Compile Include="MonoDevelop.Ide.FindInFiles/ISearchResultView.cs" />
+    <Compile Include="MonoDevelop.Ide.FindInFiles/PathMode.cs" />
     <Compile Include="MonoDevelop.Ide.FindInFiles/SearchProgressMonitor.cs" />
     <Compile Include="MonoDevelop.Ide.CodeFormatting/CodeFormattingCommands.cs" />
     <Compile Include="MonoDevelop.Ide.Execution/ParameterizedExecutionHandler.cs" />
@@ -514,6 +521,8 @@
     <Compile Include="MonoDevelop.Ide.Projects/ProjectSelectorDialog.cs" />
     <Compile Include="MonoDevelop.Ide.Projects/ImportProjectPolicyDialog.cs" />
     <Compile Include="MonoDevelop.Ide.Projects/AddExternalFileDialog.cs" />
+    <Compile Include="MonoDevelop.Ide.Projects/AddAction.cs" />
+    <Compile Include="MonoDevelop.Ide.Projects/WorkspaceItemRenamer.cs" />
     <Compile Include="MonoDevelop.Ide.Gui.Components/PriorityList.cs" />
     <Compile Include="MonoDevelop.Components.PropertyGrid.Editors/FilePathEditor.cs" />
     <Compile Include="MonoDevelop.Ide.Tasks/CommentTag.cs" />
@@ -1157,6 +1166,7 @@
     <Compile Include="MonoDevelop.Ide.Gui.Documents/DocumentManager.cs" />
     <Compile Include="MonoDevelop.Ide.Navigation/NavigationHistoryService.cs" />
     <Compile Include="MonoDevelop.Ide.Gui/ProgressMonitorManager.cs" />
+    <Compile Include="MonoDevelop.Ide.Gui/IOutputMonitorView.cs" />
     <Compile Include="MonoDevelop.Ide.Gui.Documents/FileDocumentController.cs" />
     <Compile Include="MonoDevelop.Ide.Gui.Documents/DocumentControllerExtension.cs" />
     <Compile Include="MonoDevelop.Ide.Gui.Documents/DocumentViewContainer.cs" />

@@ -29,7 +29,6 @@
 using System;
 using MonoDevelop.Core;
 using MonoDevelop.Core.ProgressMonitoring;
-using Gtk;
 
 namespace MonoDevelop.Ide.Gui
 {

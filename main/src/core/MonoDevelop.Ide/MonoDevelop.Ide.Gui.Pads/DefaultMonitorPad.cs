@@ -45,7 +45,7 @@ using MonoDevelop.Components;
 
 namespace MonoDevelop.Ide.Gui.Pads
 {	
-	internal class DefaultMonitorPad : PadContent
+	internal class DefaultMonitorPad : PadContent, IOutputMonitorView
 	{
 		LogView logView;
 		Button buttonStop;
@@ -149,6 +149,10 @@ namespace MonoDevelop.Ide.Gui.Pads
 		}
 
 		internal bool ClearOnBeginProgress { get; set; } = true;
+
+		bool IOutputMonitorView.ClearOnBeginProgress {
+			set { ClearOnBeginProgress = value; }
+		}
 
 		public OutputProgressMonitor BeginProgress (string title)
 		{

@@ -89,6 +89,8 @@ namespace Quark.Gtk
 
 		public INativeWidgetHost NativeWidgetHost => GtkNativeWidgetHost.Instance;
 
+		public IDialogHost DialogHost => GtkDialogHost.Instance;
+
 		public void RegisterServices ()
 		{
 			Runtime.RegisterServiceType<ProgressMonitorManager, IdeProgressMonitorManager> ();

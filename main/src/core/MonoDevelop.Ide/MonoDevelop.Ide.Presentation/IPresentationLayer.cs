@@ -44,6 +44,8 @@ namespace MonoDevelop.Ide.Presentation
 
 		INativeWidgetHost NativeWidgetHost { get; }
 
+		IDialogHost DialogHost { get; }
+
 		void RegisterServices ();
 
 		void SetupTheme ();

@@ -42,12 +42,6 @@ using SearchEntry = MonoDevelop.Components.SearchEntry;
 
 namespace MonoDevelop.Ide.FindInFiles
 {
-	public enum PathMode {
-		Absolute,
-		Relative,
-		Hidden
-	}
-
 	public partial class FindInFilesDialog : Gtk.Dialog
 	{
 		readonly bool writeScope = true;
@@ -891,7 +885,7 @@ namespace MonoDevelop.Ide.FindInFiles
 
 					if (UpdateResultPad != null) {
 						Application.Invoke ((o, args) => {
-							UpdateResultPad (searchMonitor.ResultPad);
+							UpdateResultPad ((SearchResultPad) searchMonitor.ResultView);
 						});
 					}
 
