@@ -600,7 +600,9 @@ namespace Mono.Addins.Setup
 			StreamReader r = new StreamReader (file);
 			try {
 				XmlSerializer ser = GetSerializer (type);
-				return ser.Deserialize (r);
+				var settings = new XmlReaderSettings { DtdProcessing = DtdProcessing.Prohibit, XmlResolver = null };
+				using (var reader = XmlReader.Create (r, settings))
+					return ser.Deserialize (reader);
 			} catch {
 				return null;
 			} finally {

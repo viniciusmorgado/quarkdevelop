@@ -375,17 +375,10 @@ namespace Mono.Addins.Database
 			return result.ToString ();
 		}
 
-		public static string GetMD5 (string file)
+		public static string GetFileHash (string file)
 		{
-			using (var md5 = System.Security.Cryptography.MD5.Create ()) {
-				using (var stream = File.OpenRead (file)) {
-					var bytes = md5.ComputeHash (stream);
-					StringBuilder sb = new StringBuilder ();
-					foreach (byte b in bytes)
-						sb.Append (b.ToString ("x"));
-					return sb.ToString ();
-				}
-			}
+			using (var stream = File.OpenRead (file))
+				return Convert.ToHexStringLower (System.Security.Cryptography.SHA256.HashData (stream));
 		}
 	}
 }

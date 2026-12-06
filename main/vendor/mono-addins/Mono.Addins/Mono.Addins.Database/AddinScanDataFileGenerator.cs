@@ -107,7 +107,7 @@ namespace Mono.Addins.Database
 			// Save a binary data file next to the scanned file
 			var scanDataFile = file + ".addindata";
 			database.SaveDescription (monitor, config, scanDataFile);
-			var md5 = Util.GetMD5 (scanDataFile);
+			var md5 = Util.GetFileHash (scanDataFile);
 			scanDataIndex.Files.Add (new AddinScanData (file, md5));
 		}
 
