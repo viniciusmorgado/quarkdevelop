@@ -93,7 +93,7 @@
     <PackageReference Include="ExtCore" NoWarn="NU1701" />
     <PackageReference Include="Fantomas" />
     <PackageReference Include="System.Reactive" />
-    <PackageReference Include="Mono.Addins" />
+    <ProjectReference Include="../../../../vendor/mono-addins/Mono.Addins/Mono.Addins.csproj" Private="false" />
     <PackageReference Include="Mono.Cecil" />
     <PackageReference Include="Newtonsoft.Json" />
     <PackageReference Include="System.ComponentModel.Composition" />

@@ -485,12 +485,22 @@
           "System.ComponentModel.Composition": "[10.0.12, )"
         }
       },
+      "mono.addins": {
+        "type": "Project"
+      },
       "mono.addins.guigtk3": {
         "type": "Project",
         "dependencies": {
           "GtkSharp": "[3.24.24.95, )",
-          "Mono.Addins": "[1.4.1, )",
-          "Mono.Addins.Setup": "[1.4.1, )"
+          "Mono.Addins": "[1.0.0, )",
+          "Mono.Addins.Setup": "[1.0.0, )"
+        }
+      },
+      "mono.addins.setup": {
+        "type": "Project",
+        "dependencies": {
+          "Mono.Addins": "[1.0.0, )",
+          "SharpZipLib": "[1.4.2, )"
         }
       },
       "monodevelop.core": {
@@ -499,8 +509,8 @@
           "Microsoft.Build.Locator": "[1.11.2, )",
           "Microsoft.CodeAnalysis.Common": "[5.9.0, 5.9.0]",
           "Microsoft.Extensions.ObjectPool": "[10.0.12, )",
-          "Mono.Addins": "[1.4.1, )",
-          "Mono.Addins.Setup": "[1.4.1, )",
+          "Mono.Addins": "[1.0.0, )",
+          "Mono.Addins.Setup": "[1.0.0, )",
           "Mono.Cecil": "[0.11.6, )",
           "Mono.Unix": "[7.1.0-final.1.21458.1, )",
           "NGettext": "[0.6.7, )",
@@ -533,9 +543,9 @@
           "Microsoft.VisualStudio.Text.UI": "[1.0.0, )",
           "Microsoft.VisualStudio.Text.UI.Utilities": "[1.0.0, )",
           "Microsoft.VisualStudio.Threading": "[18.7.23, )",
-          "Mono.Addins": "[1.4.1, )",
+          "Mono.Addins": "[1.0.0, )",
           "Mono.Addins.GuiGtk3": "[1.0.0, )",
-          "Mono.Addins.Setup": "[1.4.1, )",
+          "Mono.Addins.Setup": "[1.0.0, )",
           "MonoDevelop.Core": "[1.0.0, )",
           "MonoDevelop.Wpf.Primitives": "[1.0.0, )",
           "Newtonsoft.Json": "[13.0.4, )",
@@ -752,22 +762,6 @@
         "requested": "[17.13.22, )",
         "resolved": "17.13.22",
         "contentHash": "fC20ITOxlUpGQ0ltAxITQbeFxwuB6OjLT3lByC4+/Gm46o/Mwv9hlIVrBhiUhnqdQzUUvr4EHkdiYe7WOSMLmw=="
-      },
-      "Mono.Addins": {
-        "type": "CentralTransitive",
-        "requested": "[1.4.1, )",
-        "resolved": "1.4.1",
-        "contentHash": "UnNau41KjyQP8ktn95VKAw7Gm39NM0zG8Kb5zaZ830VhacbpfJnFCwj+sVZU/w7+89LYLCW9lSSzd2oK7TPFoA=="
-      },
-      "Mono.Addins.Setup": {
-        "type": "CentralTransitive",
-        "requested": "[1.4.1, )",
-        "resolved": "1.4.1",
-        "contentHash": "8hcAYzRQbjnzcXwn8AJWXih51RlJMWJmS4W1EKguufJ47j71ARf79MOGEHq+saAIhdC/wRD2qbmKaZx0iC6jWg==",
-        "dependencies": {
-          "Mono.Addins": "1.4.1",
-          "SharpZipLib": "1.3.3"
-        }
       },
       "Mono.Cecil": {
         "type": "CentralTransitive",

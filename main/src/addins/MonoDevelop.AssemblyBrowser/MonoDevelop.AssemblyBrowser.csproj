@@ -80,7 +80,7 @@
   </ItemGroup>
 
   <ItemGroup>
-    <PackageReference Include="Mono.Addins" />
+    <ProjectReference Include="../../../vendor/mono-addins/Mono.Addins/Mono.Addins.csproj" Private="false" />
     <!--
       ILSpy's decompiler engine. Upstream got ICSharpCode.Decompiler 5.0 transitively from Roslyn EditorFeatures, which is
       not used on Linux; the metadata-based 11.x (System.Reflection.Metadata, no Mono.Cecil) is referenced directly.

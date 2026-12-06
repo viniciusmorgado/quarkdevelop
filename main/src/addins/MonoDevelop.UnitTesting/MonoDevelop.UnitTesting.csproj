@@ -187,7 +187,7 @@
   </ItemGroup>
 
   <ItemGroup>
-    <PackageReference Include="Mono.Addins" />
+    <ProjectReference Include="../../../vendor/mono-addins/Mono.Addins/Mono.Addins.csproj" Private="false" />
     <!--
       VSTest client (FR-011). The legacy build also downloaded the Microsoft.TestPlatform package and shipped its
       .NET Framework vstest.console.exe (run with Mono) in VsTestConsole/: on .NET the add-in drives the vstest.console.dll

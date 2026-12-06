@@ -439,7 +439,7 @@
   </ItemGroup>
 
   <ItemGroup>
-    <PackageReference Include="Mono.Addins" />
+    <ProjectReference Include="../../../vendor/mono-addins/Mono.Addins/Mono.Addins.csproj" Private="false" />
     <!--
       NuGet client 7.9 (ADR 0020). NuGet.PackageManagement, NuGet.Resolver and Microsoft.Web.Xdt are not part of the
       .NET SDK: they ship in the add-in folder (CopyNuGetClient below). The rest of the client (NuGet.Commands,

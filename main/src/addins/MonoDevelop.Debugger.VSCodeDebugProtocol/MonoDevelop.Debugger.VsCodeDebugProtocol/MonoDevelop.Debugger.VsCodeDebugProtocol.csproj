@@ -29,7 +29,7 @@
   <ItemGroup>
     <PackageReference Include="Microsoft.VisualStudio.Shared.VsCodeDebugProtocol" />
     <PackageReference Include="Newtonsoft.Json" ExcludeAssets="runtime" />
-    <PackageReference Include="Mono.Addins" ExcludeAssets="runtime" />
+    <ProjectReference Include="../../../../vendor/mono-addins/Mono.Addins/Mono.Addins.csproj" Private="false" />
   </ItemGroup>
 
   <!--

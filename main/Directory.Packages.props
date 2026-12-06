@@ -21,9 +21,6 @@
 
   <ItemGroup Condition="'$(UsingMicrosoftNETSdk)' == 'true'">
     <!-- Add-in engine (ADR 0006) -->
-    <PackageVersion Include="Mono.Addins" Version="1.4.1" />
-    <PackageVersion Include="Mono.Addins.Setup" Version="1.4.1" />
-    <PackageVersion Include="Mono.Addins.CecilReflector" Version="1.4.1" />
     <PackageVersion Include="Mono.Cecil" Version="0.11.6" />
 
     <!-- Platform interop (ADR 0013, ADR 0014) -->

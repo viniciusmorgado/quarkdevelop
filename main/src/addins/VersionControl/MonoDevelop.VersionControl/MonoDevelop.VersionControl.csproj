@@ -709,7 +709,7 @@
   </ItemGroup>
 
   <ItemGroup>
-    <PackageReference Include="Mono.Addins" />
+    <ProjectReference Include="../../../../vendor/mono-addins/Mono.Addins/Mono.Addins.csproj" Private="false" />
     <!--
       Humanizer (LogWidget) is not copied: the host ships the one Roslyn's features depend on (build/bin), as the legacy
       Private="false" reference expected. VersionOverride compiles against that version without a central pin, which

@@ -150,7 +150,7 @@
 
   <ItemGroup>
     <!-- GtkSharp, MEF, VS Threading, Roslyn and the vs-editor-api contracts come transitively from MonoDevelop.Ide. -->
-    <PackageReference Include="Mono.Addins" />
+    <ProjectReference Include="../../../vendor/mono-addins/Mono.Addins/Mono.Addins.csproj" Private="false" />
     <!-- Roslyn internals (no InternalsVisibleTo for MonoDevelop in Roslyn 5; ADR 0010). -->
     <PackageReference Include="Krafs.Publicizer" PrivateAssets="all" />
   </ItemGroup>

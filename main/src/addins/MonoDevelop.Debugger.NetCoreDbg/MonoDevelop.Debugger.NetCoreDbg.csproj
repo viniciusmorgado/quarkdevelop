@@ -37,6 +37,6 @@
     <!-- Loaded from the Debugger.VsCodeDebugProtocol add-in (an add-in dependency) and the host. -->
     <PackageReference Include="Microsoft.VisualStudio.Shared.VsCodeDebugProtocol" ExcludeAssets="runtime" />
     <PackageReference Include="Newtonsoft.Json" ExcludeAssets="runtime" />
-    <PackageReference Include="Mono.Addins" ExcludeAssets="runtime" />
+    <ProjectReference Include="../../../vendor/mono-addins/Mono.Addins/Mono.Addins.csproj" Private="false" />
   </ItemGroup>
 </Project>

@@ -27,8 +27,8 @@
   <ItemGroup>
     <ProjectReference Include="../../src/core/MonoDevelop.Core/MonoDevelop.Core.csproj" />
     <PackageReference Include="NUnit" />
-    <PackageReference Include="Mono.Addins" />
+    <ProjectReference Include="../../vendor/mono-addins/Mono.Addins/Mono.Addins.csproj" />
     <!-- The add-in scanner needs the Cecil reflector on CoreCLR (reflection-only loading is gone). -->
-    <PackageReference Include="Mono.Addins.CecilReflector" />
+    <ProjectReference Include="../../vendor/mono-addins/Mono.Addins.CecilReflector/Mono.Addins.CecilReflector.csproj" />
   </ItemGroup>
 </Project>

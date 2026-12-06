@@ -11,8 +11,8 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <PackageReference Include="Mono.Addins" />
-    <PackageReference Include="Mono.Addins.Setup" />
+    <ProjectReference Include="../../../vendor/mono-addins/Mono.Addins/Mono.Addins.csproj" />
+    <ProjectReference Include="../../../vendor/mono-addins/Mono.Addins.Setup/Mono.Addins.Setup.csproj" />
     <PackageReference Include="Mono.Cecil" />
     <PackageReference Include="Mono.Unix" />
     <PackageReference Include="NGettext" />

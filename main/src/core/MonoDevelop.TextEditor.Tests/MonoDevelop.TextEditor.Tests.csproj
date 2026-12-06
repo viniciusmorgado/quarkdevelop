@@ -79,7 +79,7 @@
     <PackageReference Include="NUnit3TestAdapter" />
     <PackageReference Include="coverlet.collector" />
     <PackageReference Include="GtkSharp" />
-    <PackageReference Include="Mono.Addins.CecilReflector" />
+    <ProjectReference Include="../../../vendor/mono-addins/Mono.Addins.CecilReflector/Mono.Addins.CecilReflector.csproj" />
     <PackageReference Include="Microsoft.Build" ExcludeAssets="runtime" PrivateAssets="all" />
     <PackageReference Include="Microsoft.Build.Framework" ExcludeAssets="runtime" PrivateAssets="all" />
     <PackageReference Include="Microsoft.NET.StringTools" ExcludeAssets="runtime" PrivateAssets="all" />

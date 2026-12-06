@@ -81,7 +81,7 @@
   </ItemGroup>
 
   <ItemGroup>
-    <PackageReference Include="Mono.Addins" />
+    <ProjectReference Include="../../../../vendor/mono-addins/Mono.Addins/Mono.Addins.csproj" Private="false" />
     <!-- nuget.org LibGit2Sharp replaces the main/external/libgit2sharp fork and the libgit2/libgit-binary submodules. -->
     <PackageReference Include="LibGit2Sharp" />
   </ItemGroup>

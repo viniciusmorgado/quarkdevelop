@@ -96,6 +96,6 @@
 
   <ItemGroup>
     <!-- GtkSharp and Newtonsoft.Json come transitively from MonoDevelop.Ide: the add-in ships none. -->
-    <PackageReference Include="Mono.Addins" />
+    <ProjectReference Include="../../../vendor/mono-addins/Mono.Addins/Mono.Addins.csproj" Private="false" />
   </ItemGroup>
 </Project>

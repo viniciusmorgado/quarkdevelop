@@ -23,10 +23,10 @@
     <!-- Headless add-ins that mdtool needs at run time (build them; they are loaded from build/AddIns). -->
     <ProjectReference Include="../../addins/CSharpBinding/MonoDevelop.CSharpBinding.Core/MonoDevelop.CSharpBinding.Core.csproj" ReferenceOutputAssembly="false" />
     <ProjectReference Include="../../core/MonoDevelop.Projects.Formats.MSBuild/MonoDevelop.MSBuildBuilder.csproj" ReferenceOutputAssembly="false" />
-    <PackageReference Include="Mono.Addins" />
-    <PackageReference Include="Mono.Addins.Setup" />
+    <ProjectReference Include="../../../vendor/mono-addins/Mono.Addins/Mono.Addins.csproj" />
+    <ProjectReference Include="../../../vendor/mono-addins/Mono.Addins.Setup/Mono.Addins.Setup.csproj" />
     <!-- The add-in scanner needs the Cecil reflector on CoreCLR. -->
-    <PackageReference Include="Mono.Addins.CecilReflector" />
+    <ProjectReference Include="../../../vendor/mono-addins/Mono.Addins.CecilReflector/Mono.Addins.CecilReflector.csproj" />
     <PackageReference Include="Microsoft.Build.Locator" />
   </ItemGroup>
 </Project>

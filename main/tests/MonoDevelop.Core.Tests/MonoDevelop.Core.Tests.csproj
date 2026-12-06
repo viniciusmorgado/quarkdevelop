@@ -140,7 +140,7 @@
     <PackageReference Include="Moq" />
     <PackageReference Include="Castle.Core" />
     <PackageReference Include="Mono.Cecil" />
-    <PackageReference Include="Mono.Addins" />
+    <ProjectReference Include="../../vendor/mono-addins/Mono.Addins/Mono.Addins.csproj" />
   </ItemGroup>
 
 </Project>

@@ -93,22 +93,6 @@
           "Microsoft.TestPlatform.TestHost": "18.10.1"
         }
       },
-      "Mono.Addins": {
-        "type": "Direct",
-        "requested": "[1.4.1, )",
-        "resolved": "1.4.1",
-        "contentHash": "UnNau41KjyQP8ktn95VKAw7Gm39NM0zG8Kb5zaZ830VhacbpfJnFCwj+sVZU/w7+89LYLCW9lSSzd2oK7TPFoA=="
-      },
-      "Mono.Addins.CecilReflector": {
-        "type": "Direct",
-        "requested": "[1.4.1, )",
-        "resolved": "1.4.1",
-        "contentHash": "3NVnFYu/oAmolY/AkVk/ZfG+jyVd7GX8pvV6v9cY8Ra4+nXSOVihUZc6i/KytNjx2lwbOzYlSdEVLldl3WUp+A==",
-        "dependencies": {
-          "Mono.Addins": "1.4.1",
-          "Mono.Cecil": "0.10.1"
-        }
-      },
       "NuGet.Commands": {
         "type": "Direct",
         "requested": "[7.9.0, )",
@@ -540,7 +524,7 @@
           "FSharp.Core": "[4.7.0, )",
           "FSharpBinding.Gui": "[1.0.0, )",
           "Fantomas": "[3.0.0-beta-002, )",
-          "Mono.Addins": "[1.4.1, )",
+          "Mono.Addins": "[1.0.0, )",
           "Mono.Cecil": "[0.11.6, )",
           "MonoDevelop.Core": "[1.0.0, )",
           "MonoDevelop.Debugger": "[1.0.0, )",
@@ -568,7 +552,7 @@
         "type": "Project",
         "dependencies": {
           "GtkSharp": "[3.24.24.95, )",
-          "Mono.Addins": "[1.4.1, )",
+          "Mono.Addins": "[1.0.0, )",
           "MonoDevelop.Core": "[1.0.0, )",
           "MonoDevelop.Ide": "[1.0.0, )",
           "Xwt": "[1.0.0, )"
@@ -596,8 +580,8 @@
           "Microsoft.VisualStudio.UI.Text.Commanding.Implementation": "[1.0.0, )",
           "Microsoft.VisualStudio.UI.Text.EditorOperations.Implementation": "[1.0.0, )",
           "Microsoft.VisualStudio.UI.Text.EditorPrimitives.Implementation": "[1.0.0, )",
-          "Mono.Addins": "[1.4.1, )",
-          "Mono.Addins.CecilReflector": "[1.4.1, )",
+          "Mono.Addins": "[1.0.0, )",
+          "Mono.Addins.CecilReflector": "[1.0.0, )",
           "MonoDevelop.Core": "[1.0.0, )",
           "MonoDevelop.Ide": "[1.0.0, )",
           "NUnit": "[3.14.0, )",
@@ -920,12 +904,29 @@
           "System.ComponentModel.Composition": "[10.0.12, )"
         }
       },
+      "mono.addins": {
+        "type": "Project"
+      },
+      "mono.addins.cecilreflector": {
+        "type": "Project",
+        "dependencies": {
+          "Mono.Addins": "[1.0.0, )",
+          "Mono.Cecil": "[0.11.6, )"
+        }
+      },
       "mono.addins.guigtk3": {
         "type": "Project",
         "dependencies": {
           "GtkSharp": "[3.24.24.95, )",
-          "Mono.Addins": "[1.4.1, )",
-          "Mono.Addins.Setup": "[1.4.1, )"
+          "Mono.Addins": "[1.0.0, )",
+          "Mono.Addins.Setup": "[1.0.0, )"
+        }
+      },
+      "mono.addins.setup": {
+        "type": "Project",
+        "dependencies": {
+          "Mono.Addins": "[1.0.0, )",
+          "SharpZipLib": "[1.4.2, )"
         }
       },
       "mono.debugging": {
@@ -937,8 +938,8 @@
           "Microsoft.Build.Locator": "[1.11.2, )",
           "Microsoft.CodeAnalysis.Common": "[5.9.0, 5.9.0]",
           "Microsoft.Extensions.ObjectPool": "[10.0.12, )",
-          "Mono.Addins": "[1.4.1, )",
-          "Mono.Addins.Setup": "[1.4.1, )",
+          "Mono.Addins": "[1.0.0, )",
+          "Mono.Addins.Setup": "[1.0.0, )",
           "Mono.Cecil": "[0.11.6, )",
           "Mono.Unix": "[7.1.0-final.1.21458.1, )",
           "NGettext": "[0.6.7, )",
@@ -951,7 +952,7 @@
         "type": "Project",
         "dependencies": {
           "Microsoft.CodeAnalysis.CSharp": "[5.9.0, 5.9.0]",
-          "Mono.Addins": "[1.4.1, )",
+          "Mono.Addins": "[1.0.0, )",
           "MonoDevelop.Core": "[1.0.0, )",
           "System.CodeDom": "[10.0.12, )"
         }
@@ -959,7 +960,7 @@
       "monodevelop.debugger": {
         "type": "Project",
         "dependencies": {
-          "Mono.Addins": "[1.4.1, )",
+          "Mono.Addins": "[1.0.0, )",
           "Mono.Debugging": "[1.0.0, )",
           "MonoDevelop.Core": "[1.0.0, )",
           "MonoDevelop.Ide": "[1.0.0, )",
@@ -1016,9 +1017,9 @@
           "Microsoft.VisualStudio.Text.UI": "[1.0.0, )",
           "Microsoft.VisualStudio.Text.UI.Utilities": "[1.0.0, )",
           "Microsoft.VisualStudio.Threading": "[18.7.23, )",
-          "Mono.Addins": "[1.4.1, )",
+          "Mono.Addins": "[1.0.0, )",
           "Mono.Addins.GuiGtk3": "[1.0.0, )",
-          "Mono.Addins.Setup": "[1.4.1, )",
+          "Mono.Addins.Setup": "[1.0.0, )",
           "MonoDevelop.Core": "[1.0.0, )",
           "MonoDevelop.Wpf.Primitives": "[1.0.0, )",
           "Newtonsoft.Json": "[13.0.4, )",
@@ -1031,7 +1032,7 @@
       "monodevelop.packagemanagement": {
         "type": "Project",
         "dependencies": {
-          "Mono.Addins": "[1.4.1, )",
+          "Mono.Addins": "[1.0.0, )",
           "MonoDevelop.Core": "[1.0.0, )",
           "MonoDevelop.DesignerSupport": "[1.0.0, )",
           "MonoDevelop.Ide": "[1.0.0, )",
@@ -1047,8 +1048,8 @@
           "Castle.Core": "[5.2.1, )",
           "GtkSharp": "[3.24.24.95, )",
           "Microsoft.NET.Test.Sdk": "[18.10.1, )",
-          "Mono.Addins": "[1.4.1, )",
-          "Mono.Addins.CecilReflector": "[1.4.1, )",
+          "Mono.Addins": "[1.0.0, )",
+          "Mono.Addins.CecilReflector": "[1.0.0, )",
           "MonoDevelop.CSharpBinding.Core": "[1.0.0, )",
           "MonoDevelop.Core": "[1.0.0, )",
           "MonoDevelop.Ide": "[1.0.0, )",
@@ -1065,7 +1066,7 @@
       "monodevelop.refactoring": {
         "type": "Project",
         "dependencies": {
-          "Mono.Addins": "[1.4.1, )",
+          "Mono.Addins": "[1.0.0, )",
           "Mono.Debugging": "[1.0.0, )",
           "MonoDevelop.Core": "[1.0.0, )",
           "MonoDevelop.Debugger": "[1.0.0, )",
@@ -1079,7 +1080,7 @@
       "monodevelop.regextoolkit": {
         "type": "Project",
         "dependencies": {
-          "Mono.Addins": "[1.4.1, )",
+          "Mono.Addins": "[1.0.0, )",
           "MonoDevelop.Core": "[1.0.0, )",
           "MonoDevelop.Ide": "[1.0.0, )"
         }
@@ -1087,7 +1088,7 @@
       "monodevelop.sourceeditor": {
         "type": "Project",
         "dependencies": {
-          "Mono.Addins": "[1.4.1, )",
+          "Mono.Addins": "[1.0.0, )",
           "Mono.Debugging": "[1.0.0, )",
           "MonoDevelop.Core": "[1.0.0, )",
           "MonoDevelop.Debugger": "[1.0.0, )",
@@ -1107,7 +1108,7 @@
         "type": "Project",
         "dependencies": {
           "Microsoft.TestPlatform.TranslationLayer": "[18.10.1, )",
-          "Mono.Addins": "[1.4.1, )",
+          "Mono.Addins": "[1.0.0, )",
           "MonoDevelop.Core": "[1.0.0, )",
           "MonoDevelop.Ide": "[1.0.0, )",
           "MonoDevelop.PackageManagement": "[1.0.0, )",
@@ -1120,8 +1121,8 @@
       "unittests": {
         "type": "Project",
         "dependencies": {
-          "Mono.Addins": "[1.4.1, )",
-          "Mono.Addins.CecilReflector": "[1.4.1, )",
+          "Mono.Addins": "[1.0.0, )",
+          "Mono.Addins.CecilReflector": "[1.0.0, )",
           "MonoDevelop.Core": "[1.0.0, )",
           "NUnit": "[3.14.0, )"
         }
@@ -1343,16 +1344,6 @@
         "requested": "[17.13.22, )",
         "resolved": "17.13.22",
         "contentHash": "fC20ITOxlUpGQ0ltAxITQbeFxwuB6OjLT3lByC4+/Gm46o/Mwv9hlIVrBhiUhnqdQzUUvr4EHkdiYe7WOSMLmw=="
-      },
-      "Mono.Addins.Setup": {
-        "type": "CentralTransitive",
-        "requested": "[1.4.1, )",
-        "resolved": "1.4.1",
-        "contentHash": "8hcAYzRQbjnzcXwn8AJWXih51RlJMWJmS4W1EKguufJ47j71ARf79MOGEHq+saAIhdC/wRD2qbmKaZx0iC6jWg==",
-        "dependencies": {
-          "Mono.Addins": "1.4.1",
-          "SharpZipLib": "1.3.3"
-        }
       },
       "Mono.Cecil": {
         "type": "CentralTransitive",

@@ -90,8 +90,8 @@
     <PackageReference Include="NUnit3TestAdapter" />
     <PackageReference Include="coverlet.collector" />
     <PackageReference Include="GtkSharp" />
-    <PackageReference Include="Mono.Addins" />
-    <PackageReference Include="Mono.Addins.CecilReflector" />
+    <ProjectReference Include="../../vendor/mono-addins/Mono.Addins/Mono.Addins.csproj" />
+    <ProjectReference Include="../../vendor/mono-addins/Mono.Addins.CecilReflector/Mono.Addins.CecilReflector.csproj" />
     <PackageReference Include="Microsoft.CodeAnalysis.CSharp" />
     <PackageReference Include="Microsoft.CodeAnalysis.CSharp.Workspaces" />
     <PackageReference Include="System.ComponentModel.Composition" />

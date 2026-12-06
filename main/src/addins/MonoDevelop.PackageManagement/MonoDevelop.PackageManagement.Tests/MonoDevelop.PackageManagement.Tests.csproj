@@ -161,9 +161,9 @@
     <PackageReference Include="Moq" />
     <PackageReference Include="Castle.Core" />
     <PackageReference Include="GtkSharp" />
-    <PackageReference Include="Mono.Addins" />
+    <ProjectReference Include="../../../../vendor/mono-addins/Mono.Addins/Mono.Addins.csproj" />
     <!-- Mono.Addins scans the add-ins of the test folder with Cecil on .NET (PackageManagementTestSetUp). -->
-    <PackageReference Include="Mono.Addins.CecilReflector" />
+    <ProjectReference Include="../../../../vendor/mono-addins/Mono.Addins.CecilReflector/Mono.Addins.CecilReflector.csproj" />
     <PackageReference Include="Microsoft.Build" ExcludeAssets="runtime" PrivateAssets="all" />
     <PackageReference Include="Microsoft.Build.Framework" ExcludeAssets="runtime" PrivateAssets="all" />
     <PackageReference Include="Microsoft.NET.StringTools" ExcludeAssets="runtime" PrivateAssets="all" />

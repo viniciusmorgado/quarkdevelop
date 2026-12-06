@@ -355,6 +355,6 @@
 
   <ItemGroup>
     <!-- GtkSharp, MEF, VS Threading and Roslyn come transitively from MonoDevelop.Ide. -->
-    <PackageReference Include="Mono.Addins" />
+    <ProjectReference Include="../../../vendor/mono-addins/Mono.Addins/Mono.Addins.csproj" Private="false" />
   </ItemGroup>
 </Project>

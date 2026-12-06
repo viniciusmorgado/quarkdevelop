@@ -15,7 +15,7 @@
   </ItemGroup>
   <ItemGroup>
     <PackageReference Include="GtkSharp" />
-    <PackageReference Include="Mono.Addins" />
-    <PackageReference Include="Mono.Addins.Setup" />
+    <ProjectReference Include="../mono-addins/Mono.Addins/Mono.Addins.csproj" />
+    <ProjectReference Include="../mono-addins/Mono.Addins.Setup/Mono.Addins.Setup.csproj" />
   </ItemGroup>
 </Project>

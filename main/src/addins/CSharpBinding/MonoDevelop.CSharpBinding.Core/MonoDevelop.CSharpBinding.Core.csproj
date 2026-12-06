@@ -33,7 +33,7 @@
 
   <ItemGroup>
     <ProjectReference Include="../../../core/MonoDevelop.Core/MonoDevelop.Core.csproj" Private="false" />
-    <PackageReference Include="Mono.Addins" ExcludeAssets="runtime" />
+    <ProjectReference Include="../../../../vendor/mono-addins/Mono.Addins/Mono.Addins.csproj" Private="false" />
     <PackageReference Include="Microsoft.CodeAnalysis.CSharp" ExcludeAssets="runtime" />
     <PackageReference Include="System.CodeDom" ExcludeAssets="runtime" />
   </ItemGroup>

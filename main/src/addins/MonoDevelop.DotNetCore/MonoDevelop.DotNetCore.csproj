@@ -122,6 +122,6 @@
       GtkSharp, Newtonsoft.Json and the template engine come transitively from MonoDevelop.Ide; the NuGet client
       assemblies are compile-only and load from the .NET SDK (ADR 0020, Common.targets): the add-in ships none.
     -->
-    <PackageReference Include="Mono.Addins" />
+    <ProjectReference Include="../../../vendor/mono-addins/Mono.Addins/Mono.Addins.csproj" Private="false" />
   </ItemGroup>
 </Project>
