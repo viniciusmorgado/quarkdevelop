@@ -27,6 +27,7 @@
 
 using System;
 using System.Collections.Generic;
+using MonoDevelop.Ide.Presentation;
 
 
 // Terminology:
@@ -55,13 +56,13 @@ namespace MonoDevelop.Components.Commands
 		static KeyBindingManager ()
 		{
 			if (isMac) {
-				SelectionModifierAlt = Gdk.ModifierType.Mod5Mask;
-				SelectionModifierControl = Gdk.ModifierType.Mod1Mask | Gdk.ModifierType.MetaMask;
-				SelectionModifierSuper = Gdk.ModifierType.ControlMask;
+				SelectionModifierAlt = KeyModifiers.Mod5Mask;
+				SelectionModifierControl = KeyModifiers.Mod1Mask | KeyModifiers.MetaMask;
+				SelectionModifierSuper = KeyModifiers.ControlMask;
 			} else {
-				SelectionModifierAlt = Gdk.ModifierType.Mod1Mask;
-				SelectionModifierControl = Gdk.ModifierType.ControlMask;
-				SelectionModifierSuper = Gdk.ModifierType.SuperMask;
+				SelectionModifierAlt = KeyModifiers.Mod1Mask;
+				SelectionModifierControl = KeyModifiers.ControlMask;
+				SelectionModifierSuper = KeyModifiers.SuperMask;
 			}
 		}
 		
@@ -82,15 +83,15 @@ namespace MonoDevelop.Components.Commands
 		#region Platform-dependent selection modifiers
 		//FIXME: these should be named for what they do, not what they are
 		
-		internal static Gdk.ModifierType SelectionModifierAlt {
+		internal static KeyModifiers SelectionModifierAlt {
 			get; private set;
 		}
 		
-		internal static Gdk.ModifierType SelectionModifierControl {
+		internal static KeyModifiers SelectionModifierControl {
 			get; private set;
 		}
 		
-		internal static Gdk.ModifierType SelectionModifierSuper {
+		internal static KeyModifiers SelectionModifierSuper {
 			get; private set;
 		}
 		
@@ -98,61 +99,61 @@ namespace MonoDevelop.Components.Commands
 		
 		#region Static Public Helpers For Building Key-Binding Strings
 		
-		static bool KeyIsModifier (Gdk.Key key)
+		internal static bool KeyIsModifier (uint key)
 		{
-			if (key == Gdk.Key.Control_L || key == Gdk.Key.Control_R)
+			if (key == KeyValues.ControlLeft || key == KeyValues.ControlRight)
 				return true;
-			else if (key == Gdk.Key.Alt_L || key == Gdk.Key.Alt_R)
+			else if (key == KeyValues.AltLeft || key == KeyValues.AltRight)
 				return true;
-			else if (key == Gdk.Key.Shift_L || key == Gdk.Key.Shift_R)
+			else if (key == KeyValues.ShiftLeft || key == KeyValues.ShiftRight)
 				return true;
-			else if (key == Gdk.Key.Meta_L || key == Gdk.Key.Meta_R)
+			else if (key == KeyValues.MetaLeft || key == KeyValues.MetaRight)
 				return true;
-			else if (key == Gdk.Key.Super_L || key == Gdk.Key.Super_R)
+			else if (key == KeyValues.SuperLeft || key == KeyValues.SuperRight)
 				return true;
 			
 			return false;
 		}
 		
-		static string ModifierToString (Gdk.ModifierType mod)
+		internal static string ModifierToString (KeyModifiers mod)
 		{
 			string label = string.Empty;
 			
-			if ((mod & Gdk.ModifierType.ControlMask) != 0)
+			if ((mod & KeyModifiers.ControlMask) != 0)
 				label += "Control+";
-			if ((mod & Gdk.ModifierType.Mod1Mask) != 0)
+			if ((mod & KeyModifiers.Mod1Mask) != 0)
 				label += "Alt+";
-			if ((mod & Gdk.ModifierType.ShiftMask) != 0)
+			if ((mod & KeyModifiers.ShiftMask) != 0)
 				label += "Shift+";
-			if ((mod & Gdk.ModifierType.MetaMask) != 0)
+			if ((mod & KeyModifiers.MetaMask) != 0)
 				label += "Meta+";
-			if ((mod & Gdk.ModifierType.SuperMask) != 0)
+			if ((mod & KeyModifiers.SuperMask) != 0)
 				label += "Super+";
 			
 			return label;
 		}
 		
-		static string ModifierKeyToString (Gdk.Key key)
+		internal static string ModifierKeyToString (uint key)
 		{
 			string label = string.Empty;
 			
-			if (key == Gdk.Key.Control_L || key == Gdk.Key.Control_R)
+			if (key == KeyValues.ControlLeft || key == KeyValues.ControlRight)
 				label += "Control+";
-			else if (key == Gdk.Key.Alt_L || key == Gdk.Key.Alt_R)
+			else if (key == KeyValues.AltLeft || key == KeyValues.AltRight)
 				label += "Alt+";
-			else if (key == Gdk.Key.Shift_L || key == Gdk.Key.Shift_R)
+			else if (key == KeyValues.ShiftLeft || key == KeyValues.ShiftRight)
 				label += "Shift+";
-			else if (key == Gdk.Key.Meta_L || key == Gdk.Key.Meta_R)
+			else if (key == KeyValues.MetaLeft || key == KeyValues.MetaRight)
 				label += "Meta+";
-			else if (key == Gdk.Key.Super_L || key == Gdk.Key.Super_R)
+			else if (key == KeyValues.SuperLeft || key == KeyValues.SuperRight)
 				label += "Super+";
 			
 			return label;
 		}
 		
-		static string KeyToString (Gdk.Key key)
+		internal static string KeyToString (uint key)
 		{
-			char c = (char) Gdk.Keyval.ToUnicode ((uint) key);
+			char c = (char) NativeKeyboard.Host.KeyToUnicode (key);
 			
 			if (c != 0) {
 				if (c == ' ')
@@ -168,57 +169,18 @@ namespace MonoDevelop.Components.Commands
 			//The same problem applies to some other common keys, so we ensure certain values are mapped
 			// to the most common name.
 			switch (key) {
-			case Gdk.Key.Next:
+			case KeyValues.PageDown:
 				return "Page_Down";
-			case Gdk.Key.L1:
+			case KeyValues.L1:
 				return "F11";
-			case Gdk.Key.L2:
+			case KeyValues.L2:
 				return "F12";
 			}
 			
-			return key.ToString ();
+			return NativeKeyboard.Host.GetKeyName (key);
 		}
 		
-		// This version is used by the CommandManager to track the keystrokes the user has hit for binding lookups.
-		public static KeyboardShortcut[] AccelsFromKey (Gdk.EventKey raw, out bool complete)
-		{
-			KeyboardShortcut[] shortcuts;
-			Gdk.ModifierType modifier;
-			Gdk.Key key;
-			
-			GtkWorkarounds.MapKeys (raw, out key, out modifier, out shortcuts);
-			complete = !KeyIsModifier (key);
-			
-			return shortcuts;
-		}
-		
-		// This version is used by the KeyBindingsPanel to display the keystrokes that the user has hit.
-		public static string AccelLabelFromKey (Gdk.EventKey raw, out bool complete)
-		{
-			KeyboardShortcut[] shortcuts;
-			Gdk.ModifierType modifier;
-			Gdk.Key key;
-			
-			GtkWorkarounds.MapKeys (raw, out key, out modifier, out shortcuts);
-			bool keyIsModifier = KeyIsModifier (key);
-			complete = !keyIsModifier;
-			
-			// The first shortcut is the fully decomposed version
-			string accel = ModifierToString (shortcuts[0].Modifier);
-			if (keyIsModifier)
-				return accel + ModifierKeyToString (shortcuts[0].Key);
-			
-			return accel + KeyToString (shortcuts[0].Key);
-		}
-		
-		public static string AccelLabelFromKey (Gdk.EventKey raw)
-		{
-			bool complete;
-			
-			return AccelLabelFromKey (raw, out complete);
-		}
-		
-		static string AccelLabelFromKey (Gdk.Key key, Gdk.ModifierType modifier, out bool complete)
+		static string AccelLabelFromKey (uint key, KeyModifiers modifier, out bool complete)
 		{
 			string accel = ModifierToString (modifier);
 			
@@ -231,21 +193,21 @@ namespace MonoDevelop.Components.Commands
 		/// <summary>
 		/// Used for canonicalizing bindings after parsing them
 		/// </summary>
-		internal static string AccelLabelFromKey (Gdk.Key key, Gdk.ModifierType modifier)
+		internal static string AccelLabelFromKey (uint key, KeyModifiers modifier)
 		{
 			bool complete;
 			
 			return AccelLabelFromKey (key, modifier, out complete);
 		}
 		
-		static bool AccelToKeyPartial (string accel, ref int i, out uint key, out Gdk.ModifierType modifier)
+		static bool AccelToKeyPartial (string accel, ref int i, out uint key, out KeyModifiers modifier)
 		{
-			Gdk.ModifierType mod, mask = 0;
+			KeyModifiers mod, mask = 0;
 			string str;
 			uint k = 0;
 			int j = i;
 			
-			modifier = Gdk.ModifierType.None;
+			modifier = KeyModifiers.None;
 			key = 0;
 			
 			if (accel == null || i >= accel.Length)
@@ -258,11 +220,11 @@ namespace MonoDevelop.Components.Commands
 				}
 				
 				str = accel.Substring (i, j - i);
-				if ((mod = ModifierMask (str)) == Gdk.ModifierType.None) {
+				if ((mod = ModifierMask (str)) == KeyModifiers.None) {
 					if (str == "Space")
-						k = (uint) Gdk.Key.space;
+						k = KeyValues.Space;
 					else if (str.Length > 1)
-						k = Gdk.Keyval.FromName (str);
+						k = NativeKeyboard.Host.KeyFromName (str);
 					else if (str[0] >= 'A' && str[0] <= 'Z')
 						k = (uint) str[0] + 32;
 					else
@@ -283,11 +245,11 @@ namespace MonoDevelop.Components.Commands
 			return k != 0;
 		}
 		
-		static bool AccelToKeyPartial (string accel, out uint key, out Gdk.ModifierType modifier)
+		static bool AccelToKeyPartial (string accel, out uint key, out KeyModifiers modifier)
 		{
 			int i = 0;
 			
-			modifier = Gdk.ModifierType.None;
+			modifier = KeyModifiers.None;
 			key = 0;
 			
 			if (string.IsNullOrEmpty (accel))
@@ -299,24 +261,24 @@ namespace MonoDevelop.Components.Commands
 			return false;
 		}
 		
-		public static bool AccelToKey (string accel, out uint key, out Gdk.ModifierType modifier)
+		public static bool AccelToKey (string accel, out uint key, out KeyModifiers modifier)
 		{
 			if (AccelToKeyPartial (accel, out key, out modifier))
 				return true;
 			
-			modifier = Gdk.ModifierType.None;
+			modifier = KeyModifiers.None;
 			key = 0;
 			
 			return false;
 		}
 		
-		static bool BindingToKeysPartial (string binding, out uint chordKey, out Gdk.ModifierType chordModifier, out uint key, out Gdk.ModifierType modifier)
+		static bool BindingToKeysPartial (string binding, out uint chordKey, out KeyModifiers chordModifier, out uint key, out KeyModifiers modifier)
 		{
 			int i = 0;
 			
-			chordModifier = Gdk.ModifierType.None;
+			chordModifier = KeyModifiers.None;
 			chordKey = 0;
-			modifier = Gdk.ModifierType.None;
+			modifier = KeyModifiers.None;
 			key = 0;
 			
 			if (string.IsNullOrEmpty (binding))
@@ -342,12 +304,12 @@ namespace MonoDevelop.Components.Commands
 			return AccelToKeyPartial (binding, ref i, out key, out modifier) && i == binding.Length;
 		}
 		
-		public static bool BindingToKeys (string binding, out uint chordKey, out Gdk.ModifierType chordModifier, out uint key, out Gdk.ModifierType modifier)
+		public static bool BindingToKeys (string binding, out uint chordKey, out KeyModifiers chordModifier, out uint key, out KeyModifiers modifier)
 		{
 			if (BindingToKeysPartial (binding, out chordKey, out chordModifier, out key, out modifier))
 				return true;
 			
-			chordModifier = modifier = Gdk.ModifierType.None;
+			chordModifier = modifier = KeyModifiers.None;
 			chordKey = key = 0;
 			return false;
 		}
@@ -378,7 +340,7 @@ namespace MonoDevelop.Components.Commands
 		
 		public static string BindingToDisplayLabel (string binding, bool concise, bool includeIncomplete)
 		{
-			Gdk.ModifierType chordMod, mod;
+			KeyModifiers chordMod, mod;
 			string label = string.Empty;
 			uint chordKey, key;
 			
@@ -389,11 +351,11 @@ namespace MonoDevelop.Components.Commands
 			}
 			
 			if (chordKey != 0)
-				label += ModifierToDisplayLabel (chordMod, concise) + KeyToDisplayLabel ((Gdk.Key) chordKey) + (isMac ? " " : "|");
+				label += ModifierToDisplayLabel (chordMod, concise) + KeyToDisplayLabel (chordKey) + (isMac ? " " : "|");
 			
 			label += ModifierToDisplayLabel (mod, concise);
 			if (key != 0)
-				label += KeyToDisplayLabel ((Gdk.Key) key);
+				label += KeyToDisplayLabel (key);
 			
 			return label;
 		}
@@ -410,7 +372,7 @@ namespace MonoDevelop.Components.Commands
 			return label + ModifierToDisplayLabel (binding.Accel.Modifier, concise) + KeyToDisplayLabel (binding.Accel.Key);
 		}
 		
-		static string KeyToDisplayLabel (Gdk.Key key)
+		static string KeyToDisplayLabel (uint key)
 		{
 			if (isMac) {
 				char appl = AppleMapKeyToSymbol (key);
@@ -420,10 +382,10 @@ namespace MonoDevelop.Components.Commands
 			}
 			
 			switch (key) {
-			case Gdk.Key.Page_Down:
+			case KeyValues.PageDown:
 			//Gdk.Key.Next:
 				return "Page Down";
-			case Gdk.Key.Page_Up:
+			case KeyValues.PageUp:
 			//case Gdk.Key.Prior:
 				return "Page Up";
 			}
@@ -431,43 +393,43 @@ namespace MonoDevelop.Components.Commands
 			return KeyToString (key);
 		}
 		
-		static string ModifierToDisplayLabel (Gdk.ModifierType mod, bool concise)
+		static string ModifierToDisplayLabel (KeyModifiers mod, bool concise)
 		{
 			if (isMac)
 				return AppleMapModifierToSymbols (mod);
 			
 			string label = string.Empty;
 			
-			if ((mod & Gdk.ModifierType.ControlMask) != 0)
+			if ((mod & KeyModifiers.ControlMask) != 0)
 				label += concise? "Ctrl+" : "Control+";
-			if ((mod & Gdk.ModifierType.Mod1Mask) != 0)
+			if ((mod & KeyModifiers.Mod1Mask) != 0)
 				label += "Alt+";
-			if ((mod & Gdk.ModifierType.ShiftMask) != 0)
+			if ((mod & KeyModifiers.ShiftMask) != 0)
 				label += "Shift+";
-			if ((mod & Gdk.ModifierType.MetaMask) != 0)
+			if ((mod & KeyModifiers.MetaMask) != 0)
 				label += "Meta+";
-			if ((mod & Gdk.ModifierType.SuperMask) != 0)
+			if ((mod & KeyModifiers.SuperMask) != 0)
 				label += "Super+";
 			
 			return label;
 		}
 		
-		static Gdk.ModifierType ModifierMask (string name)
+		static KeyModifiers ModifierMask (string name)
 		{
 			switch (name) {
 			case "Alt":
-				return Gdk.ModifierType.Mod1Mask;
+				return KeyModifiers.Mod1Mask;
 			case "Shift":
-				return Gdk.ModifierType.ShiftMask;
+				return KeyModifiers.ShiftMask;
 			case "Control":
 			case "Ctrl":
-				return Gdk.ModifierType.ControlMask;
+				return KeyModifiers.ControlMask;
 			case "Meta":
-				return Gdk.ModifierType.MetaMask;
+				return KeyModifiers.MetaMask;
 			case "Super":
-				return Gdk.ModifierType.SuperMask;
+				return KeyModifiers.SuperMask;
 			default:
-				return Gdk.ModifierType.None;
+				return KeyModifiers.None;
 			}
 		}
 		
@@ -476,9 +438,9 @@ namespace MonoDevelop.Components.Commands
 		///
 		static string ShortcutToBinding (string shortcut)
 		{
-			Gdk.ModifierType mod, mask = 0;
+			KeyModifiers mod, mask = 0;
 			int i = 0, j;
-			Gdk.Key key;
+			uint key;
 			string str;
 			
 			if (string.IsNullOrEmpty (shortcut))
@@ -491,17 +453,17 @@ namespace MonoDevelop.Components.Commands
 				}
 				
 				str = shortcut.Substring (i, j - i);
-				if ((mod = ModifierMask (str)) == Gdk.ModifierType.None) {
+				if ((mod = ModifierMask (str)) == KeyModifiers.None) {
 					if (str.Length > 1) {
-						if (!Gdk.Key.TryParse (str, out key)) {
+						if (!NativeKeyboard.Host.TryParseKeyName (str, out key)) {
 							Console.WriteLine ("WARNING: invalid Gdk.Key portion of shortcut {0}", shortcut);
 							return null;
 						}
 					}
 					else if (str[0] >= 'a' && str[0] <= 'z')
-						key = (Gdk.Key) str[0] - 32;
+						key = (uint) str[0] - 32;
 					else
-						key = (Gdk.Key) str[0];
+						key = (uint) str[0];
 					
 					if (j < shortcut.Length)
 						Console.WriteLine ("WARNING: trailing data after Gdk.Key portion of shortcut {0}", shortcut);
@@ -536,12 +498,12 @@ namespace MonoDevelop.Components.Commands
 			while (i < shortcut.Length && (shortcut[i] != '|' && shortcut[i] != '+'))
 				i++;
 			
-			return i < shortcut.Length && shortcut[i] == '|' && ModifierMask (shortcut.Substring (0, i)) != Gdk.ModifierType.None;
+			return i < shortcut.Length && shortcut[i] == '|' && ModifierMask (shortcut.Substring (0, i)) != KeyModifiers.None;
 		}
 		
 		public static string CanonicalizeBinding (string binding)
 		{
-			Gdk.ModifierType chordMod, mod;
+			KeyModifiers chordMod, mod;
 			string accel, chord = null;
 			uint chordKey, key;
 			
@@ -557,9 +519,9 @@ namespace MonoDevelop.Components.Commands
 			}
 			
 			if (chordKey != 0)
-				chord = AccelLabelFromKey ((Gdk.Key) chordKey, chordMod);
+				chord = AccelLabelFromKey (chordKey, chordMod);
 			
-			accel = AccelLabelFromKey ((Gdk.Key) key, mod);
+			accel = AccelLabelFromKey (key, mod);
 			
 			return Binding (chord, accel);
 		}
@@ -760,32 +722,32 @@ namespace MonoDevelop.Components.Commands
 		
 		#region Apple symbol mappings
 		
-		static string AppleMapModifierToSymbols (Gdk.ModifierType mod)
+		static string AppleMapModifierToSymbols (KeyModifiers mod)
 		{
 			string ret = "";
 			
-			if ((mod & Gdk.ModifierType.ControlMask) != 0) {
+			if ((mod & KeyModifiers.ControlMask) != 0) {
 				ret += "⌃";
-				mod ^= Gdk.ModifierType.ControlMask;
+				mod ^= KeyModifiers.ControlMask;
 			}
-			if ((mod & Gdk.ModifierType.Mod1Mask) != 0) {
+			if ((mod & KeyModifiers.Mod1Mask) != 0) {
 				ret += "⌥";
-				mod ^= Gdk.ModifierType.Mod1Mask;
+				mod ^= KeyModifiers.Mod1Mask;
 			}
-			if ((mod & Gdk.ModifierType.ShiftMask) != 0) {
+			if ((mod & KeyModifiers.ShiftMask) != 0) {
 				ret += "⇧";
-				mod ^= Gdk.ModifierType.ShiftMask;
+				mod ^= KeyModifiers.ShiftMask;
 			}
-			if ((mod & Gdk.ModifierType.MetaMask) != 0) {
+			if ((mod & KeyModifiers.MetaMask) != 0) {
 				ret += "⌘";
-				mod ^= Gdk.ModifierType.MetaMask;
+				mod ^= KeyModifiers.MetaMask;
 			}
 			if (mod != 0)
 				throw new InvalidOperationException ("Unexpected modifiers: " + mod.ToString ());
 			return ret;
 		}
 		
-		static char AppleMapKeyToSymbol (Gdk.Key key)
+		static char AppleMapKeyToSymbol (uint key)
 		{
 			// unicode codes from http://macbiblioblog.blogspot.com/2005/05/special-key-symbols.html
 			// unmapped:
@@ -793,55 +755,55 @@ namespace MonoDevelop.Components.Commands
 			// ⌤ enter
 			
 			switch (key) {
-			case Gdk.Key.Escape:
+			case KeyValues.Escape:
 				return '⎋';
-			case Gdk.Key.Tab:
+			case KeyValues.Tab:
 				return '⇥';
-			case Gdk.Key.Caps_Lock:
+			case KeyValues.CapsLock:
 				return '⇪';
-			case Gdk.Key.Shift_L:
-			case Gdk.Key.Shift_R:
+			case KeyValues.ShiftLeft:
+			case KeyValues.ShiftRight:
 				return '⇧';
-			case Gdk.Key.Control_L:
-			case Gdk.Key.Control_R:
+			case KeyValues.ControlLeft:
+			case KeyValues.ControlRight:
 				return '⌃';
-			case Gdk.Key.BackSpace:
+			case KeyValues.BackSpace:
 				return '⌫';
-			case Gdk.Key.Delete:
+			case KeyValues.Delete:
 				return '⌦';
-			case Gdk.Key.Home:
+			case KeyValues.Home:
 				return '\u2196';    // ↖
 				//return '\u21F1';  // ⇱
 				//return '⇱';
-			case Gdk.Key.End:
+			case KeyValues.End:
 				return '\u2198';    // ↘
 				//return '\u21F2';  // ⇲
 				//return '⇲';
-			case Gdk.Key.Page_Up:
+			case KeyValues.PageUp:
 				return '⇞';
-			case Gdk.Key.Page_Down:
+			case KeyValues.PageDown:
 				return '⇟';
-			case Gdk.Key.Up:
+			case KeyValues.Up:
 				return '↑';
-			case Gdk.Key.Down:
+			case KeyValues.Down:
 				return '↓';
-			case Gdk.Key.Left:
+			case KeyValues.Left:
 				return '←';
-			case Gdk.Key.Right:
+			case KeyValues.Right:
 				return '→';
-			case Gdk.Key.Clear:
+			case KeyValues.Clear:
 				return '⌧';
-			case Gdk.Key.Num_Lock:
+			case KeyValues.NumLock:
 				return '⇭';
-			case Gdk.Key.Return:
+			case KeyValues.Return:
 				return '⏎';
-			case Gdk.Key.space:
+			case KeyValues.Space:
 				return '␣';
-			case Gdk.Key.Meta_L:
-			case Gdk.Key.Meta_R:
+			case KeyValues.MetaLeft:
+			case KeyValues.MetaRight:
 				return '⌘';
-			case Gdk.Key.Alt_L:
-			case Gdk.Key.Alt_R:
+			case KeyValues.AltLeft:
+			case KeyValues.AltRight:
 				return '⌥';
 			}
 			return (char)0;
@@ -864,9 +826,9 @@ namespace MonoDevelop.Components.Commands
 			case '⇪':
 				return Gdk.Key.Caps_Lock;
 			case '⇧':
-				return Gdk.Key.Shift_L;
+				return KeyValues.ShiftLeft;
 			case '⌃':
-				return Gdk.Key.Control_L;
+				return KeyValues.ControlLeft;
 			case '⌫':
 				return Gdk.Key.BackSpace;
 			case '⌦':
@@ -896,9 +858,9 @@ namespace MonoDevelop.Components.Commands
 			case '␣':
 				return Gdk.Key.space;
 			case '⌘':
-				return Gdk.Key.Meta_L;
+				return KeyValues.MetaLeft;
 			case '⌥':
-				return Gdk.Key.Alt_L;
+				return KeyValues.AltLeft;
 			}
 			return (Gdk.Key)0;
 		}
@@ -922,8 +884,8 @@ namespace MonoDevelop.Components.Commands
 		
 		public static bool TryParse (string str, out KeyBinding binding)
 		{
-			Gdk.ModifierType chordModifier;
-			Gdk.ModifierType modifier;
+			KeyModifiers chordModifier;
+			KeyModifiers modifier;
 			uint chordKey;
 			uint key;
 			
@@ -932,8 +894,8 @@ namespace MonoDevelop.Components.Commands
 				return false;
 			}
 			
-			KeyboardShortcut chord = new KeyboardShortcut ((Gdk.Key) chordKey, chordModifier);
-			KeyboardShortcut accel = new KeyboardShortcut ((Gdk.Key) key, modifier);
+			KeyboardShortcut chord = new KeyboardShortcut (chordKey, chordModifier);
+			KeyboardShortcut accel = new KeyboardShortcut (key, modifier);
 			
 			binding = new KeyBinding (chord, accel);
 			

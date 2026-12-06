@@ -1172,7 +1172,7 @@ namespace MonoDevelop.Ide.Gui
 		internal bool FilterWindowKeypress (Gdk.EventKey evnt)
 		{
 			// Handle Alt+1-0 keys
-			Gdk.ModifierType winSwitchModifier = Platform.IsMac ? KeyBindingManager.SelectionModifierControl : KeyBindingManager.SelectionModifierAlt;
+			Gdk.ModifierType winSwitchModifier = (Gdk.ModifierType) (Platform.IsMac ? KeyBindingManager.SelectionModifierControl : KeyBindingManager.SelectionModifierAlt);
 			if ((evnt.State & winSwitchModifier) != 0 && (evnt.State & (Gdk.ModifierType.ControlMask | Gdk.ModifierType.Mod1Mask)) != (Gdk.ModifierType.ControlMask | Gdk.ModifierType.Mod1Mask)) {
 				switch (evnt.Key) {
 				case Gdk.Key.KP_1:

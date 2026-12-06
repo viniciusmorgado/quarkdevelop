@@ -248,15 +248,15 @@ namespace MonoDevelop.Ide
 			KeyboardShortcut[] accels;
 			GtkWorkarounds.MapKeys (evnt, out key, out mod, out accels);
 			if (initialKey.IsEmpty)
-				initialKey = new KeyboardShortcut (key, mod);
+				initialKey = new KeyboardShortcut ((uint) key, (KeyModifiers) mod);
 
 			if (accels [0].Key == initialKey.Key) {
-				if ((accels [0].Modifier & ModifierType.ShiftMask) == 0)
+				if ((accels [0].Modifier & KeyModifiers.ShiftMask) == 0)
 					NextItem (true);
 				else
 					PrevItem (true);
 			} else {
-				switch (accels [0].Key) {
+				switch ((Gdk.Key) accels [0].Key) {
 					case Gdk.Key.space:
 					case Gdk.Key.KP_Space:
 						RightItem (true);
@@ -278,7 +278,7 @@ namespace MonoDevelop.Ide
 						NextItem (false);
 						break;
 					case Gdk.Key.Tab:
-						if ((accels [0].Modifier & ModifierType.ShiftMask) == 0)
+						if ((accels [0].Modifier & KeyModifiers.ShiftMask) == 0)
 							NextItem (true);
 						else
 							PrevItem (true);
@@ -303,10 +303,10 @@ namespace MonoDevelop.Ide
 				Gdk.ModifierType mod;
 				KeyboardShortcut [] accels;
 				GtkWorkarounds.MapKeys (evnt, out key, out mod, out accels);
-				initialKey = new KeyboardShortcut (key, mod);
+				initialKey = new KeyboardShortcut ((uint) key, (KeyModifiers) mod);
 			}
 
-			var releaseMods = GtkWorkarounds.KeysForMod (initialKey.Modifier);
+			var releaseMods = GtkWorkarounds.KeysForMod ((Gdk.ModifierType) initialKey.Modifier);
 
 			if ((releaseMods.Length == 0 && (evnt.Key == Gdk.Key.Control_L || evnt.Key == Gdk.Key.Control_R)) ||
 			    releaseMods.Contains (evnt.Key)) {

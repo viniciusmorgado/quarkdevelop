@@ -504,7 +504,7 @@ namespace MonoDevelop.Ide.Projects
 			filterEntry.Show ();
 
 			SearchKeyShortcut = new KeyboardShortcut (
-				Gdk.Key.f, Platform.IsMac? Gdk.ModifierType.MetaMask : Gdk.ModifierType.ControlMask
+				(uint) Gdk.Key.f, Platform.IsMac? KeyModifiers.MetaMask : KeyModifiers.ControlMask
 			);
 		}
 

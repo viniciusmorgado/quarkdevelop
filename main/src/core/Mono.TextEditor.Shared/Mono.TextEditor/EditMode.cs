@@ -93,8 +93,8 @@ namespace Mono.TextEditor
 
 		public virtual void SelectValidShortcut (KeyboardShortcut[] accels, out Gdk.Key key, out ModifierType mod)
 		{
-			key = accels [0].Key;
-			mod = accels [0].Modifier;
+			key = (Gdk.Key) accels [0].Key;
+			mod = (ModifierType) accels [0].Modifier;
 		}
 
 		protected CaretImpl Caret { get { return textEditorData.Caret; } }

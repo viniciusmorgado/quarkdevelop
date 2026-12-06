@@ -525,7 +525,7 @@ namespace MonoDevelop.Components
 			//fully decomposed
 			TranslateKeyboardState (evt, Gdk.ModifierType.None, 0,
 				out keyval, out effectiveGroup, out level, out consumedModifiers);
-			accelList.Add (new KeyboardShortcut ((Gdk.Key)keyval, modifier & accelMods));
+			accelList.Add (new KeyboardShortcut (keyval, (KeyModifiers) (modifier & accelMods)));
 
 			//with shift composed
 			if ((modifier & Gdk.ModifierType.ShiftMask) != 0) {
@@ -540,7 +540,7 @@ namespace MonoDevelop.Components
 				consumedModifiers &= Gdk.ModifierType.ShiftMask;
 
 				var m = (modifier & ~consumedModifiers) & accelMods;
-				AddIfNotDuplicate (accelList, new KeyboardShortcut ((Gdk.Key)keyval, m));
+				AddIfNotDuplicate (accelList, new KeyboardShortcut (keyval, (KeyModifiers) m));
 			}
 
 			//with group 1 composed
@@ -552,7 +552,7 @@ namespace MonoDevelop.Components
 				consumedModifiers &= ~Gdk.ModifierType.ShiftMask;
 
 				var m = (modifier & ~consumedModifiers) & accelMods;
-				AddIfNotDuplicate (accelList, new KeyboardShortcut ((Gdk.Key)keyval, m));
+				AddIfNotDuplicate (accelList, new KeyboardShortcut (keyval, (KeyModifiers) m));
 			}
 
 			//with group 1 and shift composed
@@ -560,11 +560,11 @@ namespace MonoDevelop.Components
 				TranslateKeyboardState (evt, modifier, 1,
 					out keyval, out effectiveGroup, out level, out consumedModifiers);
 				var m = (modifier & ~consumedModifiers) & accelMods;
-				AddIfNotDuplicate (accelList, new KeyboardShortcut ((Gdk.Key)keyval, m));
+				AddIfNotDuplicate (accelList, new KeyboardShortcut (keyval, (KeyModifiers) m));
 			}
 
 			//and also allow the fully mapped key as an accel
-			AddIfNotDuplicate (accelList, new KeyboardShortcut (mapped.Key, mapped.State & accelMods));
+			AddIfNotDuplicate (accelList, new KeyboardShortcut ((uint) mapped.Key, (KeyModifiers) (mapped.State & accelMods)));
 
 			mapped.Shortcuts = accelList.ToArray ();
 			return mapped;
@@ -1240,41 +1240,6 @@ namespace MonoDevelop.Components
 		{
 			if (raw != IntPtr.Zero)
 				gdk_event_free (raw);
-		}
-	}
-
-	public readonly struct KeyboardShortcut : IEquatable<KeyboardShortcut>
-	{
-		public static readonly KeyboardShortcut Empty = new KeyboardShortcut ((Gdk.Key) 0, (Gdk.ModifierType) 0);
-
-		public KeyboardShortcut (Gdk.Key key, Gdk.ModifierType modifier)
-		{
-			this.Modifier = modifier;
-			this.Key = key;
-		}
-
-		public Gdk.Key Key { get; }
-
-		public Gdk.ModifierType Modifier { get; }
-
-		public bool IsEmpty {
-			get { return Key == (Gdk.Key) 0; }
-		}
-
-		public override bool Equals (object obj)
-		{
-			return obj is KeyboardShortcut && this.Equals ((KeyboardShortcut) obj);
-		}
-
-		public override int GetHashCode ()
-		{
-			//FIXME: we're only using a few bits of mod and mostly the lower bits of key - distribute it better
-			return (int) Key ^ (int) Modifier;
-		}
-
-		public bool Equals (KeyboardShortcut other)
-		{
-			return other.Key == Key && other.Modifier == Modifier;
 		}
 	}
 

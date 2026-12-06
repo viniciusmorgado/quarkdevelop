@@ -40,6 +40,8 @@
     <Compile Include="MonoDevelop.Ide.Presentation/IDialogHost.cs" />
     <Compile Include="MonoDevelop.Ide.Presentation/NativeDialogs.cs" />
     <Compile Include="MonoDevelop.Ide.Presentation/IDialogPrompt.cs" />
+    <Compile Include="MonoDevelop.Ide.Presentation/IKeyboardHost.cs" />
+    <Compile Include="MonoDevelop.Ide.Presentation/NativeKeyboard.cs" />
     <Compile Include="MonoDevelop.Ide.Presentation/IProjectOperationsPresenter.cs" />
     <Compile Include="MonoDevelop.Ide.Presentation/IExecutionModePresenter.cs" />
     <Compile Include="MonoDevelop.Ide/SmokeTest.cs" />
@@ -309,6 +311,7 @@
     <Compile Include="MonoDevelop.Components.Commands/CommandRouterContainer.cs" />
     <Compile Include="MonoDevelop.Components.Commands/ICommandTargetVisitor.cs" />
     <Compile Include="MonoDevelop.Components.Commands/KeyBindingManager.cs" />
+    <Compile Include="MonoDevelop.Components.Commands/KeyBindingManagerGtk.cs" />
     <Compile Include="MonoDevelop.Components.Commands/KeyBindingService.cs" />
     <Compile Include="MonoDevelop.Components.Commands/CustomItem.cs" />
     <Compile Include="MonoDevelop.Components.Commands/CommandSelectedEventArgs.cs" />
@@ -691,6 +694,9 @@
     <Compile Include="MonoDevelop.Ide.Editor/TextLink.cs" />
     <Compile Include="MonoDevelop.Components/WindowTransparencyDecorator.cs" />
     <Compile Include="MonoDevelop.Components/GtkWorkarounds.cs" />
+    <Compile Include="MonoDevelop.Components/KeyboardShortcut.cs" />
+    <Compile Include="MonoDevelop.Components/KeyModifiers.cs" />
+    <Compile Include="MonoDevelop.Components/KeyValues.cs" />
     <Compile Include="MonoDevelop.Components/GtkToplevelReferences.cs" />
     <Compile Include="MonoDevelop.Components/PangoUtil.cs" />
     <Compile Include="MonoDevelop.Components/ColorSpec.cs" />

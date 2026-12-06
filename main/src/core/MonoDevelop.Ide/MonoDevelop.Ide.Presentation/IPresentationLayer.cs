@@ -46,6 +46,8 @@ namespace MonoDevelop.Ide.Presentation
 
 		IDialogHost DialogHost { get; }
 
+		IKeyboardHost KeyboardHost { get; }
+
 		void RegisterServices ();
 
 		void SetupTheme ();

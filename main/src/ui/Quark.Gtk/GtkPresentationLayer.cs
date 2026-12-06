@@ -91,6 +91,8 @@ namespace Quark.Gtk
 
 		public IDialogHost DialogHost => GtkDialogHost.Instance;
 
+		public IKeyboardHost KeyboardHost => GtkKeyboardHost.Instance;
+
 		public void RegisterServices ()
 		{
 			Runtime.RegisterServiceType<ProgressMonitorManager, IdeProgressMonitorManager> ();
