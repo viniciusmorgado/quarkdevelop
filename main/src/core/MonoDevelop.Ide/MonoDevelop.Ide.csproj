@@ -110,6 +110,7 @@
     <Compile Include="MonoDevelop.Ide.Gui.Pads/SolutionPad.cs" />
     <Compile Include="MonoDevelop.Ide.Gui.Pads/TreeViewPad.cs" />
     <Compile Include="MonoDevelop.Ide.Gui/WorkbenchMemento.cs" />
+    <Compile Include="MonoDevelop.Ide.Gui/WorkbenchUserPrefs.cs" />
     <Compile Include="MonoDevelop.Ide.Codons/DisplayBindingCodon.cs" />
     <Compile Include="MonoDevelop.Ide.Codons/FileTemplateTypeCodon.cs" />
     <Compile Include="MonoDevelop.Ide.Codons/ProjectTemplateCodon.cs" />
@@ -121,9 +122,14 @@
     <Compile Include="MonoDevelop.Ide.Templates/SolutionItemDescriptor.cs" />
     <Compile Include="MonoDevelop.Ide.Gui/ConfigurationComboBox.cs" />
     <Compile Include="MonoDevelop.Ide.Gui/IPadContainer.cs" />
+    <Compile Include="MonoDevelop.Ide.Gui/IPadHost.cs" />
+    <Compile Include="MonoDevelop.Ide.Gui/PadWindow.cs" />
     <Compile Include="MonoDevelop.Ide.Gui/Document.cs" />
     <Compile Include="MonoDevelop.Ide.Gui/Pad.cs" />
     <Compile Include="MonoDevelop.Ide.Gui/Workbench.cs" />
+    <Compile Include="MonoDevelop.Ide.Gui/FileSaveInformation.cs" />
+    <Compile Include="MonoDevelop.Ide.Gui/OpenDocumentOptions.cs" />
+    <Compile Include="MonoDevelop.Ide.Gui/OpenDocumentMetadata.cs" />
     <Compile Include="MonoDevelop.Ide.Gui/ProgressMonitors.cs" />
     <Compile Include="MonoDevelop.Ide.TypeSystem/IMonoDevelopHostDocument.cs" />
     <Compile Include="MonoDevelop.Ide.TypeSystem/MonoDevelopPersistentStorageLocationService.cs" />
@@ -211,6 +217,7 @@
     <Compile Include="MonoDevelop.Ide.CodeTemplates/CodeTemplateListDataProvider.cs" />
     <Compile Include="MonoDevelop.Ide.Gui.OptionPanels/MonoRuntimePanel.cs" />
     <Compile Include="MonoDevelop.Ide.FindInFiles/SearchResult.cs" />
+    <Compile Include="MonoDevelop.Ide.FindInFiles/SearchResultGtk.cs" />
     <Compile Include="MonoDevelop.Ide.FindInFiles/SearchResultPad.cs" />
     <Compile Include="MonoDevelop.Ide.FindInFiles/FindInFilesDialog.cs" />
     <Compile Include="MonoDevelop.Ide.FindInFiles/Commands.cs" />
@@ -377,6 +384,7 @@
     <Compile Include="MonoDevelop.Components.Docking/DockGroupItem.cs" />
     <Compile Include="MonoDevelop.Components.Docking/DockGroupType.cs" />
     <Compile Include="MonoDevelop.Components.Docking/DockItem.cs" />
+    <Compile Include="MonoDevelop.Components.Docking/VisibilityChangeEventArgs.cs" />
     <Compile Include="MonoDevelop.Components.Docking/DockItemBehavior.cs" />
     <Compile Include="MonoDevelop.Components.Docking/DockItemContainer.cs" />
     <Compile Include="MonoDevelop.Components.Docking/DockItemStatus.cs" />
@@ -1233,6 +1241,7 @@
     <Compile Include="MonoDevelop.Components.PropertyGrid/IPropertyGrid.cs" />
     <Compile Include="MonoDevelop.Ide.Extensions/FileNameEvalutor.cs" />
     <Compile Include="MonoDevelop.Ide.Gui.Documents/DocumentToolbar.cs" />
+    <Compile Include="MonoDevelop.Ide.Gui.Documents/DocumentToolButton.cs" />
     <Compile Include="MonoDevelop.Components.AutoTest/AppQueryRunner.cs" />
     <Compile Include="MonoDevelop.Components.AutoTest/AppQueryRunner.Gtk.cs" />
     <Compile Include="MonoDevelop.Components.AutoTest/AppQueryRunner.Cocoa.cs" />

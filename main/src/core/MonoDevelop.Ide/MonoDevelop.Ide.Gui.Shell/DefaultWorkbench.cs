@@ -59,7 +59,7 @@ namespace MonoDevelop.Ide.Gui
 	/// <summary>
 	/// This is the a Workspace with a multiple document interface.
 	/// </summary>
-	internal partial class DefaultWorkbench : WorkbenchWindow, ICommandRouter, IInfoBarHost, IShell, IService
+	internal partial class DefaultWorkbench : WorkbenchWindow, ICommandRouter, IInfoBarHost, IShell, IService, IPadHost
 	{
 		internal readonly static string MainMenuPath    = "/MonoDevelop/Ide/MainMenu";
 		internal readonly static string AppMenuPath    = "/MonoDevelop/Ide/AppMenu";

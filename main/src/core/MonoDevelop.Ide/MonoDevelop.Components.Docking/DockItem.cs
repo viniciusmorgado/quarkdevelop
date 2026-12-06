@@ -625,9 +625,4 @@ namespace MonoDevelop.Components.Docking
 
 		public Gtk.Window DockParent { get; private set; }
 	}
-
-	public class VisibilityChangeEventArgs: EventArgs
-	{
-		public bool SwitchingLayout { get; set; }
-	}
 }
