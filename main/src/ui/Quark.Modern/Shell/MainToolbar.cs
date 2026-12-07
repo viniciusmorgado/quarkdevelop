@@ -113,6 +113,12 @@ namespace Quark.Modern.Shell
 		Button CommandButton (string icon, object commandId, string tooltip)
 		{
 			var button = new Button { Classes = { "tool" }, Content = Icons.Create (icon, 18, IconColor (icon)), Focusable = false };
+			if (IconColor (icon) != null) {
+				button.PropertyChanged += (sender, args) => {
+					if (args.Property == Avalonia.Input.InputElement.IsEnabledProperty)
+						button.Content = Icons.Create (icon, 18, button.IsEnabled ? IconColor (icon) : null);
+				};
+			}
 			ToolTip.SetTip (button, Tooltip (tooltip, commandId));
 			button.Click += (sender, args) => IdeApp.CommandService.DispatchCommand (commandId, CommandSource.MainToolbar);
 			commandControls.Add ((button, commandId));
@@ -242,10 +248,13 @@ namespace Quark.Modern.Shell
 				InnerLeftContent = icon,
 			};
 			icon.Bind (TextBlock.ForegroundProperty, Text.GetResourceObservable ("Brush.Text.Tertiary"));
-			Root = Text;
+			Quick = new QuickSearch (Text);
+			Root = new Panel { Children = { Text, Quick.Popup } };
 		}
 
 		public TextBox Text { get; }
+
+		public QuickSearch Quick { get; }
 
 		public Control Root { get; }
 	}

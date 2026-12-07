@@ -125,6 +125,9 @@ namespace Quark.Modern.Hosting
 				var padsFailure = await CheckSidePadsAsync ();
 				if (padsFailure != null)
 					return (ExitFailure, "side pads: " + padsFailure);
+				var paletteFailure = await CheckQuickSearchAsync ();
+				if (paletteFailure != null)
+					return (ExitFailure, "quick search: " + paletteFailure);
 				var editFailure = await CheckEditorAsync ();
 				await SaveScreenshotAsync ("completion.png");
 				if (editFailure != null)
@@ -228,6 +231,25 @@ namespace Quark.Modern.Hosting
 			return hasWriteLine ? null : "completion after Console. does not offer WriteLine";
 		}
 
+		async Task<string> CheckQuickSearchAsync ()
+		{
+			var search = ModernWorkbench.Instance.Toolbar.Search;
+			search.Quick.Focus ();
+			search.Text.Text = "prog";
+			await Task.Delay (300);
+			var files = search.Quick.Results.Select (item => item.Title).ToList ();
+			await SaveScreenshotAsync ("palette.png", search.Quick.Popup.Child);
+			search.Text.Text = "build";
+			await Task.Delay (300);
+			var commands = search.Quick.Results.Where (item => item.Kind == GettextCatalog.GetString ("Command")).Select (item => item.Title).ToList ();
+			search.Text.Text = "";
+			IdeApp.Workbench.ActiveDocument?.Select ();
+			LoggingService.LogInfo ("Smoke test: quick search finds {0} for \"prog\" and {1} commands for \"build\" ({2})", string.Join (", ", files), commands.Count, string.Join (", ", commands.Take (5)));
+			if (!files.Contains ("Program.cs"))
+				return "\"prog\" does not find Program.cs";
+			return commands.Count == 0 ? "\"build\" finds no command" : null;
+		}
+
 		static async Task<string> CheckSidePadsAsync ()
 		{
 			var structure = IdeApp.Workbench.Pads.DocumentOutlinePad?.Content as StructurePad;
@@ -307,14 +329,14 @@ namespace Quark.Modern.Hosting
 			.OfType<OutputPad> ()
 			.FirstOrDefault (o => o.TypeTag == typeTag)?.Text;
 
-		async Task SaveScreenshotAsync (string name)
+		async Task SaveScreenshotAsync (string name, Avalonia.Controls.Control control = null)
 		{
 			try {
 				await Dispatcher.UIThread.InvokeAsync (() => { }, DispatcherPriority.Background);
-				var window = ModernWorkbench.Instance.Window;
-				var size = new PixelSize ((int)Math.Ceiling (window.Bounds.Width), (int)Math.Ceiling (window.Bounds.Height));
+				var target = control ?? ModernWorkbench.Instance.Window;
+				var size = new PixelSize ((int)Math.Ceiling (target.Bounds.Width), (int)Math.Ceiling (target.Bounds.Height));
 				using var bitmap = new RenderTargetBitmap (size, new Vector (96, 96));
-				bitmap.Render (window);
+				bitmap.Render (target);
 				bitmap.Save (outputDirectory.Combine (name), new PngBitmapEncoderOptions ());
 			} catch (Exception ex) {
 				LoggingService.LogError ("Smoke test: screenshot failed", ex);

@@ -99,6 +99,11 @@ namespace Quark.Modern.Hosting
 		static void OnKeyDown (object sender, KeyEventArgs e)
 		{
 			ModernInput.Track (e.KeyModifiers);
+			if (!e.Handled && sender == Main && e.Key == Key.K && e.KeyModifiers == Avalonia.Input.KeyModifiers.Control && Shell.ModernWorkbench.Instance?.Toolbar?.Search is { } search) {
+				search.Quick.Focus ();
+				e.Handled = true;
+				return;
+			}
 			if (e.Handled || commands == null || KeyRouting.ShouldLeaveToFocusedControl (e))
 				return;
 			if (commands.ProcessKeyEvent (new ModernCommandKeyEvent (e)))
