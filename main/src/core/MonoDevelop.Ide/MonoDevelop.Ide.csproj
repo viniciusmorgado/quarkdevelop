@@ -5424,10 +5424,8 @@
 
   <ItemGroup>
     <ProjectReference Include="../MonoDevelop.Core/MonoDevelop.Core.csproj" Private="false" />
-    <!-- Vendored forks (ADR 0005): Xwt + GTK3 backend, GTK3 add-in manager, VS editor text subset (ADR 0012). -->
+    <!-- Vendored forks (ADR 0005): Xwt core and the VS editor text subset (ADR 0012); no GTK (ADR 0030). -->
     <ProjectReference Include="../../../vendor/xwt/Xwt/Xwt.csproj" />
-    <ProjectReference Include="../../../vendor/xwt/Xwt.Gtk/Xwt.Gtk3.csproj" />
-    <ProjectReference Include="../../../vendor/mono-addins-gui/Mono.Addins.GuiGtk3.csproj" />
     <ProjectReference Include="../../../vendor/vs-editor-api/src/Shims/WpfPrimitives/WpfPrimitives.csproj" />
     <ProjectReference Include="../../../vendor/vs-editor-api/src/Editor/Core/Def/CoreUtility.csproj" />
     <ProjectReference Include="../../../vendor/vs-editor-api/src/Editor/Text/Def/TextData/TextData.csproj" />
@@ -5444,7 +5442,6 @@
   </ItemGroup>
 
   <ItemGroup>
-    <PackageReference Include="GtkSharp" />
     <PackageReference Include="Mono.Addins" />
     <PackageReference Include="Mono.Addins.Setup" />
     <PackageReference Include="System.ComponentModel.Composition" />

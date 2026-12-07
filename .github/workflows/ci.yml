@@ -250,7 +250,8 @@ jobs:
             fi
           done <<'BASELINE'
           MonoDevelop.Core 66.5
-          MonoDevelop.Ide 21.0
+          MonoDevelop.Ide 40.0
+          Quark.Gtk 5.0
           total 29.0
           BASELINE
           exit "$status"
