@@ -34,17 +34,12 @@ using System.Collections.Generic;
 using MonoDevelop.Projects;
 using MonoDevelop.Core;
 using MonoDevelop.Ide.Commands;
-using Quark.Gtk.Commands;
 using MonoDevelop.Ide.Gui;
-using Quark.Gtk.Gui;
 using MonoDevelop.Components.Commands;
-using Quark.Gtk.Components.Commands;
 using MonoDevelop.Ide.Gui.Components;
-using Quark.Gtk.Gui.Components;
 using MonoDevelop.Ide.Tasks;
-using Quark.Gtk.Tasks;
 
-namespace Quark.Gtk.Gui.Pads.ProjectPad
+namespace MonoDevelop.Ide.Gui.Pads.ProjectPad
 {
 	using MonoDevelop.Ide.Gui.Pads.ProjectPad;
 	using MonoDevelop.Ide.Gui.Pads;
@@ -97,7 +92,7 @@ namespace Quark.Gtk.Gui.Pads.ProjectPad
 				break;
 			}
 			
-			nodeInfo.Label = GLib.Markup.EscapeText (nodeInfo.Label);
+			nodeInfo.Label = MonoDevelop.Ide.TypeSystem.Ambience.EscapeText (nodeInfo.Label);
 
 			if (!pref.IsValid) {
 				nodeInfo.StatusSeverity = TaskSeverity.Error;

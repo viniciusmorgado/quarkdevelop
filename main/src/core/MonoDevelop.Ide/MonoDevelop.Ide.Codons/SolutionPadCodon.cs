@@ -28,39 +28,27 @@
 // WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 
-
 using System;
 using System.Collections;
 using System.Collections.Generic;
 using MonoDevelop.Core;
 using Mono.Addins;
 using MonoDevelop.Ide.Gui;
-using Quark.Gtk.Gui;
 using MonoDevelop.Ide.Gui.Pads;
-using Quark.Gtk.Gui.Pads;
 using System.ComponentModel;
 using MonoDevelop.Ide.Gui.Components;
-using Quark.Gtk.Gui.Components;
+using MonoDevelop.Ide.Presentation;
 
-namespace Quark.Gtk.Codons
+namespace MonoDevelop.Ide.Codons
 {
-	using MonoDevelop.Ide.Codons;
-	using MonoDevelop.Ide;
-
 	[ExtensionNode ("SolutionPad", "Registers a pad which shows information about a project in a tree view.")]
 	internal class SolutionPadCodon : PadCodon
 	{
 		NodeBuilder[] builders;
 		TreePadOption[] options;
-		TreeViewPad pad;
+		ISolutionPadContent pad;
 		string contextMenuPath;
-		/*
-		string placement = null;*/
 
-//		public string DefaultPlacement {
-//			get { return placement; }
-//		}
-		
 		void BuildChildren ()
 		{
 			List<NodeBuilder> bs = new List<NodeBuilder> ();
@@ -87,19 +75,19 @@ namespace Quark.Gtk.Codons
 			
 			AddinManager.ExtensionChanged += OnExtensionChanged;
 			
-			if (ClassName != null && ClassName.Length > 0) {
-				object ob = Addin.CreateInstance (ClassName, true);
-				if (!(ob is TreeViewPad))
-					throw new InvalidOperationException ("'" + ClassName + "' is not a subclass of TreeViewPad.");
-				pad = (TreeViewPad) ob;
-			} else
-				pad = new SolutionPad ();
+			PadContent content;
+			if (ClassName != null && ClassName.Length > 0)
+				content = Addin.CreateInstance (ClassName, true) as PadContent;
+			else
+				content = NativeSolutionPads.Host.CreateSolutionPad (Id);
 
-			pad.Initializer = delegate {
-				pad.Initialize (builders, options, contextMenuPath);
-			};
-			pad.Id = Id;
-			return pad;
+			pad = content as ISolutionPadContent;
+			if (pad == null)
+				throw new InvalidOperationException ("'" + (ClassName ?? Id) + "' is not a solution pad.");
+
+			pad.Configure (builders, options, contextMenuPath);
+			content.Id = Id;
+			return content;
 		}
 		
 		void OnExtensionChanged (object s, ExtensionEventArgs args)
@@ -107,7 +95,7 @@ namespace Quark.Gtk.Codons
 			string codonpath = Path;
 			if (args.PathChanged (codonpath)) {
 				BuildChildren ();
-				pad.TreeView.UpdateBuilders (builders, options);
+				pad.UpdateBuilders (builders, options);
 			}
 		}
 	}

@@ -34,21 +34,15 @@ using MonoDevelop.Projects;
 using MonoDevelop.Core;
 using MonoDevelop.Core.Collections;
 using MonoDevelop.Ide.Commands;
-using Quark.Gtk.Commands;
 using MonoDevelop.Ide.Gui;
-using Quark.Gtk.Gui;
 using MonoDevelop.Components.Commands;
-using Quark.Gtk.Components.Commands;
 using MonoDevelop.Ide.Gui.Components;
-using Quark.Gtk.Gui.Components;
 using System.Collections.Generic;
 using System.Linq;
 using MonoDevelop.Components;
-using Quark.Gtk.Components;
 
-namespace Quark.Gtk.Gui.Pads.ProjectPad
+namespace MonoDevelop.Ide.Gui.Pads.ProjectPad
 {
-	using Gtk = global::Gtk;
 	using MonoDevelop.Ide.Gui.Pads.ProjectPad;
 	using MonoDevelop.Ide.Gui.Pads;
 	using MonoDevelop.Ide;
@@ -76,9 +70,9 @@ namespace Quark.Gtk.Gui.Pads.ProjectPad
 		public override void BuildNode (ITreeBuilder treeBuilder, object dataObject, NodeInfo nodeInfo)
 		{
 			SystemFile file = (SystemFile) dataObject;
-			nodeInfo.Label = GLib.Markup.EscapeText (file.Name);
+			nodeInfo.Label = MonoDevelop.Ide.TypeSystem.Ambience.EscapeText (file.Name);
 			
-			nodeInfo.Icon = IdeServices.DesktopService.GetIconForFile (file.Path, Gtk.IconSize.Menu);
+			nodeInfo.Icon = IdeServices.DesktopService.GetIconForFile (file.Path, StockIconSize.Menu);
 			
 			if (file.ShowTransparent) {
 				var gicon = Context.GetComposedIcon (nodeInfo.Icon, "fade");

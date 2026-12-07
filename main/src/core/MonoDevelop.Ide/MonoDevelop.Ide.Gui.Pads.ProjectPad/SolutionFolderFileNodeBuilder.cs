@@ -29,18 +29,13 @@ using System.Collections.Generic;
 using System.IO;
 using MonoDevelop.Projects;
 using MonoDevelop.Ide.Gui.Components;
-using Quark.Gtk.Gui.Components;
 using MonoDevelop.Core;
 using MonoDevelop.Components.Commands;
-using Quark.Gtk.Components.Commands;
 using MonoDevelop.Ide.Commands;
-using Quark.Gtk.Commands;
 using MonoDevelop.Components;
-using Quark.Gtk.Components;
 
-namespace Quark.Gtk.Gui.Pads.ProjectPad
+namespace MonoDevelop.Ide.Gui.Pads.ProjectPad
 {
-	using Gtk = global::Gtk;
 	using MonoDevelop.Ide.Gui.Pads.ProjectPad;
 	using MonoDevelop.Ide.Gui.Pads;
 	using MonoDevelop.Ide.Gui;
@@ -74,7 +69,7 @@ namespace Quark.Gtk.Gui.Pads.ProjectPad
 			nodeInfo.Label = file.Name;
 			if (!System.IO.File.Exists (file.Path))
 				nodeInfo.Label = "<span foreground='" + Styles.ErrorForegroundColor.ToHexString (false) + "'>" + nodeInfo.Label + "</span>";
-			nodeInfo.Icon = IdeServices.DesktopService.GetIconForFile (file.Path, Gtk.IconSize.Menu);
+			nodeInfo.Icon = IdeServices.DesktopService.GetIconForFile (file.Path, StockIconSize.Menu);
 		}
 		
 		public override object GetParentObject (object dataObject)
@@ -94,7 +89,7 @@ namespace Quark.Gtk.Gui.Pads.ProjectPad
 			var modifiedSolutionsToSave = new HashSet<Solution> ();
 			QuestionMessage msg = new QuestionMessage ();
 			msg.SecondaryText = GettextCatalog.GetString ("The Delete option permanently removes the file from your hard disk. Click Remove from Solution if you only want to remove it from your current solution.");
-			AlertButton removeFromSolution = new AlertButton (GettextCatalog.GetString ("_Remove from Solution"), Gtk.Stock.Remove);
+			AlertButton removeFromSolution = new AlertButton (GettextCatalog.GetString ("_Remove from Solution"), "gtk-remove");
 			msg.Buttons.Add (AlertButton.Delete);
 			msg.Buttons.Add (AlertButton.Cancel);
 			msg.Buttons.Add (removeFromSolution);

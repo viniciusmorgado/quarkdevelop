@@ -29,23 +29,17 @@
 using System;
 using MonoDevelop.Core;
 using MonoDevelop.Components.Commands;
-using Quark.Gtk.Components.Commands;
 using MonoDevelop.Projects;
 using MonoDevelop.Ide.Gui;
-using Quark.Gtk.Gui;
 using MonoDevelop.Ide.Gui.Pads;
-using Quark.Gtk.Gui.Pads;
 using MonoDevelop.Ide.Commands;
-using Quark.Gtk.Commands;
 using MonoDevelop.Ide.Gui.Components;
-using Quark.Gtk.Gui.Components;
 using System.Linq;
 using System.Collections.Generic;
 using MonoDevelop.Ide.Tasks;
-using Quark.Gtk.Tasks;
 using System.Threading.Tasks;
 
-namespace Quark.Gtk.Gui.Pads.ProjectPad
+namespace MonoDevelop.Ide.Gui.Pads.ProjectPad
 {
 	using MonoDevelop.Ide.Gui.Pads.ProjectPad;
 	using MonoDevelop.Ide;
@@ -72,7 +66,7 @@ namespace Quark.Gtk.Gui.Pads.ProjectPad
 					Context.CacheComposedIcon (nodeInfo.Icon, "fade", gicon);
 				}
 				nodeInfo.Icon = gicon;
-				nodeInfo.Label = GettextCatalog.GetString ("{0} <span size='small'>(Unavailable)</span>", GLib.Markup.EscapeText (entry.Name));
+				nodeInfo.Label = GettextCatalog.GetString ("{0} <span size='small'>(Unavailable)</span>", MonoDevelop.Ide.TypeSystem.Ambience.EscapeText (entry.Name));
 				nodeInfo.DisabledStyle = true;
 			}
 			else if (entry.LoadError.Length > 0) {
@@ -89,7 +83,7 @@ namespace Quark.Gtk.Gui.Pads.ProjectPad
 					Context.CacheComposedIcon (nodeInfo.Icon, "fade", gicon);
 				}
 				nodeInfo.Icon = gicon;
-				nodeInfo.Label = GLib.Markup.EscapeText (entry.Name);
+				nodeInfo.Label = MonoDevelop.Ide.TypeSystem.Ambience.EscapeText (entry.Name);
 			}
 		}
 

@@ -25,14 +25,12 @@
 // THE SOFTWARE.
 using System;
 using MonoDevelop.Ide.Gui.Components;
-using Quark.Gtk.Gui.Components;
 using MonoDevelop.Core.Assemblies;
 using MonoDevelop.Projects;
 using MonoDevelop.Core;
-using Gdk;
 using System.Linq;
 
-namespace Quark.Gtk.Gui.Pads.ProjectPad
+namespace MonoDevelop.Ide.Gui.Pads.ProjectPad
 {
 	using MonoDevelop.Ide.Gui.Pads.ProjectPad;
 	using MonoDevelop.Ide.Gui.Pads;
@@ -65,7 +63,7 @@ namespace Quark.Gtk.Gui.Pads.ProjectPad
 			base.BuildNode (treeBuilder, dataObject, node);
 
 			var project = ((PortableFrameworkSubset) dataObject).Project;
-			node.Label = GLib.Markup.EscapeText (GettextCatalog.GetString (".NET Portable Subset"));
+			node.Label = MonoDevelop.Ide.TypeSystem.Ambience.EscapeText (GettextCatalog.GetString (".NET Portable Subset"));
 			if (!project.TargetRuntime.IsInstalled (project.TargetFramework))
 				node.Label = "<span color='red'>" + node.Label + "</span>";
 

@@ -53,6 +53,7 @@ namespace MonoDevelop.Components.Commands
 
 			Counters.InitializationTracker.Trace ("Loading Commands");
 			LoadCommands ("/MonoDevelop/Ide/Commands");
+			LoadDefaultHandlers ("/MonoDevelop/Ide/CommandHandlers");
 
 			IsEnabled = false;
 			Runtime.ServiceProvider.WhenServiceInitialized<IShell> ((_) => { IsEnabled = true; });

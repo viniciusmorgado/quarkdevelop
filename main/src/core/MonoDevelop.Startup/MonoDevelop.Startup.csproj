@@ -10,6 +10,7 @@
 
   <ItemGroup>
     <Compile Include="MonoDevelop.Startup/MonoDevelopMain.cs" />
+    <Compile Include="MonoDevelop.Startup/UserInterfaceOption.cs" />
     <Compile Include="AssemblyInfo.cs" />
   </ItemGroup>
 

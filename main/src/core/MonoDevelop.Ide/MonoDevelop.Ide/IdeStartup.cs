@@ -58,6 +58,8 @@ namespace MonoDevelop.Ide
 {
 	public class IdeStartup: IApplication
 	{
+		public const string PresentationLayerProperty = "PresentationLayer";
+
 		static IdeInstanceConnection instanceConnection;
 
 		List<AddinError> errorsList = new List<AddinError> ();
@@ -188,6 +190,7 @@ namespace MonoDevelop.Ide
 			AddinManager.AddinLoadError += OnAddinError;
 
 			Counters.InitializationTracker.Trace ("Initializing Runtime");
+			Runtime.SetAddinVariant (PresentationLayerProperty, presentation.Id, presentation.AddinRegistryName);
 			Runtime.Initialize (true);
 
 			// Register services used by the IDE

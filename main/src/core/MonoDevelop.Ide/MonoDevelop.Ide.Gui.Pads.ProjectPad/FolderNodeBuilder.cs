@@ -34,32 +34,24 @@ using System.Diagnostics;
 using System.IO;
 using System.Text;
 
-using Gtk;
 
 using MonoDevelop.Projects;
 using MonoDevelop.Core;
 using MonoDevelop.Core.Collections;
 using MonoDevelop.Core.Execution;
 using MonoDevelop.Ide.Commands;
-using Quark.Gtk.Commands;
 using MonoDevelop.Components;
-using Quark.Gtk.Components;
 using MonoDevelop.Ide.Gui;
-using Quark.Gtk.Gui;
 using MonoDevelop.Ide.Gui.Dialogs;
-using Quark.Gtk.Gui.Dialogs;
 using MonoDevelop.Components.Commands;
-using Quark.Gtk.Components.Commands;
 using MonoDevelop.Ide.Gui.Components;
-using Quark.Gtk.Gui.Components;
 using MonoDevelop.Ide.Projects;
-using Quark.Gtk.Projects;
 using MonoDevelop.Ide.Projects.FileNesting;
+using MonoDevelop.Ide.Presentation;
 
-namespace Quark.Gtk.Gui.Pads.ProjectPad
+namespace MonoDevelop.Ide.Gui.Pads.ProjectPad
 {
 	using Stock = MonoDevelop.Ide.Gui.Stock;
-	using Gtk = global::Gtk;
 	using MonoDevelop.Ide.Gui.Pads.ProjectPad;
 	using MonoDevelop.Ide.Gui.Pads;
 	using MonoDevelop.Ide;
@@ -200,10 +192,8 @@ namespace Quark.Gtk.Gui.Pads.ProjectPad
 			else if (dataObject is ProjectFolder) {
 				return ((ProjectFolder)dataObject).Path != targetDirectory || operation == DragOperation.Copy;
 			}
-			else if (dataObject is Gtk.SelectionData) {
-				SelectionData data = (SelectionData) dataObject;
-				if (data.DataType.Name == "text/uri-list")
-					return true;
+			else if (dataObject is DroppedUriList) {
+				return true;
 			}
 			return false;
 		}
@@ -268,11 +258,8 @@ namespace Quark.Gtk.Gui.Pads.ProjectPad
 				groupedChildren = FileNestingService.GetDependentOrNestedTree (file);
 				what = null;
 			}
-			else if (dataObject is Gtk.SelectionData) {
-				SelectionData data = (SelectionData) dataObject;
-				if (data.DataType.Name != "text/uri-list")
-					return;
-				string sources = System.Text.Encoding.UTF8.GetString (data.Data);
+			else if (dataObject is DroppedUriList uriList) {
+				string sources = uriList.Text;
 				Console.WriteLine ("text/uri-list:\n{0}", sources);
 				string[] files = sources.Split (new string[] { "\r\n" }, StringSplitOptions.RemoveEmptyEntries);
 				for (int n=0; n<files.Length; n++) {
@@ -421,7 +408,6 @@ namespace Quark.Gtk.Gui.Pads.ProjectPad
 			AddFileDialog fdiag  = new AddFileDialog (GettextCatalog.GetString ("Add files"));
 			fdiag.CurrentFolder = !PreviousFolderPath.IsNullOrEmpty && !PreviousFolderPath.IsChildPathOf (project.ParentSolution.BaseDirectory) ? PreviousFolderPath : targetRoot;
 			fdiag.SelectMultiple = true;
-			fdiag.TransientFor = IdeApp.Workbench.RootWindow.ToWindow ();
 			fdiag.BuildActions = project.GetBuildActions ();	
 			
 			string overrideAction = null;
@@ -511,18 +497,15 @@ namespace Quark.Gtk.Gui.Pads.ProjectPad
 				return;
 			}
 
-			using (var impdlg = new IncludeNewFilesDialog (GettextCatalog.GetString ("Select files to add from {0}", srcRoot.FileName), srcRoot)) {
-				impdlg.AddFiles (foundFiles);
-				if (MessageService.ShowCustomDialog (impdlg.ToDialog ()) != (int) ResponseType.Ok)
-					return;
-					
-				var srcFiles = impdlg.SelectedFiles;
-				var targetFiles = srcFiles.Select (f => targetRoot.Combine (f.ToRelative (srcRoot)));
+			var srcFiles = NativeDialogs.Host.ProjectOperations.SelectFilesToInclude (GettextCatalog.GetString ("Select files to add from {0}", srcRoot.FileName), srcRoot, foundFiles);
+			if (srcFiles == null)
+				return;
 
-				var added = IdeApp.ProjectOperations.AddFilesToProject (project, srcFiles.ToArray (), targetFiles.ToArray (), null).Any ();
-				if (added)
-					await IdeApp.ProjectOperations.SaveAsync (project);
-			}
+			var targetFiles = srcFiles.Select (f => targetRoot.Combine (f.ToRelative (srcRoot)));
+
+			var added = IdeApp.ProjectOperations.AddFilesToProject (project, srcFiles.ToArray (), targetFiles.ToArray (), null).Any ();
+			if (added)
+				await IdeApp.ProjectOperations.SaveAsync (project);
 		}
 
 		///<summary>Adds an existing folder to the current folder</summary>
@@ -566,10 +549,9 @@ namespace Quark.Gtk.Gui.Pads.ProjectPad
 
 			var foundFiles = Directory.GetFiles (srcRoot, "*", SearchOption.AllDirectories);
 			
-			using (var impdlg = new IncludeNewFilesDialog (GettextCatalog.GetString ("Select files to add from {0}", srcRoot.FileName), srcRoot.ParentDirectory)) {
-				impdlg.AddFiles (foundFiles);
-				if (MessageService.ShowCustomDialog (impdlg.ToDialog ()) == (int)ResponseType.Ok) {
-					var srcFiles = impdlg.SelectedFiles;
+			{
+				var srcFiles = NativeDialogs.Host.ProjectOperations.SelectFilesToInclude (GettextCatalog.GetString ("Select files to add from {0}", srcRoot.FileName), srcRoot.ParentDirectory, foundFiles);
+				if (srcFiles != null) {
 					var targetFiles = srcFiles.Select (f => targetRoot.Combine (f.ToRelative (srcRoot)));
 					if (IdeApp.ProjectOperations.AddFilesToProject (project, srcFiles.ToArray (), targetFiles.ToArray (), null).Any ())
 						changedProject = true;
@@ -596,7 +578,7 @@ namespace Quark.Gtk.Gui.Pads.ProjectPad
 			var project = CurrentNode.GetParentDataItem (typeof (Project), true) as Project;
 			string baseFolderPath = GetFolderPath (CurrentNode.DataItem);
 
-			FilePath folder = await NewFolderDialog.Open (baseFolderPath);
+			FilePath folder = await NativeDialogs.Host.ProjectOperations.CreateNewFolder (baseFolderPath);
 
 			if (folder.IsNull)
 				return;

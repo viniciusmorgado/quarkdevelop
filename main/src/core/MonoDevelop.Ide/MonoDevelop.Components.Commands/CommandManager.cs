@@ -69,6 +69,7 @@ namespace MonoDevelop.Components.Commands
 		internal const int SlowUpdateCommandTime = 250;
 
 		Dictionary<object,Command> cmds = new Dictionary<object,Command> ();
+		readonly Dictionary<object, CommandHandlerCodon> defaultHandlers = new Dictionary<object, CommandHandlerCodon> ();
 		Hashtable handlerInfo = new Hashtable ();
 		List<ICommandBar> toolbars = new List<ICommandBar> ();
 		CommandTargetChain globalHandlerChain;
@@ -136,6 +137,24 @@ namespace MonoDevelop.Components.Commands
 		public void LoadCommands (string addinPath)
 		{
 			AddinManager.AddExtensionNodeHandler (addinPath, OnExtensionChange);
+		}
+
+		public void LoadDefaultHandlers (string addinPath)
+		{
+			AddinManager.AddExtensionNodeHandler (addinPath, OnDefaultHandlerChange);
+		}
+
+		void OnDefaultHandlerChange (object s, ExtensionNodeEventArgs args)
+		{
+			if (args.ExtensionNode is not CommandHandlerCodon handler)
+				return;
+			if (args.Change == ExtensionChange.Add) {
+				defaultHandlers[handler.CommandId] = handler;
+				if (cmds.TryGetValue (handler.CommandId, out var cmd))
+					handler.ApplyTo (cmd);
+			} else if (defaultHandlers.TryGetValue (handler.CommandId, out var current) && current == handler) {
+				defaultHandlers.Remove (handler.CommandId);
+			}
 		}
 
 		/// <summary>
@@ -847,6 +866,8 @@ namespace MonoDevelop.Components.Commands
 			
 			cmds[cmd.Id] = cmd;
 			bindings.RegisterCommand (cmd);
+			if (defaultHandlers.TryGetValue (cmd.Id, out var handler))
+				handler.ApplyTo (cmd);
 		}
 		
 		/// <summary>

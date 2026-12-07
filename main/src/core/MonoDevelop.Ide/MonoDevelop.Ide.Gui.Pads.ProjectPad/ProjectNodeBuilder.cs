@@ -34,22 +34,16 @@ using System.Collections.Generic;
 using MonoDevelop.Projects;
 using MonoDevelop.Core;
 using MonoDevelop.Ide.Commands;
-using Quark.Gtk.Commands;
 using MonoDevelop.Ide.Gui;
-using Quark.Gtk.Gui;
 using MonoDevelop.Components.Commands;
-using Quark.Gtk.Components.Commands;
 using MonoDevelop.Ide.Gui.Components;
-using Quark.Gtk.Gui.Components;
 using MonoDevelop.Ide.Gui.Dialogs;
-using Quark.Gtk.Gui.Dialogs;
 using System.Linq;
 using MonoDevelop.Ide.Tasks;
-using Quark.Gtk.Tasks;
 using MonoDevelop.Ide.Projects.FileNesting;
 using System.Diagnostics;
 
-namespace Quark.Gtk.Gui.Pads.ProjectPad
+namespace MonoDevelop.Ide.Gui.Pads.ProjectPad
 {
 	using MonoDevelop.Ide.Gui.Pads.ProjectPad;
 	using MonoDevelop.Ide.Gui.Pads;
@@ -123,7 +117,7 @@ namespace Quark.Gtk.Gui.Pads.ProjectPad
 
 			Project p = dataObject as Project;
 			
-			string escapedProjectName = GLib.Markup.EscapeText (p.Name);
+			string escapedProjectName = MonoDevelop.Ide.TypeSystem.Ambience.EscapeText (p.Name);
 
 			if (p is DotNetProject && ((DotNetProject)p).LanguageBinding == null) {
 				nodeInfo.Icon = Context.GetIcon (Stock.Project);

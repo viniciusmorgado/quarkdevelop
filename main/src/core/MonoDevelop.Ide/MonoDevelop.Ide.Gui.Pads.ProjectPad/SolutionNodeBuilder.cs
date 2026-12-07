@@ -33,17 +33,13 @@ using MonoDevelop.Projects;
 using MonoDevelop.Core;
 using MonoDevelop.Core.Collections;
 using MonoDevelop.Ide.Commands;
-using Quark.Gtk.Commands;
 using MonoDevelop.Ide.Gui;
-using Quark.Gtk.Gui;
 using MonoDevelop.Components.Commands;
-using Quark.Gtk.Components.Commands;
 using MonoDevelop.Ide.Gui.Components;
-using Quark.Gtk.Gui.Components;
 using System.IO;
 using System.Linq;
 
-namespace Quark.Gtk.Gui.Pads.ProjectPad
+namespace MonoDevelop.Ide.Gui.Pads.ProjectPad
 {
 	using MonoDevelop.Ide.Gui.Pads.ProjectPad;
 	using MonoDevelop.Ide.Gui.Pads;
@@ -86,7 +82,7 @@ namespace Quark.Gtk.Gui.Pads.ProjectPad
 		public override void BuildNode (ITreeBuilder treeBuilder, object dataObject, NodeInfo nodeInfo)
 		{
 			Solution solution = dataObject as Solution;
-			nodeInfo.Label = GLib.Markup.EscapeText (solution.Name);
+			nodeInfo.Label = MonoDevelop.Ide.TypeSystem.Ambience.EscapeText (solution.Name);
 			nodeInfo.Icon = Context.GetIcon (Stock.Solution);
 		}
 

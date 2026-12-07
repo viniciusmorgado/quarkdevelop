@@ -32,15 +32,11 @@ using System.Linq;
 using MonoDevelop.Projects;
 using MonoDevelop.Core;
 using MonoDevelop.Ide.Commands;
-using Quark.Gtk.Commands;
 using MonoDevelop.Ide.Gui;
-using Quark.Gtk.Gui;
 using MonoDevelop.Components.Commands;
-using Quark.Gtk.Components.Commands;
 using MonoDevelop.Ide.Gui.Components;
-using Quark.Gtk.Gui.Components;
 
-namespace Quark.Gtk.Gui.Pads.ProjectPad
+namespace MonoDevelop.Ide.Gui.Pads.ProjectPad
 {
 	using MonoDevelop.Ide.Gui.Pads.ProjectPad;
 	using MonoDevelop.Ide.Gui.Pads;
@@ -69,7 +65,7 @@ namespace Quark.Gtk.Gui.Pads.ProjectPad
 		public override void BuildNode (ITreeBuilder treeBuilder, object dataObject, NodeInfo nodeInfo)
 		{
 			SolutionFolder folder = dataObject as SolutionFolder;
-			nodeInfo.Label = GLib.Markup.EscapeText (folder.Name);
+			nodeInfo.Label = MonoDevelop.Ide.TypeSystem.Ambience.EscapeText (folder.Name);
 			nodeInfo.Icon = Context.GetIcon (Stock.SolutionFolderOpen);
 			nodeInfo.ClosedIcon = Context.GetIcon (Stock.SolutionFolderClosed);
 		}

@@ -37,6 +37,7 @@ namespace MonoDevelop.Ide.Presentation
 			NativeWelcomePage.Initialize (presentation.WelcomePageHost);
 			NativeImages.Initialize (presentation.ImageHost);
 			NativeTheme.Initialize (presentation.ThemeHost);
+			NativeSolutionPads.Initialize (presentation.SolutionPadHost);
 		}
 	}
 }

@@ -1,25 +1,5 @@
 <ExtensionModel>
 
-<ExtensionNodeSet id="MonoDevelop.Ide.Pads">
-	<ExtensionNode name="Pad" type="MonoDevelop.Ide.Codons.PadCodon">
-		<ExtensionNode name="NodeBuilder" type="MonoDevelop.Ide.Codons.NodeBuilderCodon"/>
-		<ExtensionNode name="PadOption" type="MonoDevelop.Ide.Codons.PadOptionCodon"/>
-	</ExtensionNode>
-	<ExtensionNode name="SolutionPad" type="Quark.Gtk.Codons.SolutionPadCodon">
-		<ExtensionNode name="NodeBuilder" type="MonoDevelop.Ide.Codons.NodeBuilderCodon"/>
-		<ExtensionNode name="PadOption" type="MonoDevelop.Ide.Codons.PadOptionCodon"/>
-		<ExtensionNode name="ContextMenu" type="MonoDevelop.Ide.Codons.PadContextMenuExtensionNode"/>
-	</ExtensionNode>
-	<ExtensionNode name="Category" type="MonoDevelop.Ide.Codons.CategoryNode">
-		<ExtensionNodeSet id="MonoDevelop.Ide.Pads"/>
-	</ExtensionNode>
-</ExtensionNodeSet>
-
-<ExtensionPoint path = "/MonoDevelop/Ide/Pads" name = "Workbench pads">
-	<Description>Pads shown in the workbench.</Description>
-	<ExtensionNodeSet id="MonoDevelop.Ide.Pads" />
-</ExtensionPoint>
-
 <Extension path = "/MonoDevelop/Ide/Pads">
 	<Pad id = "MonoDevelop.Ide.Gui.Pads.ErrorListPad"
 		_label = "Errors"
@@ -46,28 +26,6 @@
 		group="ZHelp"
 		class = "MonoDevelop.Ide.Gui.Pads.HelpTree"/>
 
-	<SolutionPad id = "ProjectPad" _label = "Solution" icon = "md-solution-pad" class = "Quark.Gtk.Gui.Pads.ProjectPad.ProjectSolutionPad" defaultLayout="*" defaultPlacement = "Left" group="1Solution">
-		<ContextMenu path="/MonoDevelop/Ide/ContextMenu/ProjectPad" />
-		<PadOption id = "ShowAllFiles" _label = "Show All Files" defaultValue = "False" />
-		<NodeBuilder class = "MonoDevelop.Ide.Gui.Pads.ProjectPad.WorkspaceNodeBuilder"/>
-		<NodeBuilder class = "Quark.Gtk.Gui.Pads.ProjectPad.SolutionNodeBuilder"/>
-		<NodeBuilder class = "Quark.Gtk.Gui.Pads.ProjectPad.SolutionFolderNodeBuilder"/>
-		<NodeBuilder class = "Quark.Gtk.Gui.Pads.ProjectPad.ProjectNodeBuilder"/>
-		<NodeBuilder class = "Quark.Gtk.Gui.Pads.ProjectPad.ProjectReferenceFolderNodeBuilder"/>
-		<NodeBuilder class = "Quark.Gtk.Gui.Pads.ProjectPad.ProjectReferenceNodeBuilder"/>
-		<NodeBuilder class = "Quark.Gtk.Gui.Pads.ProjectPad.ProjectFileNodeBuilder"/>
-		<NodeBuilder class = "Quark.Gtk.Gui.Pads.ProjectPad.ProjectFolderNodeBuilder"/>
-		<NodeBuilder class = "Quark.Gtk.Gui.Pads.ProjectPad.SystemFileNodeBuilder"/>
-		<NodeBuilder class = "MonoDevelop.Ide.Gui.Pads.ProjectPad.ShowAllFilesBuilderExtension"/>
-		<NodeBuilder class = "MonoDevelop.Ide.Gui.Pads.ProjectPad.FileOperationsBuilderExtension"/>
-		<NodeBuilder class = "Quark.Gtk.Gui.Pads.ProjectPad.UnknownEntryNodeBuilder"/>
-		<NodeBuilder class = "Quark.Gtk.Gui.Pads.ProjectPad.SolutionFolderFileNodeBuilder"/>
-		<NodeBuilder class = "Quark.Gtk.Gui.Pads.ProjectPad.PortableFrameworkSubsetNodeBuilder"/>
-		<NodeBuilder class = "MonoDevelop.Ide.Gui.Pads.ProjectPad.ImplicitFrameworkAssemblyReferenceNodeBuilder"/>
-		<NodeBuilder class = "MonoDevelop.Ide.Gui.Pads.ProjectPad.GettingStartedNodeBuilderExtension"/>
-		<NodeBuilder class = "MonoDevelop.Ide.Gui.Pads.ProjectPad.GettingStartedNodeBuilder"/>
-	</SolutionPad>
-	
 	<SolutionPad id = "ClassPad" _label = "Classes" icon = "md-classes-pad" class = "Quark.Gtk.Gui.Pads.ClassBrowser.ClassBrowserPad" defaultPlacement = "Left" defaultStatus="AutoHide" group="1Solution">
 		<PadOption id = "NestedNamespaces" _label = "Nested namespaces" defaultValue = "True" />
 		<PadOption id = "ShowProjects" _label = "Show project structure" defaultValue = "True" />
@@ -85,12 +43,9 @@
 		<NodeBuilder class = "MonoDevelop.Ide.Gui.Pads.ClassPad.FieldNodeBuilder"/>
 		<NodeBuilder class = "MonoDevelop.Ide.Gui.Pads.ClassPad.MethodNodeBuilder"/>
 		<NodeBuilder class = "MonoDevelop.Ide.Gui.Pads.ClassPad.PropertyNodeBuilder"/>
-		<NodeBuilder class = "Quark.Gtk.Gui.Pads.ProjectPad.ProjectReferenceFolderNodeBuilder"/>
+		<NodeBuilder class = "MonoDevelop.Ide.Gui.Pads.ProjectPad.ProjectReferenceFolderNodeBuilder"/>
 		<NodeBuilder class = "MonoDevelop.Ide.Gui.Pads.ClassPad.ReferenceNodeBuilder"/>
 	</SolutionPad>
-	
-	<Category id="Other" _name="Other Pads">
-	</Category>
 </Extension>
 
 </ExtensionModel>

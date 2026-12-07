@@ -23,6 +23,7 @@
 
 using System;
 using System.Collections.Generic;
+using System.Threading.Tasks;
 using MonoDevelop.Core;
 using MonoDevelop.Ide.Projects;
 using MonoDevelop.Projects;
@@ -43,6 +44,10 @@ namespace MonoDevelop.Ide.Presentation
 		IOptionsPrompt CreateItemOptionsPrompt (WorkspaceObject item);
 
 		bool RunNewFileDialog (Project parentProject, string basePath, SolutionFolder parentSolutionFolder, string selectedTemplateId);
+
+		IReadOnlyList<FilePath> SelectFilesToInclude (string title, FilePath baseDirectory, IEnumerable<string> files);
+
+		Task<FilePath> CreateNewFolder (FilePath parentFolder);
 
 		IReferencesPrompt CreateReferencesPrompt ();
 

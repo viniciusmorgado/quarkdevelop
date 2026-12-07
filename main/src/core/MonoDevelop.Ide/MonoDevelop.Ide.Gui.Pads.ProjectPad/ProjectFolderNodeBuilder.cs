@@ -35,16 +35,12 @@ using MonoDevelop.Projects;
 using MonoDevelop.Core;
 using MonoDevelop.Core.Collections;
 using MonoDevelop.Ide.Commands;
-using Quark.Gtk.Commands;
 using MonoDevelop.Ide.Gui;
-using Quark.Gtk.Gui;
 using MonoDevelop.Components.Commands;
-using Quark.Gtk.Components.Commands;
 using MonoDevelop.Ide.Gui.Components;
-using Quark.Gtk.Gui.Components;
 using System.Linq;
 
-namespace Quark.Gtk.Gui.Pads.ProjectPad
+namespace MonoDevelop.Ide.Gui.Pads.ProjectPad
 {
 	using MonoDevelop.Ide.Gui.Pads.ProjectPad;
 	using MonoDevelop.Ide.Gui.Pads;
@@ -133,7 +129,7 @@ namespace Quark.Gtk.Gui.Pads.ProjectPad
 
 			ProjectFolder folder = (ProjectFolder) dataObject;
 
-			nodeInfo.Label = GLib.Markup.EscapeText (folder.Name);
+			nodeInfo.Label = MonoDevelop.Ide.TypeSystem.Ambience.EscapeText (folder.Name);
 			nodeInfo.Icon = folderOpenIcon;
 			nodeInfo.ClosedIcon = folderClosedIcon;
 		}

@@ -41,11 +41,18 @@ namespace MonoDevelop.Startup
 			// The SDK's MSBuild must be registered before any method that uses Microsoft.Build types is
 			// compiled (ADR 0008), so IdeStartup runs in a separate, non-inlined method.
 			MonoDevelop.Core.Assemblies.MSBuildRegistration.EnsureRegistered ();
-			return Run (args);
+			var userInterface = UserInterfaceOption.Take (ref args, Environment.GetEnvironmentVariable (UserInterfaceOption.EnvironmentVariable));
+			switch (userInterface) {
+			case UserInterfaceOption.Gtk:
+				return RunGtk (args);
+			default:
+				Console.Error.WriteLine ($"Unknown user interface '{userInterface}': use --ui=gtk or --ui=modern.");
+				return 2;
+			}
 		}
 
 		[MethodImpl (MethodImplOptions.NoInlining)]
-		static int Run (string[] args)
+		static int RunGtk (string[] args)
 		{
 			return GtkIdeStartup.Main (args);
 		}

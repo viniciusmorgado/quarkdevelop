@@ -32,15 +32,11 @@ using System.Collections;
 using MonoDevelop.Projects;
 using MonoDevelop.Core;
 using MonoDevelop.Ide.Commands;
-using Quark.Gtk.Commands;
 using MonoDevelop.Ide.Gui;
-using Quark.Gtk.Gui;
 using MonoDevelop.Components.Commands;
-using Quark.Gtk.Components.Commands;
 using MonoDevelop.Ide.Gui.Components;
-using Quark.Gtk.Gui.Components;
 
-namespace Quark.Gtk.Gui.Pads.ProjectPad
+namespace MonoDevelop.Ide.Gui.Pads.ProjectPad
 {
 	using MonoDevelop.Ide.Gui.Pads.ProjectPad;
 	using MonoDevelop.Ide.Gui.Pads;
@@ -79,7 +75,7 @@ namespace Quark.Gtk.Gui.Pads.ProjectPad
 		
 		public override void BuildNode (ITreeBuilder treeBuilder, object dataObject, NodeInfo nodeInfo)
 		{
-			nodeInfo.Label = GLib.Markup.EscapeText (GettextCatalog.GetString ("References"));
+			nodeInfo.Label = MonoDevelop.Ide.TypeSystem.Ambience.EscapeText (GettextCatalog.GetString ("References"));
 			nodeInfo.Icon = Context.GetIcon (Stock.OpenReferenceFolder);
 			nodeInfo.ClosedIcon = Context.GetIcon (Stock.ClosedReferenceFolder);
 		}
