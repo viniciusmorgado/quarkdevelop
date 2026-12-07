@@ -71,4 +71,18 @@ namespace MonoDevelop.Ide.Commands
 			}
 		}
 	}
+
+	class ExportPolicyHandler: CommandHandler
+	{
+		protected override void Update (CommandInfo info)
+		{
+			info.Enabled = IdeApp.ProjectOperations.CurrentSelectedSolutionItem != null || IdeApp.ProjectOperations.CurrentSelectedSolution != null;
+		}
+		
+		protected override void Run ()
+		{
+			using (ExportProjectPolicyDialog dlg = new ExportProjectPolicyDialog ((IPolicyProvider)IdeApp.ProjectOperations.CurrentSelectedSolutionItem ?? (IPolicyProvider)IdeApp.ProjectOperations.CurrentSelectedSolution))
+				MessageService.ShowCustomDialog (dlg.ToDialog ());
+		}
+	}
 }

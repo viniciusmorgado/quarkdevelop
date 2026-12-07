@@ -41,8 +41,14 @@ namespace MonoDevelop.Ide.Presentation
 
 		ProgressMonitor CreateMessageDialogProgressMonitor (bool showProgress, bool allowCancel, bool showDetails, bool hideWhenDone, Window parent);
 
+		void ShowMessagesDialog (System.Collections.Generic.IEnumerable<string> errors, System.Collections.Generic.IEnumerable<string> warnings, Window parent);
+
+		bool RunWizard (MonoDevelop.Ide.Gui.Wizard.IWizardDialogController controller, Xwt.WindowFrame parent);
+
 		IProjectOperationsPresenter ProjectOperations { get; }
 
 		IExecutionModePresenter ExecutionModes { get; }
+
+		IFindInFilesPresenter FindInFiles { get; }
 	}
 }

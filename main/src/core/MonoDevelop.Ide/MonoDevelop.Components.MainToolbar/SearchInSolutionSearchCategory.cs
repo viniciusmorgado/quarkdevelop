@@ -35,6 +35,7 @@ using MonoDevelop.Ide.TypeSystem;
 using MonoDevelop.Ide.CodeCompletion;
 using Roslyn.Utilities;
 using MonoDevelop.Ide;
+using MonoDevelop.Ide.Presentation;
 
 namespace MonoDevelop.Components.MainToolbar
 {
@@ -84,7 +85,7 @@ namespace MonoDevelop.Components.MainToolbar
 				var options = new FilterOptions ();
 				if (PropertyService.Get ("AutoSetPatternCasing", false))
 					options.CaseSensitive = pattern.Pattern.Any (char.IsUpper);
-				FindInFilesDialog.SearchReplace (pattern.Pattern, null, new WholeSolutionScope (), options, null, null);
+				NativeDialogs.Host.FindInFiles.Search (pattern.Pattern, new WholeSolutionScope (), options);
 			}
 
 			public override string GetMarkupText (bool selected)

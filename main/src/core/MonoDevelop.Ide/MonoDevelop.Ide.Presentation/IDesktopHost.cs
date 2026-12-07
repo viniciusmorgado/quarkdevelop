@@ -43,5 +43,11 @@ namespace MonoDevelop.Ide.Presentation
 		void RemoveWindowShadow (PlatformService platform, Window window);
 
 		void SetMainWindowDecorations (PlatformService platform, Window window);
+
+		string ToolkitVersion { get; }
+
+		string ToolkitThemeName { get; }
+
+		bool IsRunFromBundle ();
 	}
 }

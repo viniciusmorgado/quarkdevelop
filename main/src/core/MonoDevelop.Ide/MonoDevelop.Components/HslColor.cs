@@ -284,4 +284,20 @@ namespace MonoDevelop.Components
 				((int)(Alpha * 255)).ToString ("x2"));
 		}
 	}
+
+	public static class HslColorExtensions
+	{
+		/// <summary>
+		/// Makes a color lighter or darker
+		/// </summary>
+		/// <param name='lightAmount'>
+		/// Amount of lightness to add. If the value is positive, the color will be lighter,
+		/// if negative it will be darker. Value must be between 0 and 1.
+		/// </param>
+		public static HslColor AddLight (this HslColor color, double lightAmount)
+		{
+			color.L += lightAmount;
+			return color;
+		}
+	}
 }

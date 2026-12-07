@@ -115,6 +115,4 @@ namespace MonoDevelop.Ide.Gui.Pads
 		}
 		#endregion
 	}
-	
-	public delegate void TreeNodeCallback (ITreeNavigator nav);
 }

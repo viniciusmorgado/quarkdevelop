@@ -49,7 +49,7 @@ namespace MonoDevelop.Ide
 	/// </summary>
 	sealed class SmokeTest
 	{
-		public const string DefaultSolution = "main/tests/linux-smoke/Smoke.sln";
+		public const string DefaultSolution = MonoDevelopOptions.DefaultSmokeTestSolution;
 		public const int ExitSuccess = 0, ExitBuildErrors = 1, ExitFailure = 2;
 
 		const int MainWindowTimeoutSeconds = 60;

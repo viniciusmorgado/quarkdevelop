@@ -50,7 +50,7 @@ namespace MonoDevelop.Ide
 			// macOS has native support for opening files in an open instance
 			// via AppleEvents for applications distributed as bundles, so disable
 			// this support.
-			if (Platform.IsMac && Components.GtkWorkarounds.IsRunFromBundle ()) {
+			if (Platform.IsMac && Presentation.NativeDesktop.Host.IsRunFromBundle ()) {
 				return;
 			}
 

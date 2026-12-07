@@ -497,7 +497,7 @@ namespace MonoDevelop.Ide.Execution
 		{
 			if (data is string) {
 				if ((string)data == "selector") {
-					using (var dlg = new ExecutionModeSelectorDialog ()) {
+					using (var dlg = NativeDialogs.Host.ExecutionModes.CreateExecutionModeSelectorPrompt ()) {
 						dlg.Load (item);
 						var cmd = dlg.Run ();
 						if (cmd?.Id == "run") {

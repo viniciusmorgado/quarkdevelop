@@ -33,6 +33,7 @@ using MonoDevelop.Components.Extensions;
 using MonoDevelop.Core;
 using MonoDevelop.Ide;
 using MonoDevelop.Ide.Presentation;
+using MonoDevelop.Ide.Gui.Dialogs;
 using MonoDevelop.Ide.ProgressMonitoring;
 using Mono.Addins.GuiGtk3;
 using Quark.Gtk.Components.Extensions;
@@ -67,9 +68,31 @@ namespace Quark.Gtk
 
 		public IExecutionModePresenter ExecutionModes { get; } = new GtkExecutionModePresenter ();
 
+		public IFindInFilesPresenter FindInFiles { get; } = new GtkFindInFilesPresenter ();
+
 		public ProgressMonitor CreateMessageDialogProgressMonitor (bool showProgress, bool allowCancel, bool showDetails, bool hideWhenDone, Window parent)
 		{
 			return new MessageDialogProgressMonitor (showProgress, allowCancel, showDetails, hideWhenDone, parent);
+		}
+
+		public void ShowMessagesDialog (System.Collections.Generic.IEnumerable<string> errors, System.Collections.Generic.IEnumerable<string> warnings, Window parent)
+		{
+			using (var resultDialog = new MultiMessageDialog () {
+				Modal = true,
+			}) {
+				foreach (var m in errors)
+					resultDialog.AddError (m);
+				foreach (var m in warnings)
+					resultDialog.AddWarning (m);
+				MessageService.ShowCustomDialog (resultDialog.ToDialog (), parent);
+			}
+		}
+
+		public bool RunWizard (MonoDevelop.Ide.Gui.Wizard.IWizardDialogController controller, Xwt.WindowFrame parent)
+		{
+			using (var dialog = new MonoDevelop.Ide.Gui.Wizard.WizardDialog (controller)) {
+				return dialog.Run (parent);
+			}
 		}
 
 		public void RunAddinManager ()

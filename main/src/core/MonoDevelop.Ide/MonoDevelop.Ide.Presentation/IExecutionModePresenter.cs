@@ -38,6 +38,10 @@ namespace MonoDevelop.Ide.Presentation
 		ICustomExecutionModePrompt CreateCustomExecutionModePrompt ();
 
 		IRunWithCustomParametersPrompt CreateRunWithCustomParametersPrompt (Project project);
+
+		IExecutionModeSelectorPrompt CreateExecutionModeSelectorPrompt ();
+
+		IExecutionConfigurationEditor CreateCustomArgsEditor ();
 	}
 
 	public interface ICustomExecutionModePrompt : IDialogPrompt, IDisposable
@@ -47,6 +51,19 @@ namespace MonoDevelop.Ide.Presentation
 		IExecutionMode GetConfigurationData ();
 
 		bool Save { get; }
+	}
+
+	public interface IExecutionModeSelectorPrompt : IDisposable
+	{
+		void Load (IRunTarget item);
+
+		Xwt.Command Run ();
+
+		RunConfiguration SelectedConfiguration { get; }
+
+		IExecutionMode SelectedExecutionMode { get; }
+
+		IExecutionModeSet SelectedExecutionModeSet { get; }
 	}
 
 	public interface IRunWithCustomParametersPrompt : IDisposable

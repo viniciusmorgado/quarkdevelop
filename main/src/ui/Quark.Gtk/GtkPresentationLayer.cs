@@ -63,7 +63,7 @@ namespace Quark.Gtk
 			GLibLogging.Enabled = true;
 		}
 
-		public string ToolkitVersion => "GTK+ " + IdeVersionInfo.GetGtkVersion ();
+		public string ToolkitVersion => "GTK+ " + GtkDesktopHost.Instance.ToolkitVersion;
 
 		public void InitializeXwt ()
 		{
@@ -114,7 +114,7 @@ namespace Quark.Gtk
 
 		public void RegisterServices ()
 		{
-			Runtime.RegisterServiceType<ProgressMonitorManager, IdeProgressMonitorManager> ();
+			Runtime.RegisterServiceType<ProgressMonitorManager, GtkIdeProgressMonitorManager> ();
 			Runtime.RegisterServiceType<CommandManager, IdeCommandManager> ();
 			Runtime.RegisterServiceType<IShell, DefaultWorkbench> ();
 		}

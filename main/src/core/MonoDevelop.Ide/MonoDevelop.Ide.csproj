@@ -20,6 +20,7 @@
     <Compile Include="MonoDevelop.Ide.Commands/ProjectCommandsGtk.cs" />
     <Compile Include="MonoDevelop.Ide.Commands/SearchCommands.cs" />
     <Compile Include="MonoDevelop.Ide.Commands/ToolsCommands.cs" />
+    <Compile Include="MonoDevelop.Ide.Commands/ToolsCommandsGtk.cs" />
     <Compile Include="MonoDevelop.Ide.Commands/ViewCommands.cs" />
     <Compile Include="MonoDevelop.Ide.Commands/ViewCommandsGtk.cs" />
     <Compile Include="MonoDevelop.Ide.Commands/WindowCommands.cs" />
@@ -64,6 +65,7 @@
     <Compile Include="MonoDevelop.Ide.Presentation/NativeCommands.cs" />
     <Compile Include="MonoDevelop.Ide.Presentation/IProjectOperationsPresenter.cs" />
     <Compile Include="MonoDevelop.Ide.Presentation/IExecutionModePresenter.cs" />
+    <Compile Include="MonoDevelop.Ide.Presentation/IFindInFilesPresenter.cs" />
     <Compile Include="MonoDevelop.Ide/SmokeTest.cs" />
     <Compile Include="MonoDevelop.Ide.Editor/ITextEditorInitializationService.cs" />
     <Compile Include="MonoDevelop.Ide.Gui/DisplayBindingService.cs" />
@@ -123,6 +125,7 @@
     <Compile Include="MonoDevelop.Ide.Gui.Pads.ProjectPad/SystemFileNodeBuilder.cs" />
     <Compile Include="MonoDevelop.Ide.Gui.Pads/SolutionPad.cs" />
     <Compile Include="MonoDevelop.Ide.Gui.Pads/TreeViewPad.cs" />
+    <Compile Include="MonoDevelop.Ide.Gui.Pads/TreeNodeCallback.cs" />
     <Compile Include="MonoDevelop.Ide.Gui/WorkbenchMemento.cs" />
     <Compile Include="MonoDevelop.Ide.Gui/WorkbenchUserPrefs.cs" />
     <Compile Include="MonoDevelop.Ide.Codons/DisplayBindingCodon.cs" />
@@ -147,6 +150,7 @@
     <Compile Include="MonoDevelop.Ide.Gui/OpenDocumentOptions.cs" />
     <Compile Include="MonoDevelop.Ide.Gui/OpenDocumentMetadata.cs" />
     <Compile Include="MonoDevelop.Ide.Gui/ProgressMonitors.cs" />
+    <Compile Include="MonoDevelop.Ide.Gui/IdeProgressMonitorManager.cs" />
     <Compile Include="MonoDevelop.Ide.TypeSystem/IMonoDevelopHostDocument.cs" />
     <Compile Include="MonoDevelop.Ide.TypeSystem/MonoDevelopPersistentStorageLocationService.cs" />
     <Compile Include="MonoDevelop.Ide/ProjectOperations.SolutionItemBuildBatch.cs" />
@@ -159,6 +163,8 @@
     <Compile Include="MonoDevelop.Ide.Gui.Dialogs/FileSelectorDialog.cs" />
     <Compile Include="MonoDevelop.Ide.Tasks/TaskPriority.cs" />
     <Compile Include="MonoDevelop.Ide.Gui.Pads/ErrorListPad.cs" />
+    <Compile Include="MonoDevelop.Ide.Gui.Pads/IErrorListPad.cs" />
+    <Compile Include="MonoDevelop.Ide.Gui.Pads/ISolutionTreePad.cs" />
     <Compile Include="MonoDevelop.Ide.Tasks/ITaskListView.cs" />
     <Compile Include="MonoDevelop.Ide.Codons/TaskListViewCodon.cs" />
     <Compile Include="MonoDevelop.Ide.Tasks/CommentTasksView.cs" />
@@ -194,6 +200,8 @@
     <Compile Include="MonoDevelop.Ide.Gui.Components/ExtensibleTreeView.cs" />
     <Compile Include="MonoDevelop.Ide.Gui.Components/ITreeBuilder.cs" />
     <Compile Include="MonoDevelop.Ide.Gui.Components/ITreeBuilderContext.cs" />
+    <Compile Include="MonoDevelop.Ide.Gui.Components/TreeNodeImages.cs" />
+    <Compile Include="MonoDevelop.Ide.Gui.Components/IExtensibleTreeView.cs" />
     <Compile Include="MonoDevelop.Ide.Gui.Components/ITreeNavigator.cs" />
     <Compile Include="MonoDevelop.Ide.Gui.Components/NodePositionGtk.cs" />
     <Compile Include="MonoDevelop.Ide.Gui.Components/ITreeOptions.cs" />

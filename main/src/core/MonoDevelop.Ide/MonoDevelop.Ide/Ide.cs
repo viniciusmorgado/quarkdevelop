@@ -379,7 +379,7 @@ namespace MonoDevelop.Ide
 					var service = new SetupService (AddinManager.Registry);
 					var mpack = file.FileName.FullPath;
 					if (MessageService.Confirm (GettextCatalog.GetString ("Install the add-in package '{0}'?", mpack.FileName), new AlertButton (GettextCatalog.GetString ("Install")))) {
-						using (var monitor = new ProgressMonitoring.MessageDialogProgressMonitor (true, false, true)) {
+						using (var monitor = NativeDialogs.Host.CreateMessageDialogProgressMonitor (true, false, true, true, null)) {
 							var statusMonitor = new Core.ProgressMonitoring.ProgressStatusMonitor (monitor);
 							if (!await Task.Run (() => service.Install (statusMonitor, mpack)))
 								monitor.ReportError (GettextCatalog.GetString ("The add-in package '{0}' could not be installed.", mpack.FileName), null);

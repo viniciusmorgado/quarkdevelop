@@ -36,8 +36,13 @@ using MonoDevelop.Projects.SharedAssetsProjects;
 
 namespace MonoDevelop.Ide.Gui.Pads.ProjectPad
 {
-	class ProjectSolutionPad: SolutionPad
+	class ProjectSolutionPad: SolutionPad, ISolutionTreePad
 	{
+		ITreeNavigator ISolutionTreePad.GetNodeAtObject (object dataObject, bool createTreeBranch)
+		{
+			return TreeView.GetNodeAtObject (dataObject, createTreeBranch);
+		}
+
 		public ProjectSolutionPad ()
 		{
 			IdeApp.Workbench.ActiveDocumentChanged += OnWindowChanged;

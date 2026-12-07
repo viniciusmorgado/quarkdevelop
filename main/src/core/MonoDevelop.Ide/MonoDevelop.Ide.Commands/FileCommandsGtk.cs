@@ -148,4 +148,60 @@ namespace MonoDevelop.Ide.Commands
 			IdeApp.Workspace.OpenWorkspaceItem (filename, !inWorkspace);
 		}
 	}
+
+	// MonoDevelop.Ide.Commands.FileCommands.NewFile
+	public class NewFileHandler : CommandHandler
+	{
+		protected override void Run ()
+		{
+			using (var dlg = new NewFileDialog (null, null)) // new file seems to fail if I pass the project IdeApp.ProjectOperations.CurrentSelectedProject
+				MessageService.ShowCustomDialog (dlg.ToDialog (), IdeServices.DesktopService.GetFocusedTopLevelWindow ());
+		}
+	}
+
+	// MonoDevelop.Ide.Commands.FileCommands.PrintDocument
+	public class PrintHandler : CommandHandler
+	{
+		protected override void Run ()
+		{
+			IdeApp.Workbench.ActiveDocument.GetContent<IPrintable> (true).PrintDocument (PrintingSettings.Instance);
+		}
+
+		protected override void Update (CommandInfo info)
+		{
+			info.Enabled = CanPrint ();
+		}
+		
+		internal static bool CanPrint ()
+		{
+			IPrintable print;
+			return IdeApp.Workbench.ActiveDocument != null
+				&& (print = IdeApp.Workbench.ActiveDocument.GetContent<IPrintable> ()) != null
+				&& print.CanPrint;
+		}
+	}
+	// MonoDevelop.Ide.Commands.FileCommands.PrintPreviewDocument
+	public class PrintPreviewHandler : CommandHandler
+	{
+		protected override void Run ()
+		{
+			try {
+				IdeApp.Workbench.ActiveDocument.GetContent<IPrintable> ().PrintPreviewDocument (PrintingSettings.Instance);
+			} catch (Exception e) {
+				LoggingService.LogError ("Error while generating the print preview", e);
+				MessageService.ShowError (GettextCatalog.GetString ("Error while generating the print preview"), e.Message);
+			}
+		}
+
+		protected override void Update (CommandInfo info)
+		{
+			info.Enabled = PrintHandler.CanPrint ();
+
+			//HACK: disable print preview on Win32 because it doesn't work
+			if (Platform.IsWindows) {
+				info.Enabled = false;
+				info.Visible = false;
+			}
+		}
+	}
 }

@@ -109,7 +109,7 @@ namespace MonoDevelop.Ide.Gui.Pads.ProjectPad
 			if ((dataObject is ProjectFolder) && Directory.Exists (thisPath))
 			{
 				ProjectFolder pf = (ProjectFolder) dataObject;
-				if (pf.Project == null || !ProjectFolderCommandHandler.PathExistsInProject (pf.Project, thisPath)) {
+				if (pf.Project == null || !pf.Project.PathExistsInProject (thisPath)) {
 					var gicon = Context.GetComposedIcon (nodeInfo.Icon, "fade");
 					if (gicon == null) {
 						gicon = nodeInfo.Icon.WithAlpha (0.5);
@@ -275,7 +275,7 @@ namespace MonoDevelop.Ide.Gui.Pads.ProjectPad
 
 					if (e.IsDirectory) {
 						if (tb.MoveToObject (new ProjectFolder (e.FileName, project))) {
-							if (tb.Options ["ShowAllFiles"] && (project == null || !ProjectFolderCommandHandler.PathExistsInProject (project, e.FileName))) {
+							if (tb.Options ["ShowAllFiles"] && (project == null || !project.PathExistsInProject (e.FileName))) {
 								tb.Remove ();
 								return;
 							}

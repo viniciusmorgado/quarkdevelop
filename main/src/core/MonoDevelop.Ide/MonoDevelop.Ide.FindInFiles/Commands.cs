@@ -26,6 +26,7 @@
 
 using System;
 using MonoDevelop.Components.Commands;
+using MonoDevelop.Ide.Presentation;
 
 namespace MonoDevelop.Ide.FindInFiles
 {
@@ -41,7 +42,7 @@ namespace MonoDevelop.Ide.FindInFiles
 	{
 		protected override void Run ()
 		{
-			FindInFilesDialog.ShowFind ();
+			NativeDialogs.Host.FindInFiles.ShowFind ();
 		}
 	}
 	
@@ -49,7 +50,7 @@ namespace MonoDevelop.Ide.FindInFiles
 	{
 		protected override void Run ()
 		{
-			FindInFilesDialog.ShowReplace ();
+			NativeDialogs.Host.FindInFiles.ShowReplace ();
 		}
 	}
 }

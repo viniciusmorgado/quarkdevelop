@@ -108,5 +108,24 @@ namespace Quark.Gtk
 		{
 			platform.SetMainWindowDecorations (window.ToGtkWindow ());
 		}
+
+		public string ToolkitVersion {
+			get {
+				// GTK 3 reports its version (probing with CheckVersion from 2.0 failed on GTK 3: major mismatch)
+				return Gtk.Global.MajorVersion + "." + Gtk.Global.MinorVersion + "." + Gtk.Global.MicroVersion;
+			}
+		}
+
+		public string ToolkitThemeName {
+			get {
+				var settings = Gtk.Settings.Default;
+				return settings != null ? settings.ThemeName : null;
+			}
+		}
+
+		public bool IsRunFromBundle ()
+		{
+			return GtkWorkarounds.IsRunFromBundle ();
+		}
 	}
 }

@@ -95,6 +95,11 @@ namespace Quark.Gtk
 			return new AddExternalFilePrompt (new AddExternalFileDialog (file));
 		}
 
+		INewProjectDialogBackend IProjectOperationsPresenter.CreateNewProjectDialogBackend ()
+		{
+			return new GtkNewProjectDialogBackend ();
+		}
+
 		sealed class ExportSolutionPrompt : GtkDialogPrompt<ExportSolutionDialog>, IExportSolutionPrompt
 		{
 			public ExportSolutionPrompt (ExportSolutionDialog dialog) : base (dialog)

@@ -59,6 +59,16 @@ namespace Quark.Gtk.Execution
 			return new RunWithCustomParametersPrompt (new RunWithCustomParametersDialog (project));
 		}
 
+		public IExecutionModeSelectorPrompt CreateExecutionModeSelectorPrompt ()
+		{
+			return new ExecutionModeSelectorPrompt (new ExecutionModeSelectorDialog ());
+		}
+
+		public IExecutionConfigurationEditor CreateCustomArgsEditor ()
+		{
+			return new CustomExecutionModeWidget ();
+		}
+
 		sealed class CustomExecutionModePrompt : GtkDialogPrompt<CustomExecutionModeDialog>, ICustomExecutionModePrompt
 		{
 			public CustomExecutionModePrompt (CustomExecutionModeDialog dialog) : base (dialog)
@@ -76,6 +86,37 @@ namespace Quark.Gtk.Execution
 			}
 
 			public bool Save => Dialog.Save;
+		}
+
+		sealed class ExecutionModeSelectorPrompt : IExecutionModeSelectorPrompt
+		{
+			readonly ExecutionModeSelectorDialog dialog;
+
+			public ExecutionModeSelectorPrompt (ExecutionModeSelectorDialog dialog)
+			{
+				this.dialog = dialog;
+			}
+
+			public void Load (IRunTarget item)
+			{
+				dialog.Load (item);
+			}
+
+			public Xwt.Command Run ()
+			{
+				return dialog.Run ();
+			}
+
+			public RunConfiguration SelectedConfiguration => dialog.SelectedConfiguration;
+
+			public IExecutionMode SelectedExecutionMode => dialog.SelectedExecutionMode;
+
+			public IExecutionModeSet SelectedExecutionModeSet => dialog.SelectedExecutionModeSet;
+
+			public void Dispose ()
+			{
+				dialog.Dispose ();
+			}
 		}
 
 		sealed class RunWithCustomParametersPrompt : IRunWithCustomParametersPrompt

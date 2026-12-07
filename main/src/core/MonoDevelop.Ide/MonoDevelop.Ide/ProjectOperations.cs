@@ -1340,7 +1340,7 @@ namespace MonoDevelop.Ide
 		void ShowErrorsPadIfNecessary ()
 		{
 			try {
-				Pad errorsPad = IdeApp.Workbench.GetPad<MonoDevelop.Ide.Gui.Pads.ErrorListPad> ();
+				Pad errorsPad = IdeApp.Workbench.Pads.ErrorsPad;
 				switch (IdeApp.Preferences.ShowErrorPadAfterBuild.Value) {
 				case BuildResultStates.Always:
 					if (!errorsPad.Visible)

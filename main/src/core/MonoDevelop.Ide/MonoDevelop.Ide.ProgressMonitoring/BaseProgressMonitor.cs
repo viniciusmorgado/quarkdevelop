@@ -36,6 +36,8 @@ using MonoDevelop.Core.ProgressMonitoring;
 using MonoDevelop.Ide.Gui;
 using MonoDevelop.Ide.Gui.Dialogs;
 using MonoDevelop.Components;
+using MonoDevelop.Ide.Presentation;
+using System.Linq;
 
 namespace MonoDevelop.Ide.ProgressMonitoring
 {
@@ -52,15 +54,7 @@ namespace MonoDevelop.Ide.ProgressMonitoring
 				MessageService.ShowWarning (parent, monitor.Warnings[0]);
 			}
 			else if (monitor.HasErrors || monitor.HasWarnings) {
-				using (var resultDialog = new MultiMessageDialog () {
-					Modal = true,
-				}) {
-					foreach (var m in monitor.Errors)
-						resultDialog.AddError (m.DisplayMessage);
-					foreach (var m in monitor.Warnings)
-						resultDialog.AddWarning (m);
-					MessageService.ShowCustomDialog (resultDialog.ToDialog (), parent);
-				}
+				NativeDialogs.Host.ShowMessagesDialog (monitor.Errors.Select (m => m.DisplayMessage), monitor.Warnings, parent);
 			}
 		}
 		

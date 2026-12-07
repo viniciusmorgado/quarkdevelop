@@ -4,7 +4,6 @@ using Microsoft.CodeAnalysis.NavigateTo;
 using MonoDevelop.Ide.CodeCompletion;
 using MonoDevelop.Ide.TypeSystem;
 using MonoDevelop.Core;
-using Gtk;
 using MonoDevelop.Ide;
 using MonoDevelop.Components.MainToolbar;
 using MonoDevelop.Ide.Gui;
@@ -27,7 +26,7 @@ namespace MonoDevelop.Components.MainToolbar
 
 			public override Xwt.Drawing.Image Icon {
 				get {
-					return ImageService.GetIcon (result.GetStockIconForNavigableItem (), IconSize.Menu);
+					return ImageService.GetIcon (result.GetStockIconForNavigableItem (), StockIconSize.Menu);
 				}
 			}
 

@@ -44,7 +44,7 @@ using System.Threading.Tasks;
 
 namespace MonoDevelop.Ide.Gui
 {
-	public class IdeProgressMonitorManager : ProgressMonitorManager
+	class GtkIdeProgressMonitorManager : IdeProgressMonitorManager
 	{
 		List<Pad> searchMonitors = new List<Pad> ();
 		List<Pad> outputMonitors = new List<Pad> ();
@@ -165,7 +165,7 @@ namespace MonoDevelop.Ide.Gui
 		/// For example, if you have a monitor 'm' created with a call to GetOutputProgressMonitor,
 		/// GetPadForMonitor (m) will return the output pad.
 		/// </remarks>
-		public Pad GetPadForMonitor (ProgressMonitor monitor)
+		public override Pad GetPadForMonitor (ProgressMonitor monitor)
 		{
 			// In general this method should not be called from a background thread since the returned object can only be used
 			// from the UI thread. However, this method is commontly used to get the pad and provide it as argument for
@@ -181,7 +181,7 @@ namespace MonoDevelop.Ide.Gui
 			return null;
 		}
 		
-		internal Pad CreateMonitorPad (string id, string title, string icon, bool bringToFront, bool allowMonitorReuse, bool show)
+		internal override Pad CreateMonitorPad (string id, string title, string icon, bool bringToFront, bool allowMonitorReuse, bool show)
 		{
 			Runtime.AssertMainThread ();
 

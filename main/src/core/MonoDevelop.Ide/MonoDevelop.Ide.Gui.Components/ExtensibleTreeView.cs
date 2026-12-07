@@ -46,7 +46,7 @@ using MonoDevelop.Ide.Fonts;
 
 namespace MonoDevelop.Ide.Gui.Components
 {
-	public partial class ExtensibleTreeView : Control, ICommandRouter
+	public partial class ExtensibleTreeView : Control, ICommandRouter, IExtensibleTreeView
 	{
 		internal const int NodeInfoColumn = 0;
 		internal const int DataItemColumn = 1;
@@ -550,6 +550,12 @@ namespace MonoDevelop.Ide.Gui.Components
 		{
 			HideStatusMessage ();
 		}
+
+		void IExtensibleTreeView.LockUpdates () => LockUpdates ();
+
+		void IExtensibleTreeView.UnlockUpdates () => UnlockUpdates ();
+
+		void IExtensibleTreeView.ResetState (ITreeNavigator nav) => ResetState (nav);
 
 		internal void LockUpdates ()
 		{
@@ -2288,6 +2294,8 @@ namespace MonoDevelop.Ide.Gui.Components
 			public ExtensibleTreeView Tree {
 				get { return pad; }
 			}
+
+			IExtensibleTreeView ITreeBuilderContext.Tree => pad;
 		}
 
 		class ExtensibleTreeViewTree : ContextMenuTreeView

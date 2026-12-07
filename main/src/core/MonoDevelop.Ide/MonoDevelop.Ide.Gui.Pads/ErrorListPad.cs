@@ -61,7 +61,7 @@ using SearchEntry = MonoDevelop.Components.SearchEntry;
 
 namespace MonoDevelop.Ide.Gui.Pads
 {
-	class ErrorListPad : PadContent
+	class ErrorListPad : PadContent, IErrorListPad
 	{
 		HPaned control;
 		ScrolledWindow sw;
@@ -424,7 +424,7 @@ namespace MonoDevelop.Ide.Gui.Pads
 			} while (view.Model.IterNext (ref it));
 		}
 
-		internal void SelectTaskListEntry (TaskListEntry taskListEntry)
+		public void SelectTaskListEntry (TaskListEntry taskListEntry)
 		{
 			TreeIter iter;
 			if (!view.Model.GetIterFirst (out iter))
@@ -1028,7 +1028,7 @@ namespace MonoDevelop.Ide.Gui.Pads
 			       0;
 		}
 
-		internal void FocusOutputView ()
+		public void FocusOutputView ()
 		{
 			HandleBinLogClicked (this, EventArgs.Empty);
 		}

@@ -49,6 +49,8 @@ namespace MonoDevelop.Ide.Presentation
 		IConfirmProjectDeletePrompt CreateConfirmProjectDeletePrompt (IWorkspaceFileObject item);
 
 		IAddExternalFilePrompt CreateAddExternalFilePrompt (string file);
+
+		internal INewProjectDialogBackend CreateNewProjectDialogBackend ();
 	}
 
 	public interface IExportSolutionPrompt : IDialogPrompt, IDisposable
