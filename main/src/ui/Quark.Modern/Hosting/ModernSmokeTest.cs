@@ -29,10 +29,12 @@ using System.Threading;
 using System.Threading.Tasks;
 using Avalonia;
 using Avalonia.Media.Imaging;
+using Avalonia.Threading;
 using MonoDevelop.Core;
 using MonoDevelop.Core.Logging;
 using MonoDevelop.Ide;
 using MonoDevelop.Projects;
+using Quark.Modern.Editor;
 using Quark.Modern.Pads;
 using Quark.Modern.Shell;
 using Quark.Modern.Styling;
@@ -115,9 +117,15 @@ namespace Quark.Modern.Hosting
 			LoggingService.LogInfo ("Smoke test: loaded {0} ({1} projects)", sln.Name, sln.GetAllProjects ().Count ());
 
 			var treeFailure = await OpenFromTreeAsync (sln);
-			SaveScreenshot ("loaded.png");
+			await SaveScreenshotAsync ("loaded.png");
 			if (treeFailure != null)
 				return (ExitFailure, "solution explorer: " + treeFailure);
+			if (Environment.GetEnvironmentVariable ("MD_SMOKE_EDIT") == "1") {
+				var editFailure = await CheckEditorAsync ();
+				await SaveScreenshotAsync ("completion.png");
+				if (editFailure != null)
+					return (ExitFailure, "editor: " + editFailure);
+			}
 			if (Environment.GetEnvironmentVariable ("MD_SMOKE_NO_BUILD") == "1")
 				return null;
 
@@ -129,13 +137,15 @@ namespace Quark.Modern.Hosting
 					LoggingService.LogError ("Smoke test: build error {0}({1},{2}): {3} {4}", error.FileName, error.Line, error.Column, error.ErrorNumber, error.ErrorText);
 			}
 			await Task.Delay (1000);
-			SaveScreenshot ("build.png");
+			await SaveScreenshotAsync ("build.png");
+			var buildOutput = OutputText (ModernProgressMonitorManager.BuildOutputId) ?? "";
+			LoggingService.LogInfo ("Smoke test: build output has {0} lines", buildOutput.Split ('\n').Length);
 			if (errors > 0)
 				return (ExitBuildErrors, errors + " build errors");
 
 			if (Environment.GetEnvironmentVariable ("MD_SMOKE_RUN") == "1") {
 				var runFailure = await RunStartupProjectAsync (sln);
-				SaveScreenshot ("run.png");
+				await SaveScreenshotAsync ("run.png");
 				if (runFailure != null)
 					return (ExitFailure, "run: " + runFailure);
 			}
@@ -143,7 +153,7 @@ namespace Quark.Modern.Hosting
 			if (Environment.GetEnvironmentVariable ("MD_SMOKE_THEME") == "1") {
 				ModernTheme.Toggle ();
 				await Task.Delay (500);
-				SaveScreenshot ("theme.png");
+				await SaveScreenshotAsync ("theme.png");
 				ModernTheme.Toggle ();
 			}
 			return null;
@@ -179,18 +189,46 @@ namespace Quark.Modern.Hosting
 			return file.FilePath.FileName + " did not open from the tree";
 		}
 
+		static async Task<string> CheckEditorAsync ()
+		{
+			var editor = IdeApp.Workbench.ActiveDocument?.GetContent<CodeEditor> ();
+			if (editor == null)
+				return "the active document has no Modern editor";
+			for (var i = 0; i < 150 && editor.ColoredSpanCount == 0; i++)
+				await Task.Delay (100);
+			LoggingService.LogInfo ("Smoke test: editor has {0} characters, {1} colored spans, {2} diagnostics", editor.Document.TextLength, editor.ColoredSpanCount, editor.Diagnostics.Count);
+			if (editor.Document.TextLength == 0)
+				return "the editor is empty";
+			if (editor.ColoredSpanCount == 0)
+				return "the editor has no syntax colors";
+			var insertAt = editor.Document.TextLength;
+			const string Typed = "\nConsole.";
+			editor.Document.Insert (insertAt, Typed);
+			editor.TextArea.Caret.Offset = insertAt + Typed.Length;
+			await Task.Delay (300);
+			editor.Completion.Show ();
+			for (var i = 0; i < 100 && !editor.Completion.IsOpen; i++)
+				await Task.Delay (100);
+			var items = editor.Completion.Items;
+			LoggingService.LogInfo ("Smoke test: completion shows {0} items", items.Count);
+			var hasWriteLine = items.Contains ("WriteLine");
+			await Task.Delay (300);
+			editor.Completion.Close ();
+			editor.Document.Remove (insertAt, Typed.Length);
+			return hasWriteLine ? null : "completion after Console. does not offer WriteLine";
+		}
+
 		static async Task<string> RunStartupProjectAsync (Solution sln)
 		{
 			var project = sln.StartupItem as Project ?? sln.GetAllProjects ().FirstOrDefault ();
 			if (project == null)
 				return "no project to run";
+			foreach (var configuration in project.GetRunConfigurations ().OfType<ProcessRunConfiguration> ())
+				configuration.ExternalConsole = false;
 			await IdeApp.ProjectOperations.Execute (project).Task;
 			var expected = Environment.GetEnvironmentVariable ("MD_SMOKE_RUN_EXPECT") ?? "Hello, World!";
 			for (var i = 0; i < 50; i++) {
-				var output = IdeApp.Workbench.Pads
-					.Select (p => p.Content)
-					.OfType<OutputPad> ()
-					.FirstOrDefault (o => o.TypeTag == ModernProgressMonitorManager.ApplicationOutputId)?.Text;
+				var output = OutputText (ModernProgressMonitorManager.ApplicationOutputId);
 				if (output != null && output.Contains (expected, StringComparison.Ordinal)) {
 					LoggingService.LogInfo ("Smoke test: the application wrote \"{0}\"", expected);
 					return null;
@@ -200,9 +238,15 @@ namespace Quark.Modern.Hosting
 			return "the application output does not contain \"" + expected + "\"";
 		}
 
-		void SaveScreenshot (string name)
+		static string OutputText (string typeTag) => IdeApp.Workbench.Pads
+			.Select (p => p.Content)
+			.OfType<OutputPad> ()
+			.FirstOrDefault (o => o.TypeTag == typeTag)?.Text;
+
+		async Task SaveScreenshotAsync (string name)
 		{
 			try {
+				await Dispatcher.UIThread.InvokeAsync (() => { }, DispatcherPriority.Background);
 				var window = ModernWorkbench.Instance.Window;
 				var size = new PixelSize ((int)Math.Ceiling (window.Bounds.Width), (int)Math.Ceiling (window.Bounds.Height));
 				using var bitmap = new RenderTargetBitmap (size, new Vector (96, 96));

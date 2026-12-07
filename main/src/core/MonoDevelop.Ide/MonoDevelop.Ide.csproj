@@ -748,6 +748,7 @@
     <Compile Include="MonoDevelop.Ide.RoslynServices/RoslynLogger.cs" />
     <Compile Include="MonoDevelop.Ide.RoslynServices/RoslynFileLogger.cs" />
     <Compile Include="MonoDevelop.Ide.Gui.Documents/DocumentController.cs" />
+    <Compile Include="MonoDevelop.Ide.Gui.Documents/ICaretNavigator.cs" />
     <Compile Include="MonoDevelop.Ide.Gui.Documents/DocumentControllerRole.cs" />
     <Compile Include="MonoDevelop.Ide.Gui.Documents/DocumentModel.cs" />
     <Compile Include="MonoDevelop.Ide.Gui.Documents/FileModel.cs" />

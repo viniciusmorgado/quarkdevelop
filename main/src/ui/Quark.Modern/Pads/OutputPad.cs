@@ -66,6 +66,7 @@ namespace Quark.Modern.Pads
 			editor.Bind (TextEditor.ForegroundProperty, editor.GetResourceObservable ("Brush.Text.Primary"));
 			editor.Background = Brushes.Transparent;
 			editor.FontSize = 12;
+			editor.Options.AllowScrollBelowDocument = false;
 			var clear = new Button { Classes = { "tool", "dock" }, Content = Icons.Create ("clean", 16), Focusable = false };
 			ToolTip.SetTip (clear, GettextCatalog.GetString ("Clear"));
 			clear.Click += (sender, args) => Clear ();
@@ -81,7 +82,12 @@ namespace Quark.Modern.Pads
 
 		public int InstanceNum { get; }
 
-		public string Text => editor.Document.Text;
+		public string Text {
+			get {
+				lock (pendingLock)
+					return editor.Document.Text + pending;
+			}
+		}
 
 		public bool AllowReuse { get; private set; } = true;
 

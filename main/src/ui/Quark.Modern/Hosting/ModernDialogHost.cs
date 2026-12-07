@@ -147,32 +147,32 @@ namespace Quark.Modern.Hosting
 			switch (data.Action) {
 			case FileChooserAction.SelectFolder:
 			case FileChooserAction.CreateFolder: {
-				var folders = await storage.OpenFolderPickerAsync (new FolderPickerOpenOptions {
-					Title = data.Title,
-					AllowMultiple = data.SelectMultiple,
-					SuggestedStartLocation = start,
-				});
-				return folders.Select (f => (FilePath)f.TryGetLocalPath ()).Where (p => !p.IsNullOrEmpty).ToArray ();
-			}
+					var folders = await storage.OpenFolderPickerAsync (new FolderPickerOpenOptions {
+						Title = data.Title,
+						AllowMultiple = data.SelectMultiple,
+						SuggestedStartLocation = start,
+					});
+					return folders.Select (f => (FilePath)f.TryGetLocalPath ()).Where (p => !p.IsNullOrEmpty).ToArray ();
+				}
 			case FileChooserAction.Save: {
-				var file = await storage.SaveFilePickerAsync (new FilePickerSaveOptions {
-					Title = data.Title,
-					SuggestedFileName = data.InitialFileName,
-					SuggestedStartLocation = start,
-					FileTypeChoices = Filters (data),
-				});
-				var path = file?.TryGetLocalPath ();
-				return path == null ? null : new FilePath[] { path };
-			}
+					var file = await storage.SaveFilePickerAsync (new FilePickerSaveOptions {
+						Title = data.Title,
+						SuggestedFileName = data.InitialFileName,
+						SuggestedStartLocation = start,
+						FileTypeChoices = Filters (data),
+					});
+					var path = file?.TryGetLocalPath ();
+					return path == null ? null : new FilePath[] { path };
+				}
 			default: {
-				var files = await storage.OpenFilePickerAsync (new FilePickerOpenOptions {
-					Title = data.Title,
-					AllowMultiple = data.SelectMultiple,
-					SuggestedStartLocation = start,
-					FileTypeFilter = Filters (data),
-				});
-				return files.Select (f => (FilePath)f.TryGetLocalPath ()).Where (p => !p.IsNullOrEmpty).ToArray ();
-			}
+					var files = await storage.OpenFilePickerAsync (new FilePickerOpenOptions {
+						Title = data.Title,
+						AllowMultiple = data.SelectMultiple,
+						SuggestedStartLocation = start,
+						FileTypeFilter = Filters (data),
+					});
+					return files.Select (f => (FilePath)f.TryGetLocalPath ()).Where (p => !p.IsNullOrEmpty).ToArray ();
+				}
 			}
 		}
 

@@ -311,7 +311,11 @@ namespace Quark.Modern.Shell
 				for (var i = 0; i < segments.Length - 1; i++)
 					parts.Add ((segments[i], "folder"));
 			}
-			parts.Add ((file.FileName, "file"));
+			var symbols = (tab.Controller as Quark.Modern.Editor.ModernTextEditorController)?.Editor?.SymbolPath.Where (s => s.Icon != "namespace").ToList ();
+			if (symbols != null && symbols.Count > 0)
+				parts.AddRange (symbols.Select (s => (s.Text, s.Icon)));
+			else
+				parts.Add ((file.FileName, "file"));
 			return Build (parts);
 		}
 

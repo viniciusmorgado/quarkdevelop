@@ -670,6 +670,8 @@ namespace MonoDevelop.Ide.Gui.Documents
 			FileSettingsStore.Remove (doc.FileName);
 			doc.DisableAutoScroll ();
 
+			doc.RunWhenContentAdded<ICaretNavigator> (navigator => navigator.MoveCaret (info.Line, info.Column, info.Offset));
+
 			doc.RunWhenContentAdded<ITextView> (textView => {
 				var ipos = doc.Editor;
 				if (ipos != null) {
