@@ -116,6 +116,7 @@ namespace Quark.Modern.Shell
 			if (current == pad) {
 				current = null;
 				contentHost.Child = null;
+				pad.RaiseContentHidden ();
 				if (pads.Count > 0)
 					Select (pads[0]);
 			}
