@@ -1,0 +1,233 @@
+//
+// ModernSmokeTest.cs
+//
+// Copyright (c) 2026 MonoDevelop contributors
+//
+// Permission is hereby granted, free of charge, to any person obtaining a copy
+// of this software and associated documentation files (the "Software"), to deal
+// in the Software without restriction, including without limitation the rights
+// to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+// copies of the Software, and to permit persons to whom the Software is
+// furnished to do so, subject to the following conditions:
+//
+// The above copyright notice and this permission notice shall be included in
+// all copies or substantial portions of the Software.
+//
+// THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+// IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+// FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+// AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+// LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+// OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+// THE SOFTWARE.
+
+using System;
+using System.Diagnostics;
+using System.IO;
+using System.Linq;
+using System.Threading;
+using System.Threading.Tasks;
+using Avalonia;
+using Avalonia.Media.Imaging;
+using MonoDevelop.Core;
+using MonoDevelop.Core.Logging;
+using MonoDevelop.Ide;
+using MonoDevelop.Projects;
+using Quark.Modern.Pads;
+using Quark.Modern.Shell;
+using Quark.Modern.Styling;
+
+namespace Quark.Modern.Hosting
+{
+	sealed class ModernSmokeTest : IDisposable
+	{
+		const string DefaultSolution = MonoDevelopOptions.DefaultSmokeTestSolution;
+		const int ExitSuccess = 0;
+		const int ExitBuildErrors = 1;
+		const int ExitFailure = 2;
+		const int MainWindowTimeoutSeconds = 60;
+
+		readonly FilePath solution;
+		readonly FilePath outputDirectory;
+		readonly Stopwatch clock = Stopwatch.StartNew ();
+		FileLogger logger;
+		Timer watchdog;
+		int unhandledExceptions;
+		int exited;
+
+		ModernSmokeTest (FilePath solution, FilePath outputDirectory)
+		{
+			this.solution = solution;
+			this.outputDirectory = outputDirectory;
+		}
+
+		public static ModernSmokeTest Start (ref string[] args)
+		{
+			var sln = args.FirstOrDefault (a => a.EndsWith (".sln", StringComparison.OrdinalIgnoreCase) || a.EndsWith (".slnx", StringComparison.OrdinalIgnoreCase) || a.EndsWith (".csproj", StringComparison.OrdinalIgnoreCase));
+			args = args.Where (a => !ReferenceEquals (a, sln)).ToArray ();
+			var output = Environment.GetEnvironmentVariable ("MD_SMOKE_OUT");
+			var test = new ModernSmokeTest (
+				Path.GetFullPath (sln ?? DefaultSolution),
+				Path.GetFullPath (string.IsNullOrEmpty (output) ? Path.Combine ("out", "smoke") : output));
+			Directory.CreateDirectory (test.outputDirectory);
+			test.logger = new FileLogger (test.outputDirectory.Combine ("ide.log"), false) { Name = "SmokeTestLogger" };
+			LoggingService.AddLogger (test.logger);
+			var previousHandler = LoggingService.UnhandledErrorOccurred;
+			LoggingService.UnhandledErrorOccurred = (reportCrashes, ex, willShutDown) => {
+				Interlocked.Increment (ref test.unhandledExceptions);
+				return previousHandler != null ? previousHandler (reportCrashes, ex, willShutDown) : reportCrashes;
+			};
+			if (!int.TryParse (Environment.GetEnvironmentVariable ("MD_SMOKE_TIMEOUT"), out var timeout) || timeout <= 0)
+				timeout = 600;
+			test.watchdog = new Timer (_ => test.Exit (ExitFailure, $"timeout after {timeout} s"), null, TimeSpan.FromSeconds (timeout), Timeout.InfiniteTimeSpan);
+			LoggingService.LogInfo ("Smoke test: solution {0}, output {1}", test.solution, test.outputDirectory);
+			return test;
+		}
+
+		public async Task RunAsync ()
+		{
+			try {
+				var failure = await RunStepsAsync ();
+				if (failure != null)
+					Exit (failure.Value.Code, failure.Value.Reason);
+				else
+					Exit (unhandledExceptions > 0 ? ExitFailure : ExitSuccess, unhandledExceptions > 0 ? unhandledExceptions + " unhandled exceptions" : "passed");
+			} catch (Exception ex) {
+				LoggingService.LogError ("Smoke test failed", ex);
+				Exit (ExitFailure, ex.Message);
+			}
+		}
+
+		async Task<(int Code, string Reason)?> RunStepsAsync ()
+		{
+			while (ModernWorkbench.Instance?.Window?.IsVisible != true) {
+				if (clock.Elapsed > TimeSpan.FromSeconds (MainWindowTimeoutSeconds))
+					return (ExitFailure, "the main window did not appear");
+				await Task.Delay (100);
+			}
+			LoggingService.LogInfo ("Smoke test: main window shown after {0:F1} s", clock.Elapsed.TotalSeconds);
+			if (!await IdeApp.Workspace.OpenWorkspaceItem (solution))
+				return (ExitFailure, "could not open " + solution);
+			await Task.Delay (3000);
+			var sln = IdeApp.Workspace.GetAllSolutions ().FirstOrDefault ();
+			if (sln == null)
+				return (ExitFailure, solution + " did not load as a solution");
+			LoggingService.LogInfo ("Smoke test: loaded {0} ({1} projects)", sln.Name, sln.GetAllProjects ().Count ());
+
+			var treeFailure = await OpenFromTreeAsync (sln);
+			SaveScreenshot ("loaded.png");
+			if (treeFailure != null)
+				return (ExitFailure, "solution explorer: " + treeFailure);
+			if (Environment.GetEnvironmentVariable ("MD_SMOKE_NO_BUILD") == "1")
+				return null;
+
+			var result = await IdeApp.ProjectOperations.Build (sln).Task;
+			var errors = result?.ErrorCount ?? 1;
+			LoggingService.LogInfo ("Smoke test: build finished with {0} errors, {1} warnings", errors, result?.WarningCount ?? 0);
+			if (result != null) {
+				foreach (var error in result.Errors.Where (e => !e.IsWarning))
+					LoggingService.LogError ("Smoke test: build error {0}({1},{2}): {3} {4}", error.FileName, error.Line, error.Column, error.ErrorNumber, error.ErrorText);
+			}
+			await Task.Delay (1000);
+			SaveScreenshot ("build.png");
+			if (errors > 0)
+				return (ExitBuildErrors, errors + " build errors");
+
+			if (Environment.GetEnvironmentVariable ("MD_SMOKE_RUN") == "1") {
+				var runFailure = await RunStartupProjectAsync (sln);
+				SaveScreenshot ("run.png");
+				if (runFailure != null)
+					return (ExitFailure, "run: " + runFailure);
+			}
+
+			if (Environment.GetEnvironmentVariable ("MD_SMOKE_THEME") == "1") {
+				ModernTheme.Toggle ();
+				await Task.Delay (500);
+				SaveScreenshot ("theme.png");
+				ModernTheme.Toggle ();
+			}
+			return null;
+		}
+
+		static async Task<string> OpenFromTreeAsync (Solution sln)
+		{
+			var pad = SolutionExplorerPad.Current;
+			if (pad == null)
+				return "the pad was not created";
+			var requested = Environment.GetEnvironmentVariable ("MD_SMOKE_OPEN");
+			var file = string.IsNullOrEmpty (requested)
+				? sln.GetAllProjects ().SelectMany (p => p.Files).FirstOrDefault (f => f.FilePath.Extension == ".cs" && f.Subtype == Subtype.Code)
+				: sln.GetAllProjects ().SelectMany (p => p.Files).FirstOrDefault (f => f.FilePath == sln.BaseDirectory.Combine (requested));
+			if (file == null)
+				return "no file to open";
+			var navigator = pad.Model.GetNodeAtObject (file, true);
+			if (navigator == null)
+				return "no tree node for " + file.FilePath;
+			navigator.ExpandToNode ();
+			navigator.Selected = true;
+			navigator.ScrollToNode ();
+			LoggingService.LogInfo ("Smoke test: tree node {0} selected", navigator.NodeName);
+			pad.Model.ActivateSelected ();
+			for (var i = 0; i < 100; i++) {
+				if (IdeApp.Workbench.ActiveDocument?.FilePath == file.FilePath) {
+					LoggingService.LogInfo ("Smoke test: {0} opened from the tree", file.FilePath.FileName);
+					await Task.Delay (500);
+					return null;
+				}
+				await Task.Delay (100);
+			}
+			return file.FilePath.FileName + " did not open from the tree";
+		}
+
+		static async Task<string> RunStartupProjectAsync (Solution sln)
+		{
+			var project = sln.StartupItem as Project ?? sln.GetAllProjects ().FirstOrDefault ();
+			if (project == null)
+				return "no project to run";
+			await IdeApp.ProjectOperations.Execute (project).Task;
+			var expected = Environment.GetEnvironmentVariable ("MD_SMOKE_RUN_EXPECT") ?? "Hello, World!";
+			for (var i = 0; i < 50; i++) {
+				var output = IdeApp.Workbench.Pads
+					.Select (p => p.Content)
+					.OfType<OutputPad> ()
+					.FirstOrDefault (o => o.TypeTag == ModernProgressMonitorManager.ApplicationOutputId)?.Text;
+				if (output != null && output.Contains (expected, StringComparison.Ordinal)) {
+					LoggingService.LogInfo ("Smoke test: the application wrote \"{0}\"", expected);
+					return null;
+				}
+				await Task.Delay (100);
+			}
+			return "the application output does not contain \"" + expected + "\"";
+		}
+
+		void SaveScreenshot (string name)
+		{
+			try {
+				var window = ModernWorkbench.Instance.Window;
+				var size = new PixelSize ((int)Math.Ceiling (window.Bounds.Width), (int)Math.Ceiling (window.Bounds.Height));
+				using var bitmap = new RenderTargetBitmap (size, new Vector (96, 96));
+				bitmap.Render (window);
+				bitmap.Save (outputDirectory.Combine (name), new PngBitmapEncoderOptions ());
+			} catch (Exception ex) {
+				LoggingService.LogError ("Smoke test: screenshot failed", ex);
+			}
+		}
+
+		public void Dispose ()
+		{
+			watchdog?.Dispose ();
+			logger?.Dispose ();
+		}
+
+		void Exit (int code, string reason)
+		{
+			if (Interlocked.Exchange (ref exited, 1) != 0)
+				return;
+			watchdog?.Dispose ();
+			LoggingService.LogInfo ("Smoke test: exit code {0} ({1}) after {2:F1} s", code, reason, clock.Elapsed.TotalSeconds);
+			LoggingService.RemoveLogger (logger.Name);
+			logger.Dispose ();
+			Environment.Exit (code);
+		}
+	}
+}

@@ -87,8 +87,7 @@ namespace Quark.Modern
 
 		public Func<System.Threading.Tasks.Task> StartSmokeTest (ref string[] args)
 		{
-			LoggingService.LogWarning ("The smoke test is not available in Quark Modern yet.");
-			return null;
+			return ModernSmokeTest.Start (ref args).RunAsync;
 		}
 
 		public INativeWidgetHost NativeWidgetHost => ModernNativeWidgetHost.Instance;

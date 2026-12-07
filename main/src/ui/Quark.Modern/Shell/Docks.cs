@@ -331,7 +331,7 @@ namespace Quark.Modern.Shell
 				Tab.Bind (Border.BackgroundProperty, Tab.GetResourceObservable (key));
 		}
 
-		void UpdateLabel () => label.Text = (title ?? Id ?? "").Replace ("_", "");
+		void UpdateLabel () => label.Text = Id == "ProjectPad" ? GettextCatalog.GetString ("Solution Explorer") : (title ?? Id ?? "").Replace ("_", "");
 
 		static string IconFor (string id) => id switch {
 			"ProjectPad" => "solution",

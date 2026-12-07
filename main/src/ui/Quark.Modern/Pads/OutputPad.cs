@@ -81,6 +81,8 @@ namespace Quark.Modern.Pads
 
 		public int InstanceNum { get; }
 
+		public string Text => editor.Document.Text;
+
 		public bool AllowReuse { get; private set; } = true;
 
 		public ProgressMonitor CurrentMonitor { get; private set; }
