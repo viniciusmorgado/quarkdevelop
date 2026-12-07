@@ -122,6 +122,9 @@ namespace Quark.Modern.Hosting
 			if (treeFailure != null)
 				return (ExitFailure, "solution explorer: " + treeFailure);
 			if (Environment.GetEnvironmentVariable ("MD_SMOKE_EDIT") == "1") {
+				var padsFailure = await CheckSidePadsAsync ();
+				if (padsFailure != null)
+					return (ExitFailure, "side pads: " + padsFailure);
 				var editFailure = await CheckEditorAsync ();
 				await SaveScreenshotAsync ("completion.png");
 				if (editFailure != null)
@@ -223,6 +226,20 @@ namespace Quark.Modern.Hosting
 			editor.Completion.Close ();
 			editor.Document.Remove (insertAt, Typed.Length);
 			return hasWriteLine ? null : "completion after Console. does not offer WriteLine";
+		}
+
+		static async Task<string> CheckSidePadsAsync ()
+		{
+			var structure = IdeApp.Workbench.Pads.DocumentOutlinePad?.Content as StructurePad;
+			var properties = IdeApp.Workbench.Pads.PropertyPad?.Content as PropertiesPad;
+			if (structure == null || properties == null)
+				return "the Structure or Properties pad is missing";
+			for (var i = 0; i < 100 && (structure.Items.Count == 0 || properties.Values.Count == 0); i++)
+				await Task.Delay (100);
+			LoggingService.LogInfo ("Smoke test: structure shows {0}; properties show {1}", string.Join (", ", structure.Items.Select (item => item.Text)), string.Join (", ", properties.Values.Select (value => value.Name + "=" + value.Value)));
+			if (structure.Items.Count == 0)
+				return "the Structure pad is empty";
+			return properties.Values.Count == 0 ? "the Properties pad is empty" : null;
 		}
 
 		async Task<string> CheckErrorFlowAsync (Solution sln)

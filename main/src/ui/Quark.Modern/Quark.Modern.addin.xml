@@ -9,6 +9,20 @@
 		defaultPlacement = "Bottom"
 		defaultStatus = "Dockable"
 		defaultLayout = "*"/>
+	<Pad id = "MonoDevelop.DesignerSupport.PropertyPad"
+		_label = "Properties"
+		icon = "md-properties-pad"
+		class = "Quark.Modern.Pads.PropertiesPad"
+		defaultPlacement = "Right"
+		defaultStatus = "Dockable"
+		defaultLayout = "*"/>
+	<Pad id = "MonoDevelop.DesignerSupport.DocumentOutlinePad"
+		_label = "Structure"
+		icon = "md-document-outline-pad"
+		class = "Quark.Modern.Pads.StructurePad"
+		defaultPlacement = "Right"
+		defaultStatus = "Dockable"
+		defaultLayout = "*"/>
 </Extension>
 
 </ExtensionModel>

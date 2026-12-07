@@ -232,7 +232,12 @@ namespace Quark.Modern.Shell
 
 		public bool HasFocus => host.IsKeyboardFocusWithin;
 
-		public PadContent Content => Codon.Initialized ? Codon.PadContent : null;
+		public PadContent Content {
+			get {
+				EnsureContent ();
+				return Codon.Initialized ? Codon.PadContent : null;
+			}
+		}
 
 		public event EventHandler<VisibilityChangeEventArgs> PadShown;
 
