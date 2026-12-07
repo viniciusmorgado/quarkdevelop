@@ -42,6 +42,7 @@ using MonoDevelop.Core;
 using MonoDevelop.Ide;
 using MonoDevelop.Ide.Commands;
 using MonoDevelop.Ide.Gui.Documents;
+using MonoDevelop.Ide.TypeSystem;
 using MonoDevelop.Projects;
 using Quark.Modern.Shell;
 using Quark.Modern.Styling;
@@ -109,6 +110,7 @@ namespace Quark.Modern.Editor
 				AnalyzeAsync ().Ignore ();
 			});
 			ModernTheme.Changed += OnThemeChanged;
+			MonoDevelopWorkspace.LoadingFinished += OnWorkspaceLoaded;
 			ApplyTheme ();
 
 			SetFileName (fileName, owner);
@@ -313,6 +315,8 @@ namespace Quark.Modern.Editor
 			ToolTip.SetIsOpen (view, true);
 		}
 
+		void OnWorkspaceLoaded (object sender, EventArgs e) => Dispatcher.UIThread.Post (ScheduleAnalysis);
+
 		void OnThemeChanged (object sender, EventArgs e)
 		{
 			ApplyTheme ();
@@ -451,6 +455,7 @@ namespace Quark.Modern.Editor
 			analysis?.Dispose ();
 			completion.Dispose ();
 			ModernTheme.Changed -= OnThemeChanged;
+			MonoDevelopWorkspace.LoadingFinished -= OnWorkspaceLoaded;
 			if (buffer != null)
 				buffer.Changed -= OnBufferChanged;
 			openDocument?.Dispose ();
