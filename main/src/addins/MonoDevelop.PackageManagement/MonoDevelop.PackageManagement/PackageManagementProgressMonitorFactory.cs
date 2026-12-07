@@ -29,7 +29,6 @@ using MonoDevelop.Ide.Gui;
 using MonoDevelop.Ide;
 using MonoDevelop.Core.Execution;
 using MonoDevelop.Ide.Gui.Pads;
-using Quark.Gtk.Gui.Pads;
 using System;
 using System.Linq;
 using System.Threading;
@@ -84,8 +83,8 @@ namespace MonoDevelop.PackageManagement
 		void ConfigureConsoleClearing (bool clearConsole)
 		{
 			var pad = IdeApp.Workbench.Pads.FirstOrDefault (p => p.Id.StartsWith ("OutputPad-PackageConsole-", StringComparison.Ordinal));
-			if (pad?.Content is DefaultMonitorPad monitorPad)
-				monitorPad.ClearOnBeginProgress = clearConsole;
+			if (pad?.Content is IOutputMonitorView monitorView)
+				monitorView.ClearOnBeginProgress = clearConsole;
 		}
 	}
 }

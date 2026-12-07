@@ -17,19 +17,14 @@
     <Compile Include="MonoDevelop.DotNetCore/DotNetCoreSdkPaths.cs" />
     <Compile Include="MonoDevelop.DotNetCore/DotNetCoreCanReferenceProjectExtension.cs" />
     <Compile Include="MonoDevelop.DotNetCore/DotNetCliToolReference.cs" />
-    <Compile Include="MonoDevelop.DotNetCore/DotNetCoreRuntimeOptionsPanel.cs" />
-    <Compile Include="MonoDevelop.DotNetCore.Gui/DotNetCoreRuntimeOptionsPanelWidget.cs" />
-    <Compile Include="MonoDevelop.DotNetCore.Gui/DotNetCoreRuntimeOptionsPanelWidget.Gui.cs" />
     <Compile Include="MonoDevelop.DotNetCore/DotNetCoreProjectSupportedTargetFrameworks.cs" />
     <Compile Include="MonoDevelop.DotNetCore/TargetFrameworkExtensions.cs" />
-    <Compile Include="MonoDevelop.DotNetCore/DummyMSBuildOptionsPanel.cs" />
     <Compile Include="MonoDevelop.DotNetCore/TargetFrameworkMonikerExtensions.cs" />
     <Compile Include="MonoDevelop.DotNetCore.NodeBuilders/ProjectDependenciesNode.cs" />
     <Compile Include="MonoDevelop.DotNetCore/ProjectReferenceExtensions.cs" />
     <Compile Include="MonoDevelop.DotNetCore.NodeBuilders/ProjectDependenciesNodeBuilder.cs" />
     <Compile Include="MonoDevelop.DotNetCore.NodeBuilders/AssemblyDependenciesNodeBuilder.cs" />
     <Compile Include="MonoDevelop.DotNetCore.NodeBuilders/AssemblyDependenciesNode.cs" />
-    <Compile Include="MonoDevelop.DotNetCore/DotNetMigrate.cs" />
     <Compile Include="MonoDevelop.DotNetCore.NodeBuilders/DependenciesNode.cs" />
     <Compile Include="MonoDevelop.DotNetCore.NodeBuilders/DependenciesNodeBuilder.cs" />
     <Compile Include="MonoDevelop.DotNetCore.NodeBuilders/DependenciesNodeBuilderExtension.cs" />
@@ -47,7 +42,6 @@
     <Compile Include="MonoDevelop.DotNetCore.NodeBuilders/PackageDependencyNodeCache.cs" />
     <Compile Include="MonoDevelop.DotNetCore.NodeBuilders/SdkDependenciesNode.cs" />
     <Compile Include="MonoDevelop.DotNetCore.NodeBuilders/SdkDependenciesNodeBuilder.cs" />
-    <Compile Include="MonoDevelop.DotNetCore/DotNetCoreRunConfigurationEditor.cs" />
     <Compile Include="MonoDevelop.DotNetCore/DotNetCoreRunConfiguration.cs" />
     <Compile Include="MonoDevelop.DotNetCore/DotNetCoreSdkInstalledCondition.cs" />
     <Compile Include="MonoDevelop.DotNetCore/DotNetCoreSdk.cs" />
@@ -56,9 +50,6 @@
     <Compile Include="MonoDevelop.DotNetCore.NodeBuilders/DotNetCoreProjectNodeCommandHandler.cs" />
     <Compile Include="MonoDevelop.DotNetCore/DotNetCoreVersion.cs" />
     <Compile Include="MonoDevelop.DotNetCore/DotNetCoreRuntimeVersions.cs" />
-    <Compile Include="MonoDevelop.DotNetCore.Gui/DotNetCoreSdkLocationPanel.cs" />
-    <Compile Include="MonoDevelop.DotNetCore.Gui/DotNetCoreSdkLocationWidget.cs" />
-    <Compile Include="MonoDevelop.DotNetCore.Gui/DotNetCoreSdkLocationWidget.UI.cs" />
     <Compile Include="MonoDevelop.DotNetCore/MonoRuntimeInfoExtensions.cs" />
     <Compile Include="MonoDevelop.DotNetCore.NodeBuilders/PackageDependencyInfo.cs" />
     <Compile Include="MonoDevelop.DotNetCore.NodeBuilders/ProjectAssetsFileReader.cs" />
@@ -99,20 +90,13 @@
   <ItemGroup>
     <InternalsVisibleTo Include="MonoDevelop.AspNetCore" />
     <InternalsVisibleTo Include="MonoDevelop.UnitTesting" />
+    <InternalsVisibleTo Include="MonoDevelop.DotNetCore.Gtk" />
     <InternalsVisibleTo Include="MonoDevelop.DotNetCore.Tests" />
   </ItemGroup>
 
   <ItemGroup>
-    <!--
-      The debugger add-ins are add-in dependencies (the .NET debugger engine, netcoredbg, is T112); the add-in does not
-      register a debugger engine yet.
-    -->
     <ProjectReference Include="../../core/MonoDevelop.Core/MonoDevelop.Core.csproj" Private="false" />
     <ProjectReference Include="../../core/MonoDevelop.Ide/MonoDevelop.Ide.csproj" Private="false" />
-    <ProjectReference Include="../../ui/Quark.Gtk/Quark.Gtk.csproj" Private="false" />
-    <ProjectReference Include="../MonoDevelop.Debugger/MonoDevelop.Debugger.csproj" Private="false" />
-    <ProjectReference Include="../../../vendor/debugger-libs/Mono.Debugging/Mono.Debugging.csproj" Private="false" />
-    <ProjectReference Include="../MonoDevelop.Debugger.VSCodeDebugProtocol/MonoDevelop.Debugger.VsCodeDebugProtocol/MonoDevelop.Debugger.VsCodeDebugProtocol.csproj" Private="false" />
     <ProjectReference Include="../MonoDevelop.PackageManagement/MonoDevelop.PackageManagement.csproj" Private="false" />
     <ProjectReference Include="../../../vendor/xwt/Xwt/Xwt.csproj" Private="false" />
     <ProjectReference Include="../MonoDevelop.DesignerSupport/MonoDevelop.DesignerSupport.csproj" Private="false" />
@@ -120,7 +104,7 @@
 
   <ItemGroup>
     <!--
-      GtkSharp, Newtonsoft.Json and the template engine come transitively from MonoDevelop.Ide; the NuGet client
+      Newtonsoft.Json and the template engine come transitively from MonoDevelop.Ide; the NuGet client
       assemblies are compile-only and load from the .NET SDK (ADR 0020, Common.targets): the add-in ships none.
     -->
     <PackageReference Include="Mono.Addins" />

@@ -13,10 +13,7 @@ using Mono.Addins.Description;
 
 [assembly:AddinDependency ("Core", MonoDevelop.BuildInfo.Version)]
 [assembly:AddinDependency ("Ide", MonoDevelop.BuildInfo.Version)]
-[assembly:AddinDependency ("Quark.Gtk", MonoDevelop.BuildInfo.Version)]
-[assembly:AddinDependency ("CSharpBinding", MonoDevelop.BuildInfo.Version)]
-[assembly:AddinDependency ("Debugger", MonoDevelop.BuildInfo.Version)]
-[assembly:AddinDependency ("Debugger.VsCodeDebugProtocol", MonoDevelop.BuildInfo.Version)]
+[assembly:AddinDependency ("CSharpBinding.Core", MonoDevelop.BuildInfo.Version)]
 [assembly:AddinDependency ("DesignerSupport", MonoDevelop.BuildInfo.Version)]
 [assembly:AddinDependency ("PackageManagement", MonoDevelop.BuildInfo.Version)]
 // UnitTesting is not ported yet (T101); the .NET test platform adapter is not compiled.

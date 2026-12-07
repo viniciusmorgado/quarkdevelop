@@ -10,7 +10,6 @@
 	<Extension path="/MonoDevelop/Ide/Pads/ProjectPad">
 		<NodeBuilder class="MonoDevelop.DotNetCore.NodeBuilders.DotNetCoreFolderNodeBuilderExtension" />
 		<NodeBuilder class="MonoDevelop.DotNetCore.NodeBuilders.DotNetCoreProjectNodeBuilderExtension" />
- 		<NodeBuilder class="MonoDevelop.DotNetCore.ProjXNodeBuilderExtension" />
 	</Extension>
 
 	<ExtensionPoint path="/MonoDevelop/DotNetCore/ContextMenu/ProjectPad/PackageDependency">
@@ -22,39 +21,8 @@
 		<CommandItem id="MonoDevelop.Ide.Commands.EditCommands.Delete" />
 	</Extension>
 
-	<Extension path="/MonoDevelop/ProjectModel/Gui/ItemOptionPanels/Build/General">
-		<Condition id="FlavorType" value="MonoDevelop.DotNetCore.DotNetCoreProjectExtension">
-			<Panel
-				id="DotNetCoreRuntimeOptionsPanel"
-				replaces="RuntimeOptionsPanel"
-				_label="Runtime Options"
-				class="MonoDevelop.DotNetCore.DotNetCoreRuntimeOptionsPanel" />
-			<Panel
-				id="DotNetCoreMSBuildOptionsPanel"
-				replaces="MSBuildOptionsPanel"
-				_label="Build"
-				class="MonoDevelop.DotNetCore.DummyMSBuildOptionsPanel" />
-		</Condition>
-		<Condition id="ProjectTypeId" value="VisualStudioDotNetCoreCSharpProject">
-			<Panel
-				id="VisualStudioDotNetCoreCSharpCompilerOptionsPanel"
-				_label="C#"
-				class="MonoDevelop.CSharp.Project.CompilerOptionsPanel" />
-		</Condition>
-	</Extension>
-
-	<Extension path="/MonoDevelop/ProjectModel/Gui/ItemOptionPanels/Build/Compiler">
-		<Condition id="ProjectTypeId" value="VisualStudioDotNetCoreCSharpProject">
-			<Panel
-				id="VisualStudioDotNetCoreCSharpCodeGenerationPanel"
-				_label="Compiler"
-				class="MonoDevelop.CSharp.Project.CodeGenerationPanel" />
-		</Condition>
-	</Extension>
-	
 	<Extension path = "/MonoDevelop/Ide/Commands">
 			<Command id = "MonoDevelop.DotNetCore.Commands.DotNetMigrate"
-				defaultHandler = "MonoDevelop.DotNetCore.DotNetMigrateCommandHandler"
 				_label = "Migrate to New Format"
 				description="Migrates old .NET Core project to new format"/>
 	</Extension>
@@ -113,10 +81,6 @@
 		<NodeBuilder class="MonoDevelop.DotNetCore.NodeBuilders.FrameworkReferenceNodeBuilder" />
 	</Extension>
 	
-	<Extension path = "/MonoDevelop/Ide/RunConfigurationEditors">
-		<Class class="MonoDevelop.DotNetCore.DotNetCoreRunConfigurationEditor" runConfigurationType="MonoDevelop.DotNetCore.DotNetCoreRunConfiguration" />
-	</Extension>
-
 	<Extension path="/MonoDevelop/Core/SystemInformation">
 		<Class class="MonoDevelop.DotNetCore.DotNetCoreSystemInformation" />
 		<Class class="MonoDevelop.DotNetCore.DotNetCoreRuntimeSystemInformation" />
@@ -126,16 +90,6 @@
 		Not on .NET: the MSBuildSDKsPath global property provider (MSBuildSdksPathGlobalPropertyProvider) was for
 		.NET Core SDKs older than 1.0.4 and for the SDKs bundled with Mono's MSBuild.
 	-->
-
-	<Extension path="/MonoDevelop/Ide/GlobalOptionsDialog/Projects/SdkLocations">
-		<Section id="DotNetCore" _label=".NET Core" icon="md-platform-netcore">
-			<Panel
-				id="DotNetCoreSdkSettings"
-				_label=".NET Core"
-				fill="true"
-				class="MonoDevelop.DotNetCore.Gui.DotNetCoreSdkLocationPanel" />
-		</Section>
-	</Extension>
 
 	<!--
 	Workaround Visual Studio 2017 problem where it sometimes changes the project type guid

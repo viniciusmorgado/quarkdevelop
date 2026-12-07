@@ -146,6 +146,7 @@
     <ProjectReference Include="../../../ui/Quark.Gtk/Quark.Gtk.csproj" />
     <!-- Brings NuGet.PackageManagement / NuGet.Resolver into the test's deps.json (the rest of NuGet comes from the SDK). -->
     <ProjectReference Include="../MonoDevelop.PackageManagement.csproj" />
+    <ProjectReference Include="../Gtk/MonoDevelop.PackageManagement.Gtk.csproj" />
     <!-- C# project support (the language binding add-in of the project model), registered from the test folder. -->
     <ProjectReference Include="../../CSharpBinding/MonoDevelop.CSharpBinding.Core/MonoDevelop.CSharpBinding.Core.csproj" />
     <!-- An add-in dependency of MonoDevelop.Refactoring (not a project reference of the add-ins). -->

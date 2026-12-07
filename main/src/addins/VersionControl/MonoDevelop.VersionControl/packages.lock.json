@@ -535,6 +535,15 @@
         "dependencies": {
           "MonoDevelop.Core": "[1.0.0, )",
           "MonoDevelop.Ide": "[1.0.0, )",
+          "Xwt": "[1.0.0, )"
+        }
+      },
+      "monodevelop.designersupport.gtk": {
+        "type": "Project",
+        "dependencies": {
+          "MonoDevelop.Core": "[1.0.0, )",
+          "MonoDevelop.DesignerSupport": "[1.0.0, )",
+          "MonoDevelop.Ide": "[1.0.0, )",
           "Quark.Gtk": "[1.0.0, )",
           "Xwt": "[1.0.0, )"
         }
@@ -542,7 +551,6 @@
       "monodevelop.ide": {
         "type": "Project",
         "dependencies": {
-          "GtkSharp": "[3.24.24.95, )",
           "Microsoft.CodeAnalysis.CSharp.Features": "[5.9.0, 5.9.0]",
           "Microsoft.CodeAnalysis.CSharp.Workspaces": "[5.9.0, 5.9.0]",
           "Microsoft.TemplateEngine.Edge": "[10.0.401, )",
@@ -564,14 +572,12 @@
           "Microsoft.VisualStudio.Text.UI.Utilities": "[1.0.0, )",
           "Microsoft.VisualStudio.Threading": "[18.7.23, )",
           "Mono.Addins": "[1.4.1, )",
-          "Mono.Addins.GuiGtk3": "[1.0.0, )",
           "Mono.Addins.Setup": "[1.4.1, )",
           "MonoDevelop.Core": "[1.0.0, )",
           "MonoDevelop.Wpf.Primitives": "[1.0.0, )",
           "Newtonsoft.Json": "[13.0.4, )",
           "System.ComponentModel.Composition": "[10.0.12, )",
           "Xwt": "[1.0.0, )",
-          "Xwt.Gtk3": "[1.0.0, )",
           "YamlDotNet": "[18.1.0, )"
         }
       },
@@ -583,6 +589,7 @@
           "MonoDevelop.Core": "[1.0.0, )",
           "MonoDevelop.Debugger": "[1.0.0, )",
           "MonoDevelop.DesignerSupport": "[1.0.0, )",
+          "MonoDevelop.DesignerSupport.Gtk": "[1.0.0, )",
           "MonoDevelop.Ide": "[1.0.0, )",
           "Quark.Gtk": "[1.0.0, )",
           "Xwt": "[1.0.0, )",

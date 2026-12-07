@@ -217,6 +217,7 @@
     <ProjectReference Include="MonoDevelop.CSharpBinding.Core/MonoDevelop.CSharpBinding.Core.csproj" Private="false" />
     <ProjectReference Include="../MonoDevelop.Debugger/MonoDevelop.Debugger.csproj" Private="false" />
     <ProjectReference Include="../MonoDevelop.DesignerSupport/MonoDevelop.DesignerSupport.csproj" Private="false" />
+    <ProjectReference Include="../MonoDevelop.DesignerSupport/Gtk/MonoDevelop.DesignerSupport.Gtk.csproj" Private="false" />
     <ProjectReference Include="../MonoDevelop.Refactoring/MonoDevelop.Refactoring.csproj" Private="false" />
     <ProjectReference Include="../MonoDevelop.SourceEditor2/MonoDevelop.SourceEditor.csproj" Private="false" />
     <ProjectReference Include="../MonoDevelop.UnitTesting/MonoDevelop.UnitTesting.csproj" Private="false" />
