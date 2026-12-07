@@ -6,6 +6,9 @@
 //   - the node types of extension points and node sets, and condition types;
 //   - the attributes class, type, defaultHandler, widget and objectType of extension nodes;
 //   - the ids of command nodes that name an enum member (MonoDevelop.Ide.Commands.FileCommands.Save).
+// It also checks that the path of every extension is an extension point or a node (the children of a condition count
+// as nodes of its parent) declared by the add-in or its dependencies: the engine does not start an add-in that
+// extends a node it cannot see.
 // Framework types (System.*) are not checked. Fails on a name that does not resolve unless it is listed in
 // main/msbuild/Linux/manifest-types-baseline.txt (the names that already did not resolve when the check was added);
 // --update rewrites that list.
@@ -55,6 +58,7 @@ var engineTypes = TypesOf (Path.Combine (bin, "Mono.Addins.dll"));
 var typeAttributes = new HashSet<string> (StringComparer.Ordinal) { "class", "type", "defaultHandler", "widget", "objectType" };
 var commandId = new Regex (@"^[A-Za-z_]\w*(\.[A-Za-z_]\w*){2,}$");
 
+var visiblePaths = new Dictionary<string, HashSet<string>> ();
 var unresolved = new SortedSet<string> (StringComparer.Ordinal);
 foreach (var addin in addins) {
 	var description = addin.Description;
@@ -74,6 +78,13 @@ foreach (var addin in addins) {
 	foreach (var module in new[] { description.MainModule }.Concat (description.OptionalModules.Cast<ModuleDescription> ())) {
 		foreach (Extension extension in module.Extensions)
 			CheckNodes (extension.Path, extension.ExtensionNodes, Check);
+	}
+	var paths = VisiblePaths (addin);
+	foreach (var module in Modules (description)) {
+		foreach (Extension extension in module.Extensions) {
+			if (!paths.Contains (extension.Path))
+				unresolved.Add ($"{addin.Id}: extension path not declared by the add-in or its dependencies: {extension.Path}");
+		}
 	}
 }
 
@@ -120,6 +131,41 @@ HashSet<string> VisibleTypes (Addin addin)
 	return result;
 }
 
+HashSet<string> VisiblePaths (Addin addin)
+{
+	if (visiblePaths.TryGetValue (addin.Id, out var cached))
+		return cached;
+	var result = new HashSet<string> (StringComparer.Ordinal);
+	visiblePaths[addin.Id] = result;
+	var description = addin.Description;
+	foreach (ExtensionPoint point in description.ExtensionPoints)
+		result.Add (point.Path);
+	foreach (var module in Modules (description)) {
+		foreach (Extension extension in module.Extensions)
+			AddNodePaths (result, extension.Path, extension.ExtensionNodes);
+		foreach (Dependency dependency in module.Dependencies) {
+			if (dependency is AddinDependency addinDependency && byId.TryGetValue (Addin.GetIdName (addinDependency.FullAddinId), out var target))
+				result.UnionWith (VisiblePaths (target));
+		}
+	}
+	return result;
+}
+
+static void AddNodePaths (HashSet<string> paths, string path, ExtensionNodeDescriptionCollection nodes)
+{
+	foreach (ExtensionNodeDescription node in nodes) {
+		if (node.NodeName is "Condition" or "ComplexCondition") {
+			AddNodePaths (paths, path, node.ChildNodes);
+			continue;
+		}
+		var nodePath = path + "/" + node.Id;
+		paths.Add (nodePath);
+		AddNodePaths (paths, nodePath, node.ChildNodes);
+	}
+}
+
+static IEnumerable<ModuleDescription> Modules (AddinDescription description) => new[] { description.MainModule }.Concat (description.OptionalModules.Cast<ModuleDescription> ());
+
 HashSet<string> TypesOf (string file)
 {
 	if (typesByAssembly.TryGetValue (file, out var cached))
@@ -164,7 +210,7 @@ static bool Resolves (HashSet<string> types, string typeName)
 
 if (update) {
 	File.WriteAllLines (baselineFile, unresolved);
-	Log ($"{unresolved.Count} unresolved type names written to {Path.GetRelativePath (root, baselineFile)}");
+	Log ($"{unresolved.Count} unresolved names written to {Path.GetRelativePath (root, baselineFile)}");
 	return 0;
 }
 
@@ -175,10 +221,10 @@ foreach (var failure in failures)
 foreach (var gone in accepted.Where (a => !unresolved.Contains (a)))
 	Log ($"resolved now (dotnet scripts/check-manifests.cs -- --update removes it from the baseline): {gone}");
 if (failures.Count > 0) {
-	Console.Error.WriteLine ($"\u001b[1;31merror:\u001b[0m {failures.Count} type names in add-in manifests do not resolve");
+	Console.Error.WriteLine ($"\u001b[1;31merror:\u001b[0m {failures.Count} names in add-in manifests do not resolve");
 	return 1;
 }
-Log ($"every type named in the manifests resolves ({unresolved.Count} accepted by the baseline)");
+Log ($"every type and extension path named in the manifests resolves ({unresolved.Count} accepted by the baseline)");
 return 0;
 
 static string RepoRoot () => Path.GetFullPath (Path.Combine (AppContext.GetData ("EntryPointFileDirectoryPath") as string

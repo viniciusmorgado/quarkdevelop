@@ -65,7 +65,8 @@ add-in loaded in the default `AssemblyLoadContext` ([ADR 0006](adr/0006-mono-add
   `/MonoDevelop/Core/Runtimes`, `/MonoDevelop/ProjectModel/MSBuildItemTypes`, `/MonoDevelop/Ide/Commands` and
   `/MonoDevelop/Ide/Composition` (the assemblies scanned for MEF parts). `Quark.Gtk` declares the extension points
   whose nodes are GTK classes, such as `/MonoDevelop/Ide/Pads`, and holds the extensions that name GTK classes
-  ([ADR 0030](adr/0030-presentation-layer.md)). `scripts/check-manifests.cs` resolves every type that a manifest names.
+  ([ADR 0030](adr/0030-presentation-layer.md)). `scripts/check-manifests.cs` resolves every type and extension path
+  that a manifest names.
 - Each add-in builds into `main/build/AddIns/<AddinBuildDir>`. References between add-ins are
   `Private=false`, so each assembly is shipped once. `scripts/check-assemblies.cs` rejects duplicates.
 - A host finds its add-ins through a `*.addins` file next to it. The IDE scans all of `main/build/AddIns`.

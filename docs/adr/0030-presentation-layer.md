@@ -46,7 +46,11 @@ GTK main loop. The IDE behaves as before; no other user interface is part of thi
   to the manifests of `Quark.Gtk` (`Quark.Gtk.addin.xml` and `ExtensionModel/*.addin.xml`), with the same path, so the
   order of its nodes is kept. Extension points stay in `MonoDevelop.Ide` unless a node type is a GTK class:
   `/MonoDevelop/Ide/Pads` and its node set are declared by `Quark.Gtk`, because `SolutionPadCodon` creates a GTK tree.
-  `scripts/check-manifests.cs` resolves every type named by the manifests against the assemblies each add-in can see.
+  An extension of `MonoDevelop.Ide` below a node that moved (the build output commands in
+  `/MonoDevelop/Ide/Commands/Hidden`) moved with it, because the engine does not start an add-in that extends a node it
+  cannot see.
+  `scripts/check-manifests.cs` resolves every type named by the manifests against the assemblies each add-in can see,
+  and every extension path against the extension points and nodes it can see.
 - **Dependencies.** The add-ins and tests that use moved types reference `Quark.Gtk` and declare
   `[assembly:AddinDependency ("Quark.Gtk", ...)]`. `MonoDevelop.Ide` gives `InternalsVisibleTo` to `Quark.Gtk`, and
   `Quark.Gtk` repeats the friend list of `MonoDevelop.Ide`.
