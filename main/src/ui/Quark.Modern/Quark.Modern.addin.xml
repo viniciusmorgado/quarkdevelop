@@ -1,3 +1,14 @@
 <ExtensionModel>
 
+<Extension path = "/MonoDevelop/Ide/Pads">
+	<Pad id = "MonoDevelop.Ide.Gui.Pads.ErrorListPad"
+		_label = "Error List"
+		icon = "md-errors-list"
+		group = "Logs"
+		class = "Quark.Modern.Pads.ErrorListPad"
+		defaultPlacement = "Bottom"
+		defaultStatus = "Dockable"
+		defaultLayout = "*"/>
+</Extension>
+
 </ExtensionModel>

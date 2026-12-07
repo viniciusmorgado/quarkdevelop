@@ -346,6 +346,11 @@
 		<Setter Property="CornerRadius" Value="{DynamicResource Radius.PopupRow}" />
 		<Setter Property="VerticalContentAlignment" Value="Center" />
 	</Style>
+	<Style Selector="ListBox.table ListBoxItem">
+		<Setter Property="Padding" Value="0" />
+		<Setter Property="CornerRadius" Value="0" />
+		<Setter Property="MinHeight" Value="24" />
+	</Style>
 	<Style Selector="ListBoxItem:pointerover /template/ ContentPresenter#PART_ContentPresenter">
 		<Setter Property="Background" Value="{DynamicResource Brush.Surface.Hover}" />
 	</Style>

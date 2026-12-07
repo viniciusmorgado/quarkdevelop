@@ -33,6 +33,7 @@ using Avalonia.Threading;
 using MonoDevelop.Core;
 using MonoDevelop.Core.Logging;
 using MonoDevelop.Ide;
+using MonoDevelop.Ide.Tasks;
 using MonoDevelop.Projects;
 using Quark.Modern.Editor;
 using Quark.Modern.Pads;
@@ -129,6 +130,12 @@ namespace Quark.Modern.Hosting
 			if (Environment.GetEnvironmentVariable ("MD_SMOKE_NO_BUILD") == "1")
 				return null;
 
+			if (Environment.GetEnvironmentVariable ("MD_SMOKE_ERROR") == "1") {
+				var errorFailure = await CheckErrorFlowAsync (sln);
+				if (errorFailure != null)
+					return (ExitFailure, "error list: " + errorFailure);
+			}
+
 			var result = await IdeApp.ProjectOperations.Build (sln).Task;
 			var errors = result?.ErrorCount ?? 1;
 			LoggingService.LogInfo ("Smoke test: build finished with {0} errors, {1} warnings", errors, result?.WarningCount ?? 0);
@@ -216,6 +223,46 @@ namespace Quark.Modern.Hosting
 			editor.Completion.Close ();
 			editor.Document.Remove (insertAt, Typed.Length);
 			return hasWriteLine ? null : "completion after Console. does not offer WriteLine";
+		}
+
+		async Task<string> CheckErrorFlowAsync (Solution sln)
+		{
+			var document = IdeApp.Workbench.ActiveDocument;
+			var editor = document?.GetContent<CodeEditor> ();
+			if (editor == null)
+				return "the active document has no Modern editor";
+			var insertAt = editor.Document.TextLength;
+			const string Broken = "\nint broken = \"text\";\n";
+			editor.Document.Insert (insertAt, Broken);
+			try {
+				await document.Save ();
+				var result = await IdeApp.ProjectOperations.Build (sln).Task;
+				LoggingService.LogInfo ("Smoke test: the broken build finished with {0} errors", result?.ErrorCount ?? -1);
+				if ((result?.ErrorCount ?? 0) == 0)
+					return "a type error did not fail the build";
+				var pad = IdeApp.Workbench.Pads.ErrorsPad;
+				if (pad?.Content is not ErrorListPad errorList)
+					return "the errors pad is not the Modern error list";
+				pad.BringToFront ();
+				for (var i = 0; i < 50 && errorList.VisibleEntries.Count == 0; i++)
+					await Task.Delay (100);
+				var entry = errorList.VisibleEntries.FirstOrDefault (e => e.Severity == TaskSeverity.Error);
+				if (entry == null)
+					return "the error list shows no error";
+				LoggingService.LogInfo ("Smoke test: the error list shows {0} entries, the first is {1} at {2}:{3}", errorList.VisibleEntries.Count, entry.Code, entry.FileName.FileName, entry.Line);
+				await SaveScreenshotAsync ("errors.png");
+				editor.GoTo (1, 1);
+				errorList.JumpTo (entry);
+				for (var i = 0; i < 50 && editor.TextArea.Caret.Line != entry.Line; i++)
+					await Task.Delay (100);
+				if (editor.TextArea.Caret.Line != entry.Line)
+					return "jumping to the error put the caret on line " + editor.TextArea.Caret.Line + " instead of " + entry.Line;
+				LoggingService.LogInfo ("Smoke test: jumped from the error list to line {0}", entry.Line);
+				return null;
+			} finally {
+				editor.Document.Remove (insertAt, Broken.Length);
+				await document.Save ();
+			}
 		}
 
 		static async Task<string> RunStartupProjectAsync (Solution sln)
