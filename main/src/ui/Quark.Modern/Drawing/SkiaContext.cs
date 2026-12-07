@@ -140,14 +140,24 @@ namespace Quark.Modern.Drawing
 		{
 			while (angle2 < angle1)
 				angle2 += 360;
-			P (backend).ArcTo (Oval (xc, yc, radius), (float)angle1, (float)(angle2 - angle1), P (backend).IsEmpty);
+			AddArc (P (backend), Oval (xc, yc, radius), angle1, angle2 - angle1);
 		}
 
 		public override void ArcNegative (object backend, double xc, double yc, double radius, double angle1, double angle2)
 		{
 			while (angle2 > angle1)
 				angle2 -= 360;
-			P (backend).ArcTo (Oval (xc, yc, radius), (float)angle1, (float)(angle2 - angle1), P (backend).IsEmpty);
+			AddArc (P (backend), Oval (xc, yc, radius), angle1, angle2 - angle1);
+		}
+
+		static void AddArc (SKPath path, SKRect oval, double start, double sweep)
+		{
+			sweep = Math.Clamp (sweep, -360, 360);
+			var fullTurn = Math.Abs (sweep) == 360;
+			var step = fullTurn ? sweep / 2 : sweep;
+			path.ArcTo (oval, (float)start, (float)step, path.IsEmpty);
+			if (fullTurn)
+				path.ArcTo (oval, (float)(start + step), (float)step, false);
 		}
 
 		public override void ClosePath (object backend) => P (backend).Close ();
