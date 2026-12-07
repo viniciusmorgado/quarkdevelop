@@ -29,6 +29,7 @@ using System;
 using MonoDevelop.Ide.CodeCompletion;
 using Gtk;
 using MonoDevelop.Ide.Editor.Extension;
+using Quark.Gtk.Editor.Extension;
 using System.Threading;
 
 namespace MonoDevelop.Debugger

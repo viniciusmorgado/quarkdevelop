@@ -26,6 +26,7 @@
 
 using System;
 using MonoDevelop.Components;
+using Quark.Gtk.Components;
 using MonoDevelop.Ide.Editor.Highlighting;
 
 namespace Mono.TextEditor

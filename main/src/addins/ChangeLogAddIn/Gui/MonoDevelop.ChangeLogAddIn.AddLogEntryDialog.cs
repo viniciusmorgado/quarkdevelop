@@ -26,13 +26,13 @@ namespace MonoDevelop.ChangeLogAddIn
 		
 		private global::Gtk.HBox boxNewFile;
 		
-		private global::MonoDevelop.Components.ImageView image36;
+		private global::Quark.Gtk.Components.ImageView image36;
 		
 		private global::Gtk.Label label7;
 		
 		private global::Gtk.HBox boxNoFile;
 		
-		private global::MonoDevelop.Components.ImageView image37;
+		private global::Quark.Gtk.Components.ImageView image37;
 		
 		private global::Gtk.Label label8;
 		
@@ -40,7 +40,7 @@ namespace MonoDevelop.ChangeLogAddIn
 		
 		private global::Gtk.VBox vbox4;
 		
-		private global::MonoDevelop.Components.ImageView image38;
+		private global::Quark.Gtk.Components.ImageView image38;
 		
 		private global::Gtk.Label label9;
 		
@@ -50,7 +50,7 @@ namespace MonoDevelop.ChangeLogAddIn
 
 		protected virtual void Build ()
 		{
-			MonoDevelop.Components.Gui.Initialize (this);
+			Quark.Gtk.Components.Gui.Initialize (this);
 			// Widget MonoDevelop.ChangeLogAddIn.AddLogEntryDialog
 			this.Events = ((global::Gdk.EventMask)(256));
 			this.Name = "MonoDevelop.ChangeLogAddIn.AddLogEntryDialog";
@@ -140,7 +140,7 @@ namespace MonoDevelop.ChangeLogAddIn
 			this.boxNewFile.Name = "boxNewFile";
 			this.boxNewFile.Spacing = 6;
 			// Container child boxNewFile.Gtk.Box+BoxChild
-			this.image36 = new global::MonoDevelop.Components.ImageView ();
+			this.image36 = new global::Quark.Gtk.Components.ImageView ();
 			this.image36.Name = "image36";
 			this.image36.IconId = "gtk-new";
 			this.image36.IconSize = ((global::Gtk.IconSize)(2));
@@ -171,7 +171,7 @@ namespace MonoDevelop.ChangeLogAddIn
 			this.boxNoFile.Name = "boxNoFile";
 			this.boxNoFile.Spacing = 6;
 			// Container child boxNoFile.Gtk.Box+BoxChild
-			this.image37 = new global::MonoDevelop.Components.ImageView ();
+			this.image37 = new global::Quark.Gtk.Components.ImageView ();
 			this.image37.Name = "image37";
 			this.image37.IconId = "gtk-dialog-warning";
 			this.image37.IconSize = ((global::Gtk.IconSize)(2));
@@ -207,7 +207,7 @@ namespace MonoDevelop.ChangeLogAddIn
 			this.vbox4.Name = "vbox4";
 			this.vbox4.Spacing = 6;
 			// Container child vbox4.Gtk.Box+BoxChild
-			this.image38 = new global::MonoDevelop.Components.ImageView ();
+			this.image38 = new global::Quark.Gtk.Components.ImageView ();
 			this.image38.Name = "image38";
 			this.image38.IconId = "gtk-dialog-info";
 			this.image38.IconSize = ((global::Gtk.IconSize)(2));

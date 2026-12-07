@@ -29,12 +29,16 @@
 
 using System;
 using MonoDevelop.Components;
+using Quark.Gtk.Components;
 using MonoDevelop.Components.Extensions;
 using MonoDevelop.Core;
 using MonoDevelop.Ide;
+using Quark.Gtk;
 using MonoDevelop.Ide.Presentation;
 using MonoDevelop.Ide.Gui.Dialogs;
+using Quark.Gtk.Gui.Dialogs;
 using MonoDevelop.Ide.ProgressMonitoring;
+using Quark.Gtk.ProgressMonitoring;
 using Mono.Addins.GuiGtk3;
 using Quark.Gtk.Components.Extensions;
 using Quark.Gtk.Execution;
@@ -90,7 +94,7 @@ namespace Quark.Gtk
 
 		public bool RunWizard (MonoDevelop.Ide.Gui.Wizard.IWizardDialogController controller, Xwt.WindowFrame parent)
 		{
-			using (var dialog = new MonoDevelop.Ide.Gui.Wizard.WizardDialog (controller)) {
+			using (var dialog = new Quark.Gtk.Gui.Wizard.WizardDialog (controller)) {
 				return dialog.Run (parent);
 			}
 		}
@@ -142,7 +146,7 @@ namespace Quark.Gtk
 				dialog.DestroyWithParent = true;
 			}
 
-			MonoDevelop.Components.IdeThemeGtkExtensions.ApplyTheme (dialog);
+			Quark.Gtk.Components.IdeThemeGtkExtensions.ApplyTheme (dialog);
 
 			if (dialog.Title == null)
 				dialog.Title = BrandingService.ApplicationName;

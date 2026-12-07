@@ -2,6 +2,7 @@
 using System;
 using MonoDevelop.Core;
 using MonoDevelop.Ide.Gui;
+using Quark.Gtk.Gui;
 using MonoDevelop.Ide;
 using System.Collections.Generic;
 using System.Threading.Tasks;
@@ -9,6 +10,7 @@ using MonoDevelop.VersionControl.Dialogs;
 using System.Linq;
 using System.Threading;
 using MonoDevelop.Components;
+using Quark.Gtk.Components;
 
 namespace MonoDevelop.VersionControl
 {

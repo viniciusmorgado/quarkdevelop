@@ -28,6 +28,7 @@ using System;
 using Gtk;
 using Gdk;
 using MonoDevelop.Components;
+using Quark.Gtk.Components;
 using MonoDevelop.Core;
 
 namespace MonoDevelop.AssemblyBrowser

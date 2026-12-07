@@ -34,6 +34,7 @@ using MonoDevelop.Core;
 using MonoDevelop.Projects;
 using UnitTests;
 using MonoDevelop.Ide.Gui;
+using Quark.Gtk.Gui;
 using MonoDevelop.Ide.Projects.FileNesting;
 using MonoDevelop.Core.Execution;
 

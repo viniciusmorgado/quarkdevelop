@@ -41,6 +41,7 @@ using Microsoft.CodeAnalysis.Text;
 using MonoDevelop.AnalysisCore;
 using MonoDevelop.CodeIssues;
 using MonoDevelop.Components;
+using Quark.Gtk.Components;
 using MonoDevelop.Components.Commands;
 using MonoDevelop.Core;
 using MonoDevelop.Core.Text;

@@ -28,12 +28,15 @@ using System;
 using System.Collections.Generic;
 using Gdk;
 using MonoDevelop.Ide;
+using Quark.Gtk;
 using MonoDevelop.Components;
+using Quark.Gtk.Components;
 using MonoDevelop.Ide.Editor.Extension;
 using System.Threading;
 using MonoDevelop.Core.Text;
 using MonoDevelop.Ide.Editor.Highlighting;
 using MonoDevelop.Ide.Gui;
+using Quark.Gtk.Gui;
 
 namespace MonoDevelop.SourceEditor.QuickTasks
 {

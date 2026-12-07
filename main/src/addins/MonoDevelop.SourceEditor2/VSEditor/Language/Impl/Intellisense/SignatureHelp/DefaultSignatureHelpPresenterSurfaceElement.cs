@@ -6,11 +6,15 @@ using System.Threading.Tasks;
 using Gtk;
 using Microsoft.VisualStudio.Platform;
 using MonoDevelop.Components;
+using Quark.Gtk.Components;
 using MonoDevelop.Core;
 using MonoDevelop.Ide;
+using Quark.Gtk;
 using MonoDevelop.Ide.CodeCompletion;
+using Quark.Gtk.CodeCompletion;
 using MonoDevelop.Ide.Editor.Highlighting;
 using MonoDevelop.Ide.Fonts;
+using Quark.Gtk.Fonts;
 using MonoDevelop.Ide.Gui;
 
 namespace Microsoft.VisualStudio.Language.Intellisense.Implementation

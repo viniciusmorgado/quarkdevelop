@@ -35,16 +35,16 @@ namespace MonoDevelop.SourceEditor.Wrappers
 {
 	class TooltipProviderWrapper : TooltipProvider, IDisposable
 	{
-		readonly MonoDevelop.Ide.Editor.TooltipProvider provider;
+		readonly Quark.Gtk.Editor.TooltipProvider provider;
 		Ide.Editor.TooltipItem lastItem;
 
-		public MonoDevelop.Ide.Editor.TooltipProvider OriginalProvider {
+		public Quark.Gtk.Editor.TooltipProvider OriginalProvider {
 			get {
 				return provider;
 			}
 		}
 
-		public TooltipProviderWrapper (MonoDevelop.Ide.Editor.TooltipProvider provider)
+		public TooltipProviderWrapper (Quark.Gtk.Editor.TooltipProvider provider)
 		{
 			ArgumentNullException.ThrowIfNull (provider);
 			this.provider = provider;

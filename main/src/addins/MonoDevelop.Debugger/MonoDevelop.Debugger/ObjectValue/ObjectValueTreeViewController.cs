@@ -34,6 +34,7 @@ using Mono.Debugging.Client;
 
 using MonoDevelop.Core;
 using MonoDevelop.Components;
+using Quark.Gtk.Components;
 
 using Microsoft.VisualStudio.Imaging;
 using Microsoft.VisualStudio.Core.Imaging;

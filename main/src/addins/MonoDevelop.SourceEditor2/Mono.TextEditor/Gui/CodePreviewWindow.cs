@@ -24,11 +24,14 @@
 using System;
 using Gdk;
 using MonoDevelop.Components;
+using Quark.Gtk.Components;
 using MonoDevelop.Ide.Editor;
 using MonoDevelop.Ide.Editor.Highlighting;
 using MonoDevelop.Ide;
+using Quark.Gtk;
 using MonoDevelop.Core;
 using MonoDevelop.Ide.Fonts;
+using Quark.Gtk.Fonts;
 
 namespace Mono.TextEditor
 {
@@ -169,7 +172,7 @@ namespace Mono.TextEditor
 
 		protected override bool OnDrawn (Cairo.Context gtk3cr)
 		{
-			var evnt = new MonoDevelop.Components.Gtk3ExposeEvent (this, gtk3cr);
+			var evnt = new Quark.Gtk.Components.Gtk3ExposeEvent (this, gtk3cr);
 			using (var cr = evnt.CreateContext ()) {
 				// GTK3 hands out a context already clipped to the area to redraw.
 				cr.Translate (Allocation.X, Allocation.Y);

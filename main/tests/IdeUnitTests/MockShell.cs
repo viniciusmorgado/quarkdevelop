@@ -27,8 +27,8 @@
 using System;
 using System.Collections.Generic;
 using System.Threading.Tasks;
-using MonoDevelop.Components.DockNotebook;
 using MonoDevelop.Ide.Gui;
+using Quark.Gtk.Gui;
 using MonoDevelop.Ide.Gui.Documents;
 using MonoDevelop.Ide.Gui.Shell;
 

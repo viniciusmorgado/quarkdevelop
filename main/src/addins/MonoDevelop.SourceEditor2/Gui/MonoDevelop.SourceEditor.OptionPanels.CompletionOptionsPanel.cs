@@ -48,9 +48,9 @@ namespace MonoDevelop.SourceEditor.OptionPanels
 
 		protected virtual void Build ()
 		{
-			MonoDevelop.Components.Gui.Initialize (this);
+			Quark.Gtk.Components.Gui.Initialize (this);
 			// Widget MonoDevelop.SourceEditor.OptionPanels.CompletionOptionsPanel
-			MonoDevelop.Components.BinContainer.Attach (this);
+			Quark.Gtk.Components.BinContainer.Attach (this);
 			this.Name = "MonoDevelop.SourceEditor.OptionPanels.CompletionOptionsPanel";
 			// Container child MonoDevelop.SourceEditor.OptionPanels.CompletionOptionsPanel.Gtk.Container+ContainerChild
 			this.vbox1 = new global::Gtk.VBox ();

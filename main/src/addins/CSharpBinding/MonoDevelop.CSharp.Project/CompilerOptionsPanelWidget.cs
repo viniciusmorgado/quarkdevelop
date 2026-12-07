@@ -34,12 +34,15 @@ using System.Text.RegularExpressions;
 using Gtk;
 
 using MonoDevelop.Components;
-using MonoDevelop.Components.AtkCocoaHelper;
+using Quark.Gtk.Components;
+using Quark.Gtk.Components.AtkCocoaHelper;
 using MonoDevelop.Core;
 using MonoDevelop.Projects;
 using MonoDevelop.Projects.Text;
 using MonoDevelop.Ide.Gui.Dialogs;
+using Quark.Gtk.Gui.Dialogs;
 using MonoDevelop.Ide;
+using Quark.Gtk;
 using MonoDevelop.Ide.TypeSystem;
 using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.CSharp;

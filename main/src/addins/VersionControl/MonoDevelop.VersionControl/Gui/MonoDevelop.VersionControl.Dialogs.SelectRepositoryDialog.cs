@@ -68,7 +68,7 @@ namespace MonoDevelop.VersionControl.Dialogs
 
 		protected virtual void Build ()
 		{
-			MonoDevelop.Components.Gui.Initialize (this);
+			Quark.Gtk.Components.Gui.Initialize (this);
 			// Widget MonoDevelop.VersionControl.Dialogs.SelectRepositoryDialog
 			this.Events = ((global::Gdk.EventMask)(256));
 			this.Name = "MonoDevelop.VersionControl.Dialogs.SelectRepositoryDialog";

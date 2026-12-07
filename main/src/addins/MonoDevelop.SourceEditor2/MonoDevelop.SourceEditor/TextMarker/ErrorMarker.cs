@@ -30,6 +30,7 @@ using MonoDevelop.Ide.Editor;
 using MonoDevelop.Ide.Editor.Highlighting;
 using MonoDevelop.Ide.TypeSystem;
 using MonoDevelop.Components;
+using Quark.Gtk.Components;
 
 namespace MonoDevelop.SourceEditor
 {

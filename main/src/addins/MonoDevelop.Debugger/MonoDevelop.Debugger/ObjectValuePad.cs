@@ -33,7 +33,9 @@ using Mono.Debugging.Client;
 
 using MonoDevelop.Core;
 using MonoDevelop.Ide.Gui;
+using Quark.Gtk.Gui;
 using MonoDevelop.Components;
+using Quark.Gtk.Components;
 
 namespace MonoDevelop.Debugger
 {

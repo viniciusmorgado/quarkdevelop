@@ -31,14 +31,16 @@ using System.Collections.Generic;
 using Gdk;
 using MonoDevelop.Core;
 using MonoDevelop.Ide;
-using MonoDevelop.Components.AtkCocoaHelper;
+using Quark.Gtk.Components.AtkCocoaHelper;
 using MonoDevelop.Components.Commands;
+using Quark.Gtk.Components.Commands;
 using System.Linq;
 using MonoDevelop.Ide.Editor;
 using MonoDevelop.Ide.Editor.Extension;
 using Microsoft.CodeAnalysis;
 using System.Collections.Immutable;
 using MonoDevelop.Components;
+using Quark.Gtk.Components;
 
 namespace MonoDevelop.SourceEditor.QuickTasks
 {

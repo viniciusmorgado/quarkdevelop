@@ -20,7 +20,9 @@ namespace MonoDevelop.SourceEditor
     using Xwt;
     using Mono.TextEditor;
     using MonoDevelop.Components;
+    using Quark.Gtk.Components;
     using MonoDevelop.Ide;
+    using Quark.Gtk;
     using Rect = Xwt.Rectangle;
     using Point = Xwt.Point;
     using Size = Xwt.Size;

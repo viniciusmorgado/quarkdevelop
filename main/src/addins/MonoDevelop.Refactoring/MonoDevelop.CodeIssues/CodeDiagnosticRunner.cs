@@ -29,6 +29,7 @@ using System.Linq;
 using MonoDevelop.AnalysisCore;
 using System.Collections.Generic;
 using MonoDevelop.Ide.Gui;
+using Quark.Gtk.Gui;
 using System.Threading;
 using MonoDevelop.CodeIssues;
 using Microsoft.CodeAnalysis.Diagnostics;

@@ -26,6 +26,7 @@
 
 using System;
 using MonoDevelop.Ide.Gui;
+using Quark.Gtk.Gui;
 using System.Collections.Generic;
 using Mono.Addins;
 

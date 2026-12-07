@@ -31,6 +31,7 @@ using System.Collections.Generic;
 using Gdk;
 using Gtk;
 using MonoDevelop.Components;
+using Quark.Gtk.Components;
 using MonoDevelop.Core;
 
 namespace Mono.TextEditor.Theatrics
@@ -192,7 +193,7 @@ namespace Mono.TextEditor.Theatrics
 
 		protected override bool OnDrawn (Cairo.Context gtk3cr)
 		{
-			var evnt = new MonoDevelop.Components.Gtk3ExposeEvent (this, gtk3cr);
+			var evnt = new Quark.Gtk.Components.Gtk3ExposeEvent (this, gtk3cr);
 			if (canvas != null) {
 				Gdk.CairoHelper.SetSourcePixbuf (gtk3cr, canvas, widget_alloc.X, widget_alloc.Y);
 				gtk3cr.Paint ();

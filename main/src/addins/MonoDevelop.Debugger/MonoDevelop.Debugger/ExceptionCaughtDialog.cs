@@ -36,9 +36,11 @@ using Gtk;
 using Mono.Debugging.Client;
 
 using MonoDevelop.Ide;
+using Quark.Gtk;
 using MonoDevelop.Core;
 using MonoDevelop.Components;
-using MonoDevelop.Components.AtkCocoaHelper;
+using Quark.Gtk.Components;
+using Quark.Gtk.Components.AtkCocoaHelper;
 using MonoDevelop.Ide.TextEditing;
 using MonoDevelop.Ide.Editor.Extension;
 

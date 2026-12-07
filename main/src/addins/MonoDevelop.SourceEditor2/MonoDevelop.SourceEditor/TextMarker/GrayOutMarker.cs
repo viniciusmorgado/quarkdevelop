@@ -28,6 +28,7 @@ using System;
 using Mono.TextEditor;
 using System.Collections.Generic;
 using MonoDevelop.Components;
+using Quark.Gtk.Components;
 using MonoDevelop.Core.Text;
 using MonoDevelop.Ide.Editor.Highlighting;
 

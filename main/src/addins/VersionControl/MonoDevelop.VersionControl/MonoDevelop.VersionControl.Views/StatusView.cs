@@ -9,12 +9,16 @@ using Gtk;
 
 using MonoDevelop.Core;
 using MonoDevelop.Components;
+using Quark.Gtk.Components;
 using MonoDevelop.Components.Commands;
+using Quark.Gtk.Components.Commands;
 using MonoDevelop.Projects;
 using MonoDevelop.Ide;
+using Quark.Gtk;
 using System.Text;
 using MonoDevelop.Ide.Gui.Documents;
 using MonoDevelop.Ide.Gui;
+using Quark.Gtk.Gui;
 using System.Threading.Tasks;
 
 namespace MonoDevelop.VersionControl.Views

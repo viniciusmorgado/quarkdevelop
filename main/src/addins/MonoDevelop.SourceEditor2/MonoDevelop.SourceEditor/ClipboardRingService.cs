@@ -27,10 +27,13 @@ using Gtk;
 
 using Mono.TextEditor;
 using MonoDevelop.Components;
+using Quark.Gtk.Components;
 using MonoDevelop.Core;
 using MonoDevelop.DesignerSupport.Toolbox;
 using MonoDevelop.Ide;
+using Quark.Gtk;
 using MonoDevelop.Ide.Gui;
+using Quark.Gtk.Gui;
 using System.Linq;
 
 namespace MonoDevelop.SourceEditor

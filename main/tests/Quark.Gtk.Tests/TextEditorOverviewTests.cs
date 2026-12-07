@@ -27,6 +27,7 @@ using System.Threading;
 using MonoDevelop.Ide.Editor;
 using NUnit.Framework;
 using MonoDevelop.Components;
+using Quark.Gtk.Components;
 
 // Embedded editors use the legacy (pre-VS-editor) TextEditor API.
 #pragma warning disable CS0618

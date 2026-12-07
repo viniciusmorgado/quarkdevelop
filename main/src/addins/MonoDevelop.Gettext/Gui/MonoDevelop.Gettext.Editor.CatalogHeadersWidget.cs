@@ -38,9 +38,9 @@ namespace MonoDevelop.Gettext.Editor
 
 		protected virtual void Build ()
 		{
-			MonoDevelop.Components.Gui.Initialize (this);
+			Quark.Gtk.Components.Gui.Initialize (this);
 			// Widget MonoDevelop.Gettext.Editor.CatalogHeadersWidget
-			MonoDevelop.Components.BinContainer.Attach (this);
+			Quark.Gtk.Components.BinContainer.Attach (this);
 			this.Name = "MonoDevelop.Gettext.Editor.CatalogHeadersWidget";
 			// Container child MonoDevelop.Gettext.Editor.CatalogHeadersWidget.Gtk.Container+ContainerChild
 			this.notebook1 = new global::Gtk.Notebook ();

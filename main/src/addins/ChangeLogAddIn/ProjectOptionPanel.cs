@@ -26,9 +26,11 @@
 //
 
 using MonoDevelop.Components;
+using Quark.Gtk.Components;
 using MonoDevelop.Projects;
 using MonoDevelop.Core;
 using MonoDevelop.Ide.Gui.Dialogs;
+using Quark.Gtk.Gui.Dialogs;
 
 namespace MonoDevelop.ChangeLogAddIn
 {		

@@ -23,8 +23,11 @@
 
 using System;
 using MonoDevelop.Components;
+using Quark.Gtk.Components;
 using MonoDevelop.Ide;
+using Quark.Gtk;
 using MonoDevelop.Ide.Gui;
+using Quark.Gtk.Gui;
 using MonoDevelop.Ide.Presentation;
 using Xwt.Drawing;
 

@@ -30,6 +30,7 @@ using System;
 using System.Collections.Generic;
 using Gdk;
 using MonoDevelop.Components;
+using Quark.Gtk.Components;
 using MonoDevelop.Ide.Editor;
 using MonoDevelop.Core;
 using Microsoft.CodeAnalysis.Text;

@@ -15,6 +15,7 @@ using Microsoft.VisualStudio.Text.Formatting;
 using Microsoft.VisualStudio.Text.Utilities;
 using Microsoft.VisualStudio.Utilities;
 using MonoDevelop.Components;
+using Quark.Gtk.Components;
 using Rect = Xwt.Rectangle;
 using Point = Xwt.Point;
 

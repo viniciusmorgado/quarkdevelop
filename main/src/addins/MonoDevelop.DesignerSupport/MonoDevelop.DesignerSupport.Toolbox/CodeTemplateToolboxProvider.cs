@@ -29,6 +29,7 @@
 using System;
 using MonoDevelop.Ide.CodeTemplates;
 using MonoDevelop.Ide;
+using Quark.Gtk;
 using MonoDevelop.Ide.Gui.Documents;
 using System.Collections.Generic;
 using MonoDevelop.Core;

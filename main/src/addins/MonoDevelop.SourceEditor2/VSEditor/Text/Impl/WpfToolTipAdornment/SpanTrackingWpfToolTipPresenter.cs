@@ -7,6 +7,7 @@ namespace Microsoft.VisualStudio.Text.AdornmentLibrary.ToolTip.Implementation
     using Microsoft.VisualStudio.Text.Adornments;
     using Microsoft.VisualStudio.Text.Editor;
 	using MonoDevelop.Components;
+	using Quark.Gtk.Components;
 
 	internal sealed class SpanTrackingWpfToolTipPresenter : BaseWpfToolTipPresenter
     {

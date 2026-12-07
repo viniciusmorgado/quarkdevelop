@@ -31,13 +31,17 @@ using Gtk;
 
 using Mono.TextEditor;
 using MonoDevelop.Ide.Gui;
+using Quark.Gtk.Gui;
 using MonoDevelop.Ide.Gui.Content;
+using Quark.Gtk.Gui.Content;
 using MonoDevelop.Components.Commands;
+using Quark.Gtk.Components.Commands;
 using MonoDevelop.Core;
 using MonoDevelop.Ide.CodeCompletion;
 using MonoDevelop.Projects;
 using MonoDevelop.Projects.Text;
 using MonoDevelop.Ide.Commands;
+using Quark.Gtk.Commands;
 using MonoDevelop.Debugger;
 using Mono.Debugging.Client;
 using MonoDevelop.DesignerSupport.Toolbox;
@@ -45,6 +49,7 @@ using MonoDevelop.Ide.CodeTemplates;
 using Services = MonoDevelop.Projects.Services;
 using MonoDevelop.Ide.Tasks;
 using MonoDevelop.Ide;
+using Quark.Gtk;
 using MonoDevelop.Ide.CodeFormatting;
 using MonoDevelop.Ide.TypeSystem;
 using MonoDevelop.SourceEditor.QuickTasks;
@@ -52,10 +57,12 @@ using MonoDevelop.Ide.TextEditing;
 using System.Text;
 using Mono.Addins;
 using MonoDevelop.Components;
+using Quark.Gtk.Components;
 using Mono.TextEditor.Utils;
 using MonoDevelop.Core.Text;
 using MonoDevelop.Projects.Policies;
 using MonoDevelop.Ide.Editor;
+using Quark.Gtk.Editor;
 using MonoDevelop.SourceEditor.Wrappers;
 using MonoDevelop.Ide.Editor.Extension;
 using MonoDevelop.Ide.Editor.Highlighting;
@@ -3046,7 +3053,7 @@ namespace MonoDevelop.SourceEditor
 
 		void ITextEditorImpl.AddTooltipProvider (ITooltipProvider provider)
 		{
-			TextEditor.AddTooltipProvider (new TooltipProviderWrapper ((MonoDevelop.Ide.Editor.TooltipProvider)provider));
+			TextEditor.AddTooltipProvider (new TooltipProviderWrapper ((Quark.Gtk.Editor.TooltipProvider)provider));
 		}
 
 		void ITextEditorImpl.RemoveTooltipProvider (ITooltipProvider provider)

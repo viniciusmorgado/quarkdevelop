@@ -34,6 +34,7 @@ using MonoDevelop.Gettext.Translator;
 using MonoDevelop.Core;
 using MonoDevelop.Ide;
 using MonoDevelop.Components;
+using Quark.Gtk.Components;
 
 namespace MonoDevelop.Gettext
 {

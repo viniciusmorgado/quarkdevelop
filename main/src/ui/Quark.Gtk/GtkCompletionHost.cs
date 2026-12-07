@@ -27,7 +27,9 @@
 
 using System;
 using MonoDevelop.Ide;
+using Quark.Gtk;
 using MonoDevelop.Ide.CodeCompletion;
+using Quark.Gtk.CodeCompletion;
 using MonoDevelop.Ide.Presentation;
 
 namespace Quark.Gtk

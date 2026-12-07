@@ -31,6 +31,7 @@ using MonoDevelop.Core.Logging;
 using MonoDevelop.Core.LogReporting;
 using NUnit.Framework;
 using UnitTests;
+using Quark.Gtk.Gui;
 
 namespace MonoDevelop.Ide.Gui
 {
@@ -103,7 +104,7 @@ namespace MonoDevelop.Ide.Gui
 		static void AssertGLibStackTrace(string stacktrace)
 		{
 			Assert.That (stacktrace, Contains.Substring ("at GLib.Log.WriteLog"));
-			Assert.That (stacktrace, Contains.Substring ("at MonoDevelop.Ide.Gui.GLibLogging.LoggerMethod"));
+			Assert.That (stacktrace, Contains.Substring ("at Quark.Gtk.Gui.GLibLogging.LoggerMethod"));
 			Assert.That (stacktrace, Contains.Substring ("at MonoDevelop.Ide.Gui.GLibLoggingTests"));
 		}
 	}

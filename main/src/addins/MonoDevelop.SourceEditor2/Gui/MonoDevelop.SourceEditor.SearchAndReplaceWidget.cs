@@ -12,19 +12,19 @@ namespace MonoDevelop.SourceEditor
 		
 		private global::Gtk.HBox hbox1;
 		
-		private global::MonoDevelop.Components.SearchEntry searchEntry;
+		private global::Quark.Gtk.Components.SearchEntry searchEntry;
 		
 		private global::Gtk.Button buttonSearchBackward;
 		
-		private global::MonoDevelop.Components.ImageView image2;
+		private global::Quark.Gtk.Components.ImageView image2;
 		
 		private global::Gtk.Button buttonSearchForward;
 		
-		private global::MonoDevelop.Components.ImageView image3;
+		private global::Quark.Gtk.Components.ImageView image3;
 		
 		private global::Gtk.Button closeButton;
 		
-		private global::MonoDevelop.Components.ImageView image4;
+		private global::Quark.Gtk.Components.ImageView image4;
 		
 		private global::Gtk.HBox hbox2;
 		
@@ -32,21 +32,21 @@ namespace MonoDevelop.SourceEditor
 		
 		private global::Gtk.Button buttonReplace;
 		
-		private global::MonoDevelop.Components.ImageView image5;
+		private global::Quark.Gtk.Components.ImageView image5;
 		
 		private global::Gtk.Button buttonReplaceAll;
 		
 		private global::Gtk.HBox hbox3;
 		
-		private global::MonoDevelop.Components.ImageView image6;
+		private global::Quark.Gtk.Components.ImageView image6;
 		
 		private global::Gtk.Label label1;
 
 		protected virtual void Build ()
 		{
-			MonoDevelop.Components.Gui.Initialize (this);
+			Quark.Gtk.Components.Gui.Initialize (this);
 			// Widget MonoDevelop.SourceEditor.SearchAndReplaceWidget
-			MonoDevelop.Components.BinContainer.Attach (this);
+			Quark.Gtk.Components.BinContainer.Attach (this);
 			this.Name = "MonoDevelop.SourceEditor.SearchAndReplaceWidget";
 			// Container child MonoDevelop.SourceEditor.SearchAndReplaceWidget.Gtk.Container+ContainerChild
 			this.table = new global::Gtk.Table (((uint)(2)), ((uint)(2)), false);
@@ -68,7 +68,7 @@ namespace MonoDevelop.SourceEditor
 			this.hbox1 = new global::Gtk.HBox ();
 			this.hbox1.Name = "hbox1";
 			// Container child hbox1.Gtk.Box+BoxChild
-			this.searchEntry = new global::MonoDevelop.Components.SearchEntry ();
+			this.searchEntry = new global::Quark.Gtk.Components.SearchEntry ();
 			this.searchEntry.Name = "searchEntry";
 			this.searchEntry.ForceFilterButtonVisible = false;
 			this.searchEntry.HasFrame = true;
@@ -86,7 +86,7 @@ namespace MonoDevelop.SourceEditor
 			this.buttonSearchBackward.Name = "buttonSearchBackward";
 			this.buttonSearchBackward.Relief = ((global::Gtk.ReliefStyle)(2));
 			// Container child buttonSearchBackward.Gtk.Container+ContainerChild
-			this.image2 = new global::MonoDevelop.Components.ImageView ();
+			this.image2 = new global::Quark.Gtk.Components.ImageView ();
 			this.image2.Name = "image2";
 			this.image2.IconId = "gtk-go-up";
 			this.image2.IconSize = ((global::Gtk.IconSize)(1));
@@ -102,7 +102,7 @@ namespace MonoDevelop.SourceEditor
 			this.buttonSearchForward.Name = "buttonSearchForward";
 			this.buttonSearchForward.Relief = ((global::Gtk.ReliefStyle)(2));
 			// Container child buttonSearchForward.Gtk.Container+ContainerChild
-			this.image3 = new global::MonoDevelop.Components.ImageView ();
+			this.image3 = new global::Quark.Gtk.Components.ImageView ();
 			this.image3.Name = "image3";
 			this.image3.IconId = "gtk-go-down";
 			this.image3.IconSize = ((global::Gtk.IconSize)(1));
@@ -118,7 +118,7 @@ namespace MonoDevelop.SourceEditor
 			this.closeButton.Name = "closeButton";
 			this.closeButton.Relief = ((global::Gtk.ReliefStyle)(2));
 			// Container child closeButton.Gtk.Container+ContainerChild
-			this.image4 = new global::MonoDevelop.Components.ImageView ();
+			this.image4 = new global::Quark.Gtk.Components.ImageView ();
 			this.image4.Name = "image4";
 			this.image4.IconId = "gtk-close";
 			this.image4.IconSize = ((global::Gtk.IconSize)(1));
@@ -151,7 +151,7 @@ namespace MonoDevelop.SourceEditor
 			this.buttonReplace.Name = "buttonReplace";
 			this.buttonReplace.Relief = ((global::Gtk.ReliefStyle)(2));
 			// Container child buttonReplace.Gtk.Container+ContainerChild
-			this.image5 = new global::MonoDevelop.Components.ImageView ();
+			this.image5 = new global::Quark.Gtk.Components.ImageView ();
 			this.image5.Name = "image5";
 			this.image5.IconId = "gtk-find-and-replace";
 			this.image5.IconSize = ((global::Gtk.IconSize)(1));
@@ -171,7 +171,7 @@ namespace MonoDevelop.SourceEditor
 			this.hbox3.Name = "hbox3";
 			this.hbox3.Spacing = 6;
 			// Container child hbox3.Gtk.Box+BoxChild
-			this.image6 = new global::MonoDevelop.Components.ImageView ();
+			this.image6 = new global::Quark.Gtk.Components.ImageView ();
 			this.image6.Name = "image6";
 			this.image6.IconId = "gtk-find-and-replace";
 			this.image6.IconSize = ((global::Gtk.IconSize)(1));

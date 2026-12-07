@@ -34,7 +34,9 @@ using Microsoft.CodeAnalysis.Shared.Extensions;
 using System.Collections.Immutable;
 using System.Text;
 using MonoDevelop.Ide;
+using Quark.Gtk;
 using MonoDevelop.Components;
+using Quark.Gtk.Components;
 
 namespace MonoDevelop.Refactoring.SignatureChange
 {

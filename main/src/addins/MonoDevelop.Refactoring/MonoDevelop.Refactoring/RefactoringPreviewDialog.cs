@@ -31,10 +31,13 @@ using Gdk;
 
 using MonoDevelop.Core;
 using MonoDevelop.Ide;
+using Quark.Gtk;
 using MonoDevelop.Components;
+using Quark.Gtk.Components;
 using MonoDevelop.Ide.Editor;
 using MonoDevelop.Core.Text;
 using MonoDevelop.Ide.Fonts;
+using Quark.Gtk.Fonts;
 
 
 namespace MonoDevelop.Refactoring

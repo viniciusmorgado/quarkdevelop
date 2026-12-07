@@ -26,7 +26,9 @@
 
 
 using MonoDevelop.Components;
+using Quark.Gtk.Components;
 using MonoDevelop.Ide.Gui.Dialogs;
+using Quark.Gtk.Gui.Dialogs;
 
 namespace MonoDevelop.Xml.Formatting
 {

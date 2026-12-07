@@ -12,7 +12,7 @@ namespace MonoDevelop.Debugger
 
 		protected virtual void Build()
 		{
-			MonoDevelop.Components.Gui.Initialize(this);
+			Quark.Gtk.Components.Gui.Initialize(this);
 			// Widget MonoDevelop.Debugger.BusyEvaluatorDialog
 			this.Name = "MonoDevelop.Debugger.BusyEvaluatorDialog";
 			this.Title = global::MonoDevelop.Core.GettextCatalog.GetString("The Debugger is Busy");

@@ -26,7 +26,7 @@
 using System;
 using GLib;
 using MonoDevelop.Components;
-using MonoDevelop.Components.Theming;
+using Quark.Gtk.Components.Theming;
 
 namespace MonoDevelop.Refactoring.Options
 {

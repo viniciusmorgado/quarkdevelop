@@ -31,7 +31,9 @@ using System.Xml;
 using MonoDevelop.Core;
 using MonoDevelop.Ide;
 using MonoDevelop.Ide.Gui;
+using Quark.Gtk.Gui;
 using MonoDevelop.Components;
+using Quark.Gtk.Components;
 using MonoDevelop.Ide.Gui.Documents;
 
 namespace MonoDevelop.RegexToolkit
@@ -214,7 +216,7 @@ namespace MonoDevelop.RegexToolkit
 //			tooltipWindow.ShowAll ();
 //		}
 //			
-//		public class CustomTooltipWindow : MonoDevelop.Components.TooltipWindow
+//		public class CustomTooltipWindow : Quark.Gtk.Components.TooltipWindow
 //		{
 //			string tooltip;
 //

@@ -37,7 +37,7 @@ namespace Quark.Gtk.Tests
 	/// the constructor returned a reference for the wrapper, but GTK keeps that reference for itself and drops it in
 	/// gtk_widget_destroy. Destroy () freed the window while the wrapper still held a toggle reference on it; when the
 	/// wrapper was disposed or collected later, GObject logged "g_object_remove_toggle_ref: assertion 'G_IS_OBJECT
-	/// (object)' failed" or the test host crashed. MonoDevelop.Components.GtkToplevelReferences (ADR 0024) keeps such
+	/// (object)' failed" or the test host crashed. Quark.Gtk.Components.GtkToplevelReferences (ADR 0024) keeps such
 	/// windows alive until their wrapper lets go of them.
 	/// </summary>
 	[TestFixture]

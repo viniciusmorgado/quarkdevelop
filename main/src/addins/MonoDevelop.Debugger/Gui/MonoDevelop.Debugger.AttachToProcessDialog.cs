@@ -18,7 +18,7 @@ namespace MonoDevelop.Debugger
 
 		protected virtual void Build ()
 		{
-			MonoDevelop.Components.Gui.Initialize (this);
+			Quark.Gtk.Components.Gui.Initialize (this);
 			// Widget MonoDevelop.Debugger.AttachToProcessDialog
 			this.Name = "MonoDevelop.Debugger.AttachToProcessDialog";
 			this.Title = global::MonoDevelop.Core.GettextCatalog.GetString ("Attach to Process");

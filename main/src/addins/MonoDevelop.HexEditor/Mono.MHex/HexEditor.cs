@@ -37,7 +37,7 @@ using Xwt;
 using Mono.MHex.Data;
 using Mono.MHex.Rendering;
 using Xwt.Drawing;
-using MonoDevelop.Components.AtkCocoaHelper;
+using Quark.Gtk.Components.AtkCocoaHelper;
 using MonoDevelop.Core;
 
 namespace Mono.MHex

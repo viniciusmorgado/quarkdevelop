@@ -33,9 +33,11 @@ using MonoDevelop.VersionControl;
 using MonoDevelop.Core;
 using MonoDevelop.Projects.Text;
 using MonoDevelop.Ide;
+using Quark.Gtk;
 using MonoDevelop.Projects;
 using System.Threading.Tasks;
 using MonoDevelop.Components;
+using Quark.Gtk.Components;
 using Window = Gtk.Window;
 
 namespace MonoDevelop.ChangeLogAddIn

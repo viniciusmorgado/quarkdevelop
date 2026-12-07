@@ -19,7 +19,7 @@ namespace MonoDevelop.VersionControl.Git
 		
 		protected virtual void Build ()
 		{
-			MonoDevelop.Components.Gui.Initialize (this);
+			Quark.Gtk.Components.Gui.Initialize (this);
 			// Widget MonoDevelop.VersionControl.Git.UserInfoConflictDialog
 			this.Name = "MonoDevelop.VersionControl.Git.UserInfoConflictDialog";
 			this.Title = global::MonoDevelop.Core.GettextCatalog.GetString ("User Information Conflict");

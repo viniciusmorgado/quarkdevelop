@@ -105,7 +105,7 @@ namespace MonoDevelop.SourceEditor
 
 		protected override bool OnDrawn (Cairo.Context gtk3cr)
 		{
-			var evnt = new MonoDevelop.Components.Gtk3ExposeEvent (this, gtk3cr);
+			var evnt = new Quark.Gtk.Components.Gtk3ExposeEvent (this, gtk3cr);
 			using (var cr = evnt.CreateContext ()) {
 				DrawCloseButton (cr, new Gdk.Point (Allocation.X + Allocation.Width / 2, Allocation.Y + Allocation.Height / 2), hovered, 1.0, 0);
 			}

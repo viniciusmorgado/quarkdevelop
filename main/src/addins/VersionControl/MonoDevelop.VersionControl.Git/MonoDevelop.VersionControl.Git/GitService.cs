@@ -30,10 +30,12 @@ using System.Linq;
 using MonoDevelop.Core;
 using MonoDevelop.Ide;
 using MonoDevelop.Ide.ProgressMonitoring;
+using Quark.Gtk.ProgressMonitoring;
 using System.Threading;
 using System.Threading.Tasks;
 using LibGit2Sharp;
 using MonoDevelop.Components;
+using Quark.Gtk.Components;
 
 namespace MonoDevelop.VersionControl.Git
 {

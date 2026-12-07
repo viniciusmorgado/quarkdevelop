@@ -25,15 +25,18 @@
 // THE SOFTWARE.
 using System;
 using MonoDevelop.Components;
+using Quark.Gtk.Components;
 using Mono.Debugging.Client;
 using Gdk;
 using Gtk;
 using MonoDevelop.Core;
-using MonoDevelop.Components.AtkCocoaHelper;
+using Quark.Gtk.Components.AtkCocoaHelper;
 using MonoDevelop.Components.Commands;
 using MonoDevelop.Debugger.PreviewVisualizers;
 using MonoDevelop.Ide;
+using Quark.Gtk;
 using MonoDevelop.Ide.Fonts;
+using Quark.Gtk.Fonts;
 using MonoDevelop.Ide.Commands;
 using Mono.Debugging.Evaluation;
 

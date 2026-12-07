@@ -27,7 +27,7 @@ using System;
 using Mono.MHex.Data;
 using MonoDevelop.HexEditor;
 using Xwt;
-using MonoDevelop.Components.AtkCocoaHelper;
+using Quark.Gtk.Components.AtkCocoaHelper;
 using MonoDevelop.Core;
 
 namespace Mono.MHex

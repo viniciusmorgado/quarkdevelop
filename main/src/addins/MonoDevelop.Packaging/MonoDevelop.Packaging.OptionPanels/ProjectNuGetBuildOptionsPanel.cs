@@ -26,6 +26,7 @@
 
 using MonoDevelop.Components;
 using MonoDevelop.Ide.Gui.Dialogs;
+using Quark.Gtk.Gui.Dialogs;
 using MonoDevelop.Packaging.Gui;
 using MonoDevelop.Projects;
 using MonoDevelop.Projects.MSBuild;

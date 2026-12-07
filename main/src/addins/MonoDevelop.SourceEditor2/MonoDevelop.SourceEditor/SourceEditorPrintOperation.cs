@@ -30,10 +30,12 @@ using System.Text;
 using MonoDevelop.Core;
 using MonoDevelop.Ide.Editor;
 using MonoDevelop.Components;
+using Quark.Gtk.Components;
 using MonoDevelop.Ide.Editor.Highlighting;
 using System.Threading;
 using MonoDevelop.Ide;
 using MonoDevelop.Ide.Fonts;
+using Quark.Gtk.Fonts;
 
 namespace MonoDevelop.SourceEditor
 {

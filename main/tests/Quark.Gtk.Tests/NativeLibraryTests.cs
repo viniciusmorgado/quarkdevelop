@@ -24,6 +24,7 @@
 using System;
 using System.Reflection;
 using MonoDevelop.Components;
+using Quark.Gtk.Components;
 using NUnit.Framework;
 
 namespace Quark.Gtk.Tests

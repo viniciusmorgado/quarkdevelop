@@ -32,6 +32,7 @@ using System.Collections.Immutable;
 using MonoDevelop.Ide.Editor.Highlighting;
 using MonoDevelop.Core.Text;
 using MonoDevelop.Components;
+using Quark.Gtk.Components;
 
 namespace Mono.TextEditor
 {

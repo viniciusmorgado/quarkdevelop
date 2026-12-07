@@ -32,6 +32,7 @@ using Mono.TextEditor;
 using Mono.TextEditor.Highlighting;
 using MonoDevelop.SourceEditor.Wrappers;
 using MonoDevelop.Components;
+using Quark.Gtk.Components;
 using MonoDevelop.Debugger;
 using MonoDevelop.Ide.Editor;
 using Xwt.Drawing;

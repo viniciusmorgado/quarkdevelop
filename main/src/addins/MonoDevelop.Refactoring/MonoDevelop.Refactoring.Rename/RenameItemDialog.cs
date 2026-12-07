@@ -38,6 +38,7 @@ using Microsoft.CodeAnalysis;
 using System.Threading.Tasks;
 using System.IO;
 using MonoDevelop.Components;
+using Quark.Gtk.Components;
 
 namespace MonoDevelop.Refactoring.Rename
 {

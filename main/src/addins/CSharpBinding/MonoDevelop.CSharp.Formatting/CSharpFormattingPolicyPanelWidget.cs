@@ -28,6 +28,7 @@ using MonoDevelop.Ide;
 using MonoDevelop.Ide.Gui.Content;
 using MonoDevelop.Ide.Editor;
 using MonoDevelop.Components;
+using Quark.Gtk.Components;
 
 
 namespace MonoDevelop.CSharp.Formatting

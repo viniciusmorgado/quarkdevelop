@@ -31,16 +31,18 @@ using Gdk;
 using MonoDevelop.Core;
 using System.Linq;
 using MonoDevelop.Components;
+using Quark.Gtk.Components;
 using Mono.TextEditor.Theatrics;
 using MonoDevelop.Ide.Editor;
 using MonoDevelop.Ide.Editor.Extension;
 using Microsoft.CodeAnalysis;
 using Mono.TextEditor;
 using System.Threading;
-using MonoDevelop.Components.AtkCocoaHelper;
+using Quark.Gtk.Components.AtkCocoaHelper;
 using MonoDevelop.Core.Text;
 using MonoDevelop.Ide.Editor.Highlighting;
 using MonoDevelop.Ide.Gui;
+using Quark.Gtk.Gui;
 using System.Reflection.Metadata.Ecma335;
 
 namespace MonoDevelop.SourceEditor.QuickTasks
@@ -875,7 +877,7 @@ namespace MonoDevelop.SourceEditor.QuickTasks
 			if (MonoDevelop.Core.Platform.IsWindows) {
 				cr.Rectangle (x, y, w, h);
 			} else {
-				MonoDevelop.Components.CairoExtensions.RoundedRectangle (cr, x, y, w, h, 4);
+				Quark.Gtk.Components.CairoExtensions.RoundedRectangle (cr, x, y, w, h, 4);
 			}
 
 			// Linux build: the Windows-only prelight slider color is removed.
@@ -936,7 +938,7 @@ namespace MonoDevelop.SourceEditor.QuickTasks
 		SurfaceWrapper backgroundSurface, indicatorSurface, swapIndicatorSurface;
 		protected override bool OnDrawn (Cairo.Context gtk3cr)
 		{
-			var e = new MonoDevelop.Components.Gtk3ExposeEvent (this, gtk3cr);
+			var e = new Quark.Gtk.Components.Gtk3ExposeEvent (this, gtk3cr);
 			if (TextEditor == null)
 				return true;
 

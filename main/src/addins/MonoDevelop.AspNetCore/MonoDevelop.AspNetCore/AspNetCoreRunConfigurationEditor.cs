@@ -25,10 +25,12 @@
 // THE SOFTWARE.
 using System;
 using MonoDevelop.Components;
+using Quark.Gtk.Components;
 using MonoDevelop.Core;
 using MonoDevelop.Ide;
+using Quark.Gtk;
 using MonoDevelop.Ide.Execution;
-using MonoDevelop.Ide.Projects.OptionPanels;
+using Quark.Gtk.Projects.OptionPanels;
 using MonoDevelop.Projects;
 using Xwt;
 using Xwt.Drawing;

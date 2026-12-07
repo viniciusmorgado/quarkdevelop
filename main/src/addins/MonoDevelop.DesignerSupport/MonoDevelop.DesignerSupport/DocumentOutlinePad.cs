@@ -30,11 +30,14 @@ using System;
 using Gtk;
 
 using MonoDevelop.Components.Docking;
+using Quark.Gtk.Components.Docking;
 using MonoDevelop.Core;
 using MonoDevelop.Ide.Gui;
+using Quark.Gtk.Gui;
 using MonoDevelop.Ide;
 using System.Collections.Generic;
 using MonoDevelop.Components;
+using Quark.Gtk.Components;
 
 namespace MonoDevelop.DesignerSupport
 {

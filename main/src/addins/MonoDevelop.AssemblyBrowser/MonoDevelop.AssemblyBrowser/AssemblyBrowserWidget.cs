@@ -35,8 +35,10 @@ using System.Xml;
 using Gtk;
 
 using MonoDevelop.Components.Commands;
+using Quark.Gtk.Components.Commands;
 using MonoDevelop.Core;
 using MonoDevelop.Ide;
+using Quark.Gtk;
 using MonoDevelop.Ide.Commands;
 using MonoDevelop.Ide.Gui.Components;
 using System.Linq;
@@ -48,7 +50,9 @@ using MonoDevelop.Projects;
 using ICSharpCode.Decompiler.TypeSystem.Implementation;
 using XmlDocIdLib;
 using MonoDevelop.Ide.Gui;
+using Quark.Gtk.Gui;
 using MonoDevelop.Components;
+using Quark.Gtk.Components;
 using System.Threading.Tasks;
 using System.Threading;
 using MonoDevelop.Ide.Editor;
@@ -70,7 +74,7 @@ namespace MonoDevelop.AssemblyBrowser
 	partial class AssemblyBrowserWidget : Gtk.Bin
 	{
 		Gtk.ComboBoxText comboboxVisibilty;
-		MonoDevelop.Components.SearchEntry searchentry1;
+		Quark.Gtk.Components.SearchEntry searchentry1;
 		Gtk.ComboBoxText languageCombobox;
 
 		public AssemblyBrowserTreeView? TreeView {
@@ -123,7 +127,7 @@ namespace MonoDevelop.AssemblyBrowser
 				GenerateOutput (); 
 			};
 
-			searchentry1 = new MonoDevelop.Components.SearchEntry ();
+			searchentry1 = new Quark.Gtk.Components.SearchEntry ();
 			searchentry1.Ready = true;
 			searchentry1.HasFrame = true;
 			searchentry1.WidthRequest = 200;
@@ -1234,7 +1238,7 @@ namespace MonoDevelop.AssemblyBrowser
 				builder.Selected = builder.Expanded = selectReference;
 		}
 
-		//MonoDevelop.Components.RoundedFrame popupWidgetFrame;
+		//Quark.Gtk.Components.RoundedFrame popupWidgetFrame;
 
 		#region NavigationHistory
 		internal bool suspendNavigation;

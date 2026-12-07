@@ -32,6 +32,7 @@
 
 using System;
 using MonoDevelop.Components;
+using Quark.Gtk.Components;
 using Xamarin.PropertyEditing;
 using Xamarin.PropertyEditing.Mac;
 using AppKit;

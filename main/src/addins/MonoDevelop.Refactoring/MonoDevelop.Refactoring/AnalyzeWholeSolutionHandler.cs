@@ -39,6 +39,7 @@ using MonoDevelop.Core;
 using MonoDevelop.Ide.Tasks;
 using MonoDevelop.Ide;
 using MonoDevelop.Ide.Gui.Pads;
+using Quark.Gtk.Gui.Pads;
 using System.Collections.Immutable;
 using System.Linq;
 using MonoDevelop.Ide.Gui.Components;

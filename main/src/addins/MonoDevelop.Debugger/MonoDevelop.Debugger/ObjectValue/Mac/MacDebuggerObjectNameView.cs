@@ -31,6 +31,7 @@ using System.ComponentModel.Composition;
 using AppKit;
 
 using MonoDevelop.Ide;
+using Quark.Gtk;
 using MonoDevelop.Core;
 using MonoDevelop.Ide.Composition;
 

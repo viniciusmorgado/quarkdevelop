@@ -31,6 +31,7 @@ using MonoDevelop.Components;
 #endif
 
 using MonoDevelop.Components;
+using Quark.Gtk.Components;
 using MonoDevelop.Ide.Editor;
 using MonoDevelop.Ide.Editor.Highlighting;
 
@@ -47,7 +48,7 @@ namespace MonoDevelop.AnalysisCore.Gui
 
 			protected override bool OnDrawn (Cairo.Context gtk3cr)
 			{
-				var evnt = new MonoDevelop.Components.Gtk3ExposeEvent (this, gtk3cr);
+				var evnt = new Quark.Gtk.Components.Gtk3ExposeEvent (this, gtk3cr);
 				using (Cairo.Context cr = evnt.CreateContext ()) {
 					const int triangleWidth = 8;
 					const int triangleHeight = 4;

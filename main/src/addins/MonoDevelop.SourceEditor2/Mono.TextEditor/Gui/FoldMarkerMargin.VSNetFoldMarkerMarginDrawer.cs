@@ -29,6 +29,7 @@ using System.Linq;
 using System.Collections.Generic;
 using Cairo;
 using MonoDevelop.Components;
+using Quark.Gtk.Components;
 using MonoDevelop.Ide.Editor.Highlighting;
 
 namespace Mono.TextEditor

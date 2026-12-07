@@ -32,6 +32,7 @@ using MonoDevelop.Projects;
 using MonoDevelop.Ide;
 using System.Text.RegularExpressions;
 using MonoDevelop.Components;
+using Quark.Gtk.Components;
 
 namespace MonoDevelop.VersionControl.Git
 {

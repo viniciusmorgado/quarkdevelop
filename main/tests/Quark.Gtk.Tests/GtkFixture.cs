@@ -41,7 +41,7 @@ namespace Quark.Gtk.Tests
 				string.IsNullOrEmpty (Environment.GetEnvironmentVariable ("WAYLAND_DISPLAY")))
 				return;
 			Gtk.Application.Init ();
-			MonoDevelop.Components.GtkToplevelReferences.Install ();
+			Quark.Gtk.Components.GtkToplevelReferences.Install ();
 			Available = true;
 		}
 

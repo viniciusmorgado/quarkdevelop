@@ -30,6 +30,7 @@ using MonoDevelop.Ide.Gui;
 using System;
 using ICSharpCode.Decompiler.TypeSystem;
 using MonoDevelop.Components;
+using Quark.Gtk.Components;
 using MonoDevelop.Core;
 using MonoDevelop.Ide.Gui.Content;
 using MonoDevelop.Ide.Navigation;

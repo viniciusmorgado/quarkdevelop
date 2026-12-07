@@ -29,8 +29,9 @@ using Gtk;
 using MonoDevelop.Core;
 using MonoDevelop.Ide;
 using MonoDevelop.Components;
+using Quark.Gtk.Components;
 using LibGit2Sharp;
-using MonoDevelop.Components.AutoTest;
+using Quark.Gtk.Components.AutoTest;
 using System.ComponentModel;
 using System.Threading;
 
@@ -417,7 +418,7 @@ namespace MonoDevelop.VersionControl.Git
 				return;
 
 			string tagName = (string)storeTags.GetValue (it, 0);
-			var monitor = new Ide.ProgressMonitoring.MessageDialogProgressMonitor (true, false, false, true);
+			var monitor = new Quark.Gtk.ProgressMonitoring.MessageDialogProgressMonitor (true, false, false, true);
 			try {
 				monitor.BeginTask (GettextCatalog.GetString ("Pushing Tag"), 1);
 				monitor.Log.WriteLine (GettextCatalog.GetString ("Pushing Tag '{0}' to '{1}'", tagName, repo.Url));

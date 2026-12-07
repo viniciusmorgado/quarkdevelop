@@ -18,6 +18,7 @@ open MonoDevelop.Ide.CodeCompletion
 open MonoDevelop.Ide.Editor
 open MonoDevelop.Ide.Editor.Extension
 open MonoDevelop.Ide.Gui
+open Quark.Gtk.Gui
 open MonoDevelop.Ide.TypeSystem
 open ExtCore.Control
 

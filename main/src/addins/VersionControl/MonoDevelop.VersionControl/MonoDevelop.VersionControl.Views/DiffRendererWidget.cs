@@ -30,10 +30,12 @@ using Gtk;
 using Gdk;
 using MonoDevelop.Ide;
 using MonoDevelop.Components;
+using Quark.Gtk.Components;
 using System.Text;
 using MonoDevelop.Ide.Fonts;
+using Quark.Gtk.Fonts;
 using MonoDevelop.Core;
-using MonoDevelop.Components.AtkCocoaHelper;
+using Quark.Gtk.Components.AtkCocoaHelper;
 using System.Linq;
 
 namespace MonoDevelop.VersionControl.Views
@@ -180,7 +182,7 @@ namespace MonoDevelop.VersionControl.Views
 
 		protected override bool OnDrawn (Cairo.Context gtk3cr)
 		{
-			var e = new MonoDevelop.Components.Gtk3ExposeEvent (this, gtk3cr);
+			var e = new Quark.Gtk.Components.Gtk3ExposeEvent (this, gtk3cr);
 			var widget = this;
 			ClearAccessibleLines ();
 			using (Cairo.Context cr = e.CreateContext ()) {

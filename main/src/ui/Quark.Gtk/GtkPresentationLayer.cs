@@ -26,12 +26,17 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using MonoDevelop.Components;
+using Quark.Gtk.Components;
 using MonoDevelop.Components.Commands;
 using MonoDevelop.Components.Extensions;
+using Quark.Gtk.Components.Extensions;
 using MonoDevelop.Core;
 using MonoDevelop.Ide;
+using Quark.Gtk;
 using MonoDevelop.Ide.Gui;
+using Quark.Gtk.Gui;
 using MonoDevelop.Ide.Gui.Dialogs;
+using Quark.Gtk.Gui.Dialogs;
 using MonoDevelop.Ide.Gui.Shell;
 using MonoDevelop.Ide.Presentation;
 
@@ -90,6 +95,11 @@ namespace Quark.Gtk
 		public Func<System.Threading.Tasks.Task> StartSmokeTest (ref string[] args)
 		{
 			return SmokeTest.Start (ref args).RunAsync;
+		}
+
+		public static void RegisterHosts ()
+		{
+			NativeHosts.Initialize (new GtkPresentationLayer ());
 		}
 
 		public INativeWidgetHost NativeWidgetHost => GtkNativeWidgetHost.Instance;

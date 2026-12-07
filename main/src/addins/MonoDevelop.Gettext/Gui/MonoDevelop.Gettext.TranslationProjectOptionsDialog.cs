@@ -13,7 +13,7 @@ namespace MonoDevelop.Gettext
 		private global::Gtk.Alignment GtkAlignment2;
 		private global::Gtk.Table table1;
 		private global::Gtk.Entry entryRelPath;
-		private global::MonoDevelop.Components.FolderEntry folderentrySystemPath;
+		private global::Quark.Gtk.Components.FolderEntry folderentrySystemPath;
 		private global::Gtk.RadioButton radiobuttonRelPath;
 		private global::Gtk.RadioButton radiobuttonSystemPath;
 		private global::Gtk.Label GtkLabel4;
@@ -35,7 +35,7 @@ namespace MonoDevelop.Gettext
 
 		protected virtual void Build ()
 		{
-			MonoDevelop.Components.Gui.Initialize (this);
+			Quark.Gtk.Components.Gui.Initialize (this);
 			// Widget MonoDevelop.Gettext.TranslationProjectOptionsDialog
 			this.Name = "MonoDevelop.Gettext.TranslationProjectOptionsDialog";
 			this.Title = global::MonoDevelop.Core.GettextCatalog.GetString ("Translation Options");
@@ -109,7 +109,7 @@ namespace MonoDevelop.Gettext
 			w5.RightAttach = ((uint)(2));
 			w5.YOptions = ((global::Gtk.AttachOptions)(4));
 			// Container child table1.Gtk.Table+TableChild
-			this.folderentrySystemPath = new global::MonoDevelop.Components.FolderEntry ();
+			this.folderentrySystemPath = new global::Quark.Gtk.Components.FolderEntry ();
 			this.folderentrySystemPath.Name = "folderentrySystemPath";
 			this.table1.Add (this.folderentrySystemPath);
 			global::Gtk.Table.TableChild w6 = ((global::Gtk.Table.TableChild)(this.table1 [this.folderentrySystemPath]));

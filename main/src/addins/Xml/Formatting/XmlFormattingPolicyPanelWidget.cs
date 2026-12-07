@@ -27,7 +27,8 @@
 using System;
 using Gtk;
 using MonoDevelop.Components;
-using MonoDevelop.Components.AtkCocoaHelper;
+using Quark.Gtk.Components;
+using Quark.Gtk.Components.AtkCocoaHelper;
 using MonoDevelop.Core;
 using MonoDevelop.Ide;
 
@@ -48,7 +49,7 @@ namespace MonoDevelop.Xml.Formatting
 			
 			listView.Selection.Changed += HandleListViewSelectionChanged;
 			propertyGrid.ShowToolbar = false;
-//			propertyGrid.PropertySort = MonoDevelop.Components.PropertyGrid.PropertySort.NoSort;
+//			propertyGrid.PropertySort = Quark.Gtk.Components.PropertyGrid.PropertySort.NoSort;
 			propertyGrid.ShadowType = ShadowType.In;
 		}
 

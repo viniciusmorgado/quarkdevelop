@@ -32,7 +32,7 @@ namespace MonoDevelop.CSharp.Project
 		
 		private global::Gtk.CheckButton generateXmlOutputCheckButton;
 		
-		private global::MonoDevelop.Components.FileEntry xmlDocsEntry;
+		private global::Quark.Gtk.Components.FileEntry xmlDocsEntry;
 		
 		private global::Gtk.Label label1;
 		
@@ -70,9 +70,9 @@ namespace MonoDevelop.CSharp.Project
 
 		protected virtual void Build ()
 		{
-			MonoDevelop.Components.Gui.Initialize (this);
+			Quark.Gtk.Components.Gui.Initialize (this);
 			// Widget MonoDevelop.CSharp.Project.CodeGenerationPanelWidget
-			MonoDevelop.Components.BinContainer.Attach (this);
+			Quark.Gtk.Components.BinContainer.Attach (this);
 			this.Name = "MonoDevelop.CSharp.Project.CodeGenerationPanelWidget";
 			// Container child MonoDevelop.CSharp.Project.CodeGenerationPanelWidget.Gtk.Container+ContainerChild
 			this.vbox62 = new global::Gtk.VBox ();
@@ -205,7 +205,7 @@ namespace MonoDevelop.CSharp.Project
 			w9.Expand = false;
 			w9.Fill = false;
 			// Container child hbox4.Gtk.Box+BoxChild
-			this.xmlDocsEntry = new global::MonoDevelop.Components.FileEntry ();
+			this.xmlDocsEntry = new global::Quark.Gtk.Components.FileEntry ();
 			this.xmlDocsEntry.Name = "xmlDocsEntry";
 			this.xmlDocsEntry.DisplayAsRelativePath = false;
 			this.hbox4.Add (this.xmlDocsEntry);

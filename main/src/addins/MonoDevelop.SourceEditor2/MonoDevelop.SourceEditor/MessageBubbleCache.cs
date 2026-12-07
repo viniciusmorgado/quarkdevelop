@@ -27,9 +27,12 @@ using System;
 using System.Collections.Generic;
 using Mono.TextEditor;
 using MonoDevelop.Ide;
+using Quark.Gtk;
 using MonoDevelop.Ide.Fonts;
+using Quark.Gtk.Fonts;
 using Mono.TextEditor.Highlighting;
 using MonoDevelop.Components;
+using Quark.Gtk.Components;
 using Cairo;
 using MonoDevelop.Ide.Gui.Components;
 

@@ -34,11 +34,16 @@ using System.Collections.Generic;
 using Gtk;
 using MonoDevelop.Core;
 using MonoDevelop.Ide.Gui;
-using MonoDevelop.Components.AtkCocoaHelper;
+using Quark.Gtk.Gui;
+using Quark.Gtk.Components.AtkCocoaHelper;
 using MonoDevelop.Components.Commands;
+using Quark.Gtk.Components.Commands;
 using MonoDevelop.Components.Docking;
+using Quark.Gtk.Components.Docking;
 using MonoDevelop.Ide;
+using Quark.Gtk;
 using MonoDevelop.Components;
+using Quark.Gtk.Components;
 
 namespace MonoDevelop.DesignerSupport.Toolbox
 {
@@ -54,8 +59,8 @@ namespace MonoDevelop.DesignerSupport.Toolbox
 		
 		ToggleButton catToggleButton;
 		ToggleButton compactModeToggleButton;
-		MonoDevelop.Components.SearchEntry filterEntry;
-		MonoDevelop.Ide.Gui.PadFontChanger fontChanger;
+		Quark.Gtk.Components.SearchEntry filterEntry;
+		Quark.Gtk.Gui.PadFontChanger fontChanger;
 		IPadWindow container;
 		Dictionary<string,int> categoryPriorities = new Dictionary<string, int> ();
 		Button toolboxAddButton;
@@ -68,7 +73,7 @@ namespace MonoDevelop.DesignerSupport.Toolbox
 			#region Toolbar
 			DockItemToolbar toolbar = container.GetToolbar (DockPositionType.Top);
 		
-			filterEntry = new MonoDevelop.Components.SearchEntry();
+			filterEntry = new Quark.Gtk.Components.SearchEntry();
 			filterEntry.Ready = true;
 			filterEntry.HasFrame = true;
 			filterEntry.WidthRequest = 150;
@@ -130,10 +135,10 @@ namespace MonoDevelop.DesignerSupport.Toolbox
 				toolboxService.UseSelectedItem ();
 			};
 			
-			fontChanger = new MonoDevelop.Ide.Gui.PadFontChanger (toolboxWidget.ToControl (), toolboxWidget.SetCustomFont, toolboxWidget.QueueResize);
+			fontChanger = new Quark.Gtk.Gui.PadFontChanger (toolboxWidget.ToControl (), toolboxWidget.SetCustomFont, toolboxWidget.QueueResize);
 			
 			this.toolboxWidget.DoPopupMenu = ShowPopup;
-			scrolledWindow = new MonoDevelop.Components.CompactScrolledWindow ();
+			scrolledWindow = new Quark.Gtk.Components.CompactScrolledWindow ();
 			base.PackEnd (scrolledWindow, true, true, 0);
 			base.FocusChain = new Gtk.Widget [] { scrolledWindow };
 			

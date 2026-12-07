@@ -10,6 +10,7 @@ namespace MonoDevelop.SourceEditor.Braces
 	using System;
 	using Microsoft.VisualStudio.Text.Editor;
 	using MonoDevelop.Components;
+	using Quark.Gtk.Components;
 	using MonoDevelop.Ide.Editor;
 	using MonoDevelop.Ide.Editor.Highlighting;
 	using Microsoft.VisualStudio.Text;

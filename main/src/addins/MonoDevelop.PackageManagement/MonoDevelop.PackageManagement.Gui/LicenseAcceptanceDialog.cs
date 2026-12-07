@@ -31,6 +31,7 @@ using System;
 using System.Linq;
 using MonoDevelop.Core;
 using MonoDevelop.Ide;
+using Quark.Gtk;
 using Xwt;
 
 namespace MonoDevelop.PackageManagement

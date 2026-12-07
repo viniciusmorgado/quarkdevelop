@@ -26,6 +26,7 @@
 
 using System;
 using MonoDevelop.Ide;
+using Quark.Gtk;
 using MonoDevelop.Core;
 using MonoDevelop.Projects;
 

@@ -37,7 +37,9 @@ using Mono.Debugging.Client;
 using MonoDevelop.Ide;
 using MonoDevelop.Debugger;
 using MonoDevelop.Components;
+using Quark.Gtk.Components;
 using MonoDevelop.Ide.Editor;
+using Quark.Gtk.Editor;
 
 namespace MonoDevelop.SourceEditor
 {

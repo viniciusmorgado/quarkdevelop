@@ -68,6 +68,7 @@
   <ItemGroup>
     <ProjectReference Include="../../src/core/MonoDevelop.Core/MonoDevelop.Core.csproj" />
     <ProjectReference Include="../../src/core/MonoDevelop.Ide/MonoDevelop.Ide.csproj" />
+    <ProjectReference Include="../../src/ui/Quark.Gtk/Quark.Gtk.csproj" />
     <ProjectReference Include="../UnitTests/UnitTests.csproj" />
     <ProjectReference Include="../IdeUnitTests/IdeUnitTests.csproj" />
     <ProjectReference Include="../Ide.Tests/MonoDevelop.Ide.Tests.csproj" />

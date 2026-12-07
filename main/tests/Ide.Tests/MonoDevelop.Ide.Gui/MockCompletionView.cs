@@ -25,8 +25,11 @@
 // THE SOFTWARE.
 
 using MonoDevelop.Ide.Gui;
+using Quark.Gtk.Gui;
 using MonoDevelop.Ide.CodeCompletion;
+using Quark.Gtk.CodeCompletion;
 using MonoDevelop.Ide.Editor.Extension;
+using Quark.Gtk.Editor.Extension;
 using Xwt;
 using System.Collections.Generic;
 

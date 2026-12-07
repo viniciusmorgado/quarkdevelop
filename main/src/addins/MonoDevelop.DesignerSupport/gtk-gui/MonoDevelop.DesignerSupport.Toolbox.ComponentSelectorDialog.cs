@@ -18,7 +18,7 @@ namespace MonoDevelop.DesignerSupport.Toolbox
 		
 		private global::Gtk.HBox hbox2;
 		
-		private global::MonoDevelop.Components.ImageView imageview1;
+		private global::Quark.Gtk.Components.ImageView imageview1;
 		
 		private global::Gtk.Label label2;
 		
@@ -85,7 +85,7 @@ namespace MonoDevelop.DesignerSupport.Toolbox
 			this.hbox2.Name = "hbox2";
 			this.hbox2.Spacing = 2;
 			// Container child hbox2.Gtk.Box+BoxChild
-			this.imageview1 = new global::MonoDevelop.Components.ImageView ();
+			this.imageview1 = new global::Quark.Gtk.Components.ImageView ();
 			this.imageview1.Name = "imageview1";
 			this.imageview1.IconId = "gtk-add";
 			this.imageview1.IconSize = ((global::Gtk.IconSize)(1));

@@ -22,6 +22,7 @@
 // THE SOFTWARE.
 
 using MonoDevelop.Components;
+using Quark.Gtk.Components;
 using MonoDevelop.Ide;
 using MonoDevelop.Ide.Presentation;
 

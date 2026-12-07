@@ -29,7 +29,8 @@ using Gtk;
 using Gdk;
 using MonoDevelop.Ide.Editor.Highlighting;
 using MonoDevelop.Components;
-using MonoDevelop.Components.AtkCocoaHelper;
+using Quark.Gtk.Components;
+using Quark.Gtk.Components.AtkCocoaHelper;
 
 namespace Mono.TextEditor
 {

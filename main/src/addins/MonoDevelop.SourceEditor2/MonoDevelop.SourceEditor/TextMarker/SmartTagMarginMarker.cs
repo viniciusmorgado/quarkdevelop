@@ -3,9 +3,11 @@ using System;
 using Cairo;
 using Mono.TextEditor;
 using MonoDevelop.Components;
+using Quark.Gtk.Components;
 using MonoDevelop.Ide.Editor;
 using MonoDevelop.Ide.Editor.Highlighting;
 using MonoDevelop.Ide;
+using Quark.Gtk;
 
 namespace MonoDevelop.SourceEditor
 {

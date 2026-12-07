@@ -34,6 +34,7 @@ using MonoDevelop.CSharp.Completion;
 using MonoDevelop.Ide.CodeCompletion;
 using MonoDevelop.Ide.Editor;
 using MonoDevelop.Ide.Editor.Extension;
+using Quark.Gtk.Editor.Extension;
 using Microsoft.CodeAnalysis;
 using MonoDevelop.Projects;
 using MonoDevelop.Core.ProgressMonitoring;

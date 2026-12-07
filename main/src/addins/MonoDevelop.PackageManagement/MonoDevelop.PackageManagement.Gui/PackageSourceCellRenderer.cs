@@ -28,7 +28,9 @@ using System;
 using Gtk;
 using MonoDevelop.PackageManagement;
 using MonoDevelop.Components;
+using Quark.Gtk.Components;
 using MonoDevelop.Ide;
+using Quark.Gtk;
 using Gdk;
 
 namespace MonoDevelop.PackageManagement

@@ -5,7 +5,9 @@ open MonoDevelop.Core
 open MonoDevelop.Core.Text
 open MonoDevelop.Components.MainToolbar
 open MonoDevelop.Ide
+open Quark.Gtk
 open MonoDevelop.Ide.Gui
+open Quark.Gtk.Gui
 open MonoDevelop.Projects
 open FSharp.Compiler.SourceCodeServices
 open Symbols

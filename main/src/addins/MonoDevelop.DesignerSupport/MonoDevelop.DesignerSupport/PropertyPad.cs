@@ -31,14 +31,17 @@
 //
 
 using MonoDevelop.Ide.Gui;
+using Quark.Gtk.Gui;
 
-using pg = MonoDevelop.Components.PropertyGrid;
+using pg = Quark.Gtk.Components.PropertyGrid;
 using MonoDevelop.Components.Docking;
+using Quark.Gtk.Components.Docking;
 using System.Collections.Generic;
 using MonoDevelop.Components.Commands;
 using MonoDevelop.Ide;
 using MonoDevelop.Ide.Commands;
 using MonoDevelop.Components;
+using Quark.Gtk.Components;
 using System;
 using Gtk;
 

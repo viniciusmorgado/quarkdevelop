@@ -27,9 +27,11 @@ using System;
 using System.Threading.Tasks;
 using IdeUnitTests;
 using MonoDevelop.Components;
+using Quark.Gtk.Components;
 using MonoDevelop.Core;
 using MonoDevelop.Ide.Gui.Shell;
 using NUnit.Framework;
+using Quark.Gtk.Gui;
 
 namespace MonoDevelop.Ide.Gui.Documents
 {

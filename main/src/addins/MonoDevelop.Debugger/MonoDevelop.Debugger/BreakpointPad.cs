@@ -32,14 +32,20 @@ using Stock = MonoDevelop.Ide.Gui.Stock;
 using Mono.Debugging.Client;
 
 using MonoDevelop.Ide;
+using Quark.Gtk;
 using MonoDevelop.Core;
 using MonoDevelop.Ide.Gui;
+using Quark.Gtk.Gui;
 using MonoDevelop.Ide.Commands;
 using MonoDevelop.Components;
+using Quark.Gtk.Components;
 using MonoDevelop.Components.Commands;
+using Quark.Gtk.Components.Commands;
 using MonoDevelop.Components.Docking;
+using Quark.Gtk.Components.Docking;
 using MonoDevelop.Ide.Gui.Components;
-using MonoDevelop.Components.AutoTest;
+using Quark.Gtk.Gui.Components;
+using Quark.Gtk.Components.AutoTest;
 
 namespace MonoDevelop.Debugger
 {

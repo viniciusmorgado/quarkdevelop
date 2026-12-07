@@ -10,6 +10,7 @@
     using Microsoft.VisualStudio.Text.Adornments;
     using Microsoft.VisualStudio.Text.Editor;
     using MonoDevelop.Components;
+    using Quark.Gtk.Components;
     using Xwt;
     using Point = Xwt.Point;
 
@@ -21,7 +22,7 @@
         protected readonly ToolTipParameters parameters;
         protected readonly ToolTipPresenterStyle2 presenterStyle;
 
-        protected readonly MonoDevelop.Components.XwtPopup popup = new MonoDevelop.Components.XwtPopup (Xwt.PopupWindow.PopupType.Tooltip);
+        protected readonly Quark.Gtk.Components.XwtPopup popup = new Quark.Gtk.Components.XwtPopup (Xwt.PopupWindow.PopupType.Tooltip);
         protected ITrackingSpan applicableToSpan;
         protected bool isDismissed;
 

@@ -27,8 +27,11 @@ using System;
 using System.Linq;
 using MonoDevelop.Core;
 using MonoDevelop.Ide.Gui;
+using Quark.Gtk.Gui;
 using MonoDevelop.Ide.Gui.Documents;
+using Quark.Gtk.Gui.Documents;
 using MonoDevelop.Components;
+using Quark.Gtk.Components;
 
 namespace MonoDevelop.VersionControl.Views
 {

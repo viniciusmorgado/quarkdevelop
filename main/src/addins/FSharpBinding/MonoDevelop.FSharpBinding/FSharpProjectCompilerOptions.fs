@@ -3,10 +3,12 @@
 open Gtk
 
 open MonoDevelop.Components
-open MonoDevelop.Components.AtkCocoaHelper
+open Quark.Gtk.Components
+open Quark.Gtk.Components.AtkCocoaHelper
 open MonoDevelop.Core
 open MonoDevelop.Ide.Gui.Dialogs
-open MonoDevelop.Ide.Gui.OptionPanels
+open Quark.Gtk.Gui.Dialogs
+open Quark.Gtk.Gui.OptionPanels
 open MonoDevelop.Projects
 
 type FSharpProjectCompilerOptions(project:DotNetProject) as this =
@@ -20,7 +22,7 @@ type FSharpProjectCompilerOptions(project:DotNetProject) as this =
     let combo = new DotNetCompileTargetSelector(CompileTarget = project.CompileTarget)
 
     do
-        MonoDevelop.Components.BinContainer.Attach (this) |> ignore
+        Quark.Gtk.Components.BinContainer.Attach (this) |> ignore
         let label = new Label(GettextCatalog.GetString "Compile target:")
         let hbox = new HBox(Spacing = 6)
         hbox.Add label

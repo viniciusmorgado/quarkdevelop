@@ -38,6 +38,7 @@ using Microsoft.CodeAnalysis.Text;
 using Microsoft.CodeAnalysis.FindSymbols;
 using MonoDevelop.Ide.TypeSystem;
 using MonoDevelop.Ide.Gui;
+using Quark.Gtk.Gui;
 using MonoDevelop.Core.Text;
 using MonoDevelop.Ide.Editor;
 using Microsoft.CodeAnalysis.Rename;
@@ -46,6 +47,7 @@ using System.Threading;
 using System.Collections.Immutable;
 using Microsoft.CodeAnalysis.CSharp;
 using MonoDevelop.Components;
+using Quark.Gtk.Components;
 
 namespace MonoDevelop.Refactoring.Rename
 {

@@ -31,9 +31,11 @@ using System.Xml.Schema;
 using System.Xml.Xsl;
 
 using MonoDevelop.Components;
+using Quark.Gtk.Components;
 using MonoDevelop.Components.Extensions;
 using MonoDevelop.Core;
 using MonoDevelop.Ide;
+using Quark.Gtk;
 using MonoDevelop.Ide.Editor;
 using MonoDevelop.Projects;
 using MonoDevelop.Xml.Completion;

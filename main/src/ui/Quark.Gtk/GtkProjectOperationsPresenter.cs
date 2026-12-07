@@ -29,12 +29,16 @@
 using System;
 using System.Collections.Generic;
 using MonoDevelop.Components;
+using Quark.Gtk.Components;
 using MonoDevelop.Core;
 using MonoDevelop.Ide;
+using Quark.Gtk;
 using MonoDevelop.Ide.Gui.Dialogs;
+using Quark.Gtk.Gui.Dialogs;
 using MonoDevelop.Ide.Presentation;
 using MonoDevelop.Ide.Projects;
-using MonoDevelop.Ide.Projects.OptionPanels;
+using Quark.Gtk.Projects;
+using Quark.Gtk.Projects.OptionPanels;
 using MonoDevelop.Projects;
 using MonoDevelop.Projects.MSBuild;
 

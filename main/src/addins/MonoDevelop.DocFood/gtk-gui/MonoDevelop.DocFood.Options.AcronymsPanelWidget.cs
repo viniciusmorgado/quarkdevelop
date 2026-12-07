@@ -23,7 +23,7 @@ namespace MonoDevelop.DocFood.Options
 		{
 			global::Stetic.Gui.Initialize (this);
 			// Widget MonoDevelop.DocFood.Options.AcronymsPanelWidget
-			MonoDevelop.Components.BinContainer.Attach (this);
+			Quark.Gtk.Components.BinContainer.Attach (this);
 			this.Name = "MonoDevelop.DocFood.Options.AcronymsPanelWidget";
 			// Container child MonoDevelop.DocFood.Options.AcronymsPanelWidget.Gtk.Container+ContainerChild
 			this.hbox1 = new global::Gtk.HBox ();

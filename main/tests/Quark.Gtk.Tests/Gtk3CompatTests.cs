@@ -23,6 +23,7 @@
 
 using System;
 using MonoDevelop.Components;
+using Quark.Gtk.Components;
 using NUnit.Framework;
 
 namespace Quark.Gtk.Tests
@@ -195,7 +196,7 @@ namespace Quark.Gtk.Tests
 		{
 			GtkFixture.Require ();
 			// No image (the image service needs the add-in engine): the size is the padding.
-			var renderer = new MonoDevelop.Ide.Gui.Components.ZoomableCellRendererPixbuf { Xpad = 3, Ypad = 2 };
+			var renderer = new Quark.Gtk.Gui.Components.ZoomableCellRendererPixbuf { Xpad = 3, Ypad = 2 };
 			var view = new Gtk.TreeView ();
 			AssertAcceptsNullSizePointers (renderer, view);
 			renderer.GetPreferredWidth (view, out _, out int width);

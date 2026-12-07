@@ -43,12 +43,14 @@ using Microsoft.CodeAnalysis.Shared.Extensions;
 using Microsoft.CodeAnalysis.CSharp;
 using MonoDevelop.Ide.Editor;
 using MonoDevelop.Components;
+using Quark.Gtk.Components;
 using MonoDevelop.Ide.Editor.Highlighting;
 using ICSharpCode.NRefactory6.CSharp;
 using MonoDevelop.Ide.TypeSystem;
 using MonoDevelop.CSharp.Completion;
 using System.Threading;
 using MonoDevelop.Ide;
+using Quark.Gtk;
 
 namespace MonoDevelop.CSharp
 {
@@ -394,7 +396,7 @@ namespace MonoDevelop.CSharp
 			result.Append (highlightedTypeName);
 
 			var color = AlphaBlend (SyntaxHighlightingService.GetColor (colorStyle, EditorThemeColors.Foreground), SyntaxHighlightingService.GetColor (colorStyle,EditorThemeColors.Background), optionalAlpha);
-			var colorString = MonoDevelop.Components.HelperMethods.GetColorString (color.ToGdkColor ());
+			var colorString = Quark.Gtk.Components.HelperMethods.GetColorString (color.ToGdkColor ());
 
 			result.Append ("<span foreground=\"").Append (colorString).Append ("\">").Append (" (type parameter)</span>");
 			var tp = t as ITypeParameterSymbol;
@@ -982,7 +984,7 @@ namespace MonoDevelop.CSharp
 			var result = new TooltipInformation ();
 
 			var color = AlphaBlend (SyntaxHighlightingService.GetColor (colorStyle, EditorThemeColors.Foreground), SyntaxHighlightingService.GetColor (colorStyle, EditorThemeColors.Background), optionalAlpha);
-			var colorString = MonoDevelop.Components.HelperMethods.GetColorString (color.ToGdkColor ());
+			var colorString = Quark.Gtk.Components.HelperMethods.GetColorString (color.ToGdkColor ());
 
 			var keywordSign = "<span foreground=\"" + colorString + "\"> " + GettextCatalog.GetString ("(keyword)") + "</span>";
 
@@ -1481,7 +1483,7 @@ namespace MonoDevelop.CSharp
 			var result = new TooltipInformation ();
 
 			var color = AlphaBlend (SyntaxHighlightingService.GetColor (colorStyle,EditorThemeColors.Foreground), SyntaxHighlightingService.GetColor (colorStyle,EditorThemeColors.Background), optionalAlpha);
-			var colorString = MonoDevelop.Components.HelperMethods.GetColorString (color.ToGdkColor ());
+			var colorString = Quark.Gtk.Components.HelperMethods.GetColorString (color.ToGdkColor ());
 
 			var keywordSign = "<span foreground=\"" + colorString + "\"> " + GettextCatalog.GetString ("(keyword)") + "</span>";
 

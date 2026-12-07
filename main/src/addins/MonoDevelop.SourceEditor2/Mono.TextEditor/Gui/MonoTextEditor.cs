@@ -37,9 +37,11 @@ using Mono.TextEditor.Theatrics;
 using Gdk;
 using Gtk;
 using MonoDevelop.Components;
+using Quark.Gtk.Components;
 using MonoDevelop.Core;
 using MonoDevelop.Core.Text;
 using MonoDevelop.Ide.Editor;
+using Quark.Gtk.Editor;
 using MonoDevelop.Ide.Editor.Highlighting;
 
 namespace Mono.TextEditor

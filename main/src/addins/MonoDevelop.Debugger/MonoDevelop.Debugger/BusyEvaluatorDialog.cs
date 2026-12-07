@@ -27,7 +27,9 @@
 using System;
 using Mono.Debugging.Client;
 using MonoDevelop.Ide;
+using Quark.Gtk;
 using MonoDevelop.Components;
+using Quark.Gtk.Components;
 
 namespace MonoDevelop.Debugger
 {

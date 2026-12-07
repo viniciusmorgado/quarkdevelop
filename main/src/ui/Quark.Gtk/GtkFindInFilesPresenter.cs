@@ -22,6 +22,7 @@
 // THE SOFTWARE.
 
 using MonoDevelop.Ide.FindInFiles;
+using Quark.Gtk.FindInFiles;
 using MonoDevelop.Ide.Presentation;
 
 namespace Quark.Gtk

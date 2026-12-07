@@ -26,6 +26,7 @@
 using System;
 using Mono.TextEditor;
 using MonoDevelop.Components;
+using Quark.Gtk.Components;
 using MonoDevelop.Core.Text;
 using MonoDevelop.Debugger;
 using Pango;

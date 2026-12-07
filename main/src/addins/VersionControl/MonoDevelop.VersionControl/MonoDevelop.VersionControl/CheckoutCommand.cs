@@ -7,6 +7,7 @@ using System.Threading.Tasks;
 using System.Threading;
 using System;
 using MonoDevelop.Components;
+using Quark.Gtk.Components;
 
 namespace MonoDevelop.VersionControl
 {
@@ -49,13 +50,13 @@ namespace MonoDevelop.VersionControl
 				return GettextCatalog.GetString ("Checking out {0}...", path);
 			}
 
-			Ide.ProgressMonitoring.MessageDialogProgressMonitor messageDialogProgressMonitor;
+			Quark.Gtk.ProgressMonitoring.MessageDialogProgressMonitor messageDialogProgressMonitor;
 
 			protected override ProgressMonitor CreateProgressMonitor ()
 			{
 				return new MonoDevelop.Core.ProgressMonitoring.AggregatedProgressMonitor (
 					base.CreateProgressMonitor (),
-					messageDialogProgressMonitor = new MonoDevelop.Ide.ProgressMonitoring.MessageDialogProgressMonitor (true, true, true, true)
+					messageDialogProgressMonitor = new Quark.Gtk.ProgressMonitoring.MessageDialogProgressMonitor (true, true, true, true)
 				);
 			}
 

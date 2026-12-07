@@ -27,6 +27,7 @@ using Mono.TextEditor;
 using MonoDevelop.SourceEditor.Wrappers;
 using Mono.TextEditor.Highlighting;
 using MonoDevelop.Components;
+using Quark.Gtk.Components;
 
 namespace MonoDevelop.SourceEditor
 {

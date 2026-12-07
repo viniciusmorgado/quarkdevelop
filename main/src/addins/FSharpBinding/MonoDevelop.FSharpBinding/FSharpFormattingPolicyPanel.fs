@@ -1,7 +1,9 @@
 ﻿namespace MonoDevelop.FSharp
 
 open MonoDevelop.Components
+open Quark.Gtk.Components
 open MonoDevelop.Ide.Gui.Dialogs
+open Quark.Gtk.Gui.Dialogs
 
 type FSharpFormattingPolicyPanel() =
     inherit MimeTypePolicyOptionsPanel<FSharpFormattingPolicy>()

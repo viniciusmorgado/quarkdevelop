@@ -6,9 +6,12 @@ open System.Linq
 open MonoDevelop.Core
 open MonoDevelop.Projects
 open MonoDevelop.Components
+open Quark.Gtk.Components
 open MonoDevelop.Ide
+open Quark.Gtk
 open MonoDevelop.Ide.Editor.Extension
 open MonoDevelop.Ide.Gui
+open Quark.Gtk.Gui
 open MonoDevelop.Ide.Gui.Content
 open FSharp.Compiler.SourceCodeServices
 open ExtCore.Control

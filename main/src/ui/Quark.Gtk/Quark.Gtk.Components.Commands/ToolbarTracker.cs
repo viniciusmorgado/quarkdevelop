@@ -27,6 +27,7 @@
 //
 
 using MonoDevelop.Components.Commands;
+using Quark.Gtk.Components.Commands;
 
 namespace Quark.Gtk.Components.Commands
 {

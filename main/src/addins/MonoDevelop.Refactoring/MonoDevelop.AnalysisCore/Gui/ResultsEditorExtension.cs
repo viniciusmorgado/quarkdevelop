@@ -43,12 +43,14 @@ using MonoDevelop.AnalysisCore.Gui;
 using MonoDevelop.CodeActions;
 using MonoDevelop.CodeIssues;
 using MonoDevelop.Components;
+using Quark.Gtk.Components;
 using MonoDevelop.Core;
 using MonoDevelop.Core.Text;
 using MonoDevelop.Ide.Editor;
 using MonoDevelop.Ide.Editor.Extension;
 using MonoDevelop.Ide.Editor.Highlighting;
 using MonoDevelop.Ide.Gui;
+using Quark.Gtk.Gui;
 
 
 namespace MonoDevelop.AnalysisCore.Gui

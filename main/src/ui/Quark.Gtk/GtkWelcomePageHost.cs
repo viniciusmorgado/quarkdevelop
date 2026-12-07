@@ -27,10 +27,14 @@ using System;
 using System.Linq;
 using Mono.Addins;
 using MonoDevelop.Components;
+using Quark.Gtk.Components;
 using MonoDevelop.Ide;
+using Quark.Gtk;
 using MonoDevelop.Ide.Gui;
+using Quark.Gtk.Gui;
 using MonoDevelop.Ide.Presentation;
 using MonoDevelop.Ide.WelcomePage;
+using Quark.Gtk.WelcomePage;
 
 namespace Quark.Gtk
 {
@@ -58,7 +62,7 @@ namespace Quark.Gtk
 				statusBar.Visible = false;
 			}
 
-			if (rootWindow.DockFrame is MonoDevelop.Components.Docking.DockFrame dockFrame) {
+			if (rootWindow.DockFrame is Quark.Gtk.Components.Docking.DockFrame dockFrame) {
 				dockFrame.AddOverlayWidget (welcomePage, animate);
 			}
 			welcomePage.GrabFocus ();

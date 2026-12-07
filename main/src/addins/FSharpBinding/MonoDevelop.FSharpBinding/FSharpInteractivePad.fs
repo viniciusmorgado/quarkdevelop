@@ -9,12 +9,15 @@ open System.Collections.Generic
 open Gdk
 open Mono.TextEditor
 open MonoDevelop.Components
+open Quark.Gtk.Components
 open MonoDevelop.Components.Docking
+open Quark.Gtk.Components.Docking
 open MonoDevelop.Components.Commands
 open MonoDevelop.Core
 open MonoDevelop.Core.Execution
 open MonoDevelop.FSharp
 open MonoDevelop.Ide
+open Quark.Gtk
 open MonoDevelop.Ide.CodeCompletion
 open MonoDevelop.Ide.Editor
 open MonoDevelop.Ide.Editor.Extension

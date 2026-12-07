@@ -39,6 +39,7 @@ using System.ComponentModel;
 using Mono.Addins;
 
 using MonoDevelop.Ide.Gui;
+using Quark.Gtk.Gui;
 using MonoDevelop.Core;
 using MonoDevelop.Core.Assemblies;
 using MonoDevelop.Projects;
@@ -47,6 +48,7 @@ using MonoDevelop.DesignerSupport.Toolbox;
 using MonoDevelop.Ide;
 using System.Threading.Tasks;
 using MonoDevelop.Components;
+using Quark.Gtk.Components;
 
 namespace MonoDevelop.DesignerSupport
 {

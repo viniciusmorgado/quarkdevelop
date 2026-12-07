@@ -5,9 +5,11 @@ using System.Collections;
 using MonoDevelop.Core;
 using Gtk;
 using MonoDevelop.Ide;
+using Quark.Gtk;
 using MonoDevelop.Components;
+using Quark.Gtk.Components;
 using System.Collections.Generic;
-using MonoDevelop.Components.AtkCocoaHelper;
+using Quark.Gtk.Components.AtkCocoaHelper;
 
 namespace MonoDevelop.VersionControl.Dialogs
 {

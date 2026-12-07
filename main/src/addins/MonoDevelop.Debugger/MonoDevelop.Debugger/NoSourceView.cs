@@ -35,10 +35,12 @@ using Xwt;
 using Mono.Debugging.Client;
 
 using MonoDevelop.Ide;
+using Quark.Gtk;
 using MonoDevelop.Core;
 using MonoDevelop.Ide.Gui;
 using MonoDevelop.Core.Web;
 using MonoDevelop.Components;
+using Quark.Gtk.Components;
 using MonoDevelop.Ide.Gui.Documents;
 
 namespace MonoDevelop.Debugger

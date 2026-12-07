@@ -33,9 +33,11 @@ using Gtk;
 using Mono.TextEditor;
 using MonoDevelop.Core;
 using MonoDevelop.Ide;
+using Quark.Gtk;
 using MonoDevelop.Ide.Commands;
 using MonoDevelop.Components.Commands;
 using MonoDevelop.Components;
+using Quark.Gtk.Components;
 using MonoDevelop.Core.Text;
 using MonoDevelop.Ide.Editor;
 

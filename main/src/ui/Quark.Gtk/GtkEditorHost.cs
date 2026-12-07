@@ -25,7 +25,9 @@
 // THE SOFTWARE.
 using System;
 using MonoDevelop.Ide.Editor;
+using Quark.Gtk.Editor;
 using MonoDevelop.Ide.Editor.Projection;
+using Quark.Gtk.Editor.Projection;
 using MonoDevelop.Ide.Presentation;
 
 namespace Quark.Gtk

@@ -27,6 +27,7 @@ using System;
 using Mono.TextEditor;
 using Gtk;
 using MonoDevelop.Components;
+using Quark.Gtk.Components;
 using Gdk;
 using MonoDevelop.Ide.Editor.Highlighting;
 
@@ -121,7 +122,7 @@ namespace MonoDevelop.SourceEditor
 
 		protected override bool OnDrawn (Cairo.Context gtk3cr)
 		{
-			var evnt = new MonoDevelop.Components.Gtk3ExposeEvent (this, gtk3cr);
+			var evnt = new Quark.Gtk.Components.Gtk3ExposeEvent (this, gtk3cr);
 			using (var cr = evnt.CreateContext ()) {
 				cr.LineWidth = 1;
 				cr.Rectangle (0, 0, Allocation.Width, Allocation.Height);

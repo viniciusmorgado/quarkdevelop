@@ -4,6 +4,7 @@ using Gtk;
 using Gdk;
 using System.Collections.Generic;
 using MonoDevelop.Components;
+using Quark.Gtk.Components;
 
 namespace Mono.TextEditor.Theatrics
 {

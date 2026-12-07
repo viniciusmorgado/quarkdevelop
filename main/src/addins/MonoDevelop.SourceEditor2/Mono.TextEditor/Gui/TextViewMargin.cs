@@ -33,13 +33,14 @@ using System.Runtime.InteropServices;
 
 using Mono.TextEditor.Highlighting;
 
-using MonoDevelop.Components.AtkCocoaHelper;
+using Quark.Gtk.Components.AtkCocoaHelper;
 
 using Gdk;
 using Gtk;
 using System.Timers;
 using System.Diagnostics;
 using MonoDevelop.Components;
+using Quark.Gtk.Components;
 using MonoDevelop.Core;
 using MonoDevelop.Core.Text;
 using MonoDevelop.Ide.Editor;
@@ -47,8 +48,10 @@ using MonoDevelop.Ide.Editor.Highlighting;
 using System.Collections.Immutable;
 using System.Threading;
 using MonoDevelop.Ide;
+using Quark.Gtk;
 using System.Threading.Tasks;
 using MonoDevelop.Ide.Fonts;
+using Quark.Gtk.Fonts;
 
 namespace Mono.TextEditor
 {

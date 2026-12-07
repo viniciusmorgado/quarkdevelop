@@ -31,9 +31,11 @@ using System.Linq;
 using System.IO;
 using System.Security.Cryptography;
 using MonoDevelop.Components;
+using Quark.Gtk.Components;
 using MonoDevelop.Core;
 using MonoDevelop.Ide;
 using MonoDevelop.Ide.Gui.Dialogs;
+using Quark.Gtk.Gui.Dialogs;
 using NuGet.Common;
 using NuGet.Configuration;
 

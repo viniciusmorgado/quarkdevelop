@@ -42,6 +42,7 @@
   <ItemGroup>
     <ProjectReference Include="../../../core/MonoDevelop.Core/MonoDevelop.Core.csproj" />
     <ProjectReference Include="../../../core/MonoDevelop.Ide/MonoDevelop.Ide.csproj" />
+    <ProjectReference Include="../../../ui/Quark.Gtk/Quark.Gtk.csproj" />
     <ProjectReference Include="../MonoDevelop.DotNetCore.csproj" />
     <!-- Brings NuGet.PackageManagement / NuGet.Resolver into the test's deps.json (the rest of NuGet comes from the SDK). -->
     <ProjectReference Include="../../MonoDevelop.PackageManagement/MonoDevelop.PackageManagement.csproj" />

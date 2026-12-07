@@ -36,7 +36,9 @@ using CoreText;
 using Xwt.Drawing;
 
 using MonoDevelop.Ide;
+using Quark.Gtk;
 using MonoDevelop.Components;
+using Quark.Gtk.Components;
 
 namespace MonoDevelop.Debugger
 {

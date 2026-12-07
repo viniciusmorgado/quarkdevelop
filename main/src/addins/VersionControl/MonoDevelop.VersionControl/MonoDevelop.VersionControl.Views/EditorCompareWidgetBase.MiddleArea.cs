@@ -34,7 +34,8 @@ using Mono.TextEditor;
 using Mono.TextEditor.Utils;
 using MonoDevelop.Core;
 using MonoDevelop.Components;
-using MonoDevelop.Components.AtkCocoaHelper;
+using Quark.Gtk.Components;
+using Quark.Gtk.Components.AtkCocoaHelper;
 
 namespace MonoDevelop.VersionControl.Views
 {
@@ -255,7 +256,7 @@ namespace MonoDevelop.VersionControl.Views
 
 			protected override bool OnDrawn (Cairo.Context gtk3cr)
 			{
-				var evnt = new MonoDevelop.Components.Gtk3ExposeEvent (this, gtk3cr);
+				var evnt = new Quark.Gtk.Components.Gtk3ExposeEvent (this, gtk3cr);
 				bool hideButton = widget.MainEditor.Document.IsReadOnly;
 				using (Cairo.Context cr = evnt.CreateContext ()) {
 					cr.Rectangle (evnt.Area.X, evnt.Area.Y, evnt.Area.Width, evnt.Area.Height);

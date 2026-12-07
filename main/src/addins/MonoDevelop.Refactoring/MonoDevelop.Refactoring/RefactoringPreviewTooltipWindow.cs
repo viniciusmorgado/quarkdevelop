@@ -26,7 +26,9 @@
 using System;
 using Microsoft.CodeAnalysis.CodeActions;
 using MonoDevelop.Components;
+using Quark.Gtk.Components;
 using MonoDevelop.Ide;
+using Quark.Gtk;
 using MonoDevelop.Ide.Editor;
 using System.Threading;
 using MonoDevelop.Core.Text;
@@ -41,6 +43,7 @@ using MonoDevelop.Ide.Editor.Highlighting;
 using Gdk;
 using MonoDevelop.Ide.TypeSystem;
 using MonoDevelop.Ide.Fonts;
+using Quark.Gtk.Fonts;
 
 namespace MonoDevelop.Refactoring
 {

@@ -29,7 +29,9 @@
 using System;
 using System.Reflection;
 using MonoDevelop.Components;
+using Quark.Gtk.Components;
 using MonoDevelop.Components.Commands;
+using Quark.Gtk.Components.Commands;
 using MonoDevelop.Ide.Presentation;
 
 namespace Quark.Gtk.Components.Commands
@@ -51,12 +53,12 @@ namespace Quark.Gtk.Components.Commands
 
 		public void StartAutomation (CommandManager manager, bool publishServer)
 		{
-			MonoDevelop.Components.AutoTest.AutoTestService.Start (manager, publishServer);
+			Quark.Gtk.Components.AutoTest.AutoTestService.Start (manager, publishServer);
 		}
 
 		public void NotifyAutomationEvent (string eventName)
 		{
-			MonoDevelop.Components.AutoTest.AutoTestService.NotifyEvent (eventName);
+			Quark.Gtk.Components.AutoTest.AutoTestService.NotifyEvent (eventName);
 		}
 
 		public Assembly ToolkitAssembly => typeof (Gtk.Widget).Assembly;

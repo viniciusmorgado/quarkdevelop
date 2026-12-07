@@ -25,8 +25,10 @@
 // THE SOFTWARE.
 using System;
 using MonoDevelop.Ide;
+using Quark.Gtk;
 using Mono.Debugging.Client;
 using MonoDevelop.Components;
+using Quark.Gtk.Components;
 using MonoDevelop.Components.Commands;
 
 namespace MonoDevelop.Debugger

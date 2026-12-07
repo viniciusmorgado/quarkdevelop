@@ -1,2 +1,26 @@
 <ExtensionModel>
+
+	<Extension path = "/MonoDevelop/Core/Applications">
+		<Application id = "gsetup"
+		       description = "Graphical extension setup utility"
+		       class = "Quark.Gtk.Gui.Dialogs.SetupApp"/>
+	</Extension>
+
+	<Extension path = "/MonoDevelop/Ide/TaskList/View">
+		<TaskListView _label = "Comments" class = "Quark.Gtk.Tasks.CommentTasksView" />
+		<TaskListView _label = "User Tasks" class = "Quark.Gtk.Tasks.UserTasksView" />
+	</Extension>
+
+	<Extension path = "/MonoDevelop/Ide/RunConfigurationEditors">
+		<Class class="Quark.Gtk.Projects.OptionPanels.AssemblyRunConfigurationEditor" runConfigurationType="MonoDevelop.Projects.AssemblyRunConfiguration" />
+	</Extension>
+
+	<Extension path = "/MonoDevelop/Ide/StartupHandlers">
+		<Class class = "MonoDevelop.Ide.Updater.UpdateCheckHandler"/>
+		<Class class = "Quark.Gtk.Gui.Dialogs.TipOfTheDayStartup"/>
+
+		<Condition id = "Branding" value = "MonoDevelop">
+			<Class class = "MonoDevelop.Ide.LogReportingStartup"/>
+		</Condition>
+	</Extension>
 </ExtensionModel>

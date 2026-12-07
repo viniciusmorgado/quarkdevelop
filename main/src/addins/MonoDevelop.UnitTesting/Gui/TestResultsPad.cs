@@ -35,18 +35,24 @@ using Gtk;
 using Gdk;
 
 using MonoDevelop.Core;
-using MonoDevelop.Components.AtkCocoaHelper;
+using Quark.Gtk.Components.AtkCocoaHelper;
 using MonoDevelop.Components.Commands;
+using Quark.Gtk.Components.Commands;
 using MonoDevelop.UnitTesting.Commands;
 using MonoDevelop.Ide.Gui;
+using Quark.Gtk.Gui;
 using MonoDevelop.Components.Docking;
+using Quark.Gtk.Components.Docking;
 using MonoDevelop.Ide;
+using Quark.Gtk;
 using System.Text.RegularExpressions;
 using MonoDevelop.Components;
+using Quark.Gtk.Components;
 using System.Threading;
 using MonoDevelop.Ide.Commands;
 using MonoDevelop.Ide.Fonts;
-using MonoDevelop.Components.AutoTest;
+using Quark.Gtk.Fonts;
+using Quark.Gtk.Components.AutoTest;
 using System.ComponentModel;
 
 namespace MonoDevelop.UnitTesting
@@ -64,7 +70,7 @@ namespace MonoDevelop.UnitTesting
 		Label resultLabel = new Label ();
 		
 		ProgressBar progressBar = new ProgressBar ();
-		MonoDevelop.Ide.Gui.Components.PadTreeView failuresTreeView;
+		Quark.Gtk.Gui.Components.PadTreeView failuresTreeView;
 		TreeStore failuresStore;
 		TextView outputView;
 		TextTag bold;
@@ -118,7 +124,7 @@ namespace MonoDevelop.UnitTesting
 			panel.FocusChain = new Gtk.Widget [] { book };
 
 			// Failures tree
-			failuresTreeView = new MonoDevelop.Ide.Gui.Components.PadTreeView { Name = "testResultsTree" };
+			failuresTreeView = new Quark.Gtk.Gui.Components.PadTreeView { Name = "testResultsTree" };
 			failuresTreeView.HeadersVisible = false;
 			failuresStore = new TreeStore (typeof(Xwt.Drawing.Image), typeof(string), typeof(object), typeof(string), typeof(int), typeof(int));
 			SemanticModelAttribute modelAttr = new SemanticModelAttribute ("store__Image", "store__Message","store__RootTest",
@@ -135,18 +141,18 @@ namespace MonoDevelop.UnitTesting
 			failuresTreeView.AppendColumn (col);
 			failuresTreeView.Model = failuresStore;
 		
-			var sw = new MonoDevelop.Components.CompactScrolledWindow ();
+			var sw = new Quark.Gtk.Components.CompactScrolledWindow ();
 			sw.ShadowType = ShadowType.None;
 			sw.Add (failuresTreeView);
 			book.Pack1 (sw, true, true);
 
-			outputView = new MonoDevelop.Ide.Gui.Components.LogView.LogTextView { Name = "testResultOutput" };
+			outputView = new Quark.Gtk.Gui.Components.LogView.LogTextView { Name = "testResultOutput" };
 			outputView.ModifyFont (IdeServices.FontService.MonospaceFont);
 			outputView.Editable = false;
 			bold = new TextTag ("bold");
 			bold.Weight = Pango.Weight.Bold;
 			outputView.Buffer.TagTable.Add (bold);
-			sw = new MonoDevelop.Components.CompactScrolledWindow ();
+			sw = new Quark.Gtk.Components.CompactScrolledWindow ();
 			sw.ShadowType = ShadowType.None;
 			sw.Add (outputView);
 			book.Pack2 (sw, true, true);

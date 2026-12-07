@@ -30,6 +30,7 @@ using System.Linq;
 using System.Threading.Tasks;
 using IdeUnitTests;
 using MonoDevelop.Components;
+using Quark.Gtk.Components;
 using MonoDevelop.Core;
 using MonoDevelop.Ide.Fonts;
 using MonoDevelop.Ide.Gui.Shell;
@@ -37,6 +38,7 @@ using MonoDevelop.Ide.TypeSystem;
 using MonoDevelop.Projects;
 using NUnit.Framework;
 using UnitTests;
+using Quark.Gtk.Gui;
 
 namespace MonoDevelop.Ide.Gui.Documents
 {

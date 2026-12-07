@@ -24,7 +24,7 @@ namespace MonoDevelop.SourceEditor.OptionPanels
 
 		protected virtual void Build()
 		{
-			MonoDevelop.Components.Gui.Initialize(this);
+			Quark.Gtk.Components.Gui.Initialize(this);
 			// Widget MonoDevelop.SourceEditor.OptionPanels.NewColorShemeDialog
 			this.Name = "MonoDevelop.SourceEditor.OptionPanels.NewColorShemeDialog";
 			this.Title = global::MonoDevelop.Core.GettextCatalog.GetString("Create new color sheme");

@@ -5,10 +5,6 @@
 	<ExtensionNode name="Panel" type="MonoDevelop.Ide.Extensions.MimeTypeOptionsPanelNode"/>
 </ExtensionPoint>
 
-<Extension path = "/MonoDevelop/ProjectModel/Gui/MimeTypePolicyPanels">
-	<Panel id = "TextStylePolicy" mimeType="text/plain" _label = "Text Style" class = "MonoDevelop.Ide.Gui.OptionPanels.TextStylePolicyPanel" />
-</Extension>
-
 <Extension path = "/MonoDevelop/ProjectModel/PolicySets/Mono" >
 	<Policies resource="MonoTextStylePolicy.xml" />
 </Extension>

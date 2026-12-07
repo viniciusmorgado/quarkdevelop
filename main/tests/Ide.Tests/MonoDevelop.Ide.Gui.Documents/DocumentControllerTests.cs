@@ -31,9 +31,11 @@ using System;
 using System.Threading.Tasks;
 using UnitTests;
 using MonoDevelop.Components;
+using Quark.Gtk.Components;
 using System.Threading;
 using System.Collections.Generic;
 using System.Linq;
+using Quark.Gtk.Gui;
 
 namespace MonoDevelop.Ide.Gui.Documents
 {

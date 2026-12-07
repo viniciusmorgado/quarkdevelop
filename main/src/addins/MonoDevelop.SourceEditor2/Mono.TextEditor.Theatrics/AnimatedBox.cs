@@ -32,6 +32,7 @@ using System.Collections.Generic;
 using Gdk;
 using Gtk;
 using MonoDevelop.Components;
+using Quark.Gtk.Components;
 
 namespace Mono.TextEditor.Theatrics
 {

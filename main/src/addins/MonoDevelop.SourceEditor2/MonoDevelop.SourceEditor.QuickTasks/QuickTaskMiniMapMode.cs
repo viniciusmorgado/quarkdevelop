@@ -30,6 +30,7 @@ using Mono.TextEditor;
 using Gdk;
 using MonoDevelop.Core;
 using MonoDevelop.Components;
+using Quark.Gtk.Components;
 using MonoDevelop.Core.Text;
 using MonoDevelop.Ide.Editor.Highlighting;
 
@@ -343,7 +344,7 @@ namespace MonoDevelop.SourceEditor.QuickTasks
 
 			protected override bool OnDrawn (Cairo.Context gtk3cr)
 			{
-				var e = new MonoDevelop.Components.Gtk3ExposeEvent (this, gtk3cr);
+				var e = new Quark.Gtk.Components.Gtk3ExposeEvent (this, gtk3cr);
 				if (TextEditor == null)
 					return true;
 				using (Cairo.Context cr = e.CreateContext ()) {

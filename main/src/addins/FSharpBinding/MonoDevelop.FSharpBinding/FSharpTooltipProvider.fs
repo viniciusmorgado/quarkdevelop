@@ -9,10 +9,13 @@ open System.Threading.Tasks
 open MonoDevelop
 open MonoDevelop.Core
 open MonoDevelop.Components
+open Quark.Gtk.Components
 open MonoDevelop.FSharp.Shared
 open MonoDevelop.Ide
 open MonoDevelop.Ide.CodeCompletion
+open Quark.Gtk.CodeCompletion
 open MonoDevelop.Ide.Editor
+open Quark.Gtk.Editor
 open FSharp.Compiler.SourceCodeServices
 open ExtCore.Control
 

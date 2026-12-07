@@ -40,12 +40,15 @@ using MonoDevelop.Ide.Tasks;
 using MonoDevelop.Gettext.Editor;
 using MonoDevelop.Ide.Gui.Components;
 using MonoDevelop.Ide;
+using Quark.Gtk;
 using System.ComponentModel;
 using System.Threading;
 using MonoDevelop.Components;
+using Quark.Gtk.Components;
 using MonoDevelop.Ide.Editor;
 using MonoDevelop.Core.Text;
 using MonoDevelop.Ide.Gui;
+using Quark.Gtk.Gui;
 
 namespace MonoDevelop.Gettext
 {
@@ -100,10 +103,10 @@ namespace MonoDevelop.Gettext
 			//FIXME: avoid unnecessary creation of old treeview
 			scrolledwindow1.Remove (treeviewEntries);
 			treeviewEntries.Destroy ();
-			treeviewEntries = new MonoDevelop.Components.ContextMenuTreeView ();
+			treeviewEntries = new Quark.Gtk.Components.ContextMenuTreeView ();
 			treeviewEntries.ShowAll ();
 			scrolledwindow1.Add (treeviewEntries);
-			((MonoDevelop.Components.ContextMenuTreeView)treeviewEntries).DoPopupMenu = ShowPopup;
+			((Quark.Gtk.Components.ContextMenuTreeView)treeviewEntries).DoPopupMenu = ShowPopup;
 			
 			this.headersEditor = new CatalogHeadersWidget ();
 			this.notebookPages.AppendPage (headersEditor, new Gtk.Label ());

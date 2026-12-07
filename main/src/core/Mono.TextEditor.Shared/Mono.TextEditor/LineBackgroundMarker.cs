@@ -28,6 +28,7 @@ using System;
 using Gdk;
 using Mono.TextEditor.Highlighting;
 using MonoDevelop.Components;
+using Quark.Gtk.Components;
 
 namespace Mono.TextEditor
 {

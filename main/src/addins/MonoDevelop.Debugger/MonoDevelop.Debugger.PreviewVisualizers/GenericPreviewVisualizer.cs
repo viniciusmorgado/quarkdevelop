@@ -25,10 +25,13 @@
 // THE SOFTWARE.
 using System;
 using MonoDevelop.Components;
+using Quark.Gtk.Components;
 using Mono.Debugging.Client;
 using Gtk;
 using MonoDevelop.Ide.Fonts;
+using Quark.Gtk.Fonts;
 using MonoDevelop.Ide;
+using Quark.Gtk;
 
 namespace MonoDevelop.Debugger.PreviewVisualizers
 {

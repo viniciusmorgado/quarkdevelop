@@ -39,8 +39,10 @@ using MonoDevelop.Projects.Policies;
 
 using MonoDevelop.CSharpBinding.Tests;
 using MonoDevelop.Ide.Gui;
+using Quark.Gtk.Gui;
 using MonoDevelop.Ide.Editor;
 using MonoDevelop.Ide.Editor.Extension;
+using Quark.Gtk.Editor.Extension;
 using MonoDevelop.Projects;
 using System.Threading.Tasks;
 using MonoDevelop.Core;

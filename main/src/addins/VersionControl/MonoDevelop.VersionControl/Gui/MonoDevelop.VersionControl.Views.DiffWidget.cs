@@ -13,9 +13,9 @@ namespace MonoDevelop.VersionControl.Views
 		
 		protected virtual void Build ()
 		{
-			MonoDevelop.Components.Gui.Initialize (this);
+			Quark.Gtk.Components.Gui.Initialize (this);
 			// Widget MonoDevelop.VersionControl.Views.DiffWidget
-			MonoDevelop.Components.BinContainer.Attach (this);
+			Quark.Gtk.Components.BinContainer.Attach (this);
 			this.Name = "MonoDevelop.VersionControl.Views.DiffWidget";
 			// Container child MonoDevelop.VersionControl.Views.DiffWidget.Gtk.Container+ContainerChild
 			this.vbox2 = new global::Gtk.VBox ();

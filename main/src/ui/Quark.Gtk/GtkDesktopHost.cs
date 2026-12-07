@@ -28,8 +28,11 @@
 
 using System.Linq;
 using MonoDevelop.Components;
+using Quark.Gtk.Components;
 using MonoDevelop.Ide;
+using Quark.Gtk;
 using MonoDevelop.Ide.Desktop;
+using Quark.Gtk.Desktop;
 using MonoDevelop.Ide.Presentation;
 
 namespace Quark.Gtk

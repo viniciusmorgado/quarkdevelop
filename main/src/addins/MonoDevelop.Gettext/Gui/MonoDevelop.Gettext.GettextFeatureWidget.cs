@@ -16,9 +16,9 @@ namespace MonoDevelop.Gettext
 
 		protected virtual void Build ()
 		{
-			MonoDevelop.Components.Gui.Initialize (this);
+			Quark.Gtk.Components.Gui.Initialize (this);
 			// Widget MonoDevelop.Gettext.GettextFeatureWidget
-			MonoDevelop.Components.BinContainer.Attach (this);
+			Quark.Gtk.Components.BinContainer.Attach (this);
 			this.Name = "MonoDevelop.Gettext.GettextFeatureWidget";
 			// Container child MonoDevelop.Gettext.GettextFeatureWidget.Gtk.Container+ContainerChild
 			this.vbox2 = new global::Gtk.VBox ();

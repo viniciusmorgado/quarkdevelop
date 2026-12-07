@@ -8,10 +8,12 @@ open Gtk
 open System
 open System.IO
 open MonoDevelop.Components
+open Quark.Gtk.Components
 open MonoDevelop.Core
 open MonoDevelop.Ide
 open MonoDevelop.Projects
 open MonoDevelop.Ide.Gui.Dialogs
+open Quark.Gtk.Gui.Dialogs
 open MonoDevelop.FSharp.Gui
 
 // --------------------------------------------------------------------------------------

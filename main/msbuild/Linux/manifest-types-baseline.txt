@@ -13,11 +13,11 @@ MonoDevelop.FSharpBinding,8.6: /MonoDevelop/Ide/Commands//F# Integration Command
 MonoDevelop.FSharpBinding,8.6: /MonoDevelop/Ide/Commands//F# Integration Command id: MonoDevelop.FSharp.SolutionPad
 MonoDevelop.FSharpBinding,8.6: /MonoDevelop/Ide/Commands/Refactoring Command id: MonoDevelop.FSharp
 MonoDevelop.FSharpBinding,8.6: /MonoDevelop/Ide/ReferenceFinder ReferenceFinder class: MonoDevelop.FSharp.FSharpReferenceFinder
-MonoDevelop.Ide,8.6: /MonoDevelop/Ide/Commands/Project Command defaultHandler: MonoDevelop.Ide.Commands.ExcludeFromProjectHandler
-MonoDevelop.Ide,8.6: /MonoDevelop/Ide/GlobalOptionsDialog/Other/Platform Section class: MonoDevelop.Ide.Gui.OptionPanels.D152AccessibilityPanel
-MonoDevelop.Ide,8.6: /MonoDevelop/Ide/Pads Pad class: MonoDevelop.Ide.Gui.Pads.HelpTree
 MonoDevelop.Ide,8.6: extension point /MonoDevelop/Ide/ReferenceFinder node ReferenceFinder: MonoDevelop.Ide.FindInFiles.ReferenceFinderCodon
 MonoDevelop.PackageManagement,8.6: /MonoDevelop/Ide/Commands/NuGet Command id: MonoDevelop.PackageManagement.Commands
+MonoDevelop.Quark.Gtk,8.6: /MonoDevelop/Ide/Commands/Project Command defaultHandler: MonoDevelop.Ide.Commands.ExcludeFromProjectHandler
+MonoDevelop.Quark.Gtk,8.6: /MonoDevelop/Ide/GlobalOptionsDialog/Other/Platform Section class: MonoDevelop.Ide.Gui.OptionPanels.D152AccessibilityPanel
+MonoDevelop.Quark.Gtk,8.6: /MonoDevelop/Ide/Pads Pad class: MonoDevelop.Ide.Gui.Pads.HelpTree
 MonoDevelop.Refactoring,8.6: /MonoDevelop/Ide/Commands/CodeNavigation Command id: MonoDevelop.Refactoring.Navigate
 MonoDevelop.Refactoring,8.6: /MonoDevelop/Ide/Commands/Refactoring Command id: MonoDevelop.Refactoring
 MonoDevelop.SourceEditor2,8.6: extension point /MonoDevelop/SourceEditor2/EditActions node EditAction: MonoDevelop.SourceEditor.Codons.EditActionCodon

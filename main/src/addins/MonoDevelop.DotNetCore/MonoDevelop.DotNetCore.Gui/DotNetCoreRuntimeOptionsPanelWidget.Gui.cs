@@ -38,8 +38,8 @@ namespace MonoDevelop.DotNetCore.Gui
 
 		void Build ()
 		{
-			MonoDevelop.Components.Gui.Initialize (this);
-			MonoDevelop.Components.BinContainer.Attach (this);
+			Quark.Gtk.Components.Gui.Initialize (this);
+			Quark.Gtk.Components.BinContainer.Attach (this);
 
 			Name = "MonoDevelop.Ide.Projects.DotNetCoreRuntimeOptionsPanelWidget";
 			mainVBox = new VBox ();

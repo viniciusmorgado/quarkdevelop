@@ -30,6 +30,7 @@ using Mono.TextEditor.PopupWindow;
 using System.Threading.Tasks;
 using System.Threading;
 using MonoDevelop.Components;
+using Quark.Gtk.Components;
 using MonoDevelop.Core.Text;
 using MonoDevelop.Ide.Editor;
 using MonoDevelop.Ide.Editor.Highlighting;

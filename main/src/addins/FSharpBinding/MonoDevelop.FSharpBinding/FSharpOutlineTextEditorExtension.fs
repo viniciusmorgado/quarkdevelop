@@ -4,11 +4,14 @@ open System
 open Gtk
 open MonoDevelop
 open MonoDevelop.Components
+open Quark.Gtk.Components
 open MonoDevelop.Core
 open MonoDevelop.DesignerSupport
 open MonoDevelop.Ide.Editor.Extension
 open MonoDevelop.Ide.Gui.Components
+open Quark.Gtk.Gui.Components
 open MonoDevelop.Ide
+open Quark.Gtk
 open MonoDevelop.Projects
 open FSharp.Compiler.SourceCodeServices
 

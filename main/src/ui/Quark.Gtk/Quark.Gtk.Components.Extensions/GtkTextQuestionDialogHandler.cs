@@ -25,6 +25,7 @@
 // THE SOFTWARE.
 
 using MonoDevelop.Components;
+using Quark.Gtk.Components;
 using MonoDevelop.Components.Extensions;
 
 namespace Quark.Gtk.Components.Extensions

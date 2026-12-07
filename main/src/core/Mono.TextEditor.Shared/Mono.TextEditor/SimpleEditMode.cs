@@ -30,6 +30,7 @@ using System;
 using System.Collections.Generic;
 using Gdk;
 using MonoDevelop.Components;
+using Quark.Gtk.Components;
 using MonoDevelop.Core;
 
 namespace Mono.TextEditor

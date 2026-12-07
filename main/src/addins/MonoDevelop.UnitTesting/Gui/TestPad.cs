@@ -34,20 +34,25 @@ using Gdk;
 using MonoDevelop.Core;
 using MonoDevelop.Core.Execution;
 using MonoDevelop.Ide.Gui.Pads;
-using MonoDevelop.Components.AtkCocoaHelper;
+using Quark.Gtk.Gui.Pads;
+using Quark.Gtk.Components.AtkCocoaHelper;
 using MonoDevelop.Components.Commands;
+using Quark.Gtk.Components.Commands;
 using MonoDevelop.UnitTesting.Commands;
 using MonoDevelop.Ide.Gui.Components;
 using MonoDevelop.Ide.Execution;
 using MonoDevelop.Components.Docking;
+using Quark.Gtk.Components.Docking;
 using MonoDevelop.Ide;
+using Quark.Gtk;
 using MonoDevelop.Projects;
 using System.Linq;
 using MonoDevelop.Components;
+using Quark.Gtk.Components;
 using MonoDevelop.Ide.Commands;
 using System.Collections.Generic;
 using System.Threading.Tasks;
-using MonoDevelop.Components.AutoTest;
+using Quark.Gtk.Components.AutoTest;
 
 using SCM = System.ComponentModel;
 

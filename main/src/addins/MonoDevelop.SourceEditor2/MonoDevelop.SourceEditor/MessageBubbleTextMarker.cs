@@ -36,6 +36,7 @@ using Mono.TextEditor.Highlighting;
 using MonoDevelop.Ide.Fonts;
 using Gtk;
 using MonoDevelop.Components;
+using Quark.Gtk.Components;
 using MonoDevelop.SourceEditor.Wrappers;
 using MonoDevelop.Core;
 using MonoDevelop.Core.Text;

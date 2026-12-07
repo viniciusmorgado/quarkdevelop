@@ -39,7 +39,7 @@ using Mono.TextEditor.Highlighting;
 using Mono.TextEditor.PopupWindow;
 using Mono.TextEditor.Theatrics;
 
-using MonoDevelop.Components.AtkCocoaHelper;
+using Quark.Gtk.Components.AtkCocoaHelper;
 
 using Gdk;
 using Gtk;
@@ -47,9 +47,11 @@ using GLib;
 using DateTime = System.DateTime; // GLibSharp 3 has a GLib.DateTime
 using System.Threading.Tasks;
 using MonoDevelop.Components;
+using Quark.Gtk.Components;
 using MonoDevelop.Core;
 using MonoDevelop.Core.Text;
 using MonoDevelop.Ide.Editor;
+using Quark.Gtk.Editor;
 using MonoDevelop.Ide.Editor.Highlighting;
 
 namespace Mono.TextEditor
@@ -2328,7 +2330,7 @@ namespace Mono.TextEditor
 		Stopwatch timingsWatch = new Stopwatch ();
 		protected override bool OnDrawn (Cairo.Context gtk3cr)
 		{
-			var e = new MonoDevelop.Components.Gtk3ExposeEvent (this, gtk3cr);
+			var e = new Quark.Gtk.Components.Gtk3ExposeEvent (this, gtk3cr);
 			if (this.isDisposed)
 				return false;
 
@@ -2357,7 +2359,7 @@ namespace Mono.TextEditor
 			return result;
 		}
 
-		void ExposeEventInternal (MonoDevelop.Components.Gtk3ExposeEvent e)
+		void ExposeEventInternal (Quark.Gtk.Components.Gtk3ExposeEvent e)
 		{
 			UpdateAdjustments ();
 

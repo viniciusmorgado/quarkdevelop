@@ -46,6 +46,7 @@ namespace MonoDevelop.Debugger.Tests
 			if (!string.IsNullOrEmpty (Environment.GetEnvironmentVariable ("DISPLAY")) ||
 				!string.IsNullOrEmpty (Environment.GetEnvironmentVariable ("WAYLAND_DISPLAY"))) {
 				Gtk.Application.Init ();
+				Quark.Gtk.GtkPresentationLayer.RegisterHosts ();
 			}
 			var host = Path.GetFileName (Path.TrimEndingDirectorySeparator (AppContext.BaseDirectory));
 			var configRoot = Path.Combine (UnitTests.Util.TestsRootDir, "config", host);

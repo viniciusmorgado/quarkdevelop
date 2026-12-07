@@ -4,6 +4,7 @@ using MonoDevelop.Ide.Editor;
 using MonoDevelop.Ide.FindInFiles;
 using Cairo;
 using MonoDevelop.Components;
+using Quark.Gtk.Components;
 using MonoDevelop.Ide.Editor.Extension;
 using MonoDevelop.Ide.Editor.Highlighting;
 

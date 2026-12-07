@@ -5,8 +5,10 @@ using Gtk;
 using Gdk;
 using MonoDevelop.Ide;
 using MonoDevelop.Components;
+using Quark.Gtk.Components;
 using System.Text;
 using MonoDevelop.Ide.Fonts;
+using Quark.Gtk.Fonts;
 
 namespace MonoDevelop.VersionControl.Views
 {

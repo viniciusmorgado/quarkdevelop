@@ -34,14 +34,17 @@ using MonoDevelop.Ide;
 using System.Threading;
 using MonoDevelop.Core;
 using MonoDevelop.Components;
+using Quark.Gtk.Components;
 using MonoDevelop.Components.Commands;
+using Quark.Gtk.Components.Commands;
 using MonoDevelop.Ide.Fonts;
+using Quark.Gtk.Fonts;
 using MonoDevelop.Ide.Editor;
 using Microsoft.VisualStudio.Text.Editor;
 using Microsoft.VisualStudio.Text;
 using MonoDevelop.Core.Text;
 using System.Threading.Tasks;
-using MonoDevelop.Components.AtkCocoaHelper;
+using Quark.Gtk.Components.AtkCocoaHelper;
 
 namespace MonoDevelop.VersionControl.Views
 {
@@ -363,15 +366,15 @@ namespace MonoDevelop.VersionControl.Views
 
 		protected override bool OnDrawn (Cairo.Context gtk3cr)
 		{
-			var evnt = new MonoDevelop.Components.Gtk3ExposeEvent (this, gtk3cr);
+			var evnt = new Quark.Gtk.Components.Gtk3ExposeEvent (this, gtk3cr);
 			using (var cr = evnt.CreateContext ()) {
 				var gc = this.GetStyleDarkColor (State);
 				cr.LineWidth = 1;
-				MonoDevelop.Components.HelperMethods.DrawLine (cr, gc, Allocation.X + 0.5, Allocation.Top, Allocation.X + 0.5, Allocation.Bottom);
-				MonoDevelop.Components.HelperMethods.DrawLine (cr, gc, Allocation.Right + 0.5, Allocation.Top, Allocation.Right + 0.5, Allocation.Bottom);
+				Quark.Gtk.Components.HelperMethods.DrawLine (cr, gc, Allocation.X + 0.5, Allocation.Top, Allocation.X + 0.5, Allocation.Bottom);
+				Quark.Gtk.Components.HelperMethods.DrawLine (cr, gc, Allocation.Right + 0.5, Allocation.Top, Allocation.Right + 0.5, Allocation.Bottom);
 
-				MonoDevelop.Components.HelperMethods.DrawLine (cr, gc, Allocation.Left, Allocation.Y + 0.5, Allocation.Right, Allocation.Y + 0.5);
-				MonoDevelop.Components.HelperMethods.DrawLine (cr, gc, Allocation.Left, Allocation.Bottom + 0.5, Allocation.Right, Allocation.Bottom + 0.5);
+				Quark.Gtk.Components.HelperMethods.DrawLine (cr, gc, Allocation.Left, Allocation.Y + 0.5, Allocation.Right, Allocation.Y + 0.5);
+				Quark.Gtk.Components.HelperMethods.DrawLine (cr, gc, Allocation.Left, Allocation.Bottom + 0.5, Allocation.Right, Allocation.Bottom + 0.5);
 			}
 
 
@@ -729,7 +732,7 @@ namespace MonoDevelop.VersionControl.Views
 
 			protected override bool OnDrawn (Cairo.Context gtk3cr)
 			{
-				var e = new MonoDevelop.Components.Gtk3ExposeEvent (this, gtk3cr);
+				var e = new Quark.Gtk.Components.Gtk3ExposeEvent (this, gtk3cr);
 				using (Cairo.Context cr = e.CreateContext ()) {
 					cr.LineWidth = Math.Max (1.0, widget.Editor.Options.Zoom);
 
@@ -786,7 +789,7 @@ namespace MonoDevelop.VersionControl.Views
 								}
 							}
 
-							using (var authorLayout = MonoDevelop.Components.PangoUtil.CreateLayout (this)) {
+							using (var authorLayout = Quark.Gtk.Components.PangoUtil.CreateLayout (this)) {
 								authorLayout.FontDescription = IdeServices.FontService.SansFont.CopyModified (Ide.Gui.Styles.FontScale11);
 								authorLayout.SetText (ann.Author);
 								authorLayout.GetPixelSize (out authorWidth, out h);
