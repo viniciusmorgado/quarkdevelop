@@ -46,7 +46,7 @@ namespace Quark.Modern.Editor
 	{
 		public static Document FindDocument (FilePath file)
 		{
-			if (file.IsNullOrEmpty)
+			if (file.IsNullOrEmpty || !IdeApp.IsInitialized)
 				return null;
 			foreach (var solution in IdeApp.Workspace.GetAllSolutions ()) {
 				var workspace = IdeServices.TypeSystemService.GetWorkspace (solution);

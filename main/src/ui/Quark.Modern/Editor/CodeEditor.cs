@@ -49,7 +49,7 @@ using Quark.Modern.Styling;
 
 namespace Quark.Modern.Editor
 {
-	sealed class CodeEditor : Grid, IDisposable, ICaretNavigator
+	sealed partial class CodeEditor : Grid, IDisposable, ICaretNavigator
 	{
 		const int AnalysisDelay = 350;
 
@@ -97,6 +97,7 @@ namespace Quark.Modern.Editor
 			textView.BackgroundRenderers.Add (diagnostics);
 			foldings = FoldingManager.Install (view.TextArea);
 			completion = new CompletionController (this);
+			InitializeEditing ();
 
 			view.Document.Changing += OnEditorChanging;
 			view.Document.Changed += OnEditorChanged;
@@ -144,6 +145,7 @@ namespace Quark.Modern.Editor
 			fileName = file;
 			owner = workspaceObject;
 			view.SyntaxHighlighting = RoslynServices.IsCSharp (file) ? null : HighlightingFor (file);
+			UpdateIndentationStrategy ();
 			RegisterOpenDocument ();
 		}
 
