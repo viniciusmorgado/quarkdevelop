@@ -53,8 +53,18 @@ namespace Quark.Modern.Hosting
 
 		public bool RunNewFileDialog (Project parentProject, string basePath, SolutionFolder parentSolutionFolder, string selectedTemplateId)
 		{
-			Unavailable.Notify (GettextCatalog.GetString ("The new file dialog"));
-			return false;
+			var directory = !string.IsNullOrEmpty (basePath) ? (FilePath)basePath
+				: parentProject?.BaseDirectory
+				?? parentSolutionFolder?.BaseDirectory
+				?? IdeApp.Workspace.GetAllSolutions ().FirstOrDefault ()?.BaseDirectory
+				?? (FilePath)Environment.GetFolderPath (Environment.SpecialFolder.UserProfile);
+			var dialog = new Shell.NewFileDialog (parentProject, directory);
+			ModernWindows.RunModal (dialog, ModernWindows.Main);
+			if (dialog.CreatedFiles.Count == 0)
+				return false;
+			foreach (var file in dialog.CreatedFiles.Where (f => !f.HasExtension (".csproj") && !f.HasExtension (".fsproj")).Take (5))
+				IdeApp.Workbench.OpenDocument (file, parentProject, true).Ignore ();
+			return true;
 		}
 
 		public IReadOnlyList<FilePath> SelectFilesToInclude (string title, FilePath baseDirectory, IEnumerable<string> files) => files.Select (f => (FilePath)f).ToList ();
@@ -75,7 +85,7 @@ namespace Quark.Modern.Hosting
 
 		public IAddExternalFilePrompt CreateAddExternalFilePrompt (string file) => new CopyExternalFilePrompt ();
 
-		INewProjectDialogBackend IProjectOperationsPresenter.CreateNewProjectDialogBackend () => new UnavailableNewProjectBackend ();
+		INewProjectDialogBackend IProjectOperationsPresenter.CreateNewProjectDialogBackend () => new Shell.ModernNewProjectBackend ();
 	}
 
 	sealed class ModernExecutionModes : IExecutionModePresenter
@@ -95,15 +105,22 @@ namespace Quark.Modern.Hosting
 
 	sealed class ModernFindInFiles : IFindInFilesPresenter
 	{
-		static void Notify () => Unavailable.Notify (GettextCatalog.GetString ("Find in files"));
+		public void ShowFind () => Show (false, null);
 
-		public void ShowFind () => Notify ();
+		public void ShowReplace () => Show (true, null);
 
-		public void ShowReplace () => Notify ();
+		public void FindInPath (string path) => Show (false, path);
 
-		public void FindInPath (string path) => Notify ();
+		public void Search (string findPattern, Scope scope, FilterOptions options) => Shell.FindInFilesRunner.RunAsync (scope, findPattern, null, options).Ignore ();
 
-		public void Search (string findPattern, Scope scope, FilterOptions options) => Notify ();
+		static void Show (bool replace, string directory)
+		{
+			var seed = IdeApp.Workbench.ActiveDocument?.GetContent<Editor.CodeEditor> ()?.SearchSeed;
+			var dialog = new Shell.FindInFilesDialog (replace, string.IsNullOrEmpty (seed) ? null : seed, directory);
+			ModernWindows.RunModal (dialog, ModernWindows.Main);
+			if (dialog.Request != null)
+				Shell.FindInFilesRunner.RunAsync (dialog.Request).Ignore ();
+		}
 	}
 
 	sealed class UnavailablePrompt : IExportSolutionPrompt, IFileFormatPrompt, ISolutionOptionsPrompt, IReferencesPrompt,
@@ -213,20 +230,4 @@ namespace Quark.Modern.Hosting
 		public bool ApplyToAll { get; set; } = true;
 	}
 
-	sealed class UnavailableNewProjectBackend : INewProjectDialogBackend
-	{
-		public void ShowDialog () => Unavailable.Notify (GettextCatalog.GetString ("The new project dialog"));
-
-		public void CloseDialog ()
-		{
-		}
-
-		public void RegisterController (INewProjectDialogController controller)
-		{
-		}
-
-		public bool CanMoveToNextPage { get; set; }
-
-		public Task MoveToNextPage () => Task.CompletedTask;
-	}
 }
