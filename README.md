@@ -16,6 +16,11 @@ MonoDevelop 8.6: it runs on **.NET 10 LTS** (CoreCLR, no Mono) with a **GTK 3** 
 builds and debugs SDK-style .NET projects with the installed .NET SDK and netcoredbg. macOS and Windows are not
 supported.
 
+A second interface, **QuarkDevelop Modern**, is built on Avalonia and runs the same IDE core next to the GTK one
+([ADR 0031](docs/adr/0031-avalonia-presentation.md)). It is a preview: it opens, edits, builds and runs C# projects,
+while the debugger, version control and the other GTK-only add-ins are not in it yet. Each release ships two Flatpaks,
+**GTK Legacy** (`monodevelop-gtk.flatpak`) and **Modern** (`monodevelop-modern.flatpak`), which install side by side.
+
 - Removed and changed features: [`docs/BREAKING-CHANGES.md`](docs/BREAKING-CHANGES.md).
 - Decisions: [`docs/adr/`](docs/adr/); what is left to do: [`docs/future-work.md`](docs/future-work.md).
 
@@ -28,7 +33,7 @@ dotnet scripts/build.cs
 dotnet scripts/test.cs
 ```
 
-Full guide: [`docs/linux/setup.md`](docs/linux/setup.md). The Flatpak bundle is built with
+Full guide: [`docs/linux/setup.md`](docs/linux/setup.md). The Flatpak bundles of both editions are built with
 `dotnet scripts/package-flatpak.cs`.
 
 Directory organization
@@ -46,7 +51,8 @@ Building, running and debugging
 ```bash
 dotnet scripts/build.cs                 # main/build/bin and main/build/AddIns
 dotnet scripts/test.cs                  # unit tests and coverage
-dotnet scripts/run.cs                   # the IDE
+dotnet scripts/run.cs                   # the IDE, GTK interface
+dotnet scripts/run.cs -- --ui modern    # the IDE, Modern interface (or QUARK_UI=modern)
 dotnet scripts/debug.cs -- ide          # the IDE under netcoredbg
 ```
 
