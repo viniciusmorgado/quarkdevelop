@@ -101,8 +101,24 @@ namespace Quark.Modern.Hosting
 
 		protected override SearchProgressMonitor OnGetSearchProgressMonitor (bool bringToFront, bool focusPad, CancellationTokenSource cancellationTokenSource)
 		{
-			MainThread.Post (() => Unavailable.Notify (GettextCatalog.GetString ("Search Results")));
-			return new SearchProgressMonitor ();
+			return MainThread.Run (() => {
+				var pad = SearchPad ();
+				if (bringToFront || focusPad)
+					pad.BringToFront (focusPad);
+				return new SearchProgressMonitor (pad, cancellationTokenSource);
+			});
+		}
+
+		static Pad SearchPad ()
+		{
+			var existing = IdeApp.Workbench.Pads.FirstOrDefault (p => p.Content is SearchResultsPad);
+			if (existing != null) {
+				existing.Visible = true;
+				return existing;
+			}
+			var pad = IdeApp.Workbench.ShowPad (new SearchResultsPad (), SearchResultsPad.PadId, GettextCatalog.GetString ("Search Results"), "Bottom", DockItemStatus.Dockable, Stock.FindIcon);
+			pad.Sticky = true;
+			return pad;
 		}
 
 		public override Pad GetPadForMonitor (ProgressMonitor monitor)

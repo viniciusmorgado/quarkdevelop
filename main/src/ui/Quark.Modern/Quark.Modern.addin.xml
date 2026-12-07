@@ -25,4 +25,42 @@
 		defaultLayout = "*"/>
 </Extension>
 
+<ExtensionPoint path = "/MonoDevelop/Ide/ContextMenu/ModernEditor" name = "Modern editor context menu">
+	<Description>The context menu of the code editor of the Modern interface.</Description>
+	<ExtensionNodeSet id="MonoDevelop.Components.Commands.ItemSet"/>
+</ExtensionPoint>
+
+<Extension path = "/MonoDevelop/Ide/Commands">
+	<Category _name = "Code Navigation" id = "CodeNavigation">
+	<Command id = "Quark.Modern.Editor.CodeCommands.GoToDefinition"
+			_label = "Go to _Definition"
+			_description = "Go to the definition of the symbol at the caret"
+			shortcut = "F12" />
+	<Command id = "Quark.Modern.Editor.CodeCommands.FindReferences"
+			_label = "Find _References"
+			_description = "Find every reference to the symbol at the caret"
+			shortcut = "Shift|F12" />
+	</Category>
+</Extension>
+
+<Extension path = "/MonoDevelop/Ide/MainMenu/Search">
+	<CommandItem id = "Quark.Modern.Editor.CodeCommands.GoToDefinition" insertbefore = "Bookmarks" />
+	<CommandItem id = "Quark.Modern.Editor.CodeCommands.FindReferences" insertbefore = "Bookmarks" />
+	<CommandItem id = "MonoDevelop.Ide.Commands.EditCommands.Rename" insertbefore = "Bookmarks" />
+	<SeparatorItem id = "CodeNavigationSeparator" insertbefore = "Bookmarks" />
+</Extension>
+
+<Extension path = "/MonoDevelop/Ide/ContextMenu/ModernEditor">
+	<CommandItem id = "Quark.Modern.Editor.CodeCommands.GoToDefinition" />
+	<CommandItem id = "Quark.Modern.Editor.CodeCommands.FindReferences" />
+	<CommandItem id = "MonoDevelop.Ide.Commands.EditCommands.Rename" />
+	<SeparatorItem id = "NavigationSeparator" />
+	<CommandItem id = "MonoDevelop.Ide.Commands.EditCommands.Cut" />
+	<CommandItem id = "MonoDevelop.Ide.Commands.EditCommands.Copy" />
+	<CommandItem id = "MonoDevelop.Ide.Commands.EditCommands.Paste" />
+	<SeparatorItem id = "ClipboardSeparator" />
+	<CommandItem id = "MonoDevelop.Ide.Commands.EditCommands.ToggleCodeComment" />
+	<CommandItem id = "MonoDevelop.Ide.CodeFormatting.CodeFormattingCommands.FormatBuffer" />
+</Extension>
+
 </ExtensionModel>
