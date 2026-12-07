@@ -10,6 +10,7 @@
     <EnableDefaultCompileItems>true</EnableDefaultCompileItems>
     <GenerateAssemblyVersionAttribute>true</GenerateAssemblyVersionAttribute>
     <AvaloniaUseCompiledBindingsByDefault>true</AvaloniaUseCompiledBindingsByDefault>
+    <DebugType>embedded</DebugType>
   </PropertyGroup>
 
   <ItemGroup>
