@@ -27,9 +27,9 @@ namespace MonoDevelop.AssemblyBrowser
 		protected virtual void Build()
 		{
 #pragma warning disable 436
-			MonoDevelop.Components.Gui.Initialize(this);
+			Quark.Gtk.Components.Gui.Initialize(this);
 			// Widget MonoDevelop.AssemblyBrowser.AssemblyBrowserWidget
-			MonoDevelop.Components.BinContainer w1 = MonoDevelop.Components.BinContainer.Attach(this);
+			Quark.Gtk.Components.BinContainer w1 = Quark.Gtk.Components.BinContainer.Attach(this);
 			this.UIManager = new global::Gtk.UIManager();
 			global::Gtk.ActionGroup w2 = new global::Gtk.ActionGroup("Default");
 			this.UIManager.InsertActionGroup(w2, 0);

@@ -26,6 +26,7 @@
 using System;
 using Mono.TextEditor;
 using MonoDevelop.Components;
+using Quark.Gtk.Components;
 using MonoDevelop.Core.Text;
 using MonoDevelop.Debugger;
 using Pango;
@@ -36,10 +37,10 @@ namespace MonoDevelop.SourceEditor
 	{
 		HslColor MonoDevelop.Ide.Editor.IGenericTextSegmentMarker.Color {
 			get {
-				return Color;
+				return Color.ToHslColor ();
 			}
 			set {
-				Color = value;
+				Color = value.ToCairoColor ();
 			}
 		}
 

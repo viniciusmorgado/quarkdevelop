@@ -27,6 +27,7 @@ using System;
 using System.Threading;
 using System.Threading.Tasks;
 using MonoDevelop.Components;
+using Quark.Gtk.Components;
 using Xwt;
 
 namespace Mono.TextEditor

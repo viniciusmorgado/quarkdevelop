@@ -117,7 +117,6 @@
 		<ExtensionNode name="Complete" type="MonoDevelop.Ide.CodeCompletion.CompletionCharacterCodon"/>
 	</ExtensionPoint>
 
-
 	<ExtensionPoint path = "/MonoDevelop/Ide/ContextMenu/DocumentTab" name = "View Context Menu">
 		<Description>The context menu for all open files.</Description>
 		<ExtensionNodeSet id="MonoDevelop.Components.Commands.ItemSet"/>
@@ -253,12 +252,6 @@
 
   <!-- Extensions -->
 
-	<Extension path = "/MonoDevelop/Core/Applications">
-		<Application id = "gsetup"
-		       description = "Graphical extension setup utility"
-		       class = "MonoDevelop.Ide.Gui.Dialogs.SetupApp"/>
-	</Extension>
-
 	<Extension path = "/MonoDevelop/Core/SystemInformation">
 		<Class class = "MonoDevelop.Ide.IdeVersionInfo" />
 		<Class class = "MonoDevelop.Ide.RuntimeVersionInfo" />
@@ -271,15 +264,6 @@
 		<Marker id = "DefaultDisplayBinding" />
 	</Extension>
 
-	<Extension path = "/MonoDevelop/Ide/StartupHandlers">
-		<Class class = "MonoDevelop.Ide.Updater.UpdateCheckHandler"/>
-		<Class class = "MonoDevelop.Ide.Gui.Dialogs.TipOfTheDayStartup"/>
-
-		<Condition id = "Branding" value = "MonoDevelop">
-			<Class class = "MonoDevelop.Ide.LogReportingStartup"/>
-		</Condition>
-	</Extension>
-
 	<Extension path = "/MonoDevelop/Ide/KeyBindingSchemes">
 		<Scheme id="Emacs" _name = "GNU/Emacs" resource="KeyBindingSchemeEmacs.xml"/>
 		<Scheme id="VS05" _name = "Visual Studio" resource="KeyBindingSchemeVisualStudio.xml"/>
@@ -290,11 +274,6 @@
 		<Scheme id="Xcode" _name = "Xcode" resource="KeyBindingSchemeXcode.xml" forMac="true"/>
 		<Scheme id="VSCodeMAC" _name = "Visual Studio Code" resource="KeyBindingSchemeVSCode-mac.xml" forMac="true"/>
 		<Scheme id="RiderMAC" _name = "ReSharper / Rider" resource="KeyBindingSchemeRider-mac.xml" forMac="true"/>
-	</Extension>
-
-	<Extension path = "/MonoDevelop/Ide/TaskList/View">
-		<TaskListView _label = "Comments" class = "MonoDevelop.Ide.Tasks.CommentTasksView" />
-		<TaskListView _label = "User Tasks" class = "MonoDevelop.Ide.Tasks.UserTasksView" />
 	</Extension>
 
 	<Extension path="/MonoDevelop/Ide/WorkbenchLayouts">
@@ -366,10 +345,6 @@
 
 	<Extension path = "/MonoDevelop/Ide/ExecutionCommandEditors">
 		<Customizer id="MonoDevelop.Ide.Execution.CustomArgsCustomizer" _name="Arguments" />
-	</Extension>
-
-	<Extension path = "/MonoDevelop/Ide/RunConfigurationEditors">
-		<Class class="MonoDevelop.Ide.Projects.OptionPanels.AssemblyRunConfigurationEditor" runConfigurationType="MonoDevelop.Projects.AssemblyRunConfiguration" />
 	</Extension>
 
 	<Extension path="/MonoDevelop/Ide/Fonts">

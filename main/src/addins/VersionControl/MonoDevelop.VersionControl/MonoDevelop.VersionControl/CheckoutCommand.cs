@@ -6,6 +6,8 @@ using System.Linq;
 using System.Threading.Tasks;
 using System.Threading;
 using System;
+using MonoDevelop.Components;
+using Quark.Gtk.Components;
 
 namespace MonoDevelop.VersionControl
 {
@@ -21,7 +23,7 @@ namespace MonoDevelop.VersionControl
 		{
 			SelectRepositoryDialog del = new SelectRepositoryDialog (SelectRepositoryMode.Checkout);
 			try {
-				if (MessageService.RunCustomDialog (del) == (int) Gtk.ResponseType.Ok && del.Repository != null) {
+				if (MessageService.RunCustomDialog (del.ToDialog ()) == (int) Gtk.ResponseType.Ok && del.Repository != null) {
 					CheckoutWorker w = new CheckoutWorker (del.Repository, del.TargetPath);
 					w.StartAsync ();
 				}
@@ -48,25 +50,25 @@ namespace MonoDevelop.VersionControl
 				return GettextCatalog.GetString ("Checking out {0}...", path);
 			}
 
-			Ide.ProgressMonitoring.MessageDialogProgressMonitor messageDialogProgressMonitor;
+			Quark.Gtk.ProgressMonitoring.MessageDialogProgressMonitor messageDialogProgressMonitor;
 
 			protected override ProgressMonitor CreateProgressMonitor ()
 			{
 				return new MonoDevelop.Core.ProgressMonitoring.AggregatedProgressMonitor (
 					base.CreateProgressMonitor (),
-					messageDialogProgressMonitor = new MonoDevelop.Ide.ProgressMonitoring.MessageDialogProgressMonitor (true, true, true, true)
+					messageDialogProgressMonitor = new Quark.Gtk.ProgressMonitoring.MessageDialogProgressMonitor (true, true, true, true)
 				);
 			}
 
 			protected override void ReportError (string primaryText, string message, Exception exception)
 			{
-				MessageService.ShowError (messageDialogProgressMonitor.ProgressDialog, primaryText, message, exception);
+				MessageService.ShowError (messageDialogProgressMonitor.ProgressDialog.ToWindow (), primaryText, message, exception);
 			}
 
 			AlertButton AskForCheckoutPath ()
 			{
 				return MessageService.AskQuestion (
-					messageDialogProgressMonitor.ProgressDialog,
+					messageDialogProgressMonitor.ProgressDialog.ToWindow (),
 					GettextCatalog.GetString ("Checkout path is not empty. Do you want to delete its contents?"),
 					path,
 					AlertButton.Cancel,

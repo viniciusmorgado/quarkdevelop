@@ -40,6 +40,7 @@ using MonoDevelop.CSharpBinding.Tests;
 using MonoDevelop.Ide.Editor;
 using MonoDevelop.Ide.FindInFiles;
 using MonoDevelop.Ide.Gui;
+using Quark.Gtk.Gui;
 using MonoDevelop.Ide.TypeSystem;
 using MonoDevelop.Projects;
 using MonoDevelop.Projects.Policies;

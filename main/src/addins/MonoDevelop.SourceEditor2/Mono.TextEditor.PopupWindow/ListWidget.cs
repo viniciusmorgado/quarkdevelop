@@ -30,7 +30,9 @@ using Pango;
 using System;
 using System.Text;
 using MonoDevelop.Components;
+using Quark.Gtk.Components;
 using MonoDevelop.Ide;
+using Quark.Gtk;
 
 namespace Mono.TextEditor.PopupWindow
 {
@@ -212,7 +214,7 @@ namespace Mono.TextEditor.PopupWindow
 
 		protected override bool OnDrawn (Cairo.Context gtk3cr)
 		{
-			var args = new MonoDevelop.Components.Gtk3ExposeEvent (this, gtk3cr);
+			var args = new Quark.Gtk.Components.Gtk3ExposeEvent (this, gtk3cr);
 			base.OnDrawn (gtk3cr);
 			DrawList (args);
 	  		return true;
@@ -229,7 +231,7 @@ namespace Mono.TextEditor.PopupWindow
 		}
 
 		//FIXME: we could use the expose event's clipbox to make the drawing more efficient
-		void DrawList (MonoDevelop.Components.Gtk3ExposeEvent args)
+		void DrawList (Quark.Gtk.Components.Gtk3ExposeEvent args)
 		{
 			var window = args.Window;
 			

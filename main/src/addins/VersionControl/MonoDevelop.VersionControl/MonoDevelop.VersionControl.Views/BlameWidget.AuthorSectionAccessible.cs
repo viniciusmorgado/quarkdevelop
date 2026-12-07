@@ -33,7 +33,8 @@ using Mono.TextEditor;
 using Mono.TextEditor.Utils;
 using MonoDevelop.Core;
 using MonoDevelop.Components;
-using MonoDevelop.Components.AtkCocoaHelper;
+using Quark.Gtk.Components;
+using Quark.Gtk.Components.AtkCocoaHelper;
 
 namespace MonoDevelop.VersionControl.Views
 {

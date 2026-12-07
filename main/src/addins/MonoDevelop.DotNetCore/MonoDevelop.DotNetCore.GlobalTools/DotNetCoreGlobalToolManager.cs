@@ -32,6 +32,7 @@ using MonoDevelop.Core;
 using MonoDevelop.Core.Execution;
 using MonoDevelop.Ide;
 using MonoDevelop.Ide.Gui;
+using Quark.Gtk.Gui;
 
 namespace MonoDevelop.DotNetCore.GlobalTools
 {

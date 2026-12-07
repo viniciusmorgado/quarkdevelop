@@ -25,15 +25,18 @@
 // THE SOFTWARE.
 using System;
 using MonoDevelop.Components;
+using Quark.Gtk.Components;
 using Mono.Debugging.Client;
 using Gdk;
 using Gtk;
 using MonoDevelop.Core;
-using MonoDevelop.Components.AtkCocoaHelper;
+using Quark.Gtk.Components.AtkCocoaHelper;
 using MonoDevelop.Components.Commands;
 using MonoDevelop.Debugger.PreviewVisualizers;
 using MonoDevelop.Ide;
+using Quark.Gtk;
 using MonoDevelop.Ide.Fonts;
+using Quark.Gtk.Fonts;
 using MonoDevelop.Ide.Commands;
 using Mono.Debugging.Evaluation;
 
@@ -102,7 +105,7 @@ namespace MonoDevelop.Debugger
 			try {
 				widget = previewVisualizer?.GetVisualizerWidget (val);
 			} catch (EvaluatorException ex) {
-				widget = CreateErrorPreview (ex.Message);
+				widget = CreateErrorPreview (ex.Message).ToControl ();
 			} catch (Exception e) {
 				LoggingService.LogInternalError ("Exception during preview widget creation", e);
 			}
@@ -111,16 +114,16 @@ namespace MonoDevelop.Debugger
 					genericPreview = new GenericPreviewVisualizer ();
 					widget = genericPreview.GetVisualizerWidget (val);
 				} catch (EvaluatorException ex) {
-					widget = CreateErrorPreview (ex.Message);
+					widget = CreateErrorPreview (ex.Message).ToControl ();
 				} catch (Exception ex) {
-					widget = CreateErrorPreview (GettextCatalog.GetString ("There was an error retrieving the value"));
+					widget = CreateErrorPreview (GettextCatalog.GetString ("There was an error retrieving the value")).ToControl ();
 					LoggingService.LogInternalError (ex);
 				}
 			}
 			var alignment = new Alignment (0, 0, 1, 1);
 			alignment.SetPadding (3, 5, 5, 5);
 			alignment.Show ();
-			alignment.Add (widget);
+			alignment.Add (widget.ToGtkWidget ());
 			mainBox.PackStart (alignment, true, true, 0);
 			ContentBox.Add (mainBox);
 		}

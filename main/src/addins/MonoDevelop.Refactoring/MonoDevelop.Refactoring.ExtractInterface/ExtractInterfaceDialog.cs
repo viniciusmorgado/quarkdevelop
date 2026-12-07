@@ -30,9 +30,10 @@ using System.Linq;
 using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.LanguageService;
 using Microsoft.CodeAnalysis.Notification;
-using MonoDevelop.Components.AtkCocoaHelper;
+using Quark.Gtk.Components.AtkCocoaHelper;
 using MonoDevelop.Core;
 using MonoDevelop.Ide;
+using Quark.Gtk;
 using Xwt;
 using Xwt.Drawing;
 

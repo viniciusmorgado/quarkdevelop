@@ -46,7 +46,7 @@ namespace MonoDevelop.Components.Commands
 		public Type WidgetType {
 			get { return widgetType; }
 			set {
-				if (!typeof(Gtk.Widget).IsAssignableFrom (value))
+				if (!MonoDevelop.Ide.Presentation.NativeCommands.Host.IsWidgetType (value))
 					throw new ArgumentException ("Value is not a subclass of Gtk.Widget.");
 				widgetType = value;
 			}

@@ -35,13 +35,14 @@
   <!--
     Removed with the add-in's templates (T152, ADR 0026): the template tests (DotNetCoreProjectTemplateTests,
     DotNetCoreProjectTemplateWizardTests, DotNetCoreProjectTemplateStringTagProviderTests, DotNetCoreSdkTemplatesTests).
-    The dotnet new templates are tested in MonoDevelop.Ide.Gtk3.Tests (DotNetNewTemplateTests) and
+    The dotnet new templates are tested in Quark.Gtk.Tests (DotNetNewTemplateTests) and
     MonoDevelop.Ide.Tests (DotNetNewTemplatingTests).
   -->
 
   <ItemGroup>
     <ProjectReference Include="../../../core/MonoDevelop.Core/MonoDevelop.Core.csproj" />
     <ProjectReference Include="../../../core/MonoDevelop.Ide/MonoDevelop.Ide.csproj" />
+    <ProjectReference Include="../../../ui/Quark.Gtk/Quark.Gtk.csproj" />
     <ProjectReference Include="../MonoDevelop.DotNetCore.csproj" />
     <!-- Brings NuGet.PackageManagement / NuGet.Resolver into the test's deps.json (the rest of NuGet comes from the SDK). -->
     <ProjectReference Include="../../MonoDevelop.PackageManagement/MonoDevelop.PackageManagement.csproj" />

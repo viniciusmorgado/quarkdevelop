@@ -78,9 +78,9 @@ namespace MonoDevelop.Packaging.Gui
 
 		protected virtual void Build ()
 		{
-			MonoDevelop.Components.Gui.Initialize (this);
+			Quark.Gtk.Components.Gui.Initialize (this);
 			// Widget MonoDevelop.Packaging.Gui.GtkCrossPlatformLibraryProjectTemplateWizardPageWidget
-			MonoDevelop.Components.BinContainer.Attach (this);
+			Quark.Gtk.Components.BinContainer.Attach (this);
 			this.Name = "MonoDevelop.Packaging.Gui.GtkCrossPlatformLibraryProjectTemplateWizardPageWidget";
 			// Container child MonoDevelop.Packaging.Gui.GtkCrossPlatformLibraryProjectTemplateWizardPageWidget.Gtk.Container+ContainerChild
 			this.mainHBox = new global::Gtk.HBox ();

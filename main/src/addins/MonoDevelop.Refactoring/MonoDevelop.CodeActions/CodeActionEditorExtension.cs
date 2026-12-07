@@ -41,6 +41,7 @@ using Microsoft.CodeAnalysis.Text;
 using MonoDevelop.AnalysisCore;
 using MonoDevelop.CodeIssues;
 using MonoDevelop.Components;
+using Quark.Gtk.Components;
 using MonoDevelop.Components.Commands;
 using MonoDevelop.Core;
 using MonoDevelop.Core.Text;
@@ -265,7 +266,7 @@ namespace MonoDevelop.CodeActions
 			if (menuAction != null)
 				menuAction (menu);
 			Gdk.Rectangle rect;
-			Widget widget = Editor;
+			Widget widget = Editor.ToGtkWidget ();
 
 			if (!point.HasValue) {
 				var p = Editor.LocationToPoint (Editor.CaretLocation);

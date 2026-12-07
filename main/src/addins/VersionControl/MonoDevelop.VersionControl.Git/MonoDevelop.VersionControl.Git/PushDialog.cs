@@ -29,6 +29,7 @@ using System.Linq;
 using System.Collections.Generic;
 using MonoDevelop.Core;
 using MonoDevelop.Components;
+using Quark.Gtk.Components;
 using System.Threading.Tasks;
 using System.Threading;
 

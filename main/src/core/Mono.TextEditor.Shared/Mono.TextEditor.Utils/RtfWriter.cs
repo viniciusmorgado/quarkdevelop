@@ -30,6 +30,8 @@ using Mono.TextEditor.Highlighting;
 using MonoDevelop.Core.Text;
 using MonoDevelop.Ide;
 using MonoDevelop.Core;
+using MonoDevelop.Components;
+using Quark.Gtk.Components;
 
 namespace Mono.TextEditor.Utils
 {
@@ -119,9 +121,9 @@ namespace Mono.TextEditor.Utils
 						appendSpace = true;
 					}
 					var foreground = chunkStyle.Foreground;
-					if (!colorList.Contains (foreground)) 
-						colorList.Add (foreground);
-					int color = colorList.IndexOf (foreground);
+					if (!colorList.Contains (foreground.ToCairoColor ())) 
+						colorList.Add (foreground.ToCairoColor ());
+					int color = colorList.IndexOf (foreground.ToCairoColor ());
 					if (curColor != color) {
 						curColor = color;
 						rtfText.Append (@"\cf").Append (curColor + 1);

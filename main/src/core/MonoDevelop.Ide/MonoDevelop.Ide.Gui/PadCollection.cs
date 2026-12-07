@@ -26,7 +26,6 @@
 
 using System;
 using System.Linq;
-using MonoDevelop.Ide.Gui.Pads.ProjectPad;
 using MonoDevelop.Ide.Gui.Pads;
 using System.Collections.ObjectModel;
 using System.Collections.Generic;
@@ -60,13 +59,13 @@ namespace MonoDevelop.Ide.Gui
 
 		public Pad SolutionPad {
 			get {
-				return IdeApp.Workbench.GetPad<ProjectSolutionPad> ();
+				return IdeApp.Workbench.Pads.FirstOrDefault (p => p.Id == "ProjectPad");
 			}
 		}
 
 		public Pad ErrorsPad {
 			get {
-				return IdeApp.Workbench.GetPad<ErrorListPad> ();
+				return IdeApp.Workbench.Pads.FirstOrDefault (p => p.Id == "MonoDevelop.Ide.Gui.Pads.ErrorListPad");
 			}
 		}
 	}

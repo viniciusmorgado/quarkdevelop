@@ -14,9 +14,9 @@ namespace MonoDevelop.VersionControl.Git
 		
 		protected virtual void Build ()
 		{
-			MonoDevelop.Components.Gui.Initialize (this);
+			Quark.Gtk.Components.Gui.Initialize (this);
 			// Widget MonoDevelop.VersionControl.Git.GitOptionsPanelWidget
-			MonoDevelop.Components.BinContainer.Attach (this);
+			Quark.Gtk.Components.BinContainer.Attach (this);
 			this.Name = "MonoDevelop.VersionControl.Git.GitOptionsPanelWidget";
 			// Container child MonoDevelop.VersionControl.Git.GitOptionsPanelWidget.Gtk.Container+ContainerChild
 			this.vbox2 = new global::Gtk.VBox ();

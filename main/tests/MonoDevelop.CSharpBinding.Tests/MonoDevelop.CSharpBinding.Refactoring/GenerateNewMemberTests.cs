@@ -30,6 +30,7 @@ using MonoDevelop.CSharpBinding.Tests;
 using System.Collections.Generic;
 using MonoDevelop.CSharpBinding;
 using MonoDevelop.Ide.Gui;
+using Quark.Gtk.Gui;
 using MonoDevelop.Ide.TypeSystem;
 using System.Linq;
 using MonoDevelop.Refactoring;

@@ -531,6 +531,7 @@
           "Mono.Debugging": "[1.0.0, )",
           "MonoDevelop.Core": "[1.0.0, )",
           "MonoDevelop.Ide": "[1.0.0, )",
+          "Quark.Gtk": "[1.0.0, )",
           "Xwt": "[1.0.0, )"
         }
       },
@@ -539,6 +540,7 @@
         "dependencies": {
           "MonoDevelop.Core": "[1.0.0, )",
           "MonoDevelop.Ide": "[1.0.0, )",
+          "Quark.Gtk": "[1.0.0, )",
           "Xwt": "[1.0.0, )"
         }
       },
@@ -587,12 +589,25 @@
           "MonoDevelop.Debugger": "[1.0.0, )",
           "MonoDevelop.DesignerSupport": "[1.0.0, )",
           "MonoDevelop.Ide": "[1.0.0, )",
+          "Quark.Gtk": "[1.0.0, )",
           "Xwt": "[1.0.0, )",
           "Xwt.Gtk3": "[1.0.0, )"
         }
       },
       "MonoDevelop.Wpf.Primitives": {
         "type": "Project"
+      },
+      "quark.gtk": {
+        "type": "Project",
+        "dependencies": {
+          "GtkSharp": "[3.24.24.95, )",
+          "Mono.Addins": "[1.4.1, )",
+          "Mono.Addins.GuiGtk3": "[1.0.0, )",
+          "MonoDevelop.Core": "[1.0.0, )",
+          "MonoDevelop.Ide": "[1.0.0, )",
+          "Xwt": "[1.0.0, )",
+          "Xwt.Gtk3": "[1.0.0, )"
+        }
       },
       "xwt": {
         "type": "Project"

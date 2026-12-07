@@ -27,6 +27,7 @@
 using MonoDevelop.Ide;
 using Xwt.Drawing;
 using MonoDevelop.Components;
+using Quark.Gtk.Components;
 
 namespace MonoDevelop.Debugger
 {

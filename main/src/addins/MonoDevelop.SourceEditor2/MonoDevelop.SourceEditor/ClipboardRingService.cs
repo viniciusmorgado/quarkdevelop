@@ -27,10 +27,13 @@ using Gtk;
 
 using Mono.TextEditor;
 using MonoDevelop.Components;
+using Quark.Gtk.Components;
 using MonoDevelop.Core;
 using MonoDevelop.DesignerSupport.Toolbox;
 using MonoDevelop.Ide;
+using Quark.Gtk;
 using MonoDevelop.Ide.Gui;
+using Quark.Gtk.Gui;
 using System.Linq;
 
 namespace MonoDevelop.SourceEditor
@@ -161,7 +164,7 @@ namespace MonoDevelop.SourceEditor
 				}
 
 				var w = parent.GetNativeWidget<Widget> ()?.GdkWindow;
-				return new CodePreviewWindow (w) { Text = Text };
+				return new CodePreviewWindow (w) { Text = Text }.ToWindow ();
 			}
 		}
 	}

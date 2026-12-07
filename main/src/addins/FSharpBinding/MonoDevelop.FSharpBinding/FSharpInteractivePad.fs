@@ -9,12 +9,15 @@ open System.Collections.Generic
 open Gdk
 open Mono.TextEditor
 open MonoDevelop.Components
+open Quark.Gtk.Components
 open MonoDevelop.Components.Docking
+open Quark.Gtk.Components.Docking
 open MonoDevelop.Components.Commands
 open MonoDevelop.Core
 open MonoDevelop.Core.Execution
 open MonoDevelop.FSharp
 open MonoDevelop.Ide
+open Quark.Gtk
 open MonoDevelop.Ide.CodeCompletion
 open MonoDevelop.Ide.Editor
 open MonoDevelop.Ide.Editor.Extension
@@ -106,7 +109,6 @@ type FsiDocumentContext() =
         member x.GetChar offset = editor.GetCharAt offset
         member x.Replace(offset, count, text) =
             completionWidget.Replace(offset, count, text)
-        member x.GtkStyle = completionWidget.GtkStyle
 
         member x.ZoomLevel = completionWidget.ZoomLevel
         member x.CreateCodeCompletionContext triggerOffset =

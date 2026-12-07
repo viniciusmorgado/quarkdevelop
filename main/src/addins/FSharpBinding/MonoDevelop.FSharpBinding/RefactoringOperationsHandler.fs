@@ -6,6 +6,7 @@ open System.Threading.Tasks
 open MonoDevelop
 open MonoDevelop.Core
 open MonoDevelop.Components
+open Quark.Gtk.Components
 open MonoDevelop.Components.Commands
 open MonoDevelop.Ide
 open MonoDevelop.Ide.Editor
@@ -30,7 +31,7 @@ module Refactoring =
             do! Async.SwitchToContext(Runtime.MainSynchronizationContext)
 
             let results =
-                use monitor = new ProgressMonitoring.MessageDialogProgressMonitor (true, false, false, true)
+                use monitor = new Quark.Gtk.ProgressMonitoring.MessageDialogProgressMonitor (true, false, false, true)
                 [|
                     if renameProperties.RenameFile && symbol.IsFromType then
                         yield!
@@ -159,7 +160,7 @@ module Refactoring =
             links.Add (link)
             editor.StartTextLinkMode (TextLinkModeOptions (links))
         else
-            MessageService.ShowCustomDialog (Dialog.op_Implicit (new Rename.RenameItemDialog("Rename Item", symbolUse.Symbol.DisplayName, performChanges symbolUse locations)))
+            MessageService.ShowCustomDialog (GtkControlExtensions.ToDialog (new Rename.RenameItemDialog("Rename Item", symbolUse.Symbol.DisplayName, performChanges symbolUse locations)))
             |> ignore
 
     let getJumpTypePartSearchResult (location: Range.range) =

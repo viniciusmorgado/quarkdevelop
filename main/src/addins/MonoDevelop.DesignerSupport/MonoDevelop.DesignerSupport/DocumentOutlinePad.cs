@@ -30,11 +30,14 @@ using System;
 using Gtk;
 
 using MonoDevelop.Components.Docking;
+using Quark.Gtk.Components.Docking;
 using MonoDevelop.Core;
 using MonoDevelop.Ide.Gui;
+using Quark.Gtk.Gui;
 using MonoDevelop.Ide;
 using System.Collections.Generic;
 using MonoDevelop.Components;
+using Quark.Gtk.Components;
 
 namespace MonoDevelop.DesignerSupport
 {
@@ -87,7 +90,7 @@ namespace MonoDevelop.DesignerSupport
 		}
 
 		public override Control Control {
-			get { return box; }
+			get { return box.ToControl (); }
 		}
 
 		void ViewChangedHandler (object sender, EventArgs args)
@@ -150,7 +153,7 @@ namespace MonoDevelop.DesignerSupport
 			if (toolbarWidgets != null) {
 				foreach (var w in toolbarWidgets) {
 					w.Show ();
-					toolbar.Add (w);
+					toolbar.Add (w.ToControl ());
 					any = true;
 				}
 			}

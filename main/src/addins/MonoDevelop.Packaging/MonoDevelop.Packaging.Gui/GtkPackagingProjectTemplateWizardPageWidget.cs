@@ -28,8 +28,11 @@ using System;
 using Gdk;
 using Gtk;
 using MonoDevelop.Components;
+using Quark.Gtk.Components;
 using MonoDevelop.Ide;
+using Quark.Gtk;
 using MonoDevelop.Ide.Gui;
+using Quark.Gtk.Gui;
 using MonoDevelop.Ide.Tasks;
 using MonoDevelop.Packaging.Templating;
 

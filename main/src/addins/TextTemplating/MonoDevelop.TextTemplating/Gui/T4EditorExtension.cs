@@ -118,7 +118,7 @@ namespace MonoDevelop.TextTemplating.Gui
 		#region Outline
 		
 		bool refreshingOutline = false;
-		MonoDevelop.Ide.Gui.Components.PadTreeView outlineTreeView;
+		Quark.Gtk.Gui.Components.PadTreeView outlineTreeView;
 		Gtk.TreeStore outlineTreeStore;
 		
 		Gtk.Widget IOutlinedDocument.GetOutlineWidget ()
@@ -127,7 +127,7 @@ namespace MonoDevelop.TextTemplating.Gui
 				return outlineTreeView;
 			
 			outlineTreeStore = new Gtk.TreeStore (typeof(string), typeof (Gdk.Color), typeof (Mono.TextTemplating.ISegment));
-			outlineTreeView = new MonoDevelop.Ide.Gui.Components.PadTreeView (outlineTreeStore);
+			outlineTreeView = new Quark.Gtk.Gui.Components.PadTreeView (outlineTreeStore);
 			outlineTreeView.Realized += delegate { RefillOutlineStore (); };
 			
 			outlineTreeView.TextRenderer.Xpad = 0;
@@ -144,7 +144,7 @@ namespace MonoDevelop.TextTemplating.Gui
 			};
 			
 			RefillOutlineStore ();
-			var sw = new MonoDevelop.Components.CompactScrolledWindow ();;
+			var sw = new Quark.Gtk.Components.CompactScrolledWindow ();;
 			sw.Add (outlineTreeView);
 			sw.ShowAll ();
 			return sw;

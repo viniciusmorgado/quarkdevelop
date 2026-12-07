@@ -34,7 +34,8 @@ using Mono.TextEditor;
 using Mono.TextEditor.Utils;
 using MonoDevelop.Core;
 using MonoDevelop.Components;
-using MonoDevelop.Components.AtkCocoaHelper;
+using Quark.Gtk.Components;
+using Quark.Gtk.Components.AtkCocoaHelper;
 
 namespace MonoDevelop.VersionControl.Views
 {
@@ -255,7 +256,7 @@ namespace MonoDevelop.VersionControl.Views
 
 			protected override bool OnDrawn (Cairo.Context gtk3cr)
 			{
-				var evnt = new MonoDevelop.Components.Gtk3ExposeEvent (this, gtk3cr);
+				var evnt = new Quark.Gtk.Components.Gtk3ExposeEvent (this, gtk3cr);
 				bool hideButton = widget.MainEditor.Document.IsReadOnly;
 				using (Cairo.Context cr = evnt.CreateContext ()) {
 					cr.Rectangle (evnt.Area.X, evnt.Area.Y, evnt.Area.Width, evnt.Area.Height);
@@ -339,11 +340,11 @@ namespace MonoDevelop.VersionControl.Views
 									//	mx -= (int)x;
 									//	my -= (int)y;
 									using (var gradient = new Cairo.RadialGradient (mx, my, h, mx, my, 2)) {
-										var color = (MonoDevelop.Components.HslColor)this.GetStyleMidColor (StateType.Normal);
+										var color = this.GetStyleMidColor (StateType.Normal).ToHslColor ();
 										color.L *= 1.05;
-										gradient.AddColorStop (0, color);
+										gradient.AddColorStop (0, color.ToCairoColor ());
 										color.L *= 1.07;
-										gradient.AddColorStop (1, color);
+										gradient.AddColorStop (1, color.ToCairoColor ());
 										cr.SetSource (gradient);
 									}
 								} else {

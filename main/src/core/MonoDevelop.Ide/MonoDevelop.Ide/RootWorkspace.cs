@@ -1182,7 +1182,7 @@ namespace MonoDevelop.Ide
 				NotifyItemAddedGui (item, IsReloading);
 			else {
 				bool reloading = IsReloading;
-				Gtk.Application.Invoke ((o, args) => {
+				DispatchService.Invoke (() => {
 					NotifyItemAddedGui (item, reloading);
 				});
 			}
@@ -1227,7 +1227,7 @@ namespace MonoDevelop.Ide
 				NotifyItemRemovedGui (item, IsReloading);
 			else {
 				bool reloading = IsReloading;
-				Gtk.Application.Invoke ((o, args) => {
+				DispatchService.Invoke (() => {
 					NotifyItemRemovedGui (item, reloading);
 				});
 			}
@@ -1354,7 +1354,7 @@ namespace MonoDevelop.Ide
 			// Delay the notification of this event to ensure that the new project is properly
 			// registered in the parser database when it is fired
 			
-			Gtk.Application.Invoke ((o2, a2) => {
+			DispatchService.Invoke (() => {
 				if (ItemAddedToSolution != null)
 					ItemAddedToSolution (sender, args);
 			});

@@ -41,6 +41,6 @@ namespace MonoDevelop.Ide.Gui.Components
 		Xwt.Drawing.Image GetComposedIcon (Xwt.Drawing.Image baseIcon, object compositionKey);
 		Xwt.Drawing.Image CacheComposedIcon (Xwt.Drawing.Image baseIcon, object compositionKey, Xwt.Drawing.Image composedIcon);
 		
-		ExtensibleTreeView Tree { get; }
+		IExtensibleTreeView Tree { get; }
 	}
 }

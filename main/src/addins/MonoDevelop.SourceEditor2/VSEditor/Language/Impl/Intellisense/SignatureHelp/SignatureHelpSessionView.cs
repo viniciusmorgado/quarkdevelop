@@ -13,6 +13,7 @@ using Microsoft.VisualStudio.Text;
 using Microsoft.VisualStudio.Text.Editor;
 using Microsoft.VisualStudio.Utilities;
 using MonoDevelop.Components;
+using Quark.Gtk.Components;
 using MonoDevelop.Core;
 
 namespace Microsoft.VisualStudio.Language.Intellisense.Implementation
@@ -24,7 +25,7 @@ namespace Microsoft.VisualStudio.Language.Intellisense.Implementation
         private string _pagerText;
         private bool _pagerVisibility;
         private ITextBuffer _signatureTextBuffer;
-        private MonoDevelop.Components.FixedWidthWrapLabel _signatureWpfTextView;
+        private Quark.Gtk.Components.FixedWidthWrapLabel _signatureWpfTextView;
         private string _signatureDocumentation;
         private bool _signatureDocumentationVisibility;
         private string _currentParameterName;
@@ -199,7 +200,7 @@ namespace Microsoft.VisualStudio.Language.Intellisense.Implementation
         {
             IEditorOptions options = _componentContext.EditorOptionsFactoryService.CreateOptions();
             _signatureTextBuffer = _componentContext.TextBufferFactoryService.CreateTextBuffer();
-            _signatureWpfTextView = new MonoDevelop.Components.FixedWidthWrapLabel();
+            _signatureWpfTextView = new Quark.Gtk.Components.FixedWidthWrapLabel();
             _signatureWpfTextView.Indent = -20;
 
             _signatureWpfTextView.Wrap = Pango.WrapMode.WordChar;

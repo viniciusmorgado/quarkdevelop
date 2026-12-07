@@ -35,13 +35,15 @@ using Mono.TextEditor.Utils;
 using MonoDevelop.Ide;
 using MonoDevelop.Core;
 using MonoDevelop.Components;
+using Quark.Gtk.Components;
 using MonoDevelop.Components.Commands;
+using Quark.Gtk.Components.Commands;
 using MonoDevelop.Projects.Text;
 using MonoDevelop.Core.Text;
 using MonoDevelop.Ide.Editor;
 using Microsoft.VisualStudio.Text;
 using MonoDevelop.Ide.TextEditing;
-using MonoDevelop.Components.AtkCocoaHelper;
+using Quark.Gtk.Components.AtkCocoaHelper;
 
 namespace MonoDevelop.VersionControl.Views
 {

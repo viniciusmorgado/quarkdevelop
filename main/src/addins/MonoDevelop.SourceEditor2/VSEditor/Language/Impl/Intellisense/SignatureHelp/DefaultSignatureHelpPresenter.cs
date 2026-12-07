@@ -10,6 +10,7 @@ using Microsoft.VisualStudio.Text;
 using Microsoft.VisualStudio.Text.Adornments;
 using Microsoft.VisualStudio.Text.Editor;
 using MonoDevelop.Components;
+using Quark.Gtk.Components;
 using Xwt;
 using Xwt.Backends;
 using Rect = Xwt.Rectangle;

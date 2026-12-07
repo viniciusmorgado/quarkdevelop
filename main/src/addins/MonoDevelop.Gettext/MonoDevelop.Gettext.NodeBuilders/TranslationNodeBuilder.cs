@@ -33,6 +33,7 @@ using MonoDevelop.Core;
 using MonoDevelop.Components.Commands;
 using MonoDevelop.Ide.Gui.Components;
 using MonoDevelop.Ide;
+using Quark.Gtk;
 using System.Threading.Tasks;
 
 namespace MonoDevelop.Gettext.NodeBuilders

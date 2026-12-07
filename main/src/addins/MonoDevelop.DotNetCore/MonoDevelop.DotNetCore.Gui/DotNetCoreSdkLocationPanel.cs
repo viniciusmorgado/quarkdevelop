@@ -28,9 +28,11 @@ using System;
 using System.Linq;
 using System.Threading.Tasks;
 using MonoDevelop.Components;
+using Quark.Gtk.Components;
 using MonoDevelop.Core;
 using MonoDevelop.Ide;
 using MonoDevelop.Ide.Gui.Dialogs;
+using Quark.Gtk.Gui.Dialogs;
 using MonoDevelop.Projects;
 
 namespace MonoDevelop.DotNetCore.Gui
@@ -42,7 +44,7 @@ namespace MonoDevelop.DotNetCore.Gui
 		public override Control CreatePanelWidget ()
 		{
 			widget = new DotNetCoreSdkLocationWidget (this);
-			return widget.ToGtkWidget ();
+			return widget.ToGtkWidget ().ToControl ();
 		}
 
 		public FilePath LoadSdkLocationSetting ()

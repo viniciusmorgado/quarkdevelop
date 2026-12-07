@@ -29,6 +29,7 @@ using MonoDevelop.Core;
 using MonoDevelop.Ide.Gui.Content;
 using MonoDevelop.Ide.Editor.Extension;
 using MonoDevelop.Ide.Editor;
+using MonoDevelop.Ide.Presentation;
 
 namespace MonoDevelop.Ide.CodeCompletion
 {
@@ -68,10 +69,8 @@ namespace MonoDevelop.Ide.CodeCompletion
 
 		static CompletionWindowManager ()
 		{
-			if (IdeApp.Workbench != null) {
-				IdeApp.Workbench.RootWindow.Destroyed += (sender, e) => DestroyWindow ();
-				IdeApp.Workbench.RootWindow.WindowStateEvent += (o, args) => HideWindow ();
-			}
+			if (IdeApp.Workbench != null)
+				NativeCompletion.Host.TrackMainWindow (DestroyWindow, HideWindow);
 			
 			IdeApp.Preferences.ForceSuggestionMode.Changed += (s,a) => {
 				if (wnd != null)
@@ -104,17 +103,7 @@ namespace MonoDevelop.Ide.CodeCompletion
 				wnd.WordCompleted += HandleWndWordCompleted;
 				wnd.VisibleChanged += HandleWndVisibleChanged;
 			}
-			if (ext != null) {
-				var widget = ext.Editor.GetNativeWidget<Gtk.Widget> ();
-				wnd.TransientFor = widget?.Parent?.Toplevel as Gtk.Window;
-			} else {
-				var widget = completionWidget as Gtk.Widget;
-				if (widget != null) {
-					var window = widget.Toplevel as Gtk.Window;
-					if (window != null)
-						wnd.TransientFor = window;
-				}
-			}
+			wnd.UpdateTransientFor (ext, completionWidget);
 			wnd.Extension = ext;
 
 			wnd.InitializeListWindow (completionWidget, completionContext);

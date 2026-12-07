@@ -31,9 +31,11 @@ using System.Xml.Schema;
 using System.Xml.Xsl;
 
 using MonoDevelop.Components;
+using Quark.Gtk.Components;
 using MonoDevelop.Components.Extensions;
 using MonoDevelop.Core;
 using MonoDevelop.Ide;
+using Quark.Gtk;
 using MonoDevelop.Ide.Editor;
 using MonoDevelop.Projects;
 using MonoDevelop.Xml.Completion;
@@ -229,7 +231,7 @@ namespace MonoDevelop.Xml.Editor
 		public static string BrowseForStylesheetFile ()
 		{
 			var dlg = new SelectFileDialog (GettextCatalog.GetString ("Select XSLT Stylesheet")) {
-				TransientFor = IdeApp.Workbench.RootWindow,
+				TransientFor = IdeApp.Workbench.RootWindow.ToWindow (),
 			};
 			dlg.AddFilter (new SelectFileDialogFilter (
 				GettextCatalog.GetString ("XML Files"),

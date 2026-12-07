@@ -12,6 +12,7 @@ open MonoDevelop.Ide
 open MonoDevelop.Projects
 open MonoDevelop.Core.Execution
 open MonoDevelop.Ide.Gui
+open Quark.Gtk.Gui
 
 type FakeSearchResult(solution: Solution, match', matchedString, rank, scriptPath) =
     inherit SearchResult(match', matchedString, rank)

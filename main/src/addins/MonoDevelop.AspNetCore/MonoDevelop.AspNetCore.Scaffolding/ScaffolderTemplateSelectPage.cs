@@ -26,6 +26,7 @@
 using System;
 using MonoDevelop.Core;
 using MonoDevelop.Ide;
+using Quark.Gtk;
 using Xwt;
 using Xwt.Drawing;
 

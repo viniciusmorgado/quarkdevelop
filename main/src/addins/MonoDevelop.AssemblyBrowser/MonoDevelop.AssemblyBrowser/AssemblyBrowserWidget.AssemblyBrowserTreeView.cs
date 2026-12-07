@@ -27,6 +27,7 @@
 //
 
 using MonoDevelop.Ide.Gui.Components;
+using Quark.Gtk.Gui.Components;
 
 namespace MonoDevelop.AssemblyBrowser
 {

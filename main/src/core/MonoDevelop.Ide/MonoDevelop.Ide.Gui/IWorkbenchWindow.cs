@@ -32,7 +32,6 @@ using Mono.Addins;
 using MonoDevelop.Components.Docking;
 using System.Threading.Tasks;
 using MonoDevelop.Ide.Gui.Documents;
-using MonoDevelop.Components.DockNotebook;
 using MonoDevelop.Ide.Gui.Shell;
 
 namespace MonoDevelop.Ide.Gui

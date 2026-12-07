@@ -28,10 +28,12 @@
 
 using System;
 using MonoDevelop.Components;
+using Quark.Gtk.Components;
 using MonoDevelop.Components.Commands;
 using MonoDevelop.Ide;
 using Gtk;
 using MonoDevelop.Ide.Gui;
+using Quark.Gtk.Gui;
 using MonoDevelop.Core;
 using System.Threading.Tasks;
 using MonoDevelop.Ide.Gui.Documents;
@@ -66,10 +68,10 @@ namespace MonoDevelop.RegexToolkit
 			var container = new DocumentViewContainer ();
 			container.SupportedModes = DocumentViewContainerMode.Tabs;
 
-			var regexView = new DocumentViewContent (() => RegexToolkit);
+			var regexView = new DocumentViewContent (() => RegexToolkit.ToControl ());
 			regexView.Title = GettextCatalog.GetString ("Regex Toolkit");
 
-			var elementHelpView = new DocumentViewContent (() => new ElementHelpWidget (regexView, RegexToolkit));
+			var elementHelpView = new DocumentViewContent (() => new ElementHelpWidget (regexView, RegexToolkit).ToControl ());
 			elementHelpView.Title = GettextCatalog.GetString ("Elements");
 
 			container.Views.Add (regexView);

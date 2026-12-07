@@ -24,6 +24,7 @@
 // OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 // THE SOFTWARE.
 using MonoDevelop.Components;
+using Quark.Gtk.Components;
 using MonoDevelop.Core;
 using MonoDevelop.Ide.Gui.Documents;
 using System.Linq;
@@ -57,7 +58,7 @@ namespace MonoDevelop.VersionControl.Views
 			RefreshContent ();
 			RefreshMergeEditor ();
 			FileService.FileChanged += FileService_FileChanged;
-			return widgetContainer;
+			return widgetContainer.ToControl ();
 		}
 
 		void RefreshContent ()

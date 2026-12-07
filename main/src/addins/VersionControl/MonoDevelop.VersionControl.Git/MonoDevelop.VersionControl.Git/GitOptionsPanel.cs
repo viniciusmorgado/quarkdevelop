@@ -24,7 +24,9 @@
 // OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 // THE SOFTWARE.
 using MonoDevelop.Components;
+using Quark.Gtk.Components;
 using MonoDevelop.Ide.Gui.Dialogs;
+using Quark.Gtk.Gui.Dialogs;
 
 namespace MonoDevelop.VersionControl.Git
 {
@@ -34,7 +36,7 @@ namespace MonoDevelop.VersionControl.Git
 
 		public override Control CreatePanelWidget ()
 		{
-			return widget = new GitOptionsPanelWidget ();
+			return (widget = new GitOptionsPanelWidget ()).ToControl ();
 		}
 
 		public override void ApplyChanges ()

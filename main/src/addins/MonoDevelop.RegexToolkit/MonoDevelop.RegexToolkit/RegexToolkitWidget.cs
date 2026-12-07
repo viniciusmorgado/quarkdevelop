@@ -33,6 +33,7 @@ using MonoDevelop.Ide;
 using System.IO;
 using System.Xml;
 using MonoDevelop.Components;
+using Quark.Gtk.Components;
 
 namespace MonoDevelop.RegexToolkit
 {

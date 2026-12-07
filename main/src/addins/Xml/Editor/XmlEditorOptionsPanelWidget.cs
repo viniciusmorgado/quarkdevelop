@@ -28,7 +28,7 @@
 
 using Gtk;
 using MonoDevelop.Core;
-using MonoDevelop.Components.AtkCocoaHelper;
+using Quark.Gtk.Components.AtkCocoaHelper;
 
 namespace MonoDevelop.Xml.Editor
 {

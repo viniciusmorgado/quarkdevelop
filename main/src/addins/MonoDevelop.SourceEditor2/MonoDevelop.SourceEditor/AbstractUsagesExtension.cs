@@ -31,6 +31,7 @@ using System.Linq;
 using MonoDevelop.Ide.FindInFiles;
 using MonoDevelop.SourceEditor.QuickTasks;
 using MonoDevelop.Components;
+using Quark.Gtk.Components;
 using Cairo;
 using System.Threading;
 using System.Threading.Tasks;

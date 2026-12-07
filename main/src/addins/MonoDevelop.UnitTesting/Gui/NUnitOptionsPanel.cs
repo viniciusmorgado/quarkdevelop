@@ -34,6 +34,7 @@ using System.Collections;
 using MonoDevelop.Core;
 using MonoDevelop.Components;
 using MonoDevelop.Ide.Gui.Dialogs;
+using Quark.Gtk.Gui.Dialogs;
 using Gtk;
 
 namespace MonoDevelop.NUnit

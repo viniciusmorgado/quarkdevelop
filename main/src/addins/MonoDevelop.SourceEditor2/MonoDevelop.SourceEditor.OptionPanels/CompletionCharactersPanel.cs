@@ -26,8 +26,10 @@
 using System;
 using Xwt;
 using MonoDevelop.Components;
+using Quark.Gtk.Components;
 using MonoDevelop.Core;
 using MonoDevelop.Ide.Gui.Dialogs;
+using Quark.Gtk.Gui.Dialogs;
 using MonoDevelop.Ide.CodeCompletion;
 using System.Collections.Generic;
 
@@ -90,7 +92,7 @@ namespace MonoDevelop.SourceEditor.OptionPanels
 
 		Control IOptionsPanel.CreatePanelWidget ()
 		{
-			return (Gtk.Widget)Xwt.Toolkit.CurrentEngine.GetNativeWidget (this);
+			return ((Gtk.Widget)Xwt.Toolkit.CurrentEngine.GetNativeWidget (this)).ToControl ();
 		}
 
 		bool IOptionsPanel.IsVisible ()

@@ -100,39 +100,5 @@ namespace MonoDevelop.Ide.Gui.Dialogs
 			get { return data.CenterToParent; }
 			set { data.CenterToParent = value; }
 		}
-
-		protected override bool RunDefault ()
-		{
-			var win = new FileSelectorDialog (Title, Action.ToGtkAction ());
-			win.SelectedEncoding = TextEncoding.GetEncoding (Encoding);
-			win.ShowEncodingSelector = ShowEncodingSelector;
-			win.ShowViewerSelector = ShowViewerSelector;
-			bool pathAlreadySet = false;
-			win.CurrentFolderChanged += (s, e) => {
-				var selectedPath = data.OnDirectoryChanged (this, win.CurrentFolder);
-				if (selectedPath.IsNull)
-					return;
-				data.SelectedFiles = new FilePath [] { selectedPath };
-				pathAlreadySet = true;
-				win.Respond (Gtk.ResponseType.Cancel);
-			};
-			
-			SetDefaultProperties (win);
-			
-			try {
-				var result = MessageService.RunCustomDialog (win, TransientFor ?? MessageService.RootWindow);
-				if (result == (int)Gtk.ResponseType.Ok) {
-					GetDefaultProperties (win);
-					data.Encoding = win.SelectedEncoding?.Encoding;
-					data.CloseCurrentWorkspace = win.CloseCurrentWorkspace;
-					data.SelectedViewer = win.SelectedViewer;
-					return true;
-				} else
-					return pathAlreadySet;
-			} finally {
-				win.Destroy ();
-				win.Dispose ();
-			}
-		}
 	}
 }

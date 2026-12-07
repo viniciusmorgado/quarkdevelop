@@ -27,6 +27,7 @@ using System;
 using System.Collections.Generic;
 using Mono.TextEditor.Highlighting;
 using MonoDevelop.Components;
+using Quark.Gtk.Components;
 using MonoDevelop.Ide.Editor.Highlighting;
 
 namespace Mono.TextEditor
@@ -92,7 +93,7 @@ namespace Mono.TextEditor
 			double brightness = HslColor.Brightness (SyntaxHighlightingService.GetColor (editor.EditorTheme, EditorThemeColors.Background));
 
 			int colorCount = foldSegments.Count + 2;
-			cr.SetSourceColor (GetColor (-1, brightness, colorCount));
+			cr.SetSourceColor (GetColor (-1, brightness, colorCount).ToCairoColor ());
 			cr.Rectangle (area);
 			cr.Fill ();
 			var rectangles = new Cairo.Rectangle[foldSegments.Count];
@@ -195,7 +196,7 @@ namespace Mono.TextEditor
 						alpha = 0.1 + (1.0 - animationState) / 5;
 					}
 
-					var bg = (Cairo.Color)SyntaxHighlightingService.GetColor (editor.EditorTheme, EditorThemeColors.Foreground);
+					var bg = SyntaxHighlightingService.GetColor (editor.EditorTheme, EditorThemeColors.Foreground).ToCairoColor ();
 					cr.SetSourceRGBA (bg.R, bg.G, bg.B, alpha);
 					clampedRect = ClampRect (rect.X - editor.HAdjustment.Value - curPadSize , rect.Y - editor.VAdjustment.Value - curPadSize, editor.LineHeight / 2, rect.Width + curPadSize * 2, rect.Height + curPadSize * 2, area);
 					DrawRoundRectangle (cr, true, true, clampedRect.X, clampedRect.Y, editor.LineHeight / 2, clampedRect.Width, clampedRect.Height);
@@ -206,7 +207,7 @@ namespace Mono.TextEditor
 						curPadSize = (int)(2 + System.Math.Sin (System.Math.PI * animationState) * 2);
 						clampedRect = ClampRect (rect.X - editor.HAdjustment.Value - curPadSize, rect.Y - editor.VAdjustment.Value - curPadSize, editor.LineHeight / 2, rect.Width + curPadSize * 2, rect.Height + curPadSize * 2, area);
 						DrawRoundRectangle (cr, true, true, clampedRect.X, clampedRect.Y, editor.LineHeight / 2, clampedRect.Width, clampedRect.Height);
-						cr.SetSourceColor (GetColor (i, brightness, colorCount));
+						cr.SetSourceColor (GetColor (i, brightness, colorCount).ToCairoColor ());
 						cr.Fill ();
 
 						continue;
@@ -216,7 +217,7 @@ namespace Mono.TextEditor
 				clampedRect = ClampRect (rect.X - editor.HAdjustment.Value, rect.Y - editor.VAdjustment.Value, editor.LineHeight / 2, rect.Width, rect.Height, area);
 				DrawRoundRectangle (cr, true, true,  clampedRect.X, clampedRect.Y, editor.LineHeight / 2, clampedRect.Width, clampedRect.Height);
 				
-				cr.SetSourceColor (GetColor (i, brightness, colorCount));
+				cr.SetSourceColor (GetColor (i, brightness, colorCount).ToCairoColor ());
 				cr.Fill ();
 			}
 		}

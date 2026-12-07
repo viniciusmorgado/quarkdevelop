@@ -24,6 +24,7 @@
 // OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 // THE SOFTWARE.
 using MonoDevelop.Components;
+using Quark.Gtk.Components;
 using MonoDevelop.Core;
 using MonoDevelop.Ide.Gui.Content;
 using Mono.TextEditor;
@@ -50,7 +51,7 @@ namespace MonoDevelop.VersionControl.Views
 		{
 			if (widget == null)
 				widget = new BlameWidget (info);
-			return widget;
+			return widget.ToControl ();
 		}
 
 		public BlameView (VersionControlDocumentInfo info)

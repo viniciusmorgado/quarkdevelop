@@ -30,6 +30,7 @@ using System;
 using MonoDevelop.Components.Commands;
 using MonoDevelop.Core;
 using MonoDevelop.Ide.Gui;
+using Quark.Gtk.Gui;
 using Mono.TextEditor;
 using MonoDevelop.Ide;
 

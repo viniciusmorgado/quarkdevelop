@@ -25,7 +25,9 @@
 // THE SOFTWARE.
 using System;
 using MonoDevelop.Components;
+using Quark.Gtk.Components;
 using MonoDevelop.Ide.Gui.Dialogs;
+using Quark.Gtk.Gui.Dialogs;
 
 namespace MonoDevelop.DocFood.Options
 {
@@ -48,7 +50,7 @@ namespace MonoDevelop.DocFood.Options
 		public override Control CreatePanelWidget ()
 		{
 			panel = new AcronymsPanelWidget (DocConfig.Instance);
-			return panel;
+			return panel.ToControl ();
 		}
 		
 		public override void ApplyChanges ()

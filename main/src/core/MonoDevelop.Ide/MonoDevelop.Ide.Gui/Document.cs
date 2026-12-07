@@ -47,6 +47,7 @@ using MonoDevelop.Projects;
 using Roslyn.Utilities;
 using Microsoft.VisualStudio.Text;
 using Microsoft.CodeAnalysis.Text;
+using MonoDevelop.Components;
 
 namespace MonoDevelop.Ide.Gui
 {
@@ -491,7 +492,7 @@ namespace MonoDevelop.Ide.Gui
 			
 			if (filename == null) {
 				var dlg = new OpenFileDialog (GettextCatalog.GetString ("Save as..."), MonoDevelop.Components.FileChooserAction.Save) {
-					TransientFor = IdeApp.Workbench.RootWindow,
+					TransientFor = IdeApp.Workbench.Shell.ToplevelWindow,
 					Encoding = encoding,
 					ShowEncodingSelector = fileController.SupportsEncoding,
 				};

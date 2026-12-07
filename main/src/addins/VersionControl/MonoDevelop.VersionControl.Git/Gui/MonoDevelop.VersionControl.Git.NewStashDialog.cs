@@ -12,7 +12,7 @@ namespace MonoDevelop.VersionControl.Git
 		
 		protected virtual void Build ()
 		{
-			MonoDevelop.Components.Gui.Initialize (this);
+			Quark.Gtk.Components.Gui.Initialize (this);
 			// Widget MonoDevelop.VersionControl.Git.NewStashDialog
 			this.Name = "MonoDevelop.VersionControl.Git.NewStashDialog";
 			this.Title = global::MonoDevelop.Core.GettextCatalog.GetString ("Stash");

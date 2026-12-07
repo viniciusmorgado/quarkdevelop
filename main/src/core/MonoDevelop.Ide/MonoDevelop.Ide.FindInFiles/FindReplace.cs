@@ -30,7 +30,6 @@ using System.Text.RegularExpressions;
 using System.Collections.Generic;
 using MonoDevelop.Core;
 using System.Linq;
-using Gtk;
 using System.Threading.Tasks;
 using System.Diagnostics;
 using System.Threading;

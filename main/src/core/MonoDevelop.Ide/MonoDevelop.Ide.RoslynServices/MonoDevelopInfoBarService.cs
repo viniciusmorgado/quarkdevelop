@@ -93,7 +93,7 @@ namespace MonoDevelop.Ide.RoslynServices
 			}
 
 			if (infoBarHost == null)
-				infoBarHost = IdeApp.Workbench.RootWindow as IInfoBarHost;
+				infoBarHost = IdeApp.Workbench.Shell as IInfoBarHost;
 
 			return infoBarHost != null;
 		}

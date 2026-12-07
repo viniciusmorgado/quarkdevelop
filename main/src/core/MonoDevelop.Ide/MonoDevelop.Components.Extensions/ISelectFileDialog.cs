@@ -63,6 +63,7 @@ namespace MonoDevelop.Components.Extensions
 			set { FilterSet.DefaultFilter = value; }
 		}
 		public bool ShowHidden { get; set; }
+		internal object Owner { get; set; }
 		public DirectoryChangedDelegate DirectoryChangedHandler;
 		public FilePath OnDirectoryChanged (object sender, string path)
 		{
@@ -111,6 +112,11 @@ namespace MonoDevelop.Components.Extensions
 	/// </summary>
 	public abstract class SelectFileDialog<T>: PlatformDialog<T> where T:SelectFileDialogData, new()
 	{
+		protected SelectFileDialog ()
+		{
+			data.Owner = this;
+		}
+
 		/// <summary>
 		/// Action to perform with the file dialog.
 		/// </summary>
@@ -223,89 +229,8 @@ namespace MonoDevelop.Components.Extensions
 		{
 			data.FilterSet.SaveDefaultFilter ();
 		}
-
-		void SetGtkFileFilters (FileSelector fdiag)
-		{
-			var list = new List<Gtk.FileFilter> ();
-			Gtk.FileFilter defaultGtkFilter = null;
-			
-			foreach (var filter in data.Filters) {
-				var gf = new Gtk.FileFilter ();
-				if (!string.IsNullOrEmpty (filter.Name))
-					gf.Name = filter.Name;
-				if (filter.Patterns != null)
-					foreach (var pattern in filter.Patterns)
-						gf.AddPattern (pattern);
-				if (filter.MimeTypes != null)
-					foreach (var mimetype in filter.MimeTypes)
-						gf.AddMimeType (mimetype);
-				list.Add (gf);
-				if (filter == DefaultFilter)
-					defaultGtkFilter = gf;
-			}
-			
-			foreach (var filter in list)
-				fdiag.AddFilter (filter);
-			
-			if (defaultGtkFilter != null)
-				fdiag.Filter = defaultGtkFilter;
-			
-			fdiag.Destroyed += CaptureDefaultFilter;
-		}
-
-		[GLib.ConnectBefore]
-		void CaptureDefaultFilter (object sender, EventArgs e)
-		{
-			FileSelector fsel = (FileSelector) sender;
-			if (fsel.Filter == null)
-				return;
-			var name = fsel.Filter.Name;
-			foreach (var filter in data.Filters) {
-				if (filter.Name == name) {
-					data.DefaultFilter = filter;
-					return;
-				}
-			}
-		}
 		
 		#endregion
-		
-		/// <summary>
-		/// Utility method to populate a GTK FileSelector from the data properties.
-		/// </summary>
-		internal void SetDefaultProperties (FileSelector fdiag)
-		{
-			fdiag.Title = Title;
-			fdiag.Action = Action.ToGtkAction ();
-			fdiag.LocalOnly = true;
-			fdiag.SelectMultiple = SelectMultiple;
-			fdiag.TransientFor = TransientFor;
-			
-			if (!CurrentFolder.IsNullOrEmpty)
-				fdiag.SetCurrentFolder (CurrentFolder);
-			if (!string.IsNullOrEmpty (InitialFileName))
-				fdiag.CurrentName = InitialFileName;
-			
-			if (!CurrentFolder.IsNullOrEmpty && !string.IsNullOrEmpty (InitialFileName)) {
-				var checkName = data.CurrentFolder.Combine (InitialFileName);
-				if (System.IO.File.Exists (checkName))
-					fdiag.SetFilename (checkName);
-			}
-			
-			SetGtkFileFilters (fdiag);
-		}
-		
-		internal void GetDefaultProperties (FileSelector fdiag)
-		{
-			data.SelectedFiles = fdiag.Filenames.ToFilePathArray ();
-			var currentFilter = fdiag.Filter;
-			if (currentFilter != null) {
-				var name = fdiag.Filter.Name;
-				var def = data.Filters.FirstOrDefault (f => f.Name == name);
-				if (def != null)
-					DefaultFilter = def;
-			}
-		}
 		
 		public override bool Run ()
 		{
@@ -318,21 +243,6 @@ namespace MonoDevelop.Components.Extensions
 				SaveDefaultFilter ();
 			
 			return success;
-		}
-		
-		/// <summary>Runs the default implementation of the dialog.</summary>
-		protected override bool RunDefault ()
-		{
-			var fdiag = new FileSelector ();
-			SetDefaultProperties (fdiag);
-			try {
-				int result = MessageService.RunCustomDialog (fdiag, data.TransientFor ?? MessageService.RootWindow);
-				GetDefaultProperties (fdiag);
-				return result == (int) Gtk.ResponseType.Ok;
-			} finally {
-				fdiag.Destroy ();
-				fdiag.Dispose ();
-			}
 		}
 
 		public DirectoryChangedDelegate DirectoryChangedHandler {

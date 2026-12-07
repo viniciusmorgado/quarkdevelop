@@ -13,7 +13,7 @@ namespace MonoDevelop.VersionControl.Git
 		
 		protected virtual void Build ()
 		{
-			MonoDevelop.Components.Gui.Initialize (this);
+			Quark.Gtk.Components.Gui.Initialize (this);
 			// Widget MonoDevelop.VersionControl.Git.ConflictResolutionDialog
 			this.Name = "MonoDevelop.VersionControl.Git.ConflictResolutionDialog";
 			this.Title = global::MonoDevelop.Core.GettextCatalog.GetString ("Merge Conflict Resolution");

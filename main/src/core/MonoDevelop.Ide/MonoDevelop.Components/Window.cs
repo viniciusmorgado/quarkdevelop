@@ -24,7 +24,7 @@
 // OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 // THE SOFTWARE.
 using System;
-using MonoDevelop.Core;
+using MonoDevelop.Ide.Presentation;
 #if MAC
 using AppKit;
 #endif
@@ -41,6 +41,11 @@ namespace MonoDevelop.Components
 		{
 		}
 
+		internal static Window CreateForNativeWindow (object window)
+		{
+			return new Window (window);
+		}
+
 		/// <summary>
 		/// If the wrapped (native) control is a GTK Window, this method will return
 		/// true, for when that window is realized (which will be true if the window
@@ -49,8 +54,9 @@ namespace MonoDevelop.Components
 		/// </summary>
 		public bool IsRealized {
 			get {
-				if (nativeWidget is Gtk.Window)
-					return ((Gtk.Window)nativeWidget).IsRealized;
+				var realized = nativeWidget != null ? NativeWidgets.Host.IsWindowRealized (nativeWidget) : null;
+				if (realized.HasValue)
+					return realized.Value;
 #if MAC
 				if (nativeWidget is AppKit.NSWindow)
 					return ((AppKit.NSWindow)nativeWidget).IsVisible;
@@ -61,8 +67,9 @@ namespace MonoDevelop.Components
 
 		public bool IsVisible {
 			get {
-				if (nativeWidget is Gtk.Window)
-					return ((Gtk.Window)nativeWidget).Visible;
+				var visible = nativeWidget != null ? NativeWidgets.Host.IsWindowVisible (nativeWidget) : null;
+				if (visible.HasValue)
+					return visible.Value;
 #if MAC
 				if (nativeWidget is AppKit.NSWindow)
 					return ((AppKit.NSWindow)nativeWidget).IsVisible;
@@ -73,8 +80,9 @@ namespace MonoDevelop.Components
 
 		public override bool HasFocus {
 			get {
-				if (nativeWidget is Gtk.Window)
-					return ((Gtk.Window)nativeWidget).HasToplevelFocus;
+				var focused = nativeWidget != null ? NativeWidgets.Host.WindowHasToplevelFocus (nativeWidget) : null;
+				if (focused.HasValue)
+					return focused.Value;
 #if MAC
 				if (nativeWidget is AppKit.NSWindow)
 					return nativeWidget == AppKit.NSApplication.SharedApplication.KeyWindow;
@@ -85,8 +93,8 @@ namespace MonoDevelop.Components
 
 		public string Title {
 			get {
-				if (nativeWidget is Gtk.Window gtkWindow)
-					return gtkWindow.Title;
+				if (nativeWidget != null && NativeWidgets.Host.TryGetWindowTitle (nativeWidget, out var title))
+					return title;
 #if MAC
 				if (nativeWidget is AppKit.NSWindow nsWindow)
 					return nsWindow.Title;
@@ -98,10 +106,8 @@ namespace MonoDevelop.Components
 				if (value == null)
 					return;
 
-				if (nativeWidget is Gtk.Window gtkWindow) {
-					gtkWindow.Title = value;
+				if (nativeWidget != null && NativeWidgets.Host.SetWindowTitle (nativeWidget, value))
 					return;
-				}
 #if MAC
 				if (nativeWidget is AppKit.NSWindow nsWindow) {
 					nsWindow.Title = value;
@@ -113,8 +119,9 @@ namespace MonoDevelop.Components
 
 		public bool HasTopLevelFocus {
 			get {
-				if (nativeWidget is Gtk.Window gtkWindow)
-					return gtkWindow.HasToplevelFocus;
+				var focused = nativeWidget != null ? NativeWidgets.Host.WindowHasToplevelFocus (nativeWidget) : null;
+				if (focused.HasValue)
+					return focused.Value;
 #if MAC
 				if (nativeWidget is AppKit.NSWindow nsWindow)
 					return AppKit.NSApplication.SharedApplication.KeyWindow == nsWindow;
@@ -126,35 +133,12 @@ namespace MonoDevelop.Components
 
 		public void Present ()
 		{
-			if (nativeWidget is Gtk.Window gtkWindow)
-				gtkWindow.Present ();
+			if (nativeWidget != null)
+				NativeWidgets.Host.PresentWindow (nativeWidget);
 #if MAC
 			if (nativeWidget is AppKit.NSWindow nsWindow)
 				nsWindow.MakeKeyAndOrderFront (nsWindow);
 #endif
-		}
-
-		public static implicit operator Gtk.Window (Window d)
-		{
-			if (d is XwtWindowControl)
-				return (XwtWindowControl)d;
-			return d?.GetNativeWidget<Gtk.Window> ();
-		}
-
-		public static implicit operator Window (Gtk.Window d)
-		{
-			if (d == null)
-				return null;
-
-			var window = GetImplicit<Window, Gtk.Window>(d);
-			if (window == null) {
-				window = new Window (d);
-				d.Destroyed += delegate {
-					GC.SuppressFinalize (window);
-					window.Dispose (true);
-				};
-			}
-			return window;
 		}
 
 #if MAC
@@ -201,35 +185,15 @@ namespace MonoDevelop.Components
 			if (d is XwtWindowControl)
 				return d.GetNativeWidget<Xwt.WindowFrame> ();
 
-			if (d.nativeWidget is Gtk.Window)
-				return Xwt.Toolkit.Load (Xwt.ToolkitType.Gtk3).WrapWindow ((Gtk.Window)d);
+			var hosted = d.nativeWidget != null ? NativeWidgets.Host.ToXwtWindowFrame (d) : null;
+			if (hosted != null)
+				return hosted;
 #if MAC
 			if (d.nativeWidget is AppKit.NSWindow)
 				return Xwt.Toolkit.Load (Xwt.ToolkitType.XamMac).WrapWindow ((AppKit.NSWindow)d);
 #endif
 
 			throw new NotSupportedException ();
-		}
-	}
-
-	public static class WindowExt
-	{
-		public static void SetParentToWindow (this Gtk.Window window, MonoDevelop.Components.Window parent)
-		{
-			try {
-#if MAC
-				if (parent.TryGetNativeWidget<NSWindow> (out var nsWindow)) {
-					var myNSWindow = MonoDevelop.Components.Mac.GtkMacInterop.GetNSWindow (window);
-					myNSWindow.ParentWindow = nsWindow;
-				} else {
-					window.TransientFor = parent;
-				}
-#else
-				window.TransientFor = parent;
-#endif
-			} catch (Exception e) {
-				LoggingService.LogInternalError ("Error while setting parent.", e);
-			}
 		}
 	}
 }

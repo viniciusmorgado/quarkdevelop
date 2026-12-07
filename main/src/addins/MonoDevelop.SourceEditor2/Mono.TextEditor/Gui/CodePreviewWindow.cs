@@ -24,11 +24,14 @@
 using System;
 using Gdk;
 using MonoDevelop.Components;
+using Quark.Gtk.Components;
 using MonoDevelop.Ide.Editor;
 using MonoDevelop.Ide.Editor.Highlighting;
 using MonoDevelop.Ide;
+using Quark.Gtk;
 using MonoDevelop.Core;
 using MonoDevelop.Ide.Fonts;
+using Quark.Gtk.Fonts;
 
 namespace Mono.TextEditor
 {
@@ -169,7 +172,7 @@ namespace Mono.TextEditor
 
 		protected override bool OnDrawn (Cairo.Context gtk3cr)
 		{
-			var evnt = new MonoDevelop.Components.Gtk3ExposeEvent (this, gtk3cr);
+			var evnt = new Quark.Gtk.Components.Gtk3ExposeEvent (this, gtk3cr);
 			using (var cr = evnt.CreateContext ()) {
 				// GTK3 hands out a context already clipped to the area to redraw.
 				cr.Translate (Allocation.X, Allocation.Y);
@@ -185,20 +188,20 @@ namespace Mono.TextEditor
 			cr.LineWidth = 1;
 
 			cr.Rectangle (0, 0, allocation.Width, allocation.Height);
-			cr.SetSourceColor (colorBg);
+			cr.SetSourceColor (colorBg.ToCairoColor ());
 			cr.Fill ();
 
 			cr.Save ();
 			cr.Translate (5, 4);
-			cr.SetSourceColor (colorText);
+			cr.SetSourceColor (colorText.ToCairoColor ());
 			Pango.CairoHelper.ShowLayout (cr, layout);
 			cr.Restore ();
 
-			cr.SetSourceColor (colorBg);
+			cr.SetSourceColor (colorBg.ToCairoColor ());
 			cr.Rectangle (1.5, 1.5, allocation.Width - 3, allocation.Height - 3);
 			cr.Stroke ();
 
-			cr.SetSourceColor (colorFold);
+			cr.SetSourceColor (colorFold.ToCairoColor ());
 			cr.Rectangle (0.5, 0.5, allocation.Width - 1, allocation.Height - 1);
 			cr.Stroke ();
 
@@ -207,12 +210,12 @@ namespace Mono.TextEditor
 			}
 
 			footerLayout.GetPixelSize (out var w, out var h);
-			cr.SetSourceColor (colorBg);
+			cr.SetSourceColor (colorBg.ToCairoColor ());
 			cr.Rectangle (allocation.Width - w - 3, allocation.Height - h, w + 2, h - 1);
 			cr.Fill ();
 
 			cr.Save ();
-			cr.SetSourceColor (colorFold);
+			cr.SetSourceColor (colorFold.ToCairoColor ());
 			cr.Translate (allocation.Width - w - 4, allocation.Height - h - 3);
 			Pango.CairoHelper.ShowLayout (cr, footerLayout);
 			cr.Restore ();

@@ -7,7 +7,8 @@ using Gtk;
 using MonoDevelop.PackageManagement;
 using MonoDevelop.Core;
 using MonoDevelop.Components;
-using MonoDevelop.Components.AutoTest;
+using Quark.Gtk.Components;
+using Quark.Gtk.Components.AutoTest;
 using MonoDevelop.Ide;
 using System.ComponentModel;
 

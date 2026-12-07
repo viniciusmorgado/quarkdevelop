@@ -31,6 +31,7 @@ using Gtk;
 
 using Mono.TextEditor;
 using MonoDevelop.Components;
+using Quark.Gtk.Components;
 using MonoDevelop.Ide.Editor;
 
 namespace MonoDevelop.SourceEditor

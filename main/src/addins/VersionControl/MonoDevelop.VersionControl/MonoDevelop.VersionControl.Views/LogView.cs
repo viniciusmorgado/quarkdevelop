@@ -3,6 +3,7 @@ using System.IO;
 using Gtk;
 using MonoDevelop.Core;
 using MonoDevelop.Components;
+using Quark.Gtk.Components;
 using MonoDevelop.Components.Commands;
 using MonoDevelop.Ide;
 using System.Linq;
@@ -73,7 +74,7 @@ namespace MonoDevelop.VersionControl.Views
 		protected override Task<Control> OnGetViewControlAsync (CancellationToken token, DocumentViewContent view)
 		{
 			LogWidget.SetToolbar (view.GetToolbar ());
-			return Task.FromResult<Control> (LogWidget);
+			return Task.FromResult<Control> (LogWidget.ToControl ());
 		}
 
 		protected override void OnDispose ()

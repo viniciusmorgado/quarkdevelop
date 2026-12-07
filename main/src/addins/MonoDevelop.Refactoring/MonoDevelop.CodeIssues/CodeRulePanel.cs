@@ -26,6 +26,7 @@
 
 using System;
 using MonoDevelop.Ide.Gui.Dialogs;
+using Quark.Gtk.Gui.Dialogs;
 using MonoDevelop.Components;
 using MonoDevelop.Core;
 using System.Text;

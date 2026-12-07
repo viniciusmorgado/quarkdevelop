@@ -68,9 +68,9 @@ vbox1
 
 		protected virtual void Build()
 		{
-			MonoDevelop.Components.Gui.Initialize(this);
+			Quark.Gtk.Components.Gui.Initialize(this);
 			// Widget MonoDevelop.SourceEditor.OptionPanels.GeneralOptionsPanel
-			MonoDevelop.Components.BinContainer.Attach(this);
+			Quark.Gtk.Components.BinContainer.Attach(this);
 			this.Name = "MonoDevelop.SourceEditor.OptionPanels.GeneralOptionsPanel";
 			// Container child MonoDevelop.SourceEditor.OptionPanels.GeneralOptionsPanel.Gtk.Container+ContainerChild
 			this.vbox1 = new global::Gtk.VBox();

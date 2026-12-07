@@ -29,6 +29,7 @@ using System.Linq;
 using System.Collections.Generic;
 using Cairo;
 using MonoDevelop.Components;
+using Quark.Gtk.Components;
 using MonoDevelop.Ide.Editor.Highlighting;
 using System.Runtime.InteropServices.ComTypes;
 using Mono.TextEditor.Theatrics;
@@ -53,9 +54,9 @@ namespace Mono.TextEditor
 			public override void OptionsChanged ()
 			{
 				base.OptionsChanged ();
-				background = SyntaxHighlightingService.GetColor (Editor.EditorTheme, EditorThemeColors.Background);
-				foreground = SyntaxHighlightingService.GetColor (Editor.EditorTheme, EditorThemeColors.Foreground);
-				foldLine = SyntaxHighlightingService.GetColor (Editor.EditorTheme, EditorThemeColors.FoldLine);
+				background = SyntaxHighlightingService.GetColor (Editor.EditorTheme, EditorThemeColors.Background).ToCairoColor ();
+				foreground = SyntaxHighlightingService.GetColor (Editor.EditorTheme, EditorThemeColors.Foreground).ToCairoColor ();
+				foldLine = SyntaxHighlightingService.GetColor (Editor.EditorTheme, EditorThemeColors.FoldLine).ToCairoColor ();
 			}
 
 			public override void Draw (Context cr, Rectangle area, DocumentLine line, int lineNumber, double x, double y, double lineHeight)

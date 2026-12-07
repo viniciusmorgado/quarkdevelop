@@ -26,6 +26,7 @@
 using System;
 using MonoDevelop.Core;
 using System.Reflection;
+using MonoDevelop.Ide.Presentation;
 
 namespace MonoDevelop.Ide
 {
@@ -49,17 +50,6 @@ namespace MonoDevelop.Ide
 			return (string)mi.Invoke (null, null); 
 		}
 		
-		public static string GetGtkVersion ()
-		{
-			// GTK 3 reports its version (probing with CheckVersion from 2.0 failed on GTK 3: major mismatch)
-			return Gtk.Global.MajorVersion + "." + Gtk.Global.MinorVersion + "." + Gtk.Global.MicroVersion;
-		}
-		
-		static string GetGtkTheme ()
-		{
-			var settings = Gtk.Settings.Default;
-			return settings != null ? settings.ThemeName : null;
-		}
 
 		static string GetMonoUpdateInfo ()
 		{
@@ -88,8 +78,8 @@ namespace MonoDevelop.Ide
 				sb.AppendLine (SystemInformation.InstallationUuid);
 							
 				sb.Append ("\tGTK+ ");
-				sb.Append (GetGtkVersion ());
-				var gtkTheme = GetGtkTheme ();
+				sb.Append (NativeDesktop.Host.ToolkitVersion);
+				var gtkTheme = NativeDesktop.Host.ToolkitThemeName;
 				if (!string.IsNullOrEmpty (gtkTheme))
 					sb.Append (" (").Append (gtkTheme).AppendLine (" theme)");
 				else

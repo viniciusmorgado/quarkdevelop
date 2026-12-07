@@ -26,11 +26,14 @@
 
 using System;
 using MonoDevelop.Components;
+using Quark.Gtk.Components;
 using Gtk;
 using MonoDevelop.Ide.Gui;
+using Quark.Gtk.Gui;
 using MonoDevelop.Refactoring;
 using System.Collections.Generic;
 using MonoDevelop.Ide;
+using Quark.Gtk;
 using MonoDevelop.Ide.Editor;
 using System.Threading;
 
@@ -219,7 +222,7 @@ namespace MonoDevelop.CodeGeneration
 		
 /*		protected override bool OnDrawn (Cairo.Context gtk3cr)
 		{
-	var evnt = new MonoDevelop.Components.Gtk3ExposeEvent (this, gtk3cr);
+	var evnt = new Quark.Gtk.Components.Gtk3ExposeEvent (this, gtk3cr);
 			Console.WriteLine ("!!!!");
 			Style.PaintFlatBox (Style,
 				                    evnt.Window,

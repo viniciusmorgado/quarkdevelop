@@ -10,9 +10,9 @@ namespace MonoDevelop.Debugger
 		
 		private global::Gtk.Entry argsEntry;
 		
-		private global::MonoDevelop.Components.FileEntry fileEntry;
+		private global::Quark.Gtk.Components.FileEntry fileEntry;
 		
-		private global::MonoDevelop.Components.FolderEntry folderEntry;
+		private global::Quark.Gtk.Components.FolderEntry folderEntry;
 		
 		private global::Gtk.Label label7;
 		
@@ -22,7 +22,7 @@ namespace MonoDevelop.Debugger
 		
 		private global::Gtk.Label label6;
 		
-		private global::MonoDevelop.Ide.Gui.Components.EnvVarList envVarList;
+		private global::Quark.Gtk.Gui.Components.EnvVarList envVarList;
 		
 		private global::Gtk.Button buttonCancel;
 		
@@ -30,7 +30,7 @@ namespace MonoDevelop.Debugger
 
 		protected virtual void Build ()
 		{
-			MonoDevelop.Components.Gui.Initialize (this);
+			Quark.Gtk.Components.Gui.Initialize (this);
 			// Widget MonoDevelop.Debugger.DebugApplicationDialog
 			this.Name = "MonoDevelop.Debugger.DebugApplicationDialog";
 			this.Title = global::MonoDevelop.Core.GettextCatalog.GetString ("Debug Application");
@@ -64,7 +64,7 @@ namespace MonoDevelop.Debugger
 			w2.XOptions = ((global::Gtk.AttachOptions)(4));
 			w2.YOptions = ((global::Gtk.AttachOptions)(4));
 			// Container child table1.Gtk.Table+TableChild
-			this.fileEntry = new global::MonoDevelop.Components.FileEntry ();
+			this.fileEntry = new global::Quark.Gtk.Components.FileEntry ();
 			this.fileEntry.Name = "fileEntry";
 			this.fileEntry.DisplayAsRelativePath = false;
 			this.table1.Add (this.fileEntry);
@@ -73,7 +73,7 @@ namespace MonoDevelop.Debugger
 			w3.RightAttach = ((uint)(2));
 			w3.YOptions = ((global::Gtk.AttachOptions)(4));
 			// Container child table1.Gtk.Table+TableChild
-			this.folderEntry = new global::MonoDevelop.Components.FolderEntry ();
+			this.folderEntry = new global::Quark.Gtk.Components.FolderEntry ();
 			this.folderEntry.Name = "folderEntry";
 			this.folderEntry.DisplayAsRelativePath = false;
 			this.table1.Add (this.folderEntry);
@@ -130,7 +130,7 @@ namespace MonoDevelop.Debugger
 			w9.Expand = false;
 			w9.Fill = false;
 			// Container child vbox5.Gtk.Box+BoxChild
-			this.envVarList = new global::MonoDevelop.Ide.Gui.Components.EnvVarList ();
+			this.envVarList = new global::Quark.Gtk.Gui.Components.EnvVarList ();
 			this.envVarList.CanFocus = true;
 			this.envVarList.Name = "envVarList";
 			this.envVarList.ShadowType = ((global::Gtk.ShadowType)(1));

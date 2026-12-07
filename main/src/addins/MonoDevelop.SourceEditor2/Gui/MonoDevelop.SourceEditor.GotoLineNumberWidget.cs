@@ -8,17 +8,17 @@ namespace MonoDevelop.SourceEditor
 		private global::Gtk.Entry entryLineNumber;
 		private global::Gtk.Button buttonGoToLine;
 		
-		private global::MonoDevelop.Components.ImageView image2;
+		private global::Quark.Gtk.Components.ImageView image2;
 		
 		private global::Gtk.Button closeButton;
 		
-		private global::MonoDevelop.Components.ImageView image1;
+		private global::Quark.Gtk.Components.ImageView image1;
 
 		protected virtual void Build ()
 		{
-			MonoDevelop.Components.Gui.Initialize (this);
+			Quark.Gtk.Components.Gui.Initialize (this);
 			// Widget MonoDevelop.SourceEditor.GotoLineNumberWidget
-			MonoDevelop.Components.BinContainer.Attach (this);
+			Quark.Gtk.Components.BinContainer.Attach (this);
 			this.Name = "MonoDevelop.SourceEditor.GotoLineNumberWidget";
 			// Container child MonoDevelop.SourceEditor.GotoLineNumberWidget.Gtk.Container+ContainerChild
 			this.hbox1 = new global::Gtk.HBox ();
@@ -40,7 +40,7 @@ namespace MonoDevelop.SourceEditor
 			this.buttonGoToLine.Name = "buttonGoToLine";
 			this.buttonGoToLine.Relief = ((global::Gtk.ReliefStyle)(2));
 			// Container child buttonGoToLine.Gtk.Container+ContainerChild
-			this.image2 = new global::MonoDevelop.Components.ImageView ();
+			this.image2 = new global::Quark.Gtk.Components.ImageView ();
 			this.image2.Name = "image2";
 			this.image2.IconId = "gtk-jump-to";
 			this.image2.IconSize = ((global::Gtk.IconSize)(1));
@@ -56,7 +56,7 @@ namespace MonoDevelop.SourceEditor
 			this.closeButton.Name = "closeButton";
 			this.closeButton.Relief = ((global::Gtk.ReliefStyle)(2));
 			// Container child closeButton.Gtk.Container+ContainerChild
-			this.image1 = new global::MonoDevelop.Components.ImageView ();
+			this.image1 = new global::Quark.Gtk.Components.ImageView ();
 			this.image1.Name = "image1";
 			this.image1.IconId = "gtk-close";
 			this.image1.IconSize = ((global::Gtk.IconSize)(1));

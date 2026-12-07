@@ -29,6 +29,7 @@ using MonoDevelop.Ide.Gui;
 using MonoDevelop.Ide;
 using MonoDevelop.Core.Execution;
 using MonoDevelop.Ide.Gui.Pads;
+using Quark.Gtk.Gui.Pads;
 using System;
 using System.Linq;
 using System.Threading;

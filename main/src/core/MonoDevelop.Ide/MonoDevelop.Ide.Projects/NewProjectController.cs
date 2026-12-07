@@ -44,6 +44,7 @@ using MonoDevelop.Projects;
 using Xwt.Drawing;
 using System.Threading.Tasks;
 using System.Threading;
+using MonoDevelop.Ide.Presentation;
 
 namespace MonoDevelop.Ide.Projects
 {
@@ -276,7 +277,7 @@ namespace MonoDevelop.Ide.Projects
 
 		protected virtual INewProjectDialogBackend CreateNewProjectDialog ()
 		{
-			return new GtkNewProjectDialogBackend ();
+			return NativeDialogs.Host.ProjectOperations.CreateNewProjectDialogBackend ();
 		}
 
 		void CreateFinalConfigurationPage ()

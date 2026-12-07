@@ -33,8 +33,10 @@ using Gtk;
 using Pango;
 using Gdk;
 using MonoDevelop.Ide;
+using Quark.Gtk;
 using MonoDevelop.Components;
-using MonoDevelop.Components.AtkCocoaHelper;
+using Quark.Gtk.Components;
+using Quark.Gtk.Components.AtkCocoaHelper;
 
 namespace MonoDevelop.DesignerSupport.Toolbox
 {
@@ -207,7 +209,7 @@ namespace MonoDevelop.DesignerSupport.Toolbox
 
 		protected override bool OnDrawn (Cairo.Context gtk3cr)
 		{
-			var e = new MonoDevelop.Components.Gtk3ExposeEvent (this, gtk3cr);
+			var e = new Quark.Gtk.Components.Gtk3ExposeEvent (this, gtk3cr);
 			Cairo.Context cr = e.CreateContext ();
 
 			Gdk.Rectangle area = e.Area;
@@ -977,7 +979,7 @@ namespace MonoDevelop.DesignerSupport.Toolbox
 			HideTooltipWindow ();
 
 			if (tipItem.Node is ICustomTooltipToolboxNode custom) {
-				tooltipWindow = custom.CreateTooltipWindow (this);
+				tooltipWindow = custom.CreateTooltipWindow (this.ToControl ()).ToGtkWindow ();
 			} else {
 				tooltipWindow = new CustomTooltipWindow  {
 					Tooltip = tipItem.Tooltip,
@@ -1026,7 +1028,7 @@ namespace MonoDevelop.DesignerSupport.Toolbox
 			}
 		}
 
-		class CustomTooltipWindow : MonoDevelop.Components.TooltipWindow
+		class CustomTooltipWindow : Quark.Gtk.Components.TooltipWindow
 		{
 			string tooltip;
 			public string Tooltip {

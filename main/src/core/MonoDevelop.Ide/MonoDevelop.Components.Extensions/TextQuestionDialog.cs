@@ -25,7 +25,6 @@
 // THE SOFTWARE.
 
 using System;
-using Gtk;
 
 namespace MonoDevelop.Components.Extensions
 {
@@ -61,50 +60,6 @@ namespace MonoDevelop.Components.Extensions
 		public bool IsPassword {
 			get { return data.IsPassword; }
 			set { data.IsPassword = value; }
-		}
-		
-		protected override bool RunDefault ()
-		{
-			Gtk.Dialog md = null;
-			try {
-				md = new Gtk.Dialog (Caption, TransientFor, DialogFlags.Modal | DialogFlags.DestroyWithParent) {
-					BorderWidth = 6,
-				};
-				
-				var questionLabel = new Label (Question) {
-					UseMarkup = true,
-					Xalign = 0.0F,
-				};
-				md.ContentArea.PackStart (questionLabel, true, false, 6);
-				
-				var responseEntry = new Entry (Value ?? "") {
-					Visibility = !IsPassword,
-				};
-				responseEntry.Activated += (sender, e) => {
-					md.Respond (ResponseType.Ok);
-				};
-				md.ContentArea.PackStart (responseEntry, false, true, 6);
-				
-				md.AddActionWidget (new Button (Gtk.Stock.Cancel) { CanDefault = true }, ResponseType.Cancel);
-				md.AddActionWidget (new Button (Gtk.Stock.Ok), ResponseType.Ok);
-
-				md.DefaultResponse = ResponseType.Cancel;
-				
-				md.Child.ShowAll ();
-				
-				var response = (ResponseType) MonoDevelop.Ide.MessageService.RunCustomDialog (md, TransientFor);
-				if (response == ResponseType.Ok) {
-					Value = responseEntry.Text;
-					return true;
-				}
-				
-				return false;
-			} finally {
-				if (md != null) {
-					md.Destroy ();
-					md.Dispose ();
-				}
-			}
 		}
 	}
 }

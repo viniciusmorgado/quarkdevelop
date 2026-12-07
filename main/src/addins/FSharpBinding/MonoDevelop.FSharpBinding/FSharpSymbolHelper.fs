@@ -14,6 +14,7 @@ open MonoDevelop.Ide.CodeCompletion
 open MonoDevelop.Ide.Editor
 open MonoDevelop.Ide.Editor.Highlighting
 open MonoDevelop.Components
+open Quark.Gtk.Components
 open MonoDevelop.FSharp.Shared
 open ExtCore.Control
 

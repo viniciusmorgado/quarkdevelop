@@ -33,6 +33,7 @@ using MonoDevelop.Ide.FindInFiles;
 using MonoDevelop.Ide.Gui.Components;
 using MonoDevelop.Core;
 using System.Linq;
+using MonoDevelop.Ide.Presentation;
 
 namespace MonoDevelop.Ide.Gui.Pads.ProjectPad
 {
@@ -101,7 +102,7 @@ namespace MonoDevelop.Ide.Gui.Pads.ProjectPad
 		public void OnFindInFiles ()
 		{
 			string path = GetDir (CurrentNode.DataItem);
-			FindInFilesDialog.FindInPath (path);
+			NativeDialogs.Host.FindInFiles.FindInPath (path);
 		}
 		
 		

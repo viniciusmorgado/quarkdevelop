@@ -32,6 +32,7 @@ using Mono.TextEditor;
 using Mono.TextEditor.Highlighting;
 using MonoDevelop.SourceEditor.Wrappers;
 using MonoDevelop.Components;
+using Quark.Gtk.Components;
 using MonoDevelop.Debugger;
 using MonoDevelop.Ide.Editor;
 using Xwt.Drawing;
@@ -155,7 +156,7 @@ namespace MonoDevelop.SourceEditor
 			@from = Math.Max (@from, editor.TextViewMargin.XOffset);
 			to = Math.Max (to, editor.TextViewMargin.XOffset);
 			if (@from < to) {
-				cr.SetSourceColor (background (editor));
+				cr.SetSourceColor (background (editor).ToCairoColor ());
 				cr.RoundedRectangle (@from + 2.5, y + 0.5, to - @from, editor.LineHeight - 1, 2); // 2.5 to make space for the column guideline
 																								  /* TODO: EditorTheme - do we need a border here ?
 																								  if (background(editor).HasBorderColor) {

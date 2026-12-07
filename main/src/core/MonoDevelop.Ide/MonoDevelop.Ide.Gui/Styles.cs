@@ -28,6 +28,7 @@ using MonoDevelop.Components;
 using Xwt.Drawing;
 using System.Security.Policy;
 using MonoDevelop.Core.StringParsing;
+using MonoDevelop.Ide.Presentation;
 
 #if MAC
 using AppKit;
@@ -67,7 +68,6 @@ namespace MonoDevelop.Ide.Gui
 		public static Color InformationBoxForegroundColor { get; internal set; }
 		public static Color InformationBoxBackgroundColor { get; internal set; }
 		
-		public static Pango.FontDescription DefaultFont { get; internal set; }
 		public static string DefaultFontName { get; internal set; }
 
 		public static double FontScale11 = 0.92308;
@@ -156,8 +156,6 @@ namespace MonoDevelop.Ide.Gui
 		public static Color StatusBarTextColor { get; internal set; }
 		public static Color StatusBarProgressBackgroundColor { get; internal set; }
 		public static Color StatusBarProgressOutlineColor { get; internal set; }
-
-		public static readonly Pango.FontDescription StatusFont = Pango.FontDescription.FromString ("Normal");
 
 		public static int StatusFontPixelHeight { get { return 11; } }
 		public static int ProgressBarHeight { get { return 18; } }
@@ -340,27 +338,7 @@ namespace MonoDevelop.Ide.Gui
 
 		internal static void LoadStyle ()
 		{
-			Gtk.Widget styledWidget;
-			if (IdeApp.Workbench == null || IdeApp.Workbench.RootWindow == null) {
-				styledWidget = new Gtk.Label (String.Empty);
-			} else {
-				styledWidget = IdeApp.Workbench.RootWindow;
-			}
-
-			// GTK3: the theme colors come from the widget's StyleContext (see Gtk3IdeCompat)
-			BackgroundColor = styledWidget.GetStyleBackground (Gtk.StateType.Normal).ToXwtColor ();	// must be the bg color from the theme
-			BaseBackgroundColor = styledWidget.GetStyleBase (Gtk.StateType.Normal).ToXwtColor ();	// must be the base color from the theme
-			BaseForegroundColor = styledWidget.GetStyleForeground (Gtk.StateType.Normal).ToXwtColor ();	// must be the text color from the theme
-			BaseSelectionBackgroundColor = styledWidget.GetStyleBase (Gtk.StateType.Selected).ToXwtColor ();
-			BaseSelectionTextColor = styledWidget.GetStyleText (Gtk.StateType.Selected).ToXwtColor ();
-
-			// GTK3: the "link-color" style property is deprecated (null); the theme gives links the :link state
-			LinkForegroundColor = styledWidget.StyleContext.GetColor (Gtk.StateFlags.Link).ToGdkColor ().ToXwtColor ();
-			if (LinkForegroundColor == Colors.Black) // the style returs black when not initialized
-				LinkForegroundColor = Colors.Blue;   // set the link color to generic blue until initialization is finished
-
-			DefaultFont = styledWidget.GetStyleFont ().Copy ();
-			DefaultFontName = DefaultFont.ToString ();
+			NativeTheme.Host.LoadWidgetStyle ();
 
 			if (IdeApp.Preferences == null || IdeApp.Preferences.UserInterfaceTheme == Theme.Light)
 				LoadLightStyle ();

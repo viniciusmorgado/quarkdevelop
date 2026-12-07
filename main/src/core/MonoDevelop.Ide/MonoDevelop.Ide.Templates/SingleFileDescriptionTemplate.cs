@@ -45,7 +45,6 @@ using MonoDevelop.Projects.SharedAssetsProjects;
 using MonoDevelop.Core.StringParsing;
 using System.Threading.Tasks;
 using MonoDevelop.Core.Text;
-using Gtk;
 
 namespace MonoDevelop.Ide.Templates
 {

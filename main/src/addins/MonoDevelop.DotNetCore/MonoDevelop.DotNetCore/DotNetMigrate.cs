@@ -31,11 +31,16 @@ using System.Threading.Tasks;
 using MonoDevelop.Components.Commands;
 using MonoDevelop.Core;
 using MonoDevelop.Ide;
+using Quark.Gtk;
 using MonoDevelop.Ide.Gui;
+using Quark.Gtk.Gui;
 using MonoDevelop.Ide.Gui.Components;
 using MonoDevelop.Ide.Projects;
+using Quark.Gtk.Projects;
 using MonoDevelop.PackageManagement.Commands;
 using MonoDevelop.Projects;
+using MonoDevelop.Components;
+using Quark.Gtk.Components;
 
 namespace MonoDevelop.DotNetCore
 {
@@ -140,7 +145,7 @@ namespace MonoDevelop.DotNetCore
 					dlg.SelectableItemTypes = new Type [] { typeof (UnknownProject) };
 					dlg.ActiveItems = solution.GetAllProjects ().OfType<UnknownProject> ().Where (p => p.FileName.HasExtension (".xproj"));
 					dlg.ShowCheckboxes = true;
-					if (MessageService.RunCustomDialog (dlg, IdeApp.Workbench.RootWindow) == (int)Gtk.ResponseType.Ok) {
+					if (MessageService.RunCustomDialog (dlg.ToDialog (), IdeApp.Workbench.RootWindow.ToWindow ()) == (int)Gtk.ResponseType.Ok) {
 						if (dlg.ActiveItems.SequenceEqual (solution.GetAllProjects ().OfType<UnknownProject> ().Where (p => p.FileName.HasExtension (".xproj"))))
 							wholeSolution = true;
 						else

@@ -9,12 +9,14 @@ using System.Threading;
 using System.Text.Json;
 
 using MonoDevelop.Ide.Gui;
+using Quark.Gtk.Gui;
 using MonoDevelop.Core;
 using MonoDevelop.Projects;
 using MonoDevelop.Projects.Policies;
 using MonoDevelop.Core.Serialization;
 using Mono.Addins;
 using MonoDevelop.Ide;
+using Quark.Gtk;
 using MonoDevelop.Core.ProgressMonitoring;
 using MonoDevelop.Core.Instrumentation;
 using System.Collections.Concurrent;

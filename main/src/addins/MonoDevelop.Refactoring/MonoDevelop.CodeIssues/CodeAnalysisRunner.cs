@@ -32,6 +32,7 @@ using MonoDevelop.AnalysisCore.Fixes;
 using ICSharpCode.NRefactory.CSharp;
 using MonoDevelop.Core;
 using MonoDevelop.Ide.Gui;
+using Quark.Gtk.Gui;
 using MonoDevelop.Refactoring;
 using System.Threading;
 using System.Threading.Tasks;

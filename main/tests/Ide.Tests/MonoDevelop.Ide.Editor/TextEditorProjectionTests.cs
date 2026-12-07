@@ -29,6 +29,7 @@ using System.Collections.Generic;
 using MonoDevelop.Ide.Editor.Projection;
 using MonoDevelop.Core.Text;
 using MonoDevelop.Ide.Gui;
+using Quark.Gtk.Gui;
 using System.Linq;
 using MonoDevelop.Ide.Editor.Highlighting;
 using MonoDevelop.Ide.Editor.Extension;
@@ -225,14 +226,6 @@ namespace MonoDevelop.Ide.Editor
 			}
 
 			CodeCompletionContext ICompletionWidget.CurrentCodeCompletionContext
-			{
-				get
-				{
-					return null;
-				}
-			}
-
-			Gtk.Style ICompletionWidget.GtkStyle
 			{
 				get
 				{

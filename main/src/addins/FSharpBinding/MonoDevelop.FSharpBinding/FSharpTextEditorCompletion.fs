@@ -18,6 +18,7 @@ open MonoDevelop.Ide.CodeCompletion
 open MonoDevelop.Ide.Editor
 open MonoDevelop.Ide.Editor.Extension
 open MonoDevelop.Ide.Gui
+open Quark.Gtk.Gui
 open MonoDevelop.Ide.TypeSystem
 open ExtCore.Control
 
@@ -49,7 +50,6 @@ type FSharpCompletionWidget(editor:TextEditor, completionWidget:ICompletionWidge
             completionWidget.GetText(startOffset, endOffset)
         member x.GetChar offset = completionWidget.GetChar offset
         member x.Replace(offset, count, text) = completionWidget.Replace(offset, count, text)
-        member x.GtkStyle = completionWidget.GtkStyle
         member x.ZoomLevel = completionWidget.ZoomLevel
         member x.CreateCodeCompletionContext triggerOffset =
             let context = completionWidget.CreateCodeCompletionContext triggerOffset

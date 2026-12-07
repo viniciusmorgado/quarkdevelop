@@ -29,7 +29,6 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Threading;
 using System.Threading.Tasks;
-using Gtk;
 using Mono.Addins;
 using MonoDevelop.Components.Commands;
 using MonoDevelop.Core;
@@ -167,7 +166,7 @@ namespace MonoDevelop.Ide.Editor.Extension
 				}
 				if (token.IsCancellationRequested)
 					return;
-				Application.Invoke ((o, args) => {
+				DispatchService.Invoke (() => {
 					if (token.IsCancellationRequested)
 						return;
 					Editor.UpdateBraceMatchingResult (result);

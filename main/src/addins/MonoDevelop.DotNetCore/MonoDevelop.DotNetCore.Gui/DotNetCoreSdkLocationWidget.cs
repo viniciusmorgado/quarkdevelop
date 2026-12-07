@@ -30,6 +30,7 @@ using System.Linq;
 using System.Text;
 using MonoDevelop.Core;
 using MonoDevelop.Ide;
+using Quark.Gtk;
 using Xwt.Drawing;
 
 namespace MonoDevelop.DotNetCore.Gui

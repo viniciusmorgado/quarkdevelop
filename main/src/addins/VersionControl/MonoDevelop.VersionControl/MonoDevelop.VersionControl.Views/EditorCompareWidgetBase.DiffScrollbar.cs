@@ -32,6 +32,7 @@ using Gdk;
 using Mono.TextEditor;
 using Mono.TextEditor.Utils;
 using MonoDevelop.Components;
+using Quark.Gtk.Components;
 
 namespace MonoDevelop.VersionControl.Views
 {
@@ -106,7 +107,7 @@ namespace MonoDevelop.VersionControl.Views
 
 			protected override bool OnDrawn (Cairo.Context gtk3cr)
 			{
-				var e = new MonoDevelop.Components.Gtk3ExposeEvent (this, gtk3cr);
+				var e = new Quark.Gtk.Components.Gtk3ExposeEvent (this, gtk3cr);
 				if (widget.LeftDiff == null)
 					return true;
 				var adj = widget.vAdjustment;
@@ -160,11 +161,11 @@ namespace MonoDevelop.VersionControl.Views
 
 				// FIXME: VV: Remove gradient features
 				using (var grad = new Cairo.LinearGradient (0, y, Allocation.Width, y)) {
-					var col = (HslColor)this.GetStyleBaseColor (StateType.Normal);
+					var col = this.GetStyleBaseColor (StateType.Normal).ToHslColor ();
 					col.L *= 0.95;
-					grad.AddColorStop (0, col);
+					grad.AddColorStop (0, col.ToCairoColor ());
 					grad.AddColorStop (0.7, this.GetStyleBaseColor (StateType.Normal));
-					grad.AddColorStop (1, col);
+					grad.AddColorStop (1, col.ToCairoColor ());
 					cr.SetSource (grad);
 					cr.Fill ();
 				}
@@ -175,7 +176,7 @@ namespace MonoDevelop.VersionControl.Views
 				int barPadding = 3;
 				int barWidth = Allocation.Width - barPadding - barPadding;
 
-				MonoDevelop.Components.CairoExtensions.RoundedRectangle (cr,
+				Quark.Gtk.Components.CairoExtensions.RoundedRectangle (cr,
 					barPadding,
 					y,
 					barWidth,

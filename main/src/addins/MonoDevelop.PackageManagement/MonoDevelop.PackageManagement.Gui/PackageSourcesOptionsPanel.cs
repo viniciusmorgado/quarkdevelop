@@ -31,9 +31,11 @@ using System.Linq;
 using System.IO;
 using System.Security.Cryptography;
 using MonoDevelop.Components;
+using Quark.Gtk.Components;
 using MonoDevelop.Core;
 using MonoDevelop.Ide;
 using MonoDevelop.Ide.Gui.Dialogs;
+using Quark.Gtk.Gui.Dialogs;
 using NuGet.Common;
 using NuGet.Configuration;
 
@@ -48,7 +50,7 @@ namespace MonoDevelop.PackageManagement.Gui
 		public override Control CreatePanelWidget()
 		{
 			try {
-				return CreatePackageSourcesWidget ();
+				return CreatePackageSourcesWidget ().ToControl ();
 			} catch (Exception ex) {
 				LoggingService.LogError ("Unable to show package sources in NuGet.Config file.", ex);
 
@@ -57,7 +59,7 @@ namespace MonoDevelop.PackageManagement.Gui
 				return new PackageSourcesLoadErrorWidget (
 					GetLoadErrorMessage (ex),
 					ex.Message,
-					GetGlobalNuGetConfigFileName ());
+					GetGlobalNuGetConfigFileName ()).ToControl ();
 			}
 		}
 

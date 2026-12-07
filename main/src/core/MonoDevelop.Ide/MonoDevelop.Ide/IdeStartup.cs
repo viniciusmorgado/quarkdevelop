@@ -52,6 +52,7 @@ using System.Threading.Tasks;
 using MonoDevelop.Components;
 using MonoDevelop.Ide.Gui.Shell;
 using MonoDevelop.Ide.Composition;
+using MonoDevelop.Ide.Presentation;
 
 namespace MonoDevelop.Ide
 {
@@ -63,7 +64,13 @@ namespace MonoDevelop.Ide
 		bool initialized;
 		static bool hideWelcomePage;
 		static StartupInfo startupInfo;
-		static SmokeTest smokeTest;
+		static Func<Task> smokeTest;
+		readonly IPresentationLayer presentation;
+
+		IdeStartup (IPresentationLayer presentation)
+		{
+			this.presentation = presentation;
+		}
 
 
 		Task<int> IApplication.Run (string[] args)
@@ -122,16 +129,16 @@ namespace MonoDevelop.Ide
 				return 1;
 			SetupExceptionManager ();
 
-			// explicit GLib type system initialization for GLib < 2.36 before any other type system access
-			GLib.GType.Init ();
+			presentation.InitializeTypeSystem ();
 
 			var args = options.RemainingArgs.ToArray ();
 			if (options.SmokeTest) {
-				smokeTest = SmokeTest.Start (ref args);
+				smokeTest = presentation.StartSmokeTest (ref args);
 				options.NoStartWindow = true;
 			}
 
-			IdeTheme.InitializeGtk (BrandingService.ApplicationName, ref args);
+			presentation.InitializeToolkit (BrandingService.ApplicationName, ref args);
+			NativeHosts.Initialize (presentation);
 			IdeStartupTracker.StartupTracker.MarkSection ("GtkInitialization");
 
 
@@ -154,32 +161,18 @@ namespace MonoDevelop.Ide
 			IdeStartupTracker.StartupTracker.MarkSection ("IdeCustomizerInitialization");
 
 			try {
-				GLibLogging.Enabled = true;
+				presentation.EnableToolkitLogging ();
 			} catch (Exception ex) {
 				LoggingService.LogError ("Error initialising GLib logging.", ex);
 			}
 
-			LoggingService.LogInfo ("Using GTK+ {0}", IdeVersionInfo.GetGtkVersion ());
+			LoggingService.LogInfo ("Using {0}", presentation.ToolkitVersion);
 
-			// XWT initialization
-			FilePath p = typeof (IdeStartup).Assembly.Location;
-			Runtime.LoadAssemblyFrom (p.ParentDirectory.Combine ("Xwt.Gtk3.dll"));
-			Xwt.Application.InitializeAsGuest (Xwt.ToolkitType.Gtk3);
-			Xwt.Toolkit.CurrentEngine.RegisterBackend<IExtendedTitleBarWindowBackend, GtkExtendedTitleBarWindowBackend> ();
-			Xwt.Toolkit.CurrentEngine.RegisterBackend<IExtendedTitleBarDialogBackend, GtkExtendedTitleBarDialogBackend> ();
-			IdeTheme.SetupXwtTheme ();
+			presentation.InitializeXwt ();
 
 			IdeStartupTracker.StartupTracker.MarkSection ("XwtInitialization");
 
-			//default to Windows IME on Windows
-			if (Platform.IsWindows && GtkWorkarounds.GtkMinorVersion >= 16) {
-				var settings = Gtk.Settings.Default;
-				var val = GtkWorkarounds.GetProperty (settings, "gtk-im-module");
-				if (string.IsNullOrEmpty (val.Val as string))
-					GtkWorkarounds.SetProperty (settings, "gtk-im-module", new GLib.Value ("ime"));
-			}
-
-			DispatchService.Initialize ();
+			DispatchService.Initialize (presentation.CreateMainLoop ());
 
 			// Set a synchronization context for the main gtk thread
 			SynchronizationContext.SetSynchronizationContext (DispatchService.SynchronizationContext);
@@ -199,7 +192,7 @@ namespace MonoDevelop.Ide
 
 			// Register services used by the IDE
 
-			RegisterServices ();
+			presentation.RegisterServices ();
 
 			// If a combine was specified, force --newwindow.
 
@@ -231,7 +224,7 @@ namespace MonoDevelop.Ide
 
 			Counters.InitializationTracker.Trace ("Initializing theme");
 
-			IdeTheme.SetupGtkTheme ();
+			presentation.SetupTheme ();
 
 			IdeApp.Customizer.OnCoreInitialized ();
 
@@ -241,16 +234,9 @@ namespace MonoDevelop.Ide
 
 			Xwt.Application.TranslationCatalog = new XwtTranslationCatalog ();
 
-			// Load the main menu before running the main loop
-			var commandService = Runtime.GetService<CommandManager> ().Result;
-			var desktopService = Runtime.GetService<DesktopService> ().Result;
-			desktopService.SetGlobalMenu (commandService, DefaultWorkbench.MainMenuPath, DefaultWorkbench.AppMenuPath);
+			presentation.SetupGlobalMenu ();
 
-			// Run the main loop
-			Gtk.Application.Invoke ((s, e) => {
-				MainLoop (options, startupInfo).Ignore ();
-			});
-			Gtk.Application.Run ();
+			presentation.Run (() => MainLoop (options, startupInfo).Ignore ());
 
 			IdeApp.IsRunning = false;
 
@@ -265,7 +251,7 @@ namespace MonoDevelop.Ide
 
 			InstrumentationService.Stop ();
 
-			MonoDevelop.Components.GtkWorkarounds.Terminate ();
+			presentation.Shutdown ();
 
 			return 0;
 		}
@@ -279,11 +265,11 @@ namespace MonoDevelop.Ide
 			//make sure that the platform service is initialised so that the Mac platform can subscribe to open-document events
 			Counters.InitializationTracker.Trace ("Initializing Platform Service");
 
-			var desktopService = await Runtime.GetService<DesktopService> ();
-			var commandService = await Runtime.GetService<CommandManager> ();
+			await Runtime.GetService<DesktopService> ();
+			await Runtime.GetService<CommandManager> ();
 
 			// load the global menu for the welcome window to avoid unresponsive menus on Mac
-			desktopService.SetGlobalMenu (commandService, DefaultWorkbench.MainMenuPath, DefaultWorkbench.AppMenuPath);
+			presentation.SetupGlobalMenu ();
 
 			IdeStartupTracker.StartupTracker.MarkSection ("PlatformInitialization");
 
@@ -316,10 +302,8 @@ namespace MonoDevelop.Ide
 				IdeStartupTracker.StartupTracker.MarkSection ("AppInitialization");
 
 				if (errorsList.Count > 0) {
-					using (AddinLoadErrorDialog dlg = new AddinLoadErrorDialog (errorsList.ToArray (), false)) {
-						if (!dlg.Run ())
-							return 1;
-					}
+					if (!presentation.ShowAddinLoadErrors (errorsList.ToArray (), false))
+						return 1;
 					reportedFailures = errorsList.Count;
 				}
 
@@ -347,7 +331,7 @@ namespace MonoDevelop.Ide
 				monitor.Step (1);
 
 				if (smokeTest != null)
-					smokeTest.RunAsync ().Ignore ();
+					smokeTest ().Ignore ();
 			
 			} catch (Exception e) {
 				error = e;
@@ -364,8 +348,7 @@ namespace MonoDevelop.Ide
 			}
 
 			if (errorsList.Count > reportedFailures) {
-				using (AddinLoadErrorDialog dlg = new AddinLoadErrorDialog (errorsList.ToArray (), true))
-					dlg.Run ();
+				presentation.ShowAddinLoadErrors (errorsList.ToArray (), true);
 			}
 			
 			errorsList = null;
@@ -383,8 +366,7 @@ namespace MonoDevelop.Ide
 			IdeStartupTracker.StartupTracker.MarkSection ("SocketInitialization");
 
 			initialized = true;
-			MessageService.RootWindow = IdeApp.Workbench.RootWindow;
-			Xwt.MessageDialog.RootWindow = Xwt.Toolkit.CurrentEngine.WrapWindow (IdeApp.Workbench.RootWindow);
+			presentation.AttachDialogsToWorkbench ();
 
 			IdeStartupTracker.StartupTracker.MarkSection ("WindowOpened");
 
@@ -405,16 +387,9 @@ namespace MonoDevelop.Ide
 			IdeStartupTracker.StartupTracker.MarkSection ("PumpEventLoop");
 			IdeStartupTracker.StartupTracker.Stop (startupInfo);
 
-			GLib.Idle.Add (OnIdle);
+			DispatchService.Idle (OnIdle);
 
 			return 0;
-		}
-
-		void RegisterServices ()
-		{
-			Runtime.RegisterServiceType<ProgressMonitorManager, IdeProgressMonitorManager> ();
-			Runtime.RegisterServiceType<CommandManager, IdeCommandManager> ();
-			Runtime.RegisterServiceType<IShell, DefaultWorkbench> ();
 		}
 
 		/// <summary>
@@ -489,7 +464,7 @@ namespace MonoDevelop.Ide
 				return;
 			if (!string.Equals (Environment.GetEnvironmentVariable ("MD_LOCKUP_TRACKER"), "ON", StringComparison.OrdinalIgnoreCase))
 				return;
-			GLib.Timeout.Add (2000, () => {
+			DispatchService.Timeout (2000, () => {
 				lastIdle = DateTime.Now;
 				return true;
 			});
@@ -667,7 +642,7 @@ namespace MonoDevelop.Ide
 				var info = new AlertButton (GettextCatalog.GetString ("More Information"));
 				var cont = new AlertButton (GettextCatalog.GetString ("Continue Anyway"));
 				while (true) {
-					var res = MessageService.GenericAlert (Gtk.Stock.DialogWarning, message, BrandingService.BrandApplicationName (detail), info, cont, close);
+					var res = MessageService.GenericAlert ("gtk-dialog-warning", message, BrandingService.BrandApplicationName (detail), info, cont, close);
 					if (res == close) {
 						LoggingService.LogInternalError ("SCPlugin detected", new Exception ("SCPlugin detected. Closing."));
 						return false;
@@ -684,15 +659,13 @@ namespace MonoDevelop.Ide
 			return true;
 		}
 
-		static void SetupExceptionManager ()
+		void SetupExceptionManager ()
 		{
 			System.Threading.Tasks.TaskScheduler.UnobservedTaskException += (sender, e) => {
 				HandleException (e.Exception.Flatten (), false);
 				e.SetObserved ();
 			};
-			GLib.ExceptionManager.UnhandledException += delegate (GLib.UnhandledExceptionArgs args) {
-				HandleException ((Exception)args.ExceptionObject, args.IsTerminating);
-			};
+			presentation.HandleUnhandledExceptions (HandleException);
 			AppDomain.CurrentDomain.UnhandledException += delegate (object sender, UnhandledExceptionEventArgs args) {
 				HandleException ((Exception)args.ExceptionObject, args.IsTerminating);
 			};
@@ -725,7 +698,7 @@ namespace MonoDevelop.Ide
 			}
 		}
 		
-		public static int Main (string[] args, IdeCustomizer customizer = null)
+		public static int Main (string[] args, IPresentationLayer presentation, IdeCustomizer customizer = null)
 		{
 
 			IdeStartupTracker.StartupTracker.Start ();
@@ -755,7 +728,7 @@ namespace MonoDevelop.Ide
 
 				IdeStartupTracker.StartupTracker.MarkSection ("mainInitialization");
 
-				var app = new IdeStartup ();
+				var app = new IdeStartup (presentation);
 				ret = app.Run (options);
 			} catch (Exception ex) {
 				LoggingService.LogFatalError (

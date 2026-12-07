@@ -25,7 +25,9 @@
 using System;
 
 using MonoDevelop.Components;
+using Quark.Gtk.Components;
 using MonoDevelop.Ide.Gui.Dialogs;
+using Quark.Gtk.Gui.Dialogs;
 
 namespace MonoDevelop.Xml.Editor
 {
@@ -41,7 +43,7 @@ namespace MonoDevelop.Xml.Editor
 			widget = new XmlSchemasPanelWidget ();
 			widget.LoadUserSchemas (XmlSchemaManager.UserSchemas);
 			widget.AddFileExtensions (XmlFileAssociationManager.GetAssociations ());
-			return widget;
+			return widget.ToControl ();
 		}
 		
 		public override void ApplyChanges ()

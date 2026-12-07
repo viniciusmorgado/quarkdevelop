@@ -1,7 +1,9 @@
 ﻿namespace MonoDevelop.FSharp
 
 open MonoDevelop.Components
+open Quark.Gtk.Components
 open MonoDevelop.Ide.Gui.Dialogs
+open Quark.Gtk.Gui.Dialogs
 
 type FSharpFormattingPolicyPanel() =
     inherit MimeTypePolicyOptionsPanel<FSharpFormattingPolicy>()
@@ -11,7 +13,7 @@ type FSharpFormattingPolicyPanel() =
         let widget = new FSharpFormattingPolicyPanelWidget()
         panel <- widget |> Some
         widget.Initialize()
-        Control.op_Implicit widget
+        GtkControlExtensions.ToControl widget
 
     override __.LoadFrom(p : FSharpFormattingPolicy) =
         let formats = p.Formats |> function null -> ResizeArray<FSharpFormattingSettings>() | _ -> ResizeArray<FSharpFormattingSettings>(p.Formats)

@@ -30,7 +30,9 @@
 //
 using System;
 using MonoDevelop.Ide.Gui;
+using Quark.Gtk.Gui;
 using MonoDevelop.Components;
+using Quark.Gtk.Components;
 using Xwt;
 using Gtk;
 using MonoDevelop.DesignerSupport.Toolbox;
@@ -173,7 +175,7 @@ namespace MonoDevelop.DesignerSupport
 #region AbstractPadContent implementations
 		
 		public override Control Control {
-			get { return widget; }
+			get { return widget.ToControl (); }
 		}
 		
 #endregion

@@ -5,7 +5,9 @@ open MonoDevelop.Core
 open MonoDevelop.Core.Text
 open MonoDevelop.Components.MainToolbar
 open MonoDevelop.Ide
+open Quark.Gtk
 open MonoDevelop.Ide.Gui
+open Quark.Gtk.Gui
 open MonoDevelop.Projects
 open FSharp.Compiler.SourceCodeServices
 open Symbols
@@ -13,7 +15,7 @@ open Symbols
 [<AutoOpen>]
 module Accessibility =
 
-    let inline getImage name = ImageService.GetIcon( name, Gtk.IconSize.Menu)
+    let inline getImage name = ImageService.GetIcon( name, StockIconSize.Menu)
 
     let inline getImageFromAccessibility pub inter priv typeWithAccessibility =
         let accessibility = (^a : (member Accessibility : FSharpAccessibility) typeWithAccessibility)

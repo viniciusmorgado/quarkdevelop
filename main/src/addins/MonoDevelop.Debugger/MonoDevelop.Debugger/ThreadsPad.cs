@@ -33,11 +33,14 @@ using System;
 using Stock = MonoDevelop.Ide.Gui.Stock;
 using MonoDevelop.Core;
 using MonoDevelop.Ide.Gui;
+using Quark.Gtk.Gui;
 using MonoDevelop.Components;
+using Quark.Gtk.Components;
 using Mono.Debugging.Client;
 using MonoDevelop.Ide.Gui.Components;
+using Quark.Gtk.Gui.Components;
 using MonoDevelop.Ide;
-using MonoDevelop.Components.AutoTest;
+using Quark.Gtk.Components.AutoTest;
 using System.ComponentModel;
 using System.Linq;
 using System.Threading;
@@ -59,7 +62,7 @@ namespace MonoDevelop.Debugger
 
 		public override Control Control {
 			get {
-				return control;
+				return control.ToControl ();
 			}
 		}
 	}

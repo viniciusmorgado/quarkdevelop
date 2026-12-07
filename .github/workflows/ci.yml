@@ -41,7 +41,7 @@ jobs:
           key: nuget-${{ runner.os }}-${{ hashFiles('**/packages.lock.json', 'main/Directory.Packages.props', 'global.json') }}
           restore-keys: nuget-${{ runner.os }}-
 
-      # The development container (.NET SDK 10.0.401 on Ubuntu 24.04, GTK 3, Xvfb, netcoredbg, shellcheck,
+      # The development container (.NET SDK 10.0.404 on Ubuntu 24.04, GTK 3, Xvfb, netcoredbg, shellcheck,
       # actionlint) and in-container, which runs the script read from its standard input inside it, in the checkout.
       # The runner's NuGet cache is mounted outside the container home: a mount inside /home/dev made podman
       # create /home/dev/.nuget as root on a fresh runner, and dotnet could not read its NuGet.Config.
@@ -49,7 +49,7 @@ jobs:
         run: |
           mkdir -p ~/.nuget/packages "$RUNNER_TEMP/bin"
           podman build --pull=newer -t localhost/md-dev -f - "$(mktemp -d)" <<'EOF'
-          ARG DOTNET_SDK_IMAGE=mcr.microsoft.com/dotnet/sdk:10.0.401-noble@sha256:35d40304542c8689331f8cab17c65926cdf48fe711e289321d71924b230a7d29
+          ARG DOTNET_SDK_IMAGE=mcr.microsoft.com/dotnet/sdk:10.0.404-noble@sha256:cf3f65c82e25016f002204a1940137934f5a368b4fa7084b6b744b08a4832eff
           FROM ${DOTNET_SDK_IMAGE}
           ENV DEBIAN_FRONTEND=noninteractive \
               DOTNET_CLI_TELEMETRY_OPTOUT=1 \
@@ -142,7 +142,7 @@ jobs:
           EOF
 
       # Release build of the Linux solution, then the whitespace format of the C# files this fork added (relative
-      # to the upstream commit it starts from, ADR 0018).
+      # to the upstream commit it starts from, ADR 0018; a moved file is a rename, detected without the default limit).
       - name: Build
         run: |
           in-container <<'EOF'
@@ -150,7 +150,7 @@ jobs:
           dotnet build main/MonoDevelop.Linux.sln -c Release --no-restore -nologo
           base=ba01d2d6d3c84e92a6b5f360dac76ee821547529
           mapfile -t new_files < <({
-            git diff --diff-filter=A --name-only "$base" -- '*.cs'
+            git -c diff.renameLimit=0 diff --find-renames --diff-filter=A --name-only "$base" -- '*.cs'
             git ls-files --others --exclude-standard -- '*.cs'
           } | grep -vE '^(main/external|main/vendor)/' | sort -u || true)
           if [[ ${#new_files[@]} -gt 0 ]]; then
@@ -159,23 +159,21 @@ jobs:
           fi
           EOF
 
-      # No assembly both in main/build/bin and in an add-in directory (two copies would load), and none with the
-      # name of an assembly of the .NET shared framework (the framework copy would win).
+      # No assembly both in main/build/bin and in an add-in directory (two copies would load), none with the name of
+      # an assembly of the .NET shared framework (the framework copy would win), and no GTK assembly referenced by
+      # MonoDevelop.Core or MonoDevelop.Ide (ADR 0030).
       - name: Assemblies
         run: |
           in-container <<'EOF'
-          build=main/build
-          runtime_dir="$(dotnet --list-runtimes | awk '$1 == "Microsoft.NETCore.App" { v = $2; p = $3 } END { gsub(/[][]/, "", p); print p "/" v }')"
-          status=0
-          declare -A in_bin
-          while IFS= read -r f; do in_bin["$(basename "$f")"]=1; done < <(find "$build/bin" -maxdepth 1 -name '*.dll')
-          while IFS= read -r f; do
-            if [[ -n "${in_bin[$(basename "$f")]:-}" ]]; then echo "duplicate: $(basename "$f") in bin and ${f#"$build/"}"; status=1; fi
-          done < <(find "$build/AddIns" -name '*.dll')
-          while IFS= read -r f; do
-            if [[ -f "$runtime_dir/$(basename "$f")" ]]; then echo "shadows the shared framework: ${f#"$build/"}"; status=1; fi
-          done < <(find "$build/bin" "$build/AddIns" -name '*.dll')
-          exit "$status"
+          dotnet scripts/check-assemblies.cs
+          EOF
+
+      # Every type and extension path named in an add-in manifest resolves in that add-in or its dependencies
+      # (ADR 0030); the names that already did not resolve are listed in main/msbuild/Linux/manifest-types-baseline.txt.
+      - name: Manifests
+        run: |
+          in-container <<'EOF'
+          dotnet scripts/check-manifests.cs
           EOF
 
       # The test projects in two lanes of similar length: Core, DotNetCore and PackageManagement in one, the
@@ -242,7 +240,8 @@ jobs:
             fi
           done <<'BASELINE'
           MonoDevelop.Core 66.5
-          MonoDevelop.Ide 21.0
+          MonoDevelop.Ide 40.0
+          Quark.Gtk 5.0
           total 29.0
           BASELINE
           exit "$status"

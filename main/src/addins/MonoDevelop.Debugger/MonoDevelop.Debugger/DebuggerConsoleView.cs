@@ -29,9 +29,13 @@ using System.Collections.Generic;
 
 using MonoDevelop.Ide;
 using MonoDevelop.Components;
+using Quark.Gtk.Components;
 using MonoDevelop.Ide.CodeCompletion;
 using MonoDevelop.Ide.Editor.Extension;
+using Quark.Gtk.Editor.Extension;
 using System.Threading;
+using MonoDevelop.Ide.Fonts;
+using Quark.Gtk.Fonts;
 
 namespace MonoDevelop.Debugger
 {
@@ -448,12 +452,6 @@ namespace MonoDevelop.Debugger
 		int ICompletionWidget.SelectedLength {
 			get {
 				return 0;
-			}
-		}
-
-		Gtk.Style ICompletionWidget.GtkStyle {
-			get {
-				return Style;
 			}
 		}
 

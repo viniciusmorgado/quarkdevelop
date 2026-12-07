@@ -30,11 +30,13 @@ using Microsoft.CodeAnalysis.LanguageService;
 using System.Collections.Generic;
 using Xwt;
 using MonoDevelop.Ide;
+using Quark.Gtk;
 using MonoDevelop.Components;
+using Quark.Gtk.Components;
 using System.Linq;
 using MonoDevelop.Core;
 using Xwt.Drawing;
-using MonoDevelop.Components.AtkCocoaHelper;
+using Quark.Gtk.Components.AtkCocoaHelper;
 using Microsoft.CodeAnalysis.PickMembers;
 using System.Collections.Immutable;
 

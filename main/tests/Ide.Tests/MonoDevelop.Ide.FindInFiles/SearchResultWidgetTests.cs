@@ -32,6 +32,7 @@ using MonoDevelop.Core;
 using System.Threading.Tasks;
 using UnitTests;
 using MonoDevelop.Ide.TextEditing;
+using Quark.Gtk.FindInFiles;
 
 namespace MonoDevelop.Ide.FindInFiles
 {

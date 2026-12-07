@@ -35,10 +35,12 @@ using Xwt;
 using Mono.Debugging.Client;
 
 using MonoDevelop.Ide;
+using Quark.Gtk;
 using MonoDevelop.Core;
 using MonoDevelop.Ide.Gui;
 using MonoDevelop.Core.Web;
 using MonoDevelop.Components;
+using Quark.Gtk.Components;
 using MonoDevelop.Ide.Gui.Documents;
 
 namespace MonoDevelop.Debugger
@@ -204,7 +206,7 @@ namespace MonoDevelop.Debugger
 				return;
 			}
 			var dlg = new Ide.Gui.Dialogs.OpenFileDialog (GettextCatalog.GetString ("File to Open") + " " + sf.SourceLocation.FileName, FileChooserAction.Open) {
-				TransientFor = IdeApp.Workbench.RootWindow,
+				TransientFor = IdeApp.Workbench.RootWindow.ToWindow (),
 				ShowEncodingSelector = true,
 				ShowViewerSelector = true
 			};

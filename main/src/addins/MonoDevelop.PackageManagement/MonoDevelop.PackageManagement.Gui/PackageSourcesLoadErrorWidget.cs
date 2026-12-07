@@ -25,6 +25,7 @@
 // THE SOFTWARE.
 
 using MonoDevelop.Components;
+using Quark.Gtk.Components;
 using MonoDevelop.Ide;
 
 namespace MonoDevelop.PackageManagement.Gui

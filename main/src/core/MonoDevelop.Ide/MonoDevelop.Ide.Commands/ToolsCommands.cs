@@ -25,7 +25,6 @@
 //
 //
 
-using MonoDevelop.Components.AutoTest;
 using MonoDevelop.Components.Commands;
 using MonoDevelop.Core;
 using MonoDevelop.Core.Execution;
@@ -33,6 +32,7 @@ using MonoDevelop.Ide.Gui.Dialogs;
 using System;
 using MonoDevelop.Ide.Updater;
 using System.Threading.Tasks;
+using MonoDevelop.Components;
 
 namespace MonoDevelop.Ide.Commands
 {
@@ -95,19 +95,6 @@ namespace MonoDevelop.Ide.Commands
 		}
 	}
 
-	internal class EditCustomToolsHandler : CommandHandler
-	{
-		protected override void Update (CommandInfo info)
-		{
-			info.Text = ExternalTools.ExternalToolService.Tools.Count > 0 ? GettextCatalog.GetString ("Edit Custom Tools...") : GettextCatalog.GetString ("Add Custom Tool...");
-		}
-		
-		protected override void Run ()
-		{
-			IdeApp.Workbench.ShowGlobalPreferencesDialog (IdeServices.DesktopService.GetFocusedTopLevelWindow (), "ExternalTools");
-		}
-	}
-
 	internal class InstrumentationViewerHandler : CommandHandler
 	{
 		protected override void Run ()
@@ -118,61 +105,6 @@ namespace MonoDevelop.Ide.Commands
 		protected override void Update (CommandInfo info)
 		{
 			info.Visible = MonoDevelop.Core.Instrumentation.InstrumentationService.Enabled;
-		}
-	}
-
-	internal class ToggleSessionRecorderHandler : CommandHandler
-	{
-		protected override void Run ()
-		{
-			if (AutoTestService.CurrentRecordSession == null) {
-				AutoTestService.StartRecordingSession ();
-			} else {
-				var selector = new FileSelectorDialog ("Save session as...", Gtk.FileChooserAction.Save);
-				try {
-					var result = MessageService.RunCustomDialog (selector, MessageService.RootWindow);
-
-					if (result == (int)Gtk.ResponseType.Cancel) {
-						return;
-					}
-
-					AutoTestService.StopRecordingSession (selector.Filename);
-				} finally {
-					selector.Destroy ();
-				}
-			}
-		}
-
-		protected override void Update (CommandInfo info)
-		{
-			info.Visible = IdeApp.Preferences.EnableAutomatedTesting;
-			info.Text = AutoTestService.CurrentRecordSession == null ? "Start Session Recorder" : "Stop Session Recorder";
-		}
-	}
-
-	internal class ReplaySessionHandler : CommandHandler
-	{
-		protected override void Run ()
-		{
-			var selector = new FileSelectorDialog ("Open session");
-			string filename = null;
-			try {
-				var result = MessageService.RunCustomDialog (selector, MessageService.RootWindow);
-
-				if (result == (int)Gtk.ResponseType.Cancel) {
-					return;
-				}
-
-				filename = selector.Filename;
-			} finally {
-				selector.Destroy ();
-			}
-			AutoTestService.ReplaySessionFromFile (filename);
-		}
-
-		protected override void Update (CommandInfo info)
-		{
-			info.Visible = IdeApp.Preferences.EnableAutomatedTesting;
 		}
 	}
 }

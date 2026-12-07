@@ -25,7 +25,9 @@
 // THE SOFTWARE.
 using System;
 using MonoDevelop.Components;
+using Quark.Gtk.Components;
 using MonoDevelop.Ide.Gui.Dialogs;
+using Quark.Gtk.Gui.Dialogs;
 using MonoDevelop.Ide.Gui.Content;
 using MonoDevelop.Ide.Editor.Extension;
 using MonoDevelop.Ide;
@@ -49,7 +51,7 @@ namespace MonoDevelop.SourceEditor.OptionPanels
 		Control IOptionsPanel.CreatePanelWidget ()
 		{
 			filterByBrowsableCheckbutton.Active = !IdeApp.Preferences.CompletionOptionsHideAdvancedMembers;
-			return this;
+			return this.ToControl ();
 		}
 
 		bool IOptionsPanel.IsVisible ()

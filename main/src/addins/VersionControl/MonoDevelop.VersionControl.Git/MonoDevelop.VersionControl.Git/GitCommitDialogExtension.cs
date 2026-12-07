@@ -31,6 +31,8 @@ using MonoDevelop.Core;
 using MonoDevelop.Projects;
 using MonoDevelop.Ide;
 using System.Text.RegularExpressions;
+using MonoDevelop.Components;
+using Quark.Gtk.Components;
 
 namespace MonoDevelop.VersionControl.Git
 {
@@ -95,7 +97,7 @@ namespace MonoDevelop.VersionControl.Git
 
 			string user;
 			string email;
-			repo.GetUserInfo (out user, out email, CommitDialog);
+			repo.GetUserInfo (out user, out email, CommitDialog.ToWindow ());
 
 			string val = sol.UserProperties.GetValue<string> ("GitUserInfo");
 			if (val == "UsingMD") {
@@ -107,7 +109,7 @@ namespace MonoDevelop.VersionControl.Git
 				if (repo.IsUserInfoDefault ()) {
 					var dlg = new UserGitConfigDialog ();
 					try {
-						if (MessageService.RunCustomDialog (dlg) == (int) Gtk.ResponseType.Ok) {
+						if (MessageService.RunCustomDialog (dlg.ToDialog ()) == (int) Gtk.ResponseType.Ok) {
 							user = dlg.UserText;
 							email = dlg.EmailText;
 							repo.SetUserInfo (dlg.UserText, dlg.EmailText);
@@ -127,7 +129,7 @@ namespace MonoDevelop.VersionControl.Git
 
 					var dlg = new UserInfoConflictDialog (mdInfo, gitInfo);
 					try {
-						if (MessageService.RunCustomDialog (dlg) == (int) Gtk.ResponseType.Ok) {
+						if (MessageService.RunCustomDialog (dlg.ToDialog ()) == (int) Gtk.ResponseType.Ok) {
 							if (dlg.UseMonoDevelopConfig) {
 								repo.SetUserInfo (sol.AuthorInformation.Name, sol.AuthorInformation.Email);
 								sol.UserProperties.SetValue ("GitUserInfo", "UsingMD");

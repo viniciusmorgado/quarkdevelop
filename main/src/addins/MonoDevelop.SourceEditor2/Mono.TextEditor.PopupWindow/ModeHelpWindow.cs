@@ -30,6 +30,7 @@ using System.Collections.Generic;
 using System.Text.RegularExpressions;
 using Catalog = MonoDevelop.Core.GettextCatalog; // Mono.Unix.Catalog P/Invokes native "intl" (ADR 0014)
 using MonoDevelop.Components;
+using Quark.Gtk.Components;
 
 namespace Mono.TextEditor.PopupWindow
 {
@@ -150,7 +151,7 @@ namespace Mono.TextEditor.PopupWindow
 		
 		protected override bool OnDrawn (Cairo.Context gtk3cr)
 		{
-			var args = new MonoDevelop.Components.Gtk3ExposeEvent (this, gtk3cr);	
+			var args = new Quark.Gtk.Components.Gtk3ExposeEvent (this, gtk3cr);	
 			using (var g = args.CreateContext ()) {
 				g.Translate (Allocation.X, Allocation.Y);
 				g.LineWidth = 1;
@@ -513,7 +514,7 @@ namespace Mono.TextEditor.PopupWindow
 
 		protected override bool OnDrawn (Cairo.Context gtk3cr)
 		{
-			var args = new MonoDevelop.Components.Gtk3ExposeEvent (this, gtk3cr);
+			var args = new Quark.Gtk.Components.Gtk3ExposeEvent (this, gtk3cr);
 			using (var g = args.CreateContext ()) {
 				g.Translate (Allocation.X, Allocation.Y);
 				g.LineWidth = 1;

@@ -35,6 +35,7 @@ using MonoDevelop.Ide;
 using MonoDevelop.Projects;
 using MonoDevelop.Core;
 using MonoDevelop.Ide.Gui;
+using Quark.Gtk.Gui;
 
 namespace MonoDevelop.UnitTesting.VsTest
 {

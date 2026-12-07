@@ -25,7 +25,9 @@
 // THE SOFTWARE.
 using System;
 using MonoDevelop.Components;
+using Quark.Gtk.Components;
 using MonoDevelop.Ide.Gui.Dialogs;
+using Quark.Gtk.Gui.Dialogs;
 using MonoDevelop.Ide.Gui.Content;
 using MonoDevelop.Ide.Editor.Extension;
 using MonoDevelop.Ide.Editor;
@@ -71,7 +73,7 @@ namespace MonoDevelop.SourceEditor.OptionPanels
 
 			InsertParensToggled (this, EventArgs.Empty);
 			AutomaticCompletionToggled (this, EventArgs.Empty);
-			return this;
+			return this.ToControl ();
 		}
 
 		void AutomaticCompletionToggled (object sender, EventArgs e)

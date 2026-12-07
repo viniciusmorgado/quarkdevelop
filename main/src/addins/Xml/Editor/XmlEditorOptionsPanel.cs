@@ -24,7 +24,9 @@
 
 using System;
 using MonoDevelop.Components;
+using Quark.Gtk.Components;
 using MonoDevelop.Ide.Gui.Dialogs;
+using Quark.Gtk.Gui.Dialogs;
 using MonoDevelop.Core;
 
 namespace MonoDevelop.Xml.Editor
@@ -42,7 +44,7 @@ namespace MonoDevelop.Xml.Editor
 			widget.AutoCompleteElements = XmlEditorOptions.AutoCompleteElements;
 			widget.AutoInsertFragments = XmlEditorOptions.AutoInsertFragments;
 			widget.ShowSchemaAnnotation = XmlEditorOptions.ShowSchemaAnnotation;
-			return widget;
+			return widget.ToControl ();
 		}
 		
 		public override void ApplyChanges ()

@@ -31,9 +31,9 @@ using System;
 
 
 using MonoDevelop.Core;
+using MonoDevelop.Ide.Presentation;
 using MonoDevelop.Core.Instrumentation;
 using Mono.Addins;
-using Mono.Addins.GuiGtk3;
 using Mono.Addins.Setup;
 using MonoDevelop.Components.Commands;
 
@@ -42,7 +42,6 @@ using MonoDevelop.Ide.CustomTools;
 using System.Linq;
 using MonoDevelop.Ide.Gui;
 using System.Collections.Generic;
-using MonoDevelop.Components.AutoTest;
 using MonoDevelop.Ide.TypeSystem;
 using MonoDevelop.Ide.Extensions;
 using MonoDevelop.Ide.Templates;
@@ -54,6 +53,7 @@ using MonoDevelop.Ide.Navigation;
 using MonoDevelop.Ide.Fonts;
 using MonoDevelop.Ide.Composition;
 using System.Diagnostics;
+using MonoDevelop.Components;
 
 namespace MonoDevelop.Ide
 {
@@ -203,9 +203,6 @@ namespace MonoDevelop.Ide
 
 		public static async Task Initialize (ProgressMonitor monitor, bool hideWelcomePage = false)
 		{
-			// Already done in IdeSetup, but called again since unit tests don't use IdeSetup.
-			DispatchService.Initialize ();
-
 			// Set initial run flags
 			Counters.InitializationTracker.Trace ("Upgrading Settings");
 
@@ -272,8 +269,8 @@ namespace MonoDevelop.Ide
 			await workbench.Initialize (monitor);
 			monitor.Step (1);
 
-			MessageService.RootWindow = workbench.RootWindow;
-			Xwt.MessageDialog.RootWindow = Xwt.Toolkit.CurrentEngine.WrapWindow (workbench.RootWindow);
+			MessageService.RootWindow = workbench.Shell.ToplevelWindow;
+			Xwt.MessageDialog.RootWindow = Xwt.Toolkit.CurrentEngine.WrapWindow (workbench.Shell);
 		
 			commandService.EnableIdleUpdate = true;
 
@@ -286,8 +283,8 @@ namespace MonoDevelop.Ide
 			IdeApp.Preferences.EnableInstrumentation.Changed += delegate {
 				UpdateInstrumentationIcon ();
 			};
-			AutoTestService.Start (commandService, Preferences.EnableAutomatedTesting);
-			AutoTestService.NotifyEvent ("MonoDevelop.Ide.IdeStart");
+			NativeCommands.Host.StartAutomation (commandService, Preferences.EnableAutomatedTesting);
+			NativeCommands.Host.NotifyAutomationEvent ("MonoDevelop.Ide.IdeStart");
 
 			// GTK3 has no global LinkButton uri hook: link buttons open their uri with gtk_show_uri (the desktop default)
 
@@ -329,7 +326,7 @@ namespace MonoDevelop.Ide
 		public static void BringToFront ()
 		{
 			Initialized += (sender, e) => {
-				if (WelcomePage.WelcomePageService.HasWindowImplementation && !Workbench.RootWindow.Visible) {
+				if (WelcomePage.WelcomePageService.HasWindowImplementation && !Workbench.Visible) {
 					WelcomePage.WelcomePageService.ShowWelcomeWindow (new Ide.WelcomePage.WelcomeWindowShowOptions (true));
 				} else {
 					Workbench.Present ();
@@ -361,10 +358,10 @@ namespace MonoDevelop.Ide
 
 			var filteredFiles = new List<FileOpenInformation> ();
 
-			Gdk.ModifierType mtype = Components.GtkWorkarounds.GetCurrentKeyModifiers ();
-			bool closeCurrent = !mtype.HasFlag (Gdk.ModifierType.ControlMask);
+			Components.KeyModifiers mtype = NativeKeyboard.Host.GetCurrentKeyModifiers ();
+			bool closeCurrent = !mtype.HasFlag (Components.KeyModifiers.ControlMask);
 			if (Platform.IsMac && closeCurrent)
-				closeCurrent = !mtype.HasFlag (Gdk.ModifierType.MetaMask);
+				closeCurrent = !mtype.HasFlag (Components.KeyModifiers.MetaMask);
 
 			foreach (var file in files) {
 				if (Services.ProjectService.IsWorkspaceItemFile (file.FileName) ||
@@ -382,7 +379,7 @@ namespace MonoDevelop.Ide
 					var service = new SetupService (AddinManager.Registry);
 					var mpack = file.FileName.FullPath;
 					if (MessageService.Confirm (GettextCatalog.GetString ("Install the add-in package '{0}'?", mpack.FileName), new AlertButton (GettextCatalog.GetString ("Install")))) {
-						using (var monitor = new ProgressMonitoring.MessageDialogProgressMonitor (true, false, true)) {
+						using (var monitor = NativeDialogs.Host.CreateMessageDialogProgressMonitor (true, false, true, true, null)) {
 							var statusMonitor = new Core.ProgressMonitoring.ProgressStatusMonitor (monitor);
 							if (!await Task.Run (() => service.Install (statusMonitor, mpack)))
 								monitor.ReportError (GettextCatalog.GetString ("The add-in package '{0}' could not be installed.", mpack.FileName), null);
@@ -456,7 +453,7 @@ namespace MonoDevelop.Ide
 		{
 			IsExiting = true;
 			if (await workbench.Close ()) {
-				Gtk.Application.Quit ();
+				DispatchService.QuitMainLoop ();
 				return true;
 			}
 			IsExiting = false;

@@ -33,8 +33,12 @@ using MonoDevelop.VersionControl;
 using MonoDevelop.Core;
 using MonoDevelop.Projects.Text;
 using MonoDevelop.Ide;
+using Quark.Gtk;
 using MonoDevelop.Projects;
 using System.Threading.Tasks;
+using MonoDevelop.Components;
+using Quark.Gtk.Components;
+using Window = Gtk.Window;
 
 namespace MonoDevelop.ChangeLogAddIn
 {
@@ -283,19 +287,19 @@ namespace MonoDevelop.ChangeLogAddIn
 		void OnClickButton (object s, EventArgs args)
 		{
 			if (notConfigured) {
-				IdeApp.Workbench.ShowGlobalPreferencesDialog (Toplevel as Window, "GeneralAuthorInfo");
+				IdeApp.Workbench.ShowGlobalPreferencesDialog ((Toplevel as Window).ToWindow (), "GeneralAuthorInfo");
 				UpdateStatus ();
 				GenerateLogEntries ();
 				return;
 			}
 			
 			using (var dlg = new AddLogEntryDialog (entries))
-				MessageService.ShowCustomDialog (dlg, (Window) Toplevel);
+				MessageService.ShowCustomDialog (dlg.ToDialog (), ((Window) Toplevel).ToWindow ());
 		}
 		
 		void OnClickOptions (object s, EventArgs args)
 		{
-			IdeApp.Workbench.ShowGlobalPreferencesDialog (Toplevel as Window, "GeneralAuthorInfo");
+			IdeApp.Workbench.ShowGlobalPreferencesDialog ((Toplevel as Window).ToWindow (), "GeneralAuthorInfo");
 			UpdateStatus ();
 			GenerateLogEntries ();
 		}

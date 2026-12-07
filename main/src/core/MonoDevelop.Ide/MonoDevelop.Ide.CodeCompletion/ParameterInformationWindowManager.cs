@@ -29,12 +29,11 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
-using Gtk;
-using Gdk;
 using MonoDevelop.Ide.Gui.Content;
 using MonoDevelop.Ide.Editor.Extension;
 using System.Threading;
 using MonoDevelop.Core;
+using MonoDevelop.Ide.Presentation;
 
 namespace MonoDevelop.Ide.CodeCompletion
 {
@@ -43,7 +42,7 @@ namespace MonoDevelop.Ide.CodeCompletion
 	{
 		static MethodData currentMethodGroup;
 
-		static ParameterInformationWindow window;
+		static IParameterInformationView window;
 		
 		public static bool IsWindowVisible {
 			get { return currentMethodGroup != null; }
@@ -58,7 +57,7 @@ namespace MonoDevelop.Ide.CodeCompletion
 		static ParameterInformationWindowManager ()
 		{
 			if (IdeApp.Workbench != null)
-				IdeApp.Workbench.RootWindow.Destroyed += (sender, e) => DestroyWindow ();
+				NativeCompletion.Host.TrackMainWindowDestroyed (DestroyWindow);
 		}
 
 		static void DestroyWindow ()
@@ -243,7 +242,7 @@ namespace MonoDevelop.Ide.CodeCompletion
 			// of the current method overload
 			if (currentMethodGroup != null) {
 				if (window == null) {
-					window = new ParameterInformationWindow ();
+					window = NativeCompletion.Host.CreateParameterInformationView ();
 					window.Ext = textEditorExtension;
 					window.Widget = completionWidget;
 					window.BoundsChanged += WindowBoundsChanged;

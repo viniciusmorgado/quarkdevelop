@@ -41,6 +41,7 @@ using MonoDevelop.Components.Commands.ExtensionNodes;
 using Mono.Addins;
 using MonoDevelop.Core;
 using MonoDevelop.Ide;
+using MonoDevelop.Ide.Presentation;
 using System.Threading.Tasks;
 using System.Threading;
 
@@ -58,9 +59,8 @@ namespace MonoDevelop.Components.Commands
 			Kana        = 0x68
 		}
 
-		Gtk.Window rootWidget;
+		ICommandWindowTracker tracker;
 		KeyBindingManager bindings;
-		Gtk.AccelGroup accelGroup;
 		uint statusUpdateWait = 500;
 		DateTime lastUserInteraction;
 		KeyboardShortcut[] chords;
@@ -110,7 +110,11 @@ namespace MonoDevelop.Components.Commands
 		}
 
 		WeakReference lastCommandTarget;
-		internal object LastCommandTarget => lastCommandTarget?.Target; 
+		internal object LastCommandTarget => lastCommandTarget?.Target;
+
+		ICommandWindowTracker Tracker => tracker ??= NativeCommands.Host.CreateWindowTracker (this);
+
+		Window RootWindow => tracker?.RootWindow;
 
 		public CommandManager (): this (null)
 		{
@@ -119,7 +123,7 @@ namespace MonoDevelop.Components.Commands
 		public CommandManager (Window root)
 		{
 			if (root != null)
-				rootWidget = root;
+				Tracker.InitializeRootWindow (root);
 			bindings = new KeyBindingManager ();
 			ActionCommand c = new ActionCommand (CommandSystemCommands.ToolbarList, "Toolbar List", null, null, ActionType.Check);
 			c.CommandArray = true;
@@ -157,62 +161,6 @@ namespace MonoDevelop.Components.Commands
 				else
 					args.ExtensionNode.ExtensionNodeChanged -= OnExtensionChange;
 			}
-		}
-		
-		/// <summary>
-		/// Creates a menu bar from the menu definition at the provided extension path
-		/// </summary>
-		internal Gtk.MenuBar CreateMenuBar (string addinPath)
-		{
-			CommandEntrySet cset = CreateCommandEntrySet (addinPath);
-			return CreateMenuBar (addinPath, cset);
-		}
-		
-		/// <summary>
-		/// Creates a menu from the provided extension path
-		/// </summary>
-		public Gtk.Menu CreateMenu (string addinPath)
-		{
-			CommandEntrySet cset = CreateCommandEntrySet (addinPath);
-			return CreateMenu (cset);
-		}
-
-		/// <summary>
-		/// Shows a context menu.
-		/// </summary>
-		/// <param name='parent'>
-		/// Widget for which the context menu is being shown
-		/// </param>
-		/// <param name='evt'>
-		/// Current event object
-		/// </param>
-		/// <param name='addinPath'>
-		/// Extension path to the definition of the menu
-		/// </param>
-		public void ShowContextMenu (Control parent, Gdk.EventButton evt, string addinPath)
-		{
-			ShowContextMenu (parent, evt, CreateCommandEntrySet (addinPath));
-		}
-		
-		/// <summary>
-		/// Shows a context menu.
-		/// </summary>
-		/// <param name='parent'>
-		/// Widget for which the context menu is being shown
-		/// </param>
-		/// <param name='evt'>
-		/// Current event object
-		/// </param>
-		/// <param name='ctx'>
-		/// Extension context to use to query the extension path
-		/// </param>
-		/// <param name='addinPath'>
-		/// Extension path to the definition of the menu
-		/// </param>
-		public void ShowContextMenu (Control parent, Gdk.EventButton evt,
-			ExtensionContext ctx, string addinPath)
-		{
-			ShowContextMenu (parent, evt, CreateCommandEntrySet (ctx, addinPath));
 		}
 		
 		/// <summary>
@@ -482,59 +430,7 @@ namespace MonoDevelop.Components.Commands
 
 #endif
 
-		[GLib.ConnectBefore]
-		void OnKeyPressed (object o, Gtk.KeyPressEventArgs e)
-		{
-			e.RetVal = ProcessKeyEvent (e.Event);
-		}
-
-		[GLib.ConnectBefore]
-		void OnKeyReleased (object o, Gtk.KeyReleaseEventArgs e)
-		{
-#if MAC
-			var currentEvent = AppKit.NSApplication.SharedApplication?.CurrentEvent;
-			var window = currentEvent?.Window;
-			var firstResponder = window?.FirstResponder;
-
-			bool retVal = false;
-
-			// GTK eats FlagsChanged events and this is just to inform
-			// modifier keys changed state, hence always send it to
-			// focused view
-			if (currentEvent != null &&
-				currentEvent.Type == AppKit.NSEventType.FlagsChanged &&
-				firstResponder != null &&
-				firstResponder != window.ContentView) {
-				firstResponder.FlagsChanged (currentEvent);
-			}
-#else
-			bool retVal = false;
-#endif
-			bool complete;
-			// KeyboardShortcut[] accels =
-			KeyBindingManager.AccelsFromKey (e.Event, out complete);
-
-#if MAC
-			if (currentEvent != null &&
-				currentEvent.Type == AppKit.NSEventType.KeyUp &&
-				firstResponder is AppKit.NSView view &&
-				view != window.ContentView) {
-
-				view.KeyUp (currentEvent);
-				SimulateViewKeyActionBehaviour (view, currentEvent);
-				retVal = true;
-			}
-#endif
-
-			if (!complete) {
-				// incomplete accel
-				NotifyIncompleteKeyReleased (e.Event);
-			}
-
-			e.RetVal = retVal;
-		}
-
-		internal bool ProcessKeyEvent (Gdk.EventKey ev)
+		internal bool ProcessKeyEvent (ICommandKeyEvent ev)
 		{
 #if MAC
 			var currentEvent = AppKit.NSApplication.SharedApplication?.CurrentEvent;
@@ -579,7 +475,7 @@ namespace MonoDevelop.Components.Commands
 			return false;
 		}
 
-		bool ProcessKeyEventCore (Gdk.EventKey ev)
+		bool ProcessKeyEventCore (ICommandKeyEvent ev)
 		{
 			if (!IsEnabled)
 				return true;
@@ -587,7 +483,7 @@ namespace MonoDevelop.Components.Commands
 			RegisterUserInteraction ();
 			
 			bool complete;
-			KeyboardShortcut[] accels = KeyBindingManager.AccelsFromKey (ev, out complete);
+			KeyboardShortcut[] accels = ev.GetShortcuts (out complete);
 
 			if (!complete) {
 				// incomplete accel
@@ -606,13 +502,13 @@ namespace MonoDevelop.Components.Commands
 				chords = null;
 				chord = null;
 			} else if (isChord) {
-				chord = KeyBindingManager.AccelLabelFromKey (ev);
+				chord = ev.GetLabel ();
 				chords = accels;
 				return true;
 			} else if (chords != null) {
 				// Note: The user has entered a valid chord but the accel was invalid.
 				if (KeyBindingFailed != null) {
-					string accel = KeyBindingManager.AccelLabelFromKey (ev);
+					string accel = ev.GetLabel ();
 					
 					KeyBindingFailed (this, new KeyBindingFailedEventArgs (GettextCatalog.GetString ("The key combination ({0}, {1}) is not a command.", chord, accel)));
 				}
@@ -796,22 +692,22 @@ namespace MonoDevelop.Components.Commands
 			}
 		}
 		
-		void NotifyKeyPressed (Gdk.EventKey ev)
+		void NotifyKeyPressed (ICommandKeyEvent ev)
 		{
 			if (KeyPressed != null)
-				KeyPressed (this, new KeyPressArgs () { Key = ev.Key, KeyValue = ev.KeyValue, Modifiers = ev.State });
+				KeyPressed (this, ev.CreateKeyPressArgs ());
 		}
 
-		void NotifyIncompleteKeyPressed (Gdk.EventKey ev)
+		void NotifyIncompleteKeyPressed (ICommandKeyEvent ev)
 		{
 			if (IncompleteKeyPressed != null)
-				IncompleteKeyPressed (this, new KeyPressArgs () { Key = ev.Key, KeyValue = ev.KeyValue, Modifiers = ev.State });
+				IncompleteKeyPressed (this, ev.CreateKeyPressArgs ());
 		}
 
-		void NotifyIncompleteKeyReleased (Gdk.EventKey ev)
+		internal void NotifyIncompleteKeyReleased (ICommandKeyEvent ev)
 		{
 			if (IncompleteKeyReleased != null)
-				IncompleteKeyReleased (this, new KeyPressArgs () { Key = ev.Key, KeyValue = ev.KeyValue, Modifiers = ev.State });
+				IncompleteKeyReleased (this, ev.CreateKeyPressArgs ());
 		}
 		
 		/// <summary>
@@ -819,12 +715,8 @@ namespace MonoDevelop.Components.Commands
 		/// </summary>
 		public void SetRootWindow (Window root)
 		{
-			if (rootWidget != null)
-				rootWidget.KeyPressEvent -= OnKeyPressed;
-			
-			rootWidget = root;
-			rootWidget.AddAccelGroup (AccelGroup);
-			RegisterTopWindow (rootWidget);
+			Tracker.SetRootWindow (root);
+			RegisterTopWindow (RootWindow);
 		}
 
 		internal IEnumerable<MonoDevelop.Components.Window> TopLevelWindowStack {
@@ -854,31 +746,13 @@ namespace MonoDevelop.Components.Commands
 				}
 			} else {
 				topLevelWindows.AddFirst (win);
-				if (win.nativeWidget is Gtk.Window gtkWin) {
-					gtkWin.KeyPressEvent += OnKeyPressed;
-					gtkWin.KeyReleaseEvent += OnKeyReleased;
-					gtkWin.ButtonPressEvent += HandleButtonPressEvent;
-					gtkWin.Destroyed += TopLevelDestroyed;
-				}
+				Tracker.TrackWindow (win);
 			}
 		}
 
-		[GLib.ConnectBefore]
-		void HandleButtonPressEvent (object o, Gtk.ButtonPressEventArgs args)
+		internal void RemoveTopLevelWindow (Window window, object nativeWindow)
 		{
-			RegisterUserInteraction ();
-		}
-
-		void TopLevelDestroyed (object o, EventArgs args)
-		{
-			RegisterUserInteraction ();
-
-			Gtk.Window w = (Gtk.Window)o;
-			w.Destroyed -= TopLevelDestroyed;
-			w.KeyPressEvent -= OnKeyPressed;
-			w.KeyReleaseEvent -= OnKeyReleased;
-			w.ButtonPressEvent -= HandleButtonPressEvent;
-			topLevelWindows.Remove (w);
+			topLevelWindows.Remove (window);
 #if MAC
 			if (topLevelWindows.Count == 0) {
 				if (keyMonitor != null) {
@@ -888,7 +762,7 @@ namespace MonoDevelop.Components.Commands
 			}
 #endif
 
-			if (w == lastFocused?.nativeWidget)
+			if (nativeWindow == lastFocused?.nativeWidget)
 				lastFocused = null;
 		}
 		
@@ -1107,61 +981,6 @@ namespace MonoDevelop.Components.Commands
 				yield return cmd;
 		}
 		
-		/// <summary>
-		/// Creates a menu bar.
-		/// </summary>
-		/// <returns>
-		/// The menu bar.
-		/// </returns>
-		/// <param name='name'>
-		/// Unused
-		/// </param>
-		/// <param name='entrySet'>
-		/// Entry set with the definition of the commands to be included in the menu bar
-		/// </param>
-		internal Gtk.MenuBar CreateMenuBar (string name, CommandEntrySet entrySet)
-		{
-			Gtk.MenuBar topMenu = new CommandMenuBar (this);
-			foreach (CommandEntry entry in entrySet) {
-				Gtk.MenuItem mi = entry.CreateMenuItem (this);
-				CustomItem ci = mi.Child as CustomItem;
-				if (ci != null)
-					ci.SetMenuStyle (topMenu);
-				topMenu.Append (mi);
-			}
-			return topMenu;
-		}
-		
-/*		public Gtk.Toolbar CreateToolbar (CommandEntrySet entrySet)
-		{
-			return CreateToolbar ("", entrySet);
-		}
-		
-*/	
-		/// <summary>
-		/// Appends commands to a menu
-		/// </summary>
-		/// <returns>
-		/// The menu.
-		/// </returns>
-		/// <param name='entrySet'>
-		/// Entry set with the command definitions
-		/// </param>
-		/// <param name='menu'>
-		/// The menu where to add the commands
-		/// </param>
-		internal Gtk.Menu CreateMenu (CommandEntrySet entrySet, CommandMenu menu)
-		{
-			foreach (CommandEntry entry in entrySet) {
-				Gtk.MenuItem mi = entry.CreateMenuItem (this);
-				CustomItem ci = mi.Child as CustomItem;
-				if (ci != null)
-					ci.SetMenuStyle (menu);
-				menu.Append (mi);
-			}
-			return menu;
-		}
-
 #if MAC
 		/// <summary>
 		/// Creates a menu.
@@ -1216,135 +1035,6 @@ namespace MonoDevelop.Components.Commands
 #endif
 
 		/// <summary>
-		/// Creates a menu.
-		/// </summary>
-		/// <returns>
-		/// The menu.
-		/// </returns>
-		/// <param name='entrySet'>
-		/// Entry with the command definitions
-		/// </param>
-		public Gtk.Menu CreateMenu (CommandEntrySet entrySet)
-		{
-			return CreateMenu (entrySet, new CommandMenu (this));
-		}
-
-		/// <summary>
-		/// Creates a menu.
-		/// </summary>
-		/// <returns>
-		/// The menu.
-		/// </returns>
-		/// <param name='entrySet'>
-		/// Entry with the command definitions
-		/// </param>
-		/// <param name='closeHandler'>
-		/// EventHandler to be run when the menu closes
-		/// </param> 
-		public Gtk.Menu CreateMenu (CommandEntrySet entrySet, EventHandler closeHandler)
-		{
-			return CreateMenu (entrySet, new CommandMenu (this), closeHandler);
-		}
-
-		/// <summary>
-		/// Creates the menu.
-		/// </summary>
-		/// <returns>
-		/// The menu.
-		/// </returns>
-		/// <param name='entrySet'>
-		/// Entry with the command definitions
-		/// </param>
-		/// <param name='initialTarget'>
-		/// Initial command route target. The command handler will start looking for command handlers in this object.
-		/// </param>
-		public Gtk.Menu CreateMenu (CommandEntrySet entrySet, object initialTarget)
-		{
-			return CreateMenu (entrySet, initialTarget, null);
-		}
-		
-		/// <summary>
-		/// Creates the menu.
-		/// </summary>
-		/// <returns>
-		/// The menu.
-		/// </returns>
-		/// <param name='entrySet'>
-		/// Entry with the command definitions
-		/// </param>
-		/// <param name='initialTarget'>
-		/// Initial command route target. The command handler will start looking for command handlers in this object.
-		/// </param>
-		/// <param name='closeHandler'>
-		/// EventHandler to be run when the menu closes
-		/// </param> 
-		public Gtk.Menu CreateMenu (CommandEntrySet entrySet, object initialTarget, EventHandler closeHandler)
-		{
-			var menu = (CommandMenu) CreateMenu (entrySet, new CommandMenu (this));
-			menu.InitialCommandTarget = initialTarget;
-			if (closeHandler != null) {
-				menu.Hidden += closeHandler;
-			}
-			return menu;
-		}
-
-		/// <summary>
-		/// Shows a context menu.
-		/// </summary>
-		/// <param name='parent'>
-		/// Widget for which the context menu is being shown
-		/// </param>
-		/// <param name='evt'>
-		/// Current event
-		/// </param>
-		/// <param name='entrySet'>
-		/// Entry with the command definitions
-		/// </param>
-		/// <param name='initialCommandTarget'>
-		/// Initial command route target. The command handler will start looking for command handlers in this object.
-		/// </param>
-		public bool ShowContextMenu (Control parent, Gdk.EventButton evt, CommandEntrySet entrySet,
-			object initialCommandTarget = null)
-		{
-			return ShowContextMenu (parent, evt, entrySet, initialCommandTarget, null);
-		}
-
-		/// <summary>
-		/// Shows a context menu.
-		/// </summary>
-		/// <param name='parent'>
-		/// Widget for which the context menu is being shown
-		/// </param>
-		/// <param name='evt'>
-		/// Current event
-		/// </param>
-		/// <param name='entrySet'>
-		/// Entry with the command definitions
-		/// </param>
-		/// <param name='initialCommandTarget'>
-		/// Initial command route target. The command handler will start looking for command handlers in this object.
-		/// </param>
-		/// <param name='closeHandler'>
-		/// An event handler which will be called when the menu closes
-		/// </param>
-		public bool ShowContextMenu (Control parent, Gdk.EventButton evt, CommandEntrySet entrySet,
-			object initialCommandTarget, EventHandler closeHandler)
-		{
-#if MAC
-			var menu = CreateNSMenu (entrySet, initialCommandTarget ?? parent, closeHandler);
-			if (parent.nativeWidget is AppKit.NSView)
-				ContextMenuExtensionsMac.ShowContextMenu ((AppKit.NSView)parent.nativeWidget, evt, menu);
-			else
-				ContextMenuExtensionsMac.ShowContextMenu ((Gtk.Widget)parent, evt, menu);
-#else
-			var menu = CreateMenu (entrySet, closeHandler);
-			if (menu != null)
-				ShowContextMenu (parent, evt, menu, initialCommandTarget);
-#endif
-			return true;
-		}
-
-		/// <summary>
 		/// Shows the context menu.
 		/// </summary>
 		/// <returns><c>true</c>, if context menu was shown, <c>false</c> otherwise.</returns>
@@ -1356,54 +1046,7 @@ namespace MonoDevelop.Components.Commands
 		public bool ShowContextMenu (Control parent, int x, int y, CommandEntrySet entrySet,
 			object initialCommandTarget = null)
 		{
-#if MAC
-			var menu = CreateNSMenu (entrySet, initialCommandTarget ?? parent);
-			if (parent.nativeWidget is AppKit.NSView)
-				ContextMenuExtensionsMac.ShowContextMenu ((AppKit.NSView)parent.nativeWidget, x, y, menu);
-			else
-				ContextMenuExtensionsMac.ShowContextMenu ((Gtk.Widget)parent, x, y, menu);
-#else
-			var menu = CreateMenu (entrySet);
-			if (menu != null)
-				ShowContextMenu (parent, x, y, menu, initialCommandTarget);
-#endif
-
-			return true;
-		}
-
-		/// <summary>
-		/// Shows a context menu.
-		/// </summary>
-		/// <param name='parent'>
-		/// Widget for which the context menu is being shown
-		/// </param>
-		/// <param name='evt'>
-		/// Current event
-		/// </param>
-		/// <param name='menu'>
-		/// Menu to be shown
-		/// </param>
-		/// <param name='initialCommandTarget'>
-		/// Initial command route target. The command handler will start looking for command handlers in this object.
-		/// </param>
-		public void ShowContextMenu (Control parent, Gdk.EventButton evt, Gtk.Menu menu,
-			object initialCommandTarget = null)
-		{
-			if (menu is CommandMenu) {
-				((CommandMenu)menu).InitialCommandTarget = initialCommandTarget ?? parent;
-			}
-			
-			MonoDevelop.Components.GtkWorkarounds.ShowContextMenu (menu, parent, evt);
-		}
-
-		public void ShowContextMenu (Control parent, int x, int y, Gtk.Menu menu,
-			object initialCommandTarget = null)
-		{
-			if (menu is CommandMenu) {
-				((CommandMenu)menu).InitialCommandTarget = initialCommandTarget ?? parent;
-			}
-
-			MonoDevelop.Components.GtkWorkarounds.ShowContextMenu (menu, parent, x, y);
+			return NativeCommands.Host.ShowContextMenu (this, parent, x, y, entrySet, initialCommandTarget);
 		}
 
 		/// <summary>
@@ -1418,19 +1061,7 @@ namespace MonoDevelop.Components.Commands
 		internal bool ShowContextMenu (Xwt.Widget parent, int x, int y, CommandEntrySet entrySet,
 			object initialCommandTarget = null)
 		{
-			#if MAC
-			var menu = CreateNSMenu (entrySet, initialCommandTarget ?? parent);
-			if (parent.Surface.NativeWidget is AppKit.NSView view)
-				ContextMenuExtensionsMac.ShowContextMenu (view, x, y, menu);
-			else
-				ContextMenuExtensionsMac.ShowContextMenu ((Gtk.Widget)parent.Surface.NativeWidget, x, y, menu);
-			#else
-			var menu = CreateMenu (entrySet);
-			if (menu != null)
-				ShowContextMenu ((Gtk.Widget)parent.Surface.NativeWidget, x, y, menu, initialCommandTarget);
-			#endif
-
-			return true;
+			return NativeCommands.Host.ShowContextMenu (this, parent, x, y, entrySet, initialCommandTarget);
 		}
 
 		/// <summary>
@@ -2052,15 +1683,6 @@ namespace MonoDevelop.Components.Commands
 			return false;
 		}
 		
-		internal Gtk.AccelGroup AccelGroup {
-			get {
-				if (accelGroup == null) {
-					accelGroup = new Gtk.AccelGroup ();
-				} 
-				return accelGroup;
-			}
-		}
-		
 		internal void NotifySelected (CommandInfo cmdInfo)
 		{
 			if (CommandSelected != null) {
@@ -2090,7 +1712,7 @@ namespace MonoDevelop.Components.Commands
 			List<CommandUpdaterInfo> updaters = new List<CommandUpdaterInfo> ();
 			
 			Type curType = type;
-			while (curType != null && curType.Assembly != typeof(Gtk.Widget).Assembly && curType.Assembly != typeof(object).Assembly) {
+			while (curType != null && curType.Assembly != NativeCommands.Host.ToolkitAssembly && curType.Assembly != typeof(object).Assembly) {
 				MethodInfo[] methods = curType.GetMethods (BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.DeclaredOnly);
 				foreach (MethodInfo method in methods) {
 
@@ -2211,7 +1833,7 @@ namespace MonoDevelop.Components.Commands
 				if (window.HasFocus)
 					return window;
 			}
-			return rootWidget;
+			return RootWindow;
 		}
 		
 		object GetFirstCommandTarget (CommandTargetRoute targetRoute)
@@ -2261,8 +1883,8 @@ namespace MonoDevelop.Components.Commands
 			}
 			else if (cmdTarget is ICommandRouter)
 				cmdTarget = ((ICommandRouter)cmdTarget).GetNextCommandTarget ();
-			else if (cmdTarget is Gtk.Widget)
-				cmdTarget = ((Gtk.Widget)cmdTarget).Parent;
+			else if (NativeCommands.Host.TryGetParentWidget (cmdTarget, out var parentWidget))
+				cmdTarget = parentWidget;
 			#if MAC
 			else if (cmdTarget is AppKit.NSView) {
 				var v = (AppKit.NSView) cmdTarget;
@@ -2319,22 +1941,8 @@ namespace MonoDevelop.Components.Commands
 			} else {
 #endif
 
-			Gtk.Window [] wins = Gtk.Window.ListToplevels ();
-			Gtk.Window newFocused = null;
-			foreach (Gtk.Window w in wins) {
-				if (w.Visible) {
-					if (w.HasToplevelFocus) {
-						hasFocus = true;
-						newFocused = w;
-					}
-					if (w.IsActive && w.Type == Gtk.WindowType.Toplevel && !(w is Gtk.Dialog)) {
-						if (win == null)
-							win = w;
-					}
-
-					lastFocusedExists |= lastFocused?.nativeWidget == w;
-				}
-			}
+			hasFocus = NativeCommands.Host.ScanToplevels (lastFocused, ref win, out var newFocused, out var lastFocusedVisible);
+			lastFocusedExists |= lastFocusedVisible;
 
 			lastFocused = newFocused;
 #if MAC
@@ -2383,7 +1991,7 @@ namespace MonoDevelop.Components.Commands
 				}
 				#endif
 
-				widget = GetFocusedChild (widget);
+				widget = NativeCommands.Host.GetFocusedChild (widget);
 			}
 
 			ChangeActiveWidget (this, widget);
@@ -2424,27 +2032,6 @@ namespace MonoDevelop.Components.Commands
 			return widget;
 		}
 #endif
-
-		Gtk.Widget GetFocusedChild (Control widget)
-		{
-			Gtk.Container container;
-#if MAC
-			if (widget?.nativeWidget is AppKit.NSWindow window)
-				widget = Mac.GtkMacInterop.GetGtkWindow (window)?.Child;
-#endif
-			do {
-				container = widget?.nativeWidget is Gtk.Container ? widget.GetNativeWidget<Gtk.Container> () : null;
-				if (container != null) {
-					Gtk.Widget child = container.FocusChild;
-					if (child != null)
-						widget = child;
-					else
-						break;
-				}
-			} while (container != null);
-
-			return widget?.nativeWidget is Gtk.Widget ? widget : null;
-		}
 
 #if MAC
 		class NSViewCommandRouter : ICommandDelegatorRouter
@@ -2489,7 +2076,7 @@ namespace MonoDevelop.Components.Commands
 
 			if (appHasFocus) {
 				int x, y;
-				Gdk.Display.Default.GetPointer (out x, out y);
+				NativeCommands.Host.GetPointerPosition (out x, out y);
 				if (x != lastX || y != lastY) {
 					// Mouse position has changed. The user is interacting.
 					lastX = x;
@@ -2515,7 +2102,7 @@ namespace MonoDevelop.Components.Commands
 			
 			if (newWait != statusUpdateWait && !waitingForUserInteraction) {
 				statusUpdateWait = newWait;
-				GLib.Timeout.Add (statusUpdateWait, new GLib.TimeoutHandler (UpdateStatus));
+				DispatchService.Timeout (statusUpdateWait, UpdateStatus);
 				return false;
 			}
 				
@@ -2530,7 +2117,7 @@ namespace MonoDevelop.Components.Commands
 				lastUserInteraction = DateTime.Now;
 				// Make sure the first update is done quickly
 				statusUpdateWait = 1;
-				GLib.Timeout.Add (statusUpdateWait, new GLib.TimeoutHandler (UpdateStatus));
+				DispatchService.Timeout (statusUpdateWait, UpdateStatus);
 				toolbarUpdaterRunning = true;
 			}
 		}
@@ -2558,12 +2145,8 @@ namespace MonoDevelop.Components.Commands
 			
 			waitingForUserInteraction = true;
 			toolbarUpdaterRunning = false;
-			foreach (var win in topLevelWindows) {
-				if (!(win.nativeWidget is Gtk.Window gtkWindow))
-					continue;
-				gtkWindow.MotionNotifyEvent += HandleWinMotionNotifyEvent;
-				gtkWindow.FocusInEvent += HandleFocusInEventHandler;
-			}
+			foreach (var win in topLevelWindows)
+				Tracker.TrackUserInteraction (win);
 		}
 		
 		void EndWaitingForUserInteraction ()
@@ -2571,12 +2154,8 @@ namespace MonoDevelop.Components.Commands
 			if (!waitingForUserInteraction)
 				return;
 			waitingForUserInteraction = false;
-			foreach (var win in topLevelWindows) {
-				if (!(win.nativeWidget is Gtk.Window gtkWindow))
-					continue;
-				gtkWindow.MotionNotifyEvent -= HandleWinMotionNotifyEvent;
-				gtkWindow.FocusInEvent -= HandleFocusInEventHandler;
-			}
+			foreach (var win in topLevelWindows)
+				Tracker.UntrackUserInteraction (win);
 
 			StartStatusUpdater ();
 		}
@@ -2587,16 +2166,6 @@ namespace MonoDevelop.Components.Commands
 				lastUserInteraction = DateTime.Now;
 				EndWaitingForUserInteraction ();
 			}
-		}
-
-		void HandleFocusInEventHandler (object o, Gtk.FocusInEventArgs args)
-		{
-			RegisterUserInteraction ();
-		}
-
-		void HandleWinMotionNotifyEvent (object o, Gtk.MotionNotifyEventArgs args)
-		{
-			RegisterUserInteraction ();
 		}
 
 		internal DateTime LastUserInteraction {
@@ -2613,7 +2182,7 @@ namespace MonoDevelop.Components.Commands
 			
 			commandBar.SetEnabled (guiLock == 0);
 			
-			object activeWidget = GetActiveWidget (rootWidget);
+			object activeWidget = GetActiveWidget (RootWindow);
 			commandBar.Update (activeWidget);
 		}
 		
@@ -2631,7 +2200,7 @@ namespace MonoDevelop.Components.Commands
 			if (this.disposed)
 				return;
 
-			var activeWidget = GetActiveWidget (rootWidget);
+			var activeWidget = GetActiveWidget (RootWindow);
 			foreach (ICommandBar toolbar in toolbars) {
 				toolbar.Update (activeWidget);
 			}
@@ -3043,54 +2612,6 @@ namespace MonoDevelop.Components.Commands
 		}
 	}
 
-	internal class ToolbarTracker
-	{
-		Gtk.IconSize lastSize;
-		 
-		public void Track (Gtk.Toolbar toolbar)
-		{
-			lastSize = toolbar.IconSize;
-			toolbar.AddNotification ("icon-size", IconSizeChanged);
-			toolbar.OrientationChanged += HandleToolbarOrientationChanged;
-			toolbar.StyleChanged += HandleToolbarStyleChanged;
-			
-			toolbar.Destroyed += delegate {
-				toolbar.StyleChanged -= HandleToolbarStyleChanged;
-				toolbar.OrientationChanged -= HandleToolbarOrientationChanged;
-				toolbar.RemoveNotification ("icon-size", IconSizeChanged);
-			};
-		}
-
-		void HandleToolbarStyleChanged (object o, Gtk.StyleChangedArgs args)
-		{
-			Gtk.Toolbar t = (Gtk.Toolbar) o;
-			if (lastSize != t.IconSize)
-				UpdateCustomItems (t);
-		}
-
-		void HandleToolbarOrientationChanged (object o, Gtk.OrientationChangedArgs args)
-		{
-			Gtk.Toolbar t = (Gtk.Toolbar) o;
-			if (lastSize != t.IconSize)
-				UpdateCustomItems (t);
-		}
-
-		void IconSizeChanged (object o, GLib.NotifyArgs args)
-		{
-			this.lastSize = ((Gtk.Toolbar) o).IconSize;
-			UpdateCustomItems ((Gtk.Toolbar) o);
-		}
-		
-		void UpdateCustomItems (Gtk.Toolbar t)
-		{
-			foreach (Gtk.ToolItem ti in t.Children) {
-				CustomItem ci = ti.Child as CustomItem;
-				if (ci != null)
-					ci.SetToolbarStyle (t);
-			}
-		}
-	}
-
 	class MultiCastDelegator: ICommandDelegatorRouter
 	{
 		IEnumerator enumerator;
@@ -3252,9 +2773,9 @@ namespace MonoDevelop.Components.Commands
 	
 	public class KeyPressArgs: EventArgs
 	{
-		public Gdk.Key Key { get; internal set; }
+		public uint Key { get; internal set; }
 		public uint KeyValue { get; internal set; }
-		public Gdk.ModifierType Modifiers { get; internal set; }
+		public KeyModifiers Modifiers { get; internal set; }
 	}
 	
 	public class KeyBindingFailedEventArgs : EventArgs

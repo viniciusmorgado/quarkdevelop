@@ -29,9 +29,12 @@ using System.Text;
 using Gtk;
 using Mono.TextEditor.Highlighting;
 using MonoDevelop.Components;
+using Quark.Gtk.Components;
 using MonoDevelop.Core;
 using MonoDevelop.Ide;
+using Quark.Gtk;
 using MonoDevelop.Ide.Gui.Dialogs;
+using Quark.Gtk.Gui.Dialogs;
 using MonoDevelop.Ide.Editor;
 using MonoDevelop.Components.Extensions;
 using MonoDevelop.Ide.Editor.Highlighting;
@@ -100,7 +103,7 @@ namespace MonoDevelop.SourceEditor.OptionPanels
 			EnableHighlightingCheckbuttonToggled (this, EventArgs.Empty);
 			ShowStyles ();
 			HandleStyleTreeviewSelectionChanged (null, null);
-			return this;
+			return this.ToControl ();
 		}
 
 		void HandleStyleTreeviewSelectionChanged (object sender, EventArgs e)
@@ -198,7 +201,7 @@ namespace MonoDevelop.SourceEditor.OptionPanels
 		void AddColorScheme (object sender, EventArgs args)
 		{
 			var dialog = new SelectFileDialog (GettextCatalog.GetString ("Import Color Theme"), MonoDevelop.Components.FileChooserAction.Open) {
-				TransientFor = this.Toplevel as Gtk.Window,
+				TransientFor = (this.Toplevel as Gtk.Window).ToWindow (),
 			};
 
 			dialog.AddFilter (GettextCatalog.GetString ("Color themes (Visual Studio, Xamarin Studio, TextMate) "), "*.json", "*.vssettings", "*.tmTheme");

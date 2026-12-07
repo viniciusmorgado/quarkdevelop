@@ -32,6 +32,7 @@ using MonoDevelop.Core;
 using MonoDevelop.Ide;
 using Gtk;
 using MonoDevelop.Components;
+using Quark.Gtk.Components;
 using System.Threading.Tasks;
 using MonoDevelop.Ide.Editor.Extension;
 using MonoDevelop.Ide.Editor;
@@ -304,7 +305,7 @@ namespace MonoDevelop.UnitTesting
 					}
 				}
 				// FIXME: enforce public API by casting Control to Gtk.Widget, because of IVT
-				menu.Show ((Gtk.Widget)ext.Editor, x, y);
+				menu.Show (ext.Editor.ToGtkWidget (), x, y);
 			}
 
 			#endregion

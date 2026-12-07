@@ -32,8 +32,11 @@ using Gtk;
 using MonoDevelop.DesignerSupport;
 using MonoDevelop.Core;
 using MonoDevelop.Ide.ProgressMonitoring;
+using Quark.Gtk.ProgressMonitoring;
 using MonoDevelop.Components;
+using Quark.Gtk.Components;
 using MonoDevelop.Ide;
+using Quark.Gtk;
 using System.Threading.Tasks;
 
 namespace MonoDevelop.DesignerSupport.Toolbox
@@ -203,7 +206,7 @@ namespace MonoDevelop.DesignerSupport.Toolbox
 		{
 			var dialog = new SelectFileDialog (GettextCatalog.GetString ("Add items to toolbox")) {
 				SelectMultiple = true,
-				TransientFor = this,
+				TransientFor = this.ToWindow (),
 			};
 			dialog.AddFilter (null, "*.dll");
 			if (dialog.Run ()) {

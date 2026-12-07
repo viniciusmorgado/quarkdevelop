@@ -6,9 +6,12 @@ open System.Linq
 open MonoDevelop.Core
 open MonoDevelop.Projects
 open MonoDevelop.Components
+open Quark.Gtk.Components
 open MonoDevelop.Ide
+open Quark.Gtk
 open MonoDevelop.Ide.Editor.Extension
 open MonoDevelop.Ide.Gui
+open Quark.Gtk.Gui
 open MonoDevelop.Ide.Gui.Content
 open FSharp.Compiler.SourceCodeServices
 open ExtCore.Control
@@ -236,7 +239,7 @@ type FSharpPathExtension() as x =
       
             if ownerProjects.Count > 1 then
                 let p = x.DocumentContext.Project
-                newPath.Add (new PathEntry(icon = ImageService.GetIcon(p.StockIcon.Name, Gtk.IconSize.Menu),
+                newPath.Add (new PathEntry(icon = ImageService.GetIcon(p.StockIcon.Name, StockIconSize.Menu),
                                            markup = GLib.Markup.EscapeText (p.Name),
                                            Tag=p))
       
@@ -248,7 +251,7 @@ type FSharpPathExtension() as x =
                         toplevel |> Array.filter (fun decl -> decl.Declaration.Name.StartsWith(nameparts))
                     else toplevel
       
-                newPath.Add(new PathEntry(icon = ImageService.GetIcon(ServiceUtils.getIcon top.Declaration, Gtk.IconSize.Menu),
+                newPath.Add(new PathEntry(icon = ImageService.GetIcon(ServiceUtils.getIcon top.Declaration, StockIconSize.Menu),
                                           markup =x.GetEntityMarkup(top.Declaration),
                                           Tag = navitems))
       
@@ -260,7 +263,7 @@ type FSharpPathExtension() as x =
                     |> Array.tryFind (fun tl -> let range = tl.Range
                                                 isInside caretLocation ((range.StartColumn, range.StartLine),(range.EndColumn, range.EndLine)))
                 match child with
-                | Some(c) -> newPath.Add(new PathEntry(icon = ImageService.GetIcon(ServiceUtils.getIcon c, Gtk.IconSize.Menu),
+                | Some(c) -> newPath.Add(new PathEntry(icon = ImageService.GetIcon(ServiceUtils.getIcon c, StockIconSize.Menu),
                                                        markup = x.GetEntityMarkup(c),
                                                        Tag = lastToplevel))
                 | None -> newPath.Add(new PathEntry("No selection", Tag = lastToplevel))
@@ -288,7 +291,7 @@ type FSharpPathExtension() as x =
             let tag = path.[index].Tag
             let window = new DropDownBoxListWindow(FSharpDataProvider(x, tag), FixedRowHeight=22, MaxVisibleRows=14)
             window.SelectItem (path.[index].Tag)
-            Control.op_Implicit window
+            GtkControlExtensions.ToControl window
 
         member x.add_PathChanged(handler) = pathChanged.Publish.AddHandler(handler)
         member x.remove_PathChanged(handler) = pathChanged.Publish.RemoveHandler(handler)
@@ -339,7 +342,7 @@ and FSharpDataProvider(ext:FSharpPathExtension, tag) =
 
         member x.GetIcon(n) =
             if tag :? DotNetProject then
-                ImageService.GetIcon(ext.OwnerProjects.[n].StockIcon.Name, Gtk.IconSize.Menu)
+                ImageService.GetIcon(ext.OwnerProjects.[n].StockIcon.Name, StockIconSize.Menu)
             else
                 let node = memberList.[n]
-                ImageService.GetIcon(ServiceUtils.getIcon node, Gtk.IconSize.Menu)
+                ImageService.GetIcon(ServiceUtils.getIcon node, StockIconSize.Menu)

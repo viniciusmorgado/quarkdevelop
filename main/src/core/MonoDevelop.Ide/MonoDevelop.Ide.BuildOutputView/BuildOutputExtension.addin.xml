@@ -5,19 +5,6 @@
 		<ExtensionNodeSet id="MonoDevelop.Components.Commands.ItemSet" />
 	</ExtensionPoint>
 
-	<Extension path = "/MonoDevelop/Ide/Commands/Hidden">
-		<Command id = "MonoDevelop.Ide.BuildOutputView.BuildOutputCommands.ExpandAll"
-			 _label = "_Expand All"
-		   shortcut = "Control|Right"
-		macShortcut = "Meta|Right" />
-		<Command id = "MonoDevelop.Ide.BuildOutputView.BuildOutputCommands.CollapseAll"
-			 _label = "_Collapse All"
-		   shortcut = "Control|Left"
-		macShortcut = "Meta|Left" />
-		<Command id = "MonoDevelop.Ide.BuildOutputView.BuildOutputCommands.JumpTo"
-			 _label = "_Jump To" />
-	</Extension>
-
 	<Extension path = "/MonoDevelop/BuildOutput/ContextMenu">
 		<SeparatorItem id = "Separator1" />
 		<CommandItem   id = "MonoDevelop.Ide.BuildOutputView.BuildOutputCommands.JumpTo" />

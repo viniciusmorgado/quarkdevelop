@@ -8,10 +8,12 @@ open Gtk
 open System
 open System.IO
 open MonoDevelop.Components
+open Quark.Gtk.Components
 open MonoDevelop.Core
 open MonoDevelop.Ide
 open MonoDevelop.Projects
 open MonoDevelop.Ide.Gui.Dialogs
+open Quark.Gtk.Gui.Dialogs
 open MonoDevelop.FSharp.Gui
 
 // --------------------------------------------------------------------------------------
@@ -64,7 +66,7 @@ type FSharpSettingsPanel() =
         widget.CheckCompilerUseDefault.Toggled.Add (fun _ -> setCompilerDisplay widget.CheckCompilerUseDefault.Active)
 
         widget.Show()
-        Control.op_Implicit widget
+        GtkControlExtensions.ToControl widget
 
     override x.ApplyChanges() =
         PropertyService.Set (fscPathPropName, if widget.CheckCompilerUseDefault.Active then null else widget.EntryCompilerPath.Text)
@@ -129,7 +131,7 @@ type CodeGenerationPanel() =
         debugCheckedHandler <- widget.CheckDebugInformation.Clicked.Subscribe(fun _ -> widget.ComboDebugInformation.Sensitive <- widget.CheckDebugInformation.Active )
 
         widget.Show ()
-        Control.op_Implicit widget
+        GtkControlExtensions.ToControl widget
 
     override x.LoadConfigData() =
         let config = x.CurrentConfiguration :?> DotNetProjectConfiguration

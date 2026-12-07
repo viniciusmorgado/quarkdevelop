@@ -1,0 +1,6 @@
+<ExtensionModel>
+
+<Extension path = "/MonoDevelop/ProjectModel/Gui/MimeTypePolicyPanels">
+	<Panel id = "TextStylePolicy" mimeType="text/plain" _label = "Text Style" class = "Quark.Gtk.Gui.OptionPanels.TextStylePolicyPanel" />
+</Extension>
+</ExtensionModel>

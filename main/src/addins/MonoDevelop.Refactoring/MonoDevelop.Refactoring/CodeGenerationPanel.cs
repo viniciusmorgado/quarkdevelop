@@ -26,8 +26,10 @@
 using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.Editing;
 using MonoDevelop.Components;
+using Quark.Gtk.Components;
 using MonoDevelop.Core;
 using MonoDevelop.Ide.Gui.Dialogs;
+using Quark.Gtk.Gui.Dialogs;
 using Xwt;
 
 namespace MonoDevelop.Refactoring
@@ -40,7 +42,7 @@ namespace MonoDevelop.Refactoring
 		{
 			widget = new CodeGenerationPanelWidget (LanguageNames.CSharp);
 
-			return (Gtk.Widget)Toolkit.CurrentEngine.GetNativeWidget (widget);
+			return ((Gtk.Widget)Toolkit.CurrentEngine.GetNativeWidget (widget)).ToControl ();
 		}
 
 		public override void ApplyChanges ()

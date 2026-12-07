@@ -94,9 +94,9 @@ namespace MonoDevelop.Packaging.Gui
 
 		protected virtual void Build()
 		{
-			MonoDevelop.Components.Gui.Initialize(this);
+			Quark.Gtk.Components.Gui.Initialize(this);
 			// Widget MonoDevelop.Packaging.Gui.GtkNuGetPackageMetadataOptionsPanelWidget
-			MonoDevelop.Components.BinContainer.Attach(this);
+			Quark.Gtk.Components.BinContainer.Attach(this);
 			this.Name = "MonoDevelop.Packaging.Gui.GtkNuGetPackageMetadataOptionsPanelWidget";
 			// Container child MonoDevelop.Packaging.Gui.GtkNuGetPackageMetadataOptionsPanelWidget.Gtk.Container+ContainerChild
 			this.notebook = new global::Gtk.Notebook();

@@ -34,6 +34,8 @@ using MonoDevelop.Core;
 using MonoDevelop.Projects;
 using MonoDevelop.Core.Serialization;
 using Mono.Addins;
+using MonoDevelop.Components;
+using MonoDevelop.Ide.Presentation;
 
 namespace MonoDevelop.Ide.Execution
 {
@@ -124,8 +126,7 @@ namespace MonoDevelop.Ide.Execution
 		{
 			CommandItem item = (CommandItem) data;
 			if (item.Mode == null) {
-				using (var dlg = new CustomExecutionModeManagerDialog (item.Context))
-					MessageService.ShowCustomDialog (dlg);
+				NativeDialogs.Host.ExecutionModes.ShowExecutionModeManager (item.Context);
 				return null;
 			}
 			
@@ -139,8 +140,7 @@ namespace MonoDevelop.Ide.Execution
 			}
 			
 			// If control key is pressed, show the parameters dialog
-			Gdk.ModifierType mtype;
-			if (Gtk.Global.GetCurrentEventState (out mtype) && (mtype & Gdk.ModifierType.ControlMask) != 0) {
+			if (NativeDialogs.Host.ExecutionModes.IsRunWithPromptRequested ()) {
 				RunWithPromptHandler cmode = new RunWithPromptHandler ();
 				cmode.Context = item.Context;
 				cmode.Mode = item.Mode;
@@ -244,18 +244,17 @@ namespace MonoDevelop.Ide.Execution
 		{
 			return Runtime.RunInMainThread (delegate {
 				CustomExecutionMode cmode = null;
-				CustomExecutionModeDialog dlg = new CustomExecutionModeDialog ();
+				var dlg = NativeDialogs.Host.ExecutionModes.CreateCustomExecutionModePrompt ();
 				try {
 					dlg.Initialize (ctx, mode, currentMode);
-					if (MessageService.RunCustomDialog (dlg) == (int) Gtk.ResponseType.Ok) {
-						cmode = dlg.GetConfigurationData ();
+					if (dlg.Run ()) {
+						cmode = (CustomExecutionMode) dlg.GetConfigurationData ();
 						cmode.Project = ctx.Project;
 						if (dlg.Save)
 							SaveCustomCommand (ctx.Project, cmode);
 					}
 					return cmode;
 				} finally {
-					dlg.Destroy ();
 					dlg.Dispose ();
 				}
 			}).Result;
@@ -498,7 +497,7 @@ namespace MonoDevelop.Ide.Execution
 		{
 			if (data is string) {
 				if ((string)data == "selector") {
-					using (var dlg = new ExecutionModeSelectorDialog ()) {
+					using (var dlg = NativeDialogs.Host.ExecutionModes.CreateExecutionModeSelectorPrompt ()) {
 						dlg.Load (item);
 						var cmd = dlg.Run ();
 						if (cmd?.Id == "run") {
@@ -518,7 +517,7 @@ namespace MonoDevelop.Ide.Execution
 					}
 				}
 				else if ((string)data == "custom") {
-					using (var dlg = new RunWithCustomParametersDialog ((Project)item)) {
+					using (var dlg = NativeDialogs.Host.ExecutionModes.CreateRunWithCustomParametersPrompt ((Project)item)) {
 						var cmd = dlg.Run (IdeServices.DesktopService.GetFocusedTopLevelWindow ());
 						if (cmd?.Id == "run") {
 							// Run the configuration

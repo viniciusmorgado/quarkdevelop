@@ -46,9 +46,8 @@
     <Compile Include="MonoDevelop.Ide.Editor/TextMateDocumentIndentEngineTests.cs" />
     <Compile Include="MonoDevelop.Ide.Editor/TextMateFoldingTextEditorExtensionTests.cs" />
     <Compile Include="MonoDevelop.Ide.Editor/TextSourceTestBase.cs" />
-    <Compile Include="MonoDevelop.Ide.FindInFiles/ColorizationTests.cs" />
     <Compile Include="MonoDevelop.Ide.Gui/CompletionListWindowTests.cs" />
-    <Compile Include="MonoDevelop.Ide.Gui/LogViewTests.cs" />
+    <Compile Include="MonoDevelop.Ide.Gui/GLibLoggingTests.cs" />
     <Compile Include="MonoDevelop.Ide.Gui/SearchPopupWindowTests.cs" />
     <Compile Include="MonoDevelop.Ide.Templates/DotNetNewTemplatingTests.cs" />
     <Compile Include="MonoDevelop.Ide.Templates/FileTemplateParserTests.cs" />
@@ -64,13 +63,11 @@
     <Compile Include="MonoDevelop.Ide.Templates/TestableTemplateWizard.cs" />
     <Compile Include="MonoDevelop.Ide.Templates/TestableTemplateWizardProvider.cs" />
     <Compile Include="MonoDevelop.Ide.Templates/TestableWizardPage.cs" />
-    <Compile Include="MonoDevelop.Components.PropertyGrid/EditorManagerTests.cs" />
     <Compile Include="MonoDevelop.SourceEditor/DebugTooltipTests.cs" />
     <Compile Include="MonoDevelop.SourceEditor/JSonIndentEngineTests.cs" />
     <Compile Include="MonoDevelop.Ide/UserPreferencesTests.cs" />
     <Compile Include="MonoDevelop.Ide.Projects/ResourcesTests.cs" />
     <Compile Include="MonoDevelop.Ide.Editor/SkipCharSessionTests.cs" />
-    <Compile Include="MonoDevelop.Components/PangoUtilTests.cs" />
     <Compile Include="MonoDevelop.Ide.Projects/DotNetCoreProjectTests.cs" />
     <Compile Include="MonoDevelop.Ide/BuildOutputTests.cs" />
     <Compile Include="MonoDevelop.Ide.Gui/MockCompletionView.cs" />
@@ -115,9 +112,7 @@
     <Compile Include="MonoDevelop.Ide.TypeSystem/WorkspaceFilesCacheTests.cs" />
     <Compile Include="MonoDevelop.Ide.FindInFiles/PatternMatcherTests.cs" />
     <Compile Include="MonoDevelop.Ide.Composition/CompositionManagerTests.cs" />
-    <Compile Include="MonoDevelop.Ide.Gui/GLibLoggingTests.cs" />
     <Compile Include="MonoDevelop.Ide.Projects.OptionPanels/OutputOptionsPanelTests.cs" />
-    <Compile Include="MonoDevelop.Components.AutoTest/AppResultTests.cs" />
     <Compile Include="IdeTestsSetUp.cs" />
   </ItemGroup>
 
@@ -135,6 +130,7 @@
   <ItemGroup>
     <ProjectReference Include="../../src/core/MonoDevelop.Core/MonoDevelop.Core.csproj" />
     <ProjectReference Include="../../src/core/MonoDevelop.Ide/MonoDevelop.Ide.csproj" />
+    <ProjectReference Include="../../src/ui/Quark.Gtk/Quark.Gtk.csproj" />
     <ProjectReference Include="../UnitTests/UnitTests.csproj" />
     <ProjectReference Include="../IdeUnitTests/IdeUnitTests.csproj" />
     <ProjectReference Include="../MonoDevelop.Core.Tests/MonoDevelop.Core.Tests.csproj" />

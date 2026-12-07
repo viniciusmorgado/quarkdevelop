@@ -571,7 +571,7 @@ namespace MonoDevelop.Ide.Gui
 				lock (reparseTimeoutLock) {
 					CancelParseTimeout ();
 
-					parseTimeout = GLib.Timeout.Add (ParseDelay, delegate {
+					parseTimeout = DispatchService.Timeout (ParseDelay, delegate {
 						StartReparseThreadDelayed (currentParseFile);
 						parseTimeout = 0;
 						return false;
@@ -585,7 +585,7 @@ namespace MonoDevelop.Ide.Gui
 			lock (reparseTimeoutLock) {
 				var timeout = parseTimeout;
 				if (timeout != 0) {
-					GLib.Source.Remove (timeout);
+					DispatchService.RemoveSource (timeout);
 					parseTimeout = 0;
 				}
 			}

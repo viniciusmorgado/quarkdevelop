@@ -32,8 +32,11 @@ using Gtk;
 
 using MonoDevelop.Core;
 using MonoDevelop.Ide;
+using Quark.Gtk;
 using MonoDevelop.Components;
+using Quark.Gtk.Components;
 using MonoDevelop.Components.Docking;
+using Quark.Gtk.Components.Docking;
 using MonoDevelop.DesignerSupport;
 using MonoDevelop.Projects;
 using MonoDevelop.Ide.Editor.Extension;
@@ -63,7 +66,7 @@ namespace MonoDevelop.CSharp.ClassOutline
 	{
 		SemanticModel lastCU;
 
-		MonoDevelop.Ide.Gui.Components.PadTreeView outlineTreeView;
+		Quark.Gtk.Gui.Components.PadTreeView outlineTreeView;
 		TreeStore outlineTreeStore;
 		TreeModelSort outlineTreeModelSort;
 		Widget [] toolbarWidgets;
@@ -154,7 +157,7 @@ namespace MonoDevelop.CSharp.ClassOutline
 			outlineTreeModelSort.SetSortFunc (0, comparer.CompareNodes);
 			outlineTreeModelSort.SetSortColumnId (0, SortType.Ascending);
 
-			outlineTreeView = new MonoDevelop.Ide.Gui.Components.PadTreeView (outlineTreeStore);
+			outlineTreeView = new Quark.Gtk.Gui.Components.PadTreeView (outlineTreeStore);
 
 			var pixRenderer = new CellRendererImage ();
 			pixRenderer.Xpad = 0;
@@ -226,7 +229,7 @@ namespace MonoDevelop.CSharp.ClassOutline
 			};
 			preferencesButton.Clicked += delegate {
 				using (var dialog = new OutlineSortingPreferencesDialog (settings)) {
-					if (MonoDevelop.Ide.MessageService.ShowCustomDialog (dialog) == (int)Gtk.ResponseType.Ok) {
+					if (MonoDevelop.Ide.MessageService.ShowCustomDialog (dialog.ToDialog ()) == (int)Gtk.ResponseType.Ok) {
 						dialog.SaveSettings ();
 						comparer = new OutlineNodeComparer (new AstAmbience (IdeApp.TypeSystemService.Workspace.Options), settings, outlineTreeModelSort);
 						UpdateSorting ();
@@ -238,7 +241,7 @@ namespace MonoDevelop.CSharp.ClassOutline
 				groupToggleButton,
 				sortAlphabeticallyToggleButton,
 				new VSeparator (),
-				preferencesButton,
+				preferencesButton.ToGtkWidget (),
 			};
 		}
 

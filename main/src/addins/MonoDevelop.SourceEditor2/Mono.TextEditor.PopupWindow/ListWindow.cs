@@ -32,6 +32,7 @@ using System;
 using System.Text;
 using Mono.TextEditor;
 using MonoDevelop.Components;
+using Quark.Gtk.Components;
 
 namespace Mono.TextEditor.PopupWindow
 {
@@ -371,7 +372,7 @@ namespace Mono.TextEditor.PopupWindow
 		
 		protected override bool OnDrawn (Cairo.Context gtk3cr)
 		{
-			var args = new MonoDevelop.Components.Gtk3ExposeEvent (this, gtk3cr);
+			var args = new Quark.Gtk.Components.Gtk3ExposeEvent (this, gtk3cr);
 			base.OnDrawn (gtk3cr);
 			
 			int winWidth, winHeight;

@@ -26,7 +26,7 @@ namespace MonoDevelop.VersionControl.Git
 
 		protected virtual void Build ()
 		{
-			MonoDevelop.Components.Gui.Initialize (this);
+			Quark.Gtk.Components.Gui.Initialize (this);
 			// Widget MonoDevelop.VersionControl.Git.EditBranchDialog
 			this.Name = "MonoDevelop.VersionControl.Git.EditBranchDialog";
 			this.Title = global::MonoDevelop.Core.GettextCatalog.GetString ("Branch Properties");

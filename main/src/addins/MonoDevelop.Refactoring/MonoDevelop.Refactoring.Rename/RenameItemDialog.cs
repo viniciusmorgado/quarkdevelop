@@ -37,6 +37,8 @@ using Microsoft.CodeAnalysis.Text;
 using Microsoft.CodeAnalysis;
 using System.Threading.Tasks;
 using System.IO;
+using MonoDevelop.Components;
+using Quark.Gtk.Components;
 
 namespace MonoDevelop.Refactoring.Rename
 {
@@ -287,7 +289,7 @@ namespace MonoDevelop.Refactoring.Rename
 			((Widget)this).Destroy ();
 			var changes = await this.rename (properties);
 			using (var dlg = new RefactoringPreviewDialog (changes))
-				MessageService.ShowCustomDialog (dlg);
+				MessageService.ShowCustomDialog (dlg.ToDialog ());
 		}
 	}
 		

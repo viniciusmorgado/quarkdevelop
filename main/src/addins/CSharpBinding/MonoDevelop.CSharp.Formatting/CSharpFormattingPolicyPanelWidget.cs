@@ -27,6 +27,8 @@ using System;
 using MonoDevelop.Ide;
 using MonoDevelop.Ide.Gui.Content;
 using MonoDevelop.Ide.Editor;
+using MonoDevelop.Components;
+using Quark.Gtk.Components;
 
 
 namespace MonoDevelop.CSharp.Formatting
@@ -82,7 +84,7 @@ namespace Example {
 			texteditor.Options = DefaultSourceEditorOptions.PlainEditor;
 			texteditor.IsReadOnly = true;
 			texteditor.MimeType = CSharpFormatter.MimeType;
-			scrolledwindow1.AddWithViewport (texteditor);
+			scrolledwindow1.AddWithViewport (texteditor.ToGtkWidget ());
 			ShowAll ();
 		}
 
@@ -96,7 +98,7 @@ namespace Example {
 		void HandleButtonEditClicked (object sender, EventArgs e)
 		{
 			using (var editDialog = new CSharpFormattingProfileDialog (policy))
-				MessageService.ShowCustomDialog (editDialog);
+				MessageService.ShowCustomDialog (editDialog.ToDialog ());
 		}
 	}
 }

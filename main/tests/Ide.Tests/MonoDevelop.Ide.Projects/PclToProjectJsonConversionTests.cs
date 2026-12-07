@@ -32,6 +32,7 @@ using MonoDevelop.Projects;
 using NUnit.Framework;
 using UnitTests;
 using MonoDevelop.Ide.Projects.OptionPanels;
+using Quark.Gtk.Projects.OptionPanels;
 
 namespace MonoDevelop.Ide.Projects
 {

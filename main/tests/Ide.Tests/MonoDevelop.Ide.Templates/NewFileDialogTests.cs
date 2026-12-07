@@ -24,6 +24,7 @@
 // OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 // THE SOFTWARE.
 using MonoDevelop.Ide.Projects;
+using Quark.Gtk.Projects;
 using NUnit.Framework;
 using UnitTests;
 

@@ -25,7 +25,6 @@
 // THE SOFTWARE.
 using System;
 using System.Collections.Generic;
-using Gtk;
 using MonoDevelop.Components.Commands;
 using MonoDevelop.Core;
 

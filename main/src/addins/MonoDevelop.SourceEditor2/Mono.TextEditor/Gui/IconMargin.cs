@@ -31,7 +31,8 @@ using Gtk;
 using Gdk;
 using MonoDevelop.Ide.Editor.Highlighting;
 using MonoDevelop.Components;
-using MonoDevelop.Components.AtkCocoaHelper;
+using Quark.Gtk.Components;
+using Quark.Gtk.Components.AtkCocoaHelper;
 
 namespace Mono.TextEditor
 {
@@ -77,10 +78,10 @@ namespace Mono.TextEditor
 
 		internal protected override void OptionsChanged ()
 		{
-			backgroundColor = SyntaxHighlightingService.GetColor (editor.EditorTheme, EditorThemeColors.IndicatorMargin);
+			backgroundColor = SyntaxHighlightingService.GetColor (editor.EditorTheme, EditorThemeColors.IndicatorMargin).ToCairoColor ();
 			focusedBackgroundColor = backgroundColor.AddLight (-0.02);
 			focusedMarkerColor = backgroundColor.AddLight (-0.3);
-			separatorColor = SyntaxHighlightingService.GetColor (editor.EditorTheme, EditorThemeColors.IndicatorMarginSeparator);
+			separatorColor = SyntaxHighlightingService.GetColor (editor.EditorTheme, EditorThemeColors.IndicatorMarginSeparator).ToCairoColor ();
 		}
 
 		internal protected override void MousePressed (MarginMouseEventArgs args)

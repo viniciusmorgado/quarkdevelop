@@ -26,9 +26,9 @@ namespace MonoDevelop.PackageManagement
 
 		protected virtual void Build ()
 		{
-			MonoDevelop.Components.Gui.Initialize (this);
+			Quark.Gtk.Components.Gui.Initialize (this);
 			// Widget MonoDevelop.PackageManagement.PackageManagementOptionsWidget
-			MonoDevelop.Components.BinContainer.Attach (this);
+			Quark.Gtk.Components.BinContainer.Attach (this);
 			this.Name = "MonoDevelop.PackageManagement.PackageManagementOptionsWidget";
 			// Container child MonoDevelop.PackageManagement.PackageManagementOptionsWidget.Gtk.Container+ContainerChild
 			this.mainVBox = new global::Gtk.VBox ();

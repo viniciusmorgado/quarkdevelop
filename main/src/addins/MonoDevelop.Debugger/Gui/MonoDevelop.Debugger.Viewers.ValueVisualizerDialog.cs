@@ -16,7 +16,7 @@ namespace MonoDevelop.Debugger.Viewers
 
 		protected virtual void Build ()
 		{
-			MonoDevelop.Components.Gui.Initialize (this);
+			Quark.Gtk.Components.Gui.Initialize (this);
 			// Widget MonoDevelop.Debugger.Viewers.ValueVisualizerDialog
 			this.Name = "MonoDevelop.Debugger.Viewers.ValueVisualizerDialog";
 			this.Title = global::MonoDevelop.Core.GettextCatalog.GetString ("Value Visualizer");

@@ -26,7 +26,9 @@
 
 using Gtk;
 using MonoDevelop.Components;
+using Quark.Gtk.Components;
 using MonoDevelop.Ide.Gui.Dialogs;
+using Quark.Gtk.Gui.Dialogs;
 
 namespace MonoDevelop.DotNetCore
 {
@@ -42,7 +44,7 @@ namespace MonoDevelop.DotNetCore
 
 		public override Control CreatePanelWidget ()
 		{
-			return new VBox ();
+			return new VBox ().ToControl ();
 		}
 
 		public override bool IsVisible ()

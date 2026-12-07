@@ -31,14 +31,16 @@ using System.Xml;
 using Gtk;
 
 using MonoDevelop.Ide.Gui;
+using Quark.Gtk.Gui;
 using MonoDevelop.Core;
 using MonoDevelop.Ide.Fonts;
+using Quark.Gtk.Fonts;
 using MonoDevelop.Ide.TypeSystem;
 using MonoDevelop.Ide;
 
 namespace MonoDevelop.SourceEditor
 {
-	class LanguageItemWindow: MonoDevelop.Components.TooltipWindow
+	class LanguageItemWindow: Quark.Gtk.Components.TooltipWindow
 	{
 		public bool IsEmpty { get; set; }
 		public object Tag { get; set; }
@@ -51,7 +53,7 @@ namespace MonoDevelop.SourceEditor
 				return;
 			}
 
-			var label = new MonoDevelop.Components.FixedWidthWrapLabel () {
+			var label = new Quark.Gtk.Components.FixedWidthWrapLabel () {
 				Wrap = Pango.WrapMode.WordChar,
 				Indent = -20,
 				BreakOnCamelCasing = true,
@@ -68,7 +70,7 @@ namespace MonoDevelop.SourceEditor
 		//return the real width
 		public int SetMaxWidth (int maxWidth)
 		{
-			var label = Child as MonoDevelop.Components.FixedWidthWrapLabel;
+			var label = Child as Quark.Gtk.Components.FixedWidthWrapLabel;
 			if (label == null)
 				return Allocation.Width;
 			label.MaxWidth = maxWidth;
@@ -78,10 +80,10 @@ namespace MonoDevelop.SourceEditor
 		protected override void OnStyleSet (Style previous_style)
 		{
 			base.OnStyleSet (previous_style);
-			UpdateFont (Child as MonoDevelop.Components.FixedWidthWrapLabel);
+			UpdateFont (Child as Quark.Gtk.Components.FixedWidthWrapLabel);
 		}
 		
-		void UpdateFont (MonoDevelop.Components.FixedWidthWrapLabel label)
+		void UpdateFont (Quark.Gtk.Components.FixedWidthWrapLabel label)
 		{
 			if (label == null)
 				return;

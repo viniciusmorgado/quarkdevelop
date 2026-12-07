@@ -32,6 +32,8 @@ using MonoDevelop.Ide;
 using Xwt.Drawing;
 using MonoDevelop.Ide.Editor;
 using MonoDevelop.Ide.Editor.Highlighting;
+using MonoDevelop.Components;
+using Quark.Gtk.Components;
 
 namespace MonoDevelop.HexEditor
 {
@@ -72,13 +74,13 @@ namespace MonoDevelop.HexEditor
 
 		public override Color HexOffset {
 			get {
-				return ConvertColor (SyntaxHighlightingService.GetColor (colorStyle, EditorThemeColors.LineNumbers));
+				return ConvertColor (SyntaxHighlightingService.GetColor (colorStyle, EditorThemeColors.LineNumbers).ToCairoColor ());
 			}
 		}
 
 		public override Color HexOffsetBg {
 			get {
-				return ConvertColor (SyntaxHighlightingService.GetColor (colorStyle, EditorThemeColors.LineNumbersBackground));
+				return ConvertColor (SyntaxHighlightingService.GetColor (colorStyle, EditorThemeColors.LineNumbersBackground).ToCairoColor ());
 			}
 		}
 
@@ -90,67 +92,67 @@ namespace MonoDevelop.HexEditor
 
 		public override Color HexDigit {
 			get {
-				return ConvertColor (SyntaxHighlightingService.GetColor (colorStyle, EditorThemeColors.Foreground));
+				return ConvertColor (SyntaxHighlightingService.GetColor (colorStyle, EditorThemeColors.Foreground).ToCairoColor ());
 			}
 		}
 
 		public override Color HexDigitBg {
 			get {
-				return ConvertColor (SyntaxHighlightingService.GetColor (colorStyle, EditorThemeColors.Background));
+				return ConvertColor (SyntaxHighlightingService.GetColor (colorStyle, EditorThemeColors.Background).ToCairoColor ());
 			}
 		}
 
 		public override Color DashedLineFg {
 			get {
-				return ConvertColor (SyntaxHighlightingService.GetColor (colorStyle, EditorThemeColors.Foreground));
+				return ConvertColor (SyntaxHighlightingService.GetColor (colorStyle, EditorThemeColors.Foreground).ToCairoColor ());
 			}
 		}
 
 		public override Color DashedLineBg {
 			get {
-				return ConvertColor (SyntaxHighlightingService.GetColor (colorStyle, EditorThemeColors.Background));
+				return ConvertColor (SyntaxHighlightingService.GetColor (colorStyle, EditorThemeColors.Background).ToCairoColor ());
 			}
 		}
 
 		public override Color IconBarBg {
 			get {
-				return ConvertColor (SyntaxHighlightingService.GetColor (colorStyle, EditorThemeColors.IndicatorMarginSeparator));
+				return ConvertColor (SyntaxHighlightingService.GetColor (colorStyle, EditorThemeColors.IndicatorMarginSeparator).ToCairoColor ());
 			}
 		}
 
 		public override Color IconBarSeperator {
 			get {
-				return ConvertColor (SyntaxHighlightingService.GetColor (colorStyle, EditorThemeColors.IndicatorMarginSeparator));
+				return ConvertColor (SyntaxHighlightingService.GetColor (colorStyle, EditorThemeColors.IndicatorMarginSeparator).ToCairoColor ());
 			}
 		}
 
 		public override Color BookmarkColor1 {
 			get {
-				return ConvertColor (SyntaxHighlightingService.GetColor (colorStyle, EditorThemeColors.MessageBubbleWarningLine));
+				return ConvertColor (SyntaxHighlightingService.GetColor (colorStyle, EditorThemeColors.MessageBubbleWarningLine).ToCairoColor ());
 			}
 		}
 
 		public override Color BookmarkColor2 {
 			get {
-				return ConvertColor (SyntaxHighlightingService.GetColor (colorStyle, EditorThemeColors.MessageBubbleWarningLine2));
+				return ConvertColor (SyntaxHighlightingService.GetColor (colorStyle, EditorThemeColors.MessageBubbleWarningLine2).ToCairoColor ());
 			}
 		}
 		
 		public override Color Selection {
 			get {
-				return ConvertColor (SyntaxHighlightingService.GetColor (colorStyle, EditorThemeColors.Foreground));
+				return ConvertColor (SyntaxHighlightingService.GetColor (colorStyle, EditorThemeColors.Foreground).ToCairoColor ());
 			}
 		}
 		
 		public override Color SelectionBg {
 			get {
-				return ConvertColor (SyntaxHighlightingService.GetColor (colorStyle, EditorThemeColors.Selection));
+				return ConvertColor (SyntaxHighlightingService.GetColor (colorStyle, EditorThemeColors.Selection).ToCairoColor ());
 			}
 		}
 		
 		public override Color HighlightOffset {
 			get {
-				return ConvertColor (SyntaxHighlightingService.GetColor (colorStyle, EditorThemeColors.FindHighlight));
+				return ConvertColor (SyntaxHighlightingService.GetColor (colorStyle, EditorThemeColors.FindHighlight).ToCairoColor ());
 			}
 		}
 	}

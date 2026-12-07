@@ -32,6 +32,7 @@ using System.Collections.Generic;
 using Mono.TextEditor;
 using MonoDevelop.Ide;
 using MonoDevelop.Components;
+using Quark.Gtk.Components;
 using System.ComponentModel;
 using MonoDevelop.Core;
 using MonoDevelop.Ide.Gui;

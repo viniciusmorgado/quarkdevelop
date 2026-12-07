@@ -35,12 +35,8 @@ using MonoDevelop.Core;
 using MonoDevelop.Components.Extensions;
 using MonoDevelop.Ide.Gui;
 using System.Threading.Tasks;
+using MonoDevelop.Ide.Presentation;
 using MonoDevelop.Ide.WelcomePage;
-
-#if MAC
-using AppKit;
-using MonoDevelop.Components.Mac;
-#endif
 
 namespace MonoDevelop.Ide
 {
@@ -69,24 +65,24 @@ namespace MonoDevelop.Ide
 
 	public class AlertButton 
 	{
-		public static AlertButton Ok      = new AlertButton (Gtk.Stock.Ok, true);
-		public static AlertButton Yes     = new AlertButton (Gtk.Stock.Yes, true);
-		public static AlertButton No      = new AlertButton (Gtk.Stock.No, true);
-		public static AlertButton Close   = new AlertButton (Gtk.Stock.Close, true);
-		public static AlertButton Cancel  = new AlertButton (Gtk.Stock.Cancel, true);
-		public static AlertButton Delete  = new AlertButton (Gtk.Stock.Delete, true);
-		public static AlertButton Remove  = new AlertButton (Gtk.Stock.Remove, true);
-		public static AlertButton Clear   = new AlertButton (Gtk.Stock.Clear, true);
-		public static AlertButton Reload  = new AlertButton (GettextCatalog.GetString ("_Reload"), Gtk.Stock.Refresh);
-		public static AlertButton Revert  = new AlertButton (Gtk.Stock.RevertToSaved, true );
-		public static AlertButton Copy    = new AlertButton (Gtk.Stock.Copy, true);
+		public static AlertButton Ok      = new AlertButton ("gtk-ok", true);
+		public static AlertButton Yes     = new AlertButton ("gtk-yes", true);
+		public static AlertButton No      = new AlertButton ("gtk-no", true);
+		public static AlertButton Close   = new AlertButton ("gtk-close", true);
+		public static AlertButton Cancel  = new AlertButton ("gtk-cancel", true);
+		public static AlertButton Delete  = new AlertButton ("gtk-delete", true);
+		public static AlertButton Remove  = new AlertButton ("gtk-remove", true);
+		public static AlertButton Clear   = new AlertButton ("gtk-clear", true);
+		public static AlertButton Reload  = new AlertButton (GettextCatalog.GetString ("_Reload"), "gtk-refresh");
+		public static AlertButton Revert  = new AlertButton ("gtk-revert-to-saved", true );
+		public static AlertButton Copy    = new AlertButton ("gtk-copy", true);
 		public static AlertButton Move    = new AlertButton (GettextCatalog.GetString ("_Move"));
-		public static AlertButton Save    = new AlertButton (Gtk.Stock.Save, true);
-		public static AlertButton SaveAs  = new AlertButton (Gtk.Stock.SaveAs, true);
+		public static AlertButton Save    = new AlertButton ("gtk-save", true);
+		public static AlertButton SaveAs  = new AlertButton ("gtk-save-as", true);
 		public static AlertButton CloseWithoutSave = new AlertButton (GettextCatalog.GetString ("Close _without Saving"));
 		public static AlertButton BuildWithoutSave = new AlertButton (GettextCatalog.GetString ("Build _without Saving"));
 		public static AlertButton Discard = new AlertButton (GettextCatalog.GetString ("D_iscard"));
-		public static AlertButton Stop    = new AlertButton (Gtk.Stock.Stop, true);
+		public static AlertButton Stop    = new AlertButton ("gtk-stop", true);
 		public static AlertButton Proceed = new AlertButton (GettextCatalog.GetString ("_Proceed"));
 		public static AlertButton Replace = new AlertButton (GettextCatalog.GetString ("_Replace"));
 
@@ -134,7 +130,7 @@ namespace MonoDevelop.Ide
 		static Window defaultRootWindow;
 		public static Window RootWindow {
 			get {
-				if (WelcomePageService.WelcomeWindowVisible && !IdeApp.Workbench.RootWindow.Visible)
+				if (WelcomePageService.WelcomeWindowVisible && !IdeApp.Workbench.Visible)
 					return WelcomePageService.WelcomeWindow;
 				return defaultRootWindow;
 			}
@@ -325,12 +321,7 @@ namespace MonoDevelop.Ide
 		
 		public static int ShowCustomDialog (Dialog dlg, Window parent)
 		{
-			Gtk.Dialog dialog = dlg;
-			try {
-				return RunCustomDialog (dlg, parent);
-			} finally {
-				dialog?.Destroy ();
-			}
+			return NativeDialogs.Host.ShowCustomDialog (dlg, parent);
 		}
 		
 		public static int RunCustomDialog (Dialog dialog)
@@ -343,176 +334,15 @@ namespace MonoDevelop.Ide
 		/// </summary>
 		public static int RunCustomDialog (Dialog dlg, Window parent)
 		{
-			// if dialog is modal, make sure it's parented on any existing modal dialog
-			Gtk.Dialog dialog = dlg;
-			if (dialog.Modal) {
-				parent = IdeServices.DesktopService.GetParentForModalWindow ();
-			}
-
-			//ensure the dialog has a parent
-			if (parent == null) {
-				if (dialog.TransientFor != null)
-					parent = dialog.TransientFor;
-				else
-					parent = IdeServices.DesktopService.GetFocusedTopLevelWindow ();
-			}
-
-			//TODO: use native parenting API for native windows
-			if (parent?.nativeWidget is Gtk.Window) {
-				dialog.TransientFor = parent;
-				dialog.DestroyWithParent = true;
-			}
-
-			MonoDevelop.Components.IdeTheme.ApplyTheme (dialog);
-
-			if (dialog.Title == null)
-				dialog.Title = BrandingService.ApplicationName;
-
-			#if MAC
-			Runtime.RunInMainThread (() => {
-				// If there is a native NSWindow model window running, we need
-				// to show the new dialog over that window.
-				if (NSApplication.SharedApplication.ModalWindow != null || parent?.nativeWidget is NSWindow) {
-					if (dialog.Modal) {
-						EventHandler shownHandler = null;
-						shownHandler = (s, e) => {
-							ShowCustomModalDialog (dialog, parent);
-							dialog.Shown -= shownHandler;
-						};
-						dialog.Shown += shownHandler;
-					} else {
-						// If parent is a native NSWindow, run the dialog modally anyway
-						ShowCustomModalDialog (dialog, parent);
-					}
-				} else {
-					PlaceDialog (dialog, parent);
-				}
-			}).Wait ();
-			#endif
-
-			var initialRootWindow = Xwt.MessageDialog.RootWindow;
-			try {
-				Xwt.MessageDialog.RootWindow = Xwt.Toolkit.CurrentEngine.WrapWindow (dialog);
-				IdeApp.DisableIdleActions ();
-				IdeApp.CommandService.RegisterTopWindow (dialog);
-				int result = GtkWorkarounds.RunDialogWithNotification (dialog);
-				// Focus parent window once the dialog is ran, as focus gets lost
-				if (parent != null) {
-					IdeServices.DesktopService.FocusWindow (parent);
-				}
-
-				return result;
-			} finally {
-				Xwt.MessageDialog.RootWindow = initialRootWindow;
-				IdeApp.EnableIdleActions ();
-			}
+			return NativeDialogs.Host.RunCustomDialog (dlg, parent);
 		}
-
-		#if MAC
-
-		static void ShowCustomModalDialog (Gtk.Window dialog, Window parent)
-		{
-			CenterWindow (dialog, parent);
-
-			var nsdialog = GtkMacInterop.GetNSWindow (dialog);
-			// Make the GTK window modal WRT the current modal NSWindow
-
-			NSWindow nativeParent = null;
-			try {
-				nativeParent = parent;
-				if (nativeParent.Handle == nsdialog.Handle)
-					throw new InvalidOperationException ("Can't add dialog as child to itself.");
-				nativeParent.AddChildWindow (nsdialog, NSWindowOrderingMode.Above);
-			} catch (Exception ex) {
-				LoggingService.LogInternalError ("Failed to get the native parent window", ex);
-			}
-			var s = NSApplication.SharedApplication.BeginModalSession (nsdialog);
-			void unrealizer (object sender, EventArgs e)
-			{
-				if (nativeParent != null) {
-					nativeParent.RemoveChildWindow (nsdialog);
-				}
-				NSApplication.SharedApplication.EndModalSession (s);
-				dialog.Unrealized -= unrealizer;
-			}
-			dialog.Unrealized += unrealizer;
-
-		}
-		#endif
 		
 		/// <summary>
 		/// Positions a dialog relative to its parent on platforms where default placement is known to be poor.
 		/// </summary>
 		public static void PlaceDialog (Window childControl, Window parent)
 		{
-			//HACK: this is a workaround for broken automatic window placement on Mac
-			if (!Platform.IsMac)
-				return;
-
-			if (parent == null) {
-				if (childControl.nativeWidget is Gtk.Window gtkChild) {
-					if (gtkChild.Modal)
-						parent = IdeServices.DesktopService.GetParentForModalWindow ();
-				}
-			}
-
-			CenterWindow (childControl, parent);
-		}
-
-		/// <summary>Centers a window relative to its parent.</summary>
-		internal static void CenterWindow (Window childControl, Window parentControl)
-		{
-			var gtkChild = childControl?.nativeWidget as Gtk.Window;
-			var gtkParent = parentControl?.nativeWidget as Gtk.Window;
-#if MAC
-			var nsChild = childControl?.nativeWidget as NSWindow;
-			var nsParent = parentControl?.nativeWidget as NSWindow ?? parentControl;
-
-			if (nsChild != null) {
-				if (nsParent == null || !nsParent.IsVisible) {
-					nsChild.Center ();
-				} else {
-					int x = (int) (nsParent.Frame.Left + (nsParent.Frame.Width - nsChild.Frame.Width) / 2);
-					int y = (int) (nsParent.Frame.Top + (nsParent.Frame.Height - nsChild.Frame.Height) / 2);
-					nsChild.SetFrameOrigin (new CoreGraphics.CGPoint (x, y));
-				}
-
-				return;
-			}
-#endif
-			if (gtkChild != null) {
-				gtkChild.Show ();
-				int x, y;
-				gtkChild.GetSize (out var w, out var h);
-				if (gtkParent != null) {
-					gtkParent.GetSize (out var winw, out var winh);
-					gtkParent.GetPosition (out var winx, out var winy);
-					x = Math.Max (0, (winw - w) / 2) + winx;
-					y = Math.Max (0, (winh - h) / 2) + winy;
-					gtkChild.Move (x, y);
-#if MAC
-				} else if (nsParent != null) {
-					x = (int) (nsParent.Frame.Left + (nsParent.Frame.Width - w) / 2);
-					y = (int) (nsParent.Frame.Top + (nsParent.Frame.Height - h) / 2);
-					nsChild = GtkMacInterop.GetNSWindow (gtkChild);
-					if (nsChild != null) {
-						nsChild.SetFrameOrigin (new CoreGraphics.CGPoint (x, y));
-					} else {
-						gtkChild.Move (x, y);
-					}
-#endif
-				} else {
-#if MAC
-					// There is no parent, so just center the dialog
-					nsChild = GtkMacInterop.GetNSWindow (gtkChild);
-					if (nsChild != null) {
-						nsChild.Center ();
-					}
-#else
-					gtkChild.SetPosition (Gtk.WindowPosition.Center);
-#endif
-				}
-			}
+			NativeDialogs.Host.PlaceDialog (childControl, parent);
 		}
 		
 		public static AlertButton GenericAlert (string icon, string primaryText, string secondaryText, params AlertButton[] buttons)
@@ -578,7 +408,7 @@ namespace MonoDevelop.Ide
 				return task.Result;
 			//cancelDialog is used to close dialog when task is finished
 			var cancelDialog = new CancellationTokenSource ();
-			Gtk.Application.Invoke ((o, args) => {
+			DispatchService.Invoke (() => {
 				if (cancelDialog.Token.IsCancellationRequested)
 					return;
 				var gm = new GenericMessage (waitMessage, null, cancelDialog.Token);

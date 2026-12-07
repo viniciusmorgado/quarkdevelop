@@ -34,6 +34,9 @@ using Microsoft.CodeAnalysis.Shared.Extensions;
 using System.Collections.Immutable;
 using System.Text;
 using MonoDevelop.Ide;
+using Quark.Gtk;
+using MonoDevelop.Components;
+using Quark.Gtk.Components;
 
 namespace MonoDevelop.Refactoring.SignatureChange
 {
@@ -153,7 +156,7 @@ namespace MonoDevelop.Refactoring.SignatureChange
 				FontName = DefaultSourceEditorOptions.Instance.FontName
 			};
 			previewEditor.Options = options;
-			vbox4.PackStart (previewEditor, true, true, 0);
+			vbox4.PackStart (previewEditor.ToGtkWidget (), true, true, 0);
 			vbox4.ShowAll ();
 
 			var tr = new CellRendererText ();

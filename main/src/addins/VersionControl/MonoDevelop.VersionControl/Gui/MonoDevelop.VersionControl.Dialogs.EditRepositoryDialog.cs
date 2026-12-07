@@ -17,7 +17,7 @@ namespace MonoDevelop.VersionControl.Dialogs
 		
 		protected virtual void Build ()
 		{
-			MonoDevelop.Components.Gui.Initialize (this);
+			Quark.Gtk.Components.Gui.Initialize (this);
 			// Widget MonoDevelop.VersionControl.Dialogs.EditRepositoryDialog
 			this.Name = "MonoDevelop.VersionControl.Dialogs.EditRepositoryDialog";
 			this.Title = global::MonoDevelop.Core.GettextCatalog.GetString ("Repository Configuration");

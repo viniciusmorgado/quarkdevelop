@@ -12,6 +12,7 @@ namespace Microsoft.VisualStudio.Text.AdornmentLibrary.ToolTip.Implementation
     using Point = Xwt.Point;
     using System.Windows.Input;
 	using MonoDevelop.Components;
+	using Quark.Gtk.Components;
 
 	internal sealed class MouseTrackingWpfToolTipPresenter : BaseWpfToolTipPresenter
     {
