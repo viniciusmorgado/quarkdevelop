@@ -42,7 +42,7 @@ using Quark.Modern.Styling;
 
 namespace Quark.Modern.Hosting
 {
-	sealed class ModernSmokeTest : IDisposable
+	sealed partial class ModernSmokeTest : IDisposable
 	{
 		const string DefaultSolution = MonoDevelopOptions.DefaultSmokeTestSolution;
 		const int ExitSuccess = 0;
@@ -150,6 +150,18 @@ namespace Quark.Modern.Hosting
 				await SaveScreenshotAsync ("completion.png");
 				if (editFailure != null)
 					return (ExitFailure, "editor: " + editFailure);
+			}
+			if (Environment.GetEnvironmentVariable ("MD_SMOKE_NAV") == "1") {
+				var navigationFailure = await CheckNavigationAsync (sln);
+				await SaveScreenshotAsync ("navigation.png");
+				if (navigationFailure != null)
+					return (ExitFailure, "navigation: " + navigationFailure);
+			}
+			if (Environment.GetEnvironmentVariable ("MD_SMOKE_CREATE") == "1") {
+				var createFailure = await CheckNewItemsAsync (sln);
+				await SaveScreenshotAsync ("create.png");
+				if (createFailure != null)
+					return (ExitFailure, "new items: " + createFailure);
 			}
 			if (Environment.GetEnvironmentVariable ("MD_SMOKE_NO_BUILD") == "1")
 				return null;
