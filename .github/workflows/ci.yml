@@ -142,7 +142,7 @@ jobs:
           EOF
 
       # Release build of the Linux solution, then the whitespace format of the C# files this fork added (relative
-      # to the upstream commit it starts from, ADR 0018).
+      # to the upstream commit it starts from, ADR 0018; a moved file is a rename, detected without the default limit).
       - name: Build
         run: |
           in-container <<'EOF'
@@ -150,7 +150,7 @@ jobs:
           dotnet build main/MonoDevelop.Linux.sln -c Release --no-restore -nologo
           base=ba01d2d6d3c84e92a6b5f360dac76ee821547529
           mapfile -t new_files < <({
-            git diff --diff-filter=A --name-only "$base" -- '*.cs'
+            git -c diff.renameLimit=0 diff --find-renames --diff-filter=A --name-only "$base" -- '*.cs'
             git ls-files --others --exclude-standard -- '*.cs'
           } | grep -vE '^(main/external|main/vendor)/' | sort -u || true)
           if [[ ${#new_files[@]} -gt 0 ]]; then
@@ -159,26 +159,16 @@ jobs:
           fi
           EOF
 
-      # No assembly both in main/build/bin and in an add-in directory (two copies would load), and none with the
-      # name of an assembly of the .NET shared framework (the framework copy would win).
+      # No assembly both in main/build/bin and in an add-in directory (two copies would load), none with the name of
+      # an assembly of the .NET shared framework (the framework copy would win), and no GTK assembly referenced by
+      # MonoDevelop.Core or MonoDevelop.Ide (ADR 0030).
       - name: Assemblies
         run: |
           in-container <<'EOF'
-          build=main/build
-          runtime_dir="$(dotnet --list-runtimes | awk '$1 == "Microsoft.NETCore.App" { v = $2; p = $3 } END { gsub(/[][]/, "", p); print p "/" v }')"
-          status=0
-          declare -A in_bin
-          while IFS= read -r f; do in_bin["$(basename "$f")"]=1; done < <(find "$build/bin" -maxdepth 1 -name '*.dll')
-          while IFS= read -r f; do
-            if [[ -n "${in_bin[$(basename "$f")]:-}" ]]; then echo "duplicate: $(basename "$f") in bin and ${f#"$build/"}"; status=1; fi
-          done < <(find "$build/AddIns" -name '*.dll')
-          while IFS= read -r f; do
-            if [[ -f "$runtime_dir/$(basename "$f")" ]]; then echo "shadows the shared framework: ${f#"$build/"}"; status=1; fi
-          done < <(find "$build/bin" "$build/AddIns" -name '*.dll')
-          exit "$status"
+          dotnet scripts/check-assemblies.cs
           EOF
 
-      # Every type named in an add-in manifest resolves in the assemblies of that add-in or of its dependencies
+      # Every type and extension path named in an add-in manifest resolves in that add-in or its dependencies
       # (ADR 0030); the names that already did not resolve are listed in main/msbuild/Linux/manifest-types-baseline.txt.
       - name: Manifests
         run: |
