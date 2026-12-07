@@ -195,7 +195,7 @@ namespace Quark.Modern.Drawing
 
 		public override bool HasMultipleSizes (object handle) => handle is MultiSizeIcon;
 
-		public override Size GetSize (object handle) => ((SkiaImage)handle).Size;
+		public override Size GetSize (object handle) => handle is BitmapImage image ? new Size (image.Bitmap.Width, image.Bitmap.Height) : ((SkiaImage)handle).Size;
 
 		public override Size GetSize (string file)
 		{
