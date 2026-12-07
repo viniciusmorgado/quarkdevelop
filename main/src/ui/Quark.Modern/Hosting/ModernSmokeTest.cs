@@ -75,6 +75,11 @@ namespace Quark.Modern.Hosting
 			Directory.CreateDirectory (test.outputDirectory);
 			test.logger = new FileLogger (test.outputDirectory.Combine ("ide.log"), false) { Name = "SmokeTestLogger" };
 			LoggingService.AddLogger (test.logger);
+			AppDomain.CurrentDomain.AssemblyLoad += (sender, e) => {
+				var name = e.LoadedAssembly.GetName ().Name;
+				if (gtkAssemblyNames.Contains (name))
+					LoggingService.LogError ("Smoke test: GTK assembly {0} loaded\n{1}", name, Environment.StackTrace);
+			};
 			var previousHandler = LoggingService.UnhandledErrorOccurred;
 			LoggingService.UnhandledErrorOccurred = (reportCrashes, ex, willShutDown) => {
 				Interlocked.Increment (ref test.unhandledExceptions);
@@ -117,6 +122,10 @@ namespace Quark.Modern.Hosting
 				return (ExitFailure, solution + " did not load as a solution");
 			LoggingService.LogInfo ("Smoke test: loaded {0} ({1} projects)", sln.Name, sln.GetAllProjects ().Count ());
 
+			var gtk = LoadedGtkAssemblies ();
+			if (gtk.Count > 0)
+				return (ExitFailure, "GTK assemblies are loaded: " + string.Join (", ", gtk));
+			LoggingService.LogInfo ("Smoke test: no GTK assembly loaded ({0} assemblies)", AppDomain.CurrentDomain.GetAssemblies ().Length);
 			var treeFailure = await OpenFromTreeAsync (sln);
 			await SaveScreenshotAsync ("loaded.png");
 			if (treeFailure != null)
@@ -178,7 +187,8 @@ namespace Quark.Modern.Hosting
 				await SaveScreenshotAsync ("theme.png");
 				ModernTheme.Toggle ();
 			}
-			return null;
+			var gtkAtEnd = LoadedGtkAssemblies ();
+			return gtkAtEnd.Count > 0 ? (ExitFailure, "GTK assemblies were loaded during the session: " + string.Join (", ", gtkAtEnd)) : null;
 		}
 
 		static async Task<string> OpenFromTreeAsync (Solution sln)
@@ -258,6 +268,14 @@ namespace Quark.Modern.Hosting
 				return "\"prog\" does not find Program.cs";
 			return commands.Count == 0 ? "\"build\" finds no command" : null;
 		}
+
+		static readonly string[] gtkAssemblyNames = { "GtkSharp", "GdkSharp", "GLibSharp", "PangoSharp", "CairoSharp", "AtkSharp", "GioSharp", "Xwt.Gtk3", "Mono.Addins.GuiGtk3", "Quark.Gtk" };
+
+		static System.Collections.Generic.List<string> LoadedGtkAssemblies ()
+			=> AppDomain.CurrentDomain.GetAssemblies ()
+				.Select (assembly => assembly.GetName ().Name)
+				.Where (name => gtkAssemblyNames.Contains (name) || name.EndsWith (".Gtk", StringComparison.Ordinal))
+				.ToList ();
 
 		const double SavedBottomDockSize = 300;
 
