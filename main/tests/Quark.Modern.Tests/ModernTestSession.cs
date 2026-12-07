@@ -90,7 +90,13 @@ namespace Quark.Modern.Tests
 
 	public class HeadlessApplication : Application
 	{
-		public override void Initialize () => Styles.Add (new Avalonia.Themes.Fluent.FluentTheme ());
+		public override void Initialize ()
+		{
+			Styles.Add (new Avalonia.Themes.Fluent.FluentTheme ());
+			Styles.Add (new Avalonia.Markup.Xaml.Styling.StyleInclude (new Uri ("avares://Quark.Modern.Tests")) {
+				Source = new Uri ("avares://AvaloniaEdit/Themes/Fluent/AvaloniaEdit.xaml"),
+			});
+		}
 
 		public static AppBuilder BuildAvaloniaApp () => AppBuilder.Configure<HeadlessApplication> ().UseSkia ().UseHeadless (new AvaloniaHeadlessPlatformOptions { UseHeadlessDrawing = false });
 	}
