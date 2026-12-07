@@ -144,7 +144,8 @@ namespace MonoDevelop.Core
 				
 				if (updateAddinRegistry)
 					AddinManager.Registry.Update (null);
-				ApplyAddinVariant (AddinManager.Registry);
+				if (addinVariant != null)
+					AddinVariantFilter.Apply (AddinManager.Registry, addinVariant.PropertyName, addinVariant.Value, configDir);
 				setupService = new AddinSetupService (AddinManager.Registry);
 				initTimer.Trace ("Initialized Addin Manager");
 				
@@ -180,22 +181,6 @@ namespace MonoDevelop.Core
 			}
 		}
 		
-		static void ApplyAddinVariant (AddinRegistry registry)
-		{
-			if (addinVariant == null)
-				return;
-			foreach (var addin in registry.GetAddinRoots ().Concat (registry.GetAddins ())) {
-				var value = addin.Properties.GetPropertyValue (addinVariant.PropertyName);
-				if (string.IsNullOrEmpty (value))
-					continue;
-				var selected = value == addinVariant.Value;
-				if (addin.Enabled != selected) {
-					LoggingService.LogInfo ("{0} add-in {1} ({2}={3})", selected ? "Enabling" : "Disabling", addin.Id, addinVariant.PropertyName, value);
-					addin.Enabled = selected;
-				}
-			}
-		}
-
 		static void RegisterAddinRepositories ()
 		{
 			var validUrls = Enum.GetValues (typeof(UpdateLevel)).Cast<UpdateLevel> ().Select (v => setupService.GetMainRepositoryUrl (v)).ToList ();

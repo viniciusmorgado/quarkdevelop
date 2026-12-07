@@ -33,6 +33,7 @@
     <Compile Include="MonoDevelop.Core/StringParserService.cs" />
     <Compile Include="MonoDevelop.Core/UserException.cs" />
     <Compile Include="MonoDevelop.Core/Runtime.cs" />
+    <Compile Include="MonoDevelop.Core/AddinVariantFilter.cs" />
     <Compile Include="MonoDevelop.Core.Execution/AddinDependencyAttribute.cs" />
     <Compile Include="MonoDevelop.Core.Execution/BreakpointEventHandler.cs" />
     <Compile Include="MonoDevelop.Core.Execution/IBreakpoint.cs" />

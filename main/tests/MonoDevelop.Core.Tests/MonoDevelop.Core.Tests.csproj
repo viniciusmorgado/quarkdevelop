@@ -72,6 +72,7 @@
     <Compile Include="MonoDevelop.Core/NativeLibraryMapTests.cs" />
     <Compile Include="MonoDevelop.Core/LinuxRuntimeTests.cs" />
     <Compile Include="MonoDevelop.Core/AddinResilienceTests.cs" />
+    <Compile Include="MonoDevelop.Core/AddinVariantFilterTests.cs" />
     <Compile Include="MonoDevelop.Core/MonoOptionsTests.cs" />
     <Compile Include="MonoDevelop.Core/TextFileUtilityTests.cs" />
     <Compile Include="MonoDevelop.Projects/MSBuildErrorParserTests.cs" />

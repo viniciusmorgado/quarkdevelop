@@ -1,9 +1,5 @@
 <ExtensionModel>
 
-	<Header>
-		<PresentationLayer>Gtk</PresentationLayer>
-	</Header>
-
 	<Extension path = "/MonoDevelop/Core/Applications">
 		<Application id = "gsetup"
 		       description = "Graphical extension setup utility"

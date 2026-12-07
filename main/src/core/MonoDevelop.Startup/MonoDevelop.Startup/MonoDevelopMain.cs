@@ -45,6 +45,8 @@ namespace MonoDevelop.Startup
 			switch (userInterface) {
 			case UserInterfaceOption.Gtk:
 				return RunGtk (args);
+			case UserInterfaceOption.Modern:
+				return RunModern (args);
 			default:
 				Console.Error.WriteLine ($"Unknown user interface '{userInterface}': use --ui=gtk or --ui=modern.");
 				return 2;
@@ -55,6 +57,12 @@ namespace MonoDevelop.Startup
 		static int RunGtk (string[] args)
 		{
 			return GtkIdeStartup.Main (args);
+		}
+
+		[MethodImpl (MethodImplOptions.NoInlining)]
+		static int RunModern (string[] args)
+		{
+			return Quark.Modern.ModernIdeStartup.Main (args);
 		}
 	}
 }
