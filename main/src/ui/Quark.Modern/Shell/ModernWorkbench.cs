@@ -359,6 +359,14 @@ namespace Quark.Modern.Shell
 			DockVisibilityChanged?.Invoke (this, side);
 		}
 
+		internal double GetDockSize (DockSide side) => CurrentDockSize (side);
+
+		internal void SetDockSize (DockSide side, double size)
+		{
+			dockSizes[side] = size;
+			UpdateDockLayout (side);
+		}
+
 		double CurrentDockSize (DockSide side)
 		{
 			if (outer == null || !dockVisible[side] || !docks[side].IsVisible)

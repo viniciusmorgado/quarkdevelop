@@ -121,6 +121,15 @@ namespace Quark.Modern.Hosting
 			await SaveScreenshotAsync ("loaded.png");
 			if (treeFailure != null)
 				return (ExitFailure, "solution explorer: " + treeFailure);
+			switch (Environment.GetEnvironmentVariable ("MD_SMOKE_PERSIST")) {
+			case "save":
+				return await SaveLayoutAndExitAsync ();
+			case "check":
+				var layoutFailure = CheckRestoredLayout ();
+				if (layoutFailure != null)
+					return (ExitFailure, "layout: " + layoutFailure);
+				break;
+			}
 			if (Environment.GetEnvironmentVariable ("MD_SMOKE_EDIT") == "1") {
 				var padsFailure = await CheckSidePadsAsync ();
 				if (padsFailure != null)
@@ -248,6 +257,36 @@ namespace Quark.Modern.Hosting
 			if (!files.Contains ("Program.cs"))
 				return "\"prog\" does not find Program.cs";
 			return commands.Count == 0 ? "\"build\" finds no command" : null;
+		}
+
+		const double SavedBottomDockSize = 300;
+
+		static async Task<(int, string)> SaveLayoutAndExitAsync ()
+		{
+			var workbench = ModernWorkbench.Instance;
+			workbench.SetDockSize (DockSide.Bottom, SavedBottomDockSize);
+			workbench.SetDockVisible (DockSide.Right, false);
+			if (ModernTheme.IsDark)
+				ModernTheme.Toggle ();
+			await Task.Delay (500);
+			if (!await IdeApp.Exit ())
+				return (ExitFailure, "the IDE refused to close");
+			PropertyService.SaveProperties ();
+			LoggingService.LogInfo ("Smoke test: saved a light theme, a {0} px bottom dock and a hidden right dock", SavedBottomDockSize);
+			return (0, "layout saved");
+		}
+
+		static string CheckRestoredLayout ()
+		{
+			var workbench = ModernWorkbench.Instance;
+			var bottom = workbench.GetDockSize (DockSide.Bottom);
+			var rightVisible = workbench.IsDockVisible (DockSide.Right);
+			LoggingService.LogInfo ("Smoke test: restored theme {0}, bottom dock {1:F0} px, right dock {2}", ModernTheme.IsDark ? "dark" : "light", bottom, rightVisible ? "visible" : "hidden");
+			if (ModernTheme.IsDark)
+				return "the light theme was not restored";
+			if (Math.Abs (bottom - SavedBottomDockSize) > 4)
+				return "the bottom dock is " + bottom + " px instead of " + SavedBottomDockSize;
+			return rightVisible ? "the right dock is visible again" : null;
 		}
 
 		static async Task<string> CheckSidePadsAsync ()
