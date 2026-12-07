@@ -106,7 +106,7 @@ jobs:
           # desktop/AppStream validators. The Flathub runtimes, the flatpak-builder state and the test installation
           # live in the podman volume md-flatpak, never in the host's flatpak installation.
 
-          ARG DOTNET_SDK_IMAGE=mcr.microsoft.com/dotnet/sdk:10.0.401-noble@sha256:35d40304542c8689331f8cab17c65926cdf48fe711e289321d71924b230a7d29
+          ARG DOTNET_SDK_IMAGE=mcr.microsoft.com/dotnet/sdk:10.0.404-noble@sha256:cf3f65c82e25016f002204a1940137934f5a368b4fa7084b6b744b08a4832eff
 
           FROM ${DOTNET_SDK_IMAGE}
 

@@ -41,7 +41,7 @@ jobs:
           key: nuget-${{ runner.os }}-${{ hashFiles('**/packages.lock.json', 'main/Directory.Packages.props', 'global.json') }}
           restore-keys: nuget-${{ runner.os }}-
 
-      # The development container (.NET SDK 10.0.401 on Ubuntu 24.04, GTK 3, Xvfb, netcoredbg, shellcheck,
+      # The development container (.NET SDK 10.0.404 on Ubuntu 24.04, GTK 3, Xvfb, netcoredbg, shellcheck,
       # actionlint) and in-container, which runs the script read from its standard input inside it, in the checkout.
       # The runner's NuGet cache is mounted outside the container home: a mount inside /home/dev made podman
       # create /home/dev/.nuget as root on a fresh runner, and dotnet could not read its NuGet.Config.
@@ -49,7 +49,7 @@ jobs:
         run: |
           mkdir -p ~/.nuget/packages "$RUNNER_TEMP/bin"
           podman build --pull=newer -t localhost/md-dev -f - "$(mktemp -d)" <<'EOF'
-          ARG DOTNET_SDK_IMAGE=mcr.microsoft.com/dotnet/sdk:10.0.401-noble@sha256:35d40304542c8689331f8cab17c65926cdf48fe711e289321d71924b230a7d29
+          ARG DOTNET_SDK_IMAGE=mcr.microsoft.com/dotnet/sdk:10.0.404-noble@sha256:cf3f65c82e25016f002204a1940137934f5a368b4fa7084b6b744b08a4832eff
           FROM ${DOTNET_SDK_IMAGE}
           ENV DEBIAN_FRONTEND=noninteractive \
               DOTNET_CLI_TELEMETRY_OPTOUT=1 \
