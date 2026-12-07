@@ -3,8 +3,11 @@
 //     engine and the default load context would load two copies;
 //   - an assembly under main/build/bin or main/build/AddIns has the name of an assembly of the .NET shared framework
 //     (e.g. WindowsBase.dll): the framework copy wins and types are missing.
-//   - MonoDevelop.Core.dll or MonoDevelop.Ide.dll references a GTK assembly (GtkSharp, Xwt.Gtk3, Mono.Addins.GuiGtk3...):
-//     the GTK presentation lives in Quark.Gtk.
+//   - MonoDevelop.Core.dll or MonoDevelop.Ide.dll references a GTK or Avalonia assembly: the presentations live in
+//     Quark.Gtk and Quark.Modern;
+//   - Quark.Gtk.dll references Avalonia, or Quark.Modern.dll references GTK or Quark.Gtk;
+//   - the neutral part of a split add-in (CSharpBinding.Core, DesignerSupport, PackageManagement, DotNetCore) references
+//     GTK, an X.Gtk assembly or Avalonia: its presentation lives in the X.Gtk add-in (ADR 0031).
 // Usage: dotnet scripts/check-assemblies.cs
 
 using System.Diagnostics.CodeAnalysis;
@@ -39,19 +42,31 @@ foreach (var file in Directory.GetFiles (bin, "*.dll", SearchOption.AllDirectori
 	}
 }
 
-string[] presentationAssemblies = ["GtkSharp", "GdkSharp", "GLibSharp", "PangoSharp", "CairoSharp", "AtkSharp", "GioSharp", "Xwt.Gtk3", "Mono.Addins.GuiGtk3"];
-foreach (var layer in new[] { "MonoDevelop.Core.dll", "MonoDevelop.Ide.dll" }) {
-	var path = Path.Combine (bin, layer);
+string[] gtkAssemblies = ["GtkSharp", "GdkSharp", "GLibSharp", "PangoSharp", "CairoSharp", "AtkSharp", "GioSharp", "Xwt.Gtk3", "Mono.Addins.GuiGtk3", "Quark.Gtk"];
+static bool IsAvalonia (string name) => name == "Avalonia" || name.StartsWith ("Avalonia.", StringComparison.Ordinal) || name == "AvaloniaEdit" || name == "Quark.Modern";
+static bool IsGtk (string name, string[] gtk) => gtk.Contains (name) || name.EndsWith (".Gtk", StringComparison.Ordinal);
+(string Path, Func<string, bool> Forbidden, string Rule)[] layers = [
+	("bin/MonoDevelop.Core.dll", name => IsGtk (name, gtkAssemblies) || IsAvalonia (name), "Core has no presentation (ADR 0030, ADR 0031)"),
+	("bin/MonoDevelop.Ide.dll", name => IsGtk (name, gtkAssemblies) || IsAvalonia (name), "Ide has no presentation (ADR 0030, ADR 0031)"),
+	("bin/Quark.Gtk.dll", IsAvalonia, "the GTK presentation does not use Avalonia (ADR 0031)"),
+	("bin/Quark.Modern.dll", name => IsGtk (name, gtkAssemblies), "the Modern presentation does not use GTK (ADR 0031)"),
+	("AddIns/MonoDevelop.CSharpBinding.Core/MonoDevelop.CSharpBinding.Core.dll", name => IsGtk (name, gtkAssemblies) || IsAvalonia (name), "neutral add-in (ADR 0031)"),
+	("AddIns/MonoDevelop.DesignerSupport/MonoDevelop.DesignerSupport.dll", name => IsGtk (name, gtkAssemblies) || IsAvalonia (name), "neutral add-in (ADR 0031)"),
+	("AddIns/MonoDevelop.PackageManagement/MonoDevelop.PackageManagement.dll", name => IsGtk (name, gtkAssemblies) || IsAvalonia (name), "neutral add-in (ADR 0031)"),
+	("AddIns/MonoDevelop.DotNetCore/MonoDevelop.DotNetCore.dll", name => IsGtk (name, gtkAssemblies) || IsAvalonia (name), "neutral add-in (ADR 0031)"),
+];
+foreach (var (layer, forbidden, rule) in layers) {
+	var path = Path.Combine (build, layer);
 	if (!File.Exists (path))
-		Die ($"nothing built: {Path.GetRelativePath (build, path)}");
-	foreach (var reference in ReferencedAssemblies (path).Intersect (presentationAssemblies)) {
-		Console.Error.WriteLine ($"layer violation: {layer} references {reference} (ADR 0030)");
+		Die ($"nothing built: {layer}");
+	foreach (var reference in ReferencedAssemblies (path).Where (forbidden)) {
+		Console.Error.WriteLine ($"layer violation: {Path.GetFileName (layer)} references {reference}: {rule}");
 		status = 1;
 	}
 }
 
 if (status == 0)
-	Log ($"no duplicate or framework-shadowing assemblies ({inBin.Count} in bin), no GTK reference in Core or Ide");
+	Log ($"no duplicate or framework-shadowing assemblies ({inBin.Count} in bin), presentation layers respected ({layers.Length} assemblies)");
 return status;
 
 static IEnumerable<string> ReferencedAssemblies (string path)
