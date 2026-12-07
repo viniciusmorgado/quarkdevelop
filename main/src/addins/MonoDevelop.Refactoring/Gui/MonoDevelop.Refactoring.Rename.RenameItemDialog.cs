@@ -18,7 +18,7 @@ namespace MonoDevelop.Refactoring.Rename
 		
 		private global::Gtk.HBox hbox1;
 		
-		private global::MonoDevelop.Components.ImageView imageWarning;
+		private global::Quark.Gtk.Components.ImageView imageWarning;
 		
 		private global::Gtk.Label labelWarning;
 		
@@ -30,7 +30,7 @@ namespace MonoDevelop.Refactoring.Rename
 
 		protected virtual void Build ()
 		{
-			MonoDevelop.Components.Gui.Initialize (this);
+			Quark.Gtk.Components.Gui.Initialize (this);
 			// Widget MonoDevelop.Refactoring.Rename.RenameItemDialog
 			this.Name = "MonoDevelop.Refactoring.Rename.RenameItemDialog";
 			this.Title = global::Mono.Unix.Catalog.GetString ("Rename {0}");
@@ -104,7 +104,7 @@ namespace MonoDevelop.Refactoring.Rename
 			this.hbox1.Name = "hbox1";
 			this.hbox1.Spacing = 6;
 			// Container child hbox1.Gtk.Box+BoxChild
-			this.imageWarning = new global::MonoDevelop.Components.ImageView ();
+			this.imageWarning = new global::Quark.Gtk.Components.ImageView ();
 			this.imageWarning.Name = "imageWarning";
 			this.imageWarning.IconId = "md-warning";
 			this.imageWarning.IconSize = ((global::Gtk.IconSize)(4));

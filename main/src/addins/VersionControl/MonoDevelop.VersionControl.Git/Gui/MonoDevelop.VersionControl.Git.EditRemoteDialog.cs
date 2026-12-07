@@ -28,7 +28,7 @@ namespace MonoDevelop.VersionControl.Git
 
 		protected virtual void Build ()
 		{
-			MonoDevelop.Components.Gui.Initialize (this);
+			Quark.Gtk.Components.Gui.Initialize (this);
 			// Widget MonoDevelop.VersionControl.Git.EditRemoteDialog
 			this.Name = "MonoDevelop.VersionControl.Git.EditRemoteDialog";
 			this.Title = global::MonoDevelop.Core.GettextCatalog.GetString ("Remote Source");

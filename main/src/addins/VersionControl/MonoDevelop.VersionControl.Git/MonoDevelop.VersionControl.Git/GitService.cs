@@ -30,9 +30,12 @@ using System.Linq;
 using MonoDevelop.Core;
 using MonoDevelop.Ide;
 using MonoDevelop.Ide.ProgressMonitoring;
+using Quark.Gtk.ProgressMonitoring;
 using System.Threading;
 using System.Threading.Tasks;
 using LibGit2Sharp;
+using MonoDevelop.Components;
+using Quark.Gtk.Components;
 
 namespace MonoDevelop.VersionControl.Git
 {
@@ -57,7 +60,7 @@ namespace MonoDevelop.VersionControl.Git
 
 			var dlg = new PushDialog (repo);
 			try {
-				if (MessageService.RunCustomDialog (dlg) != (int) Gtk.ResponseType.Ok)
+				if (MessageService.RunCustomDialog (dlg.ToDialog ()) != (int) Gtk.ResponseType.Ok)
 					return;
 
 				string remote = dlg.SelectedRemote;
@@ -82,14 +85,14 @@ namespace MonoDevelop.VersionControl.Git
 		public static void ShowConfigurationDialog (VersionControlSystem vcs, string repoPath, string repoUrl)
 		{
 			using (var dlg = new GitConfigurationDialog (vcs, repoPath, repoUrl))
-				MessageService.ShowCustomDialog (dlg);
+				MessageService.ShowCustomDialog (dlg.ToDialog ());
 		}
 
 		public static void ShowMergeDialog (GitRepository repo, bool rebasing)
 		{
 			var dlg = new MergeDialog (repo, rebasing);
 			try {
-				if (MessageService.RunCustomDialog (dlg) == (int) Gtk.ResponseType.Ok) {
+				if (MessageService.RunCustomDialog (dlg.ToDialog ()) == (int) Gtk.ResponseType.Ok) {
 					var selectedBranch = dlg.SelectedBranch;
 					var isRemote = dlg.IsRemote;
 					var remoteName = dlg.RemoteName;
@@ -125,7 +128,7 @@ namespace MonoDevelop.VersionControl.Git
 		public static void ShowStashManager (GitRepository repo)
 		{
 			using (var dlg = new StashManagerDialog (repo))
-				MessageService.ShowCustomDialog (dlg);
+				MessageService.ShowCustomDialog (dlg.ToDialog ());
 		}
 
 		public static async Task<bool> SwitchToBranchAsync (GitRepository repo, string branch)

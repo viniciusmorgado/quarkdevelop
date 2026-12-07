@@ -29,7 +29,9 @@
 using System;
 using MonoDevelop.Components.Commands;
 using MonoDevelop.Ide;
+using Quark.Gtk;
 using MonoDevelop.Ide.Gui;
+using Quark.Gtk.Gui;
 using MonoDevelop.Ide.Gui.Shell;
 using MonoDevelop.Ide.Gui.Documents;
 
@@ -84,7 +86,7 @@ namespace MonoDevelop.DesignerSupport
 			if (ob == ((DefaultWorkbench)IdeApp.Workbench.RootWindow).ActiveWorkbenchWindow)
 				visitedCurrentDoc = true;
 
-			if (ob is Components.Docking.AutoHideBox) {
+			if (ob is Quark.Gtk.Components.Docking.AutoHideBox) {
 				found = true;
 				return true;
 			}

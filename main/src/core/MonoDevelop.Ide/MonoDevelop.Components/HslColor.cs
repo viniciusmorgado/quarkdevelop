@@ -25,7 +25,6 @@
 // THE SOFTWARE.
 
 using System;
-using Gdk;
 using System.Collections.Generic;
 
 namespace MonoDevelop.Components
@@ -72,7 +71,7 @@ namespace MonoDevelop.Components
 			}
 		}
 
-		void ToRgb (out double r, out double g, out double b)
+		internal void ToRgb (out double r, out double g, out double b)
 		{
 			if (L == 0) {
 				r = g = b = 0;
@@ -106,22 +105,6 @@ namespace MonoDevelop.Components
 			return temp1;
 		}
 
-		public static implicit operator Color (HslColor hsl)
-		{
-			double r = 0, g = 0, b = 0;
-			hsl.ToRgb (out r, out g, out b);
-			return new Color ((byte)(255 * r),
-							  (byte)(255 * g),
-							  (byte)(255 * b));
-		}
-
-		public static implicit operator Cairo.Color (HslColor hsl)
-		{
-			double r = 0, g = 0, b = 0;
-			hsl.ToRgb (out r, out g, out b);
-			return new Cairo.Color (r, g, b, hsl.Alpha);
-		}
-
 		public static implicit operator Xwt.Drawing.Color (HslColor hsl)
 		{
 			double r = 0, g = 0, b = 0;
@@ -132,16 +115,6 @@ namespace MonoDevelop.Components
 		public static implicit operator HslColor (Xwt.Drawing.Color color)
 		{
 			return new HslColor (color.Red, color.Green, color.Blue, color.Alpha);
-		}
-
-		public static implicit operator HslColor (Color color)
-		{
-			return new HslColor (color);
-		}
-
-		public static implicit operator HslColor (Cairo.Color color)
-		{
-			return new HslColor (color);
 		}
 
 #if MAC
@@ -240,15 +213,6 @@ namespace MonoDevelop.Components
 
 		}
 
-		public HslColor (Color color) : this (color.Red / (double)ushort.MaxValue, color.Green / (double)ushort.MaxValue, color.Blue / (double)ushort.MaxValue)
-		{
-			Alpha = 1.0;
-		}
-
-		public HslColor (Cairo.Color color) : this (color.R, color.G, color.B, color.A)
-		{
-		}
-
 		public static HslColor Parse (string color)
 		{
 			if (color.Length == 9 && color.StartsWith ('#')) {
@@ -259,29 +223,14 @@ namespace MonoDevelop.Components
 				return new HslColor (r, g, b, a);
 			}
 
-			Gdk.Color col = new Gdk.Color (0, 0, 0);
-			Gdk.Color.Parse (color, ref col);
-			return (HslColor)col;
+			if (!ColorSpec.TryParse (color, out var red, out var green, out var blue))
+				return new HslColor (0d, 0d, 0d);
+			return new HslColor (red / (double)ushort.MaxValue, green / (double)ushort.MaxValue, blue / (double)ushort.MaxValue);
 		}
 
 		public static double Brightness (HslColor c)
 		{
-			return Brightness ((Cairo.Color)c);
-		}
-
-		public static double Brightness (Cairo.Color c)
-		{
-			double r = c.R;
-			double g = c.G;
-			double b = c.B;
-			return System.Math.Sqrt (r * .241 + g * .691 + b * .068);
-		}
-
-		public static double Brightness (Gdk.Color c)
-		{
-			double r = c.Red / (double)ushort.MaxValue;
-			double g = c.Green / (double)ushort.MaxValue;
-			double b = c.Blue / (double)ushort.MaxValue;
+			c.ToRgb (out var r, out var g, out var b);
 			return System.Math.Sqrt (r * .241 + g * .691 + b * .068);
 		}
 
@@ -315,11 +264,11 @@ namespace MonoDevelop.Components
 
 		public string ToPangoString ()
 		{
-			var resultColor = (Cairo.Color)this;
+			ToRgb (out var r, out var g, out var b);
 			return string.Format ("#{0}{1}{2}",
-				((int)(resultColor.R * 255)).ToString ("x2"),
-				((int)(resultColor.G * 255)).ToString ("x2"),
-				((int)(resultColor.B * 255)).ToString ("x2"));
+				((int)(r * 255)).ToString ("x2"),
+				((int)(g * 255)).ToString ("x2"),
+				((int)(b * 255)).ToString ("x2"));
 		}
 
 
@@ -327,12 +276,28 @@ namespace MonoDevelop.Components
 		{
 			if (Alpha == 1.0)
 				return ToPangoString ();
-			var resultColor = (Cairo.Color)this;
+			ToRgb (out var r, out var g, out var b);
 			return string.Format ("#{0}{1}{2}{3}",
-				((int)(resultColor.R * 255)).ToString ("x2"),
-				((int)(resultColor.G * 255)).ToString ("x2"),
-				((int)(resultColor.B * 255)).ToString ("x2"),
-				((int)(resultColor.A * 255)).ToString ("x2"));
+				((int)(r * 255)).ToString ("x2"),
+				((int)(g * 255)).ToString ("x2"),
+				((int)(b * 255)).ToString ("x2"),
+				((int)(Alpha * 255)).ToString ("x2"));
+		}
+	}
+
+	public static class HslColorExtensions
+	{
+		/// <summary>
+		/// Makes a color lighter or darker
+		/// </summary>
+		/// <param name='lightAmount'>
+		/// Amount of lightness to add. If the value is positive, the color will be lighter,
+		/// if negative it will be darker. Value must be between 0 and 1.
+		/// </param>
+		public static HslColor AddLight (this HslColor color, double lightAmount)
+		{
+			color.L += lightAmount;
+			return color;
 		}
 	}
 }

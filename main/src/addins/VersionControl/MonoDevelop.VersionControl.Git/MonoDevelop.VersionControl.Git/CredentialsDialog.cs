@@ -28,6 +28,7 @@ using Gtk;
 using System;
 using LibGit2Sharp;
 using MonoDevelop.Components;
+using Quark.Gtk.Components;
 using MonoDevelop.Core;
 
 namespace MonoDevelop.VersionControl.Git

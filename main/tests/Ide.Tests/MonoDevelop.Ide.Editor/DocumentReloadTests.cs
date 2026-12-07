@@ -31,6 +31,7 @@ using System.Threading.Tasks;
 using MonoDevelop.Core;
 using MonoDevelop.Core.Text;
 using MonoDevelop.Ide.Gui;
+using Quark.Gtk.Gui;
 using MonoDevelop.Ide.Gui.Documents;
 using NUnit.Framework;
 using UnitTests;

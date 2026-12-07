@@ -32,6 +32,7 @@ using System.Collections.Generic;
 using System.Text;
 using MonoDevelop.Core;
 using MonoDevelop.Ide.Gui;
+using Quark.Gtk.Gui;
 using MonoDevelop.Ide.Gui.Content;
 using MonoDevelop.Components.Commands;
 using MonoDevelop.Ide.Commands;
@@ -43,6 +44,7 @@ using MonoDevelop.Ide;
 using System.Security.Cryptography;
 using Gdk;
 using MonoDevelop.Components;
+using Quark.Gtk.Components;
 using System.Threading.Tasks;
 using MonoDevelop.Ide.Editor.Highlighting;
 using MonoDevelop.Ide.Gui.Documents;
@@ -80,7 +82,7 @@ namespace MonoDevelop.Debugger
 
 			editor.Options = DefaultSourceEditorOptions.PlainEditor;
 			
-			sw.AddWithViewport (editor);
+			sw.AddWithViewport (editor.ToGtkWidget ());
 			sw.HscrollbarPolicy = Gtk.PolicyType.Automatic;
 			sw.VscrollbarPolicy = Gtk.PolicyType.Automatic;
 			sw.ShowAll ();
@@ -97,7 +99,7 @@ namespace MonoDevelop.Debugger
 
 		protected override Control OnGetViewControl (DocumentViewContent view)
 		{
-			return sw;
+			return sw.ToControl ();
 		}
 
 		public void Update ()
@@ -251,7 +253,7 @@ namespace MonoDevelop.Debugger
 				return;
 			
 			var loc = editor.PointToLocation (0, 0);
-			Gtk.Widget widget = editor;
+			Gtk.Widget widget = editor.ToGtkWidget ();
 			var loc2 = editor.PointToLocation (0, widget.Allocation.Height);
 			//bool moveCaret = editor.Caret.Line >= loc.Line && editor.Caret.Line <= loc2.Line;
 			

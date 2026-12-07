@@ -288,19 +288,10 @@
         "resolved": "2.0.324",
         "contentHash": "5YZVGNuO9nYFQfzRQGPGY9fdpSsABwlF2jSaZ7ydxCfjvt5Krbj/eHbXkvvgAQzp4lkjvgDrlAuuI4KTmqhDlA=="
       },
-      "MessagePack": {
-        "type": "Transitive",
-        "resolved": "2.5.302",
-        "contentHash": "5DZsKli4dMEpm/glcMAheuO8/IesfaTskbfsuvgnQwWFKS5FN7Z6yNx+5F+UW94E+9N2qt8Zs63/XVzpLsElgA==",
-        "dependencies": {
-          "MessagePack.Annotations": "2.5.302",
-          "Microsoft.NET.StringTools": "17.6.3"
-        }
-      },
       "MessagePack.Annotations": {
         "type": "Transitive",
-        "resolved": "2.5.302",
-        "contentHash": "PTHQHbMJzx1VtUUCpnvPavD7o5X9s2dAJ4uQHAP2kBCwJKICpPTZq0qxzbB4/6iJJiIxem8zlxyfldGAx1SjSQ=="
+        "resolved": "2.5.307",
+        "contentHash": "kIGiwydfCKWRim1ZoFbZ1qVHDHrQfXdJ+FEFVPEqse/XzvPT7lVUjIb1LOuocP3Tx1+PtFEdEandRhxB64Xd4A=="
       },
       "Microsoft.CodeAnalysis.Analyzers": {
         "type": "Transitive",
@@ -587,6 +578,7 @@
           "MonoDevelop.Core": "[1.0.0, )",
           "MonoDevelop.Ide": "[1.0.0, )",
           "NUnit": "[3.14.0, )",
+          "Quark.Gtk": "[1.0.0, )",
           "UnitTests": "[1.0.0, )"
         }
       },
@@ -974,6 +966,7 @@
           "MonoDevelop.Refactoring": "[1.0.0, )",
           "MonoDevelop.SourceEditor": "[1.0.0, )",
           "MonoDevelop.UnitTesting": "[1.0.0, )",
+          "Quark.Gtk": "[1.0.0, )",
           "Xwt": "[1.0.0, )",
           "Xwt.Gtk3": "[1.0.0, )"
         }
@@ -994,6 +987,7 @@
           "Mono.Debugging": "[1.0.0, )",
           "MonoDevelop.Core": "[1.0.0, )",
           "MonoDevelop.Ide": "[1.0.0, )",
+          "Quark.Gtk": "[1.0.0, )",
           "Xwt": "[1.0.0, )"
         }
       },
@@ -1002,6 +996,7 @@
         "dependencies": {
           "MonoDevelop.Core": "[1.0.0, )",
           "MonoDevelop.Ide": "[1.0.0, )",
+          "Quark.Gtk": "[1.0.0, )",
           "Xwt": "[1.0.0, )"
         }
       },
@@ -1063,6 +1058,7 @@
           "MonoDevelop.Xml": "[1.0.0, )",
           "NUnit": "[3.14.0, )",
           "NUnit3TestAdapter": "[4.6.0, )",
+          "Quark.Gtk": "[1.0.0, )",
           "UnitTests": "[1.0.0, )",
           "coverlet.collector": "[10.0.1, )"
         }
@@ -1077,6 +1073,7 @@
           "MonoDevelop.Refactoring": "[1.0.0, )",
           "NuGet.PackageManagement": "[7.9.0, )",
           "NuGet.Resolver": "[7.9.0, )",
+          "Quark.Gtk": "[1.0.0, )",
           "Xwt": "[1.0.0, )"
         }
       },
@@ -1090,6 +1087,7 @@
           "MonoDevelop.DesignerSupport": "[1.0.0, )",
           "MonoDevelop.Ide": "[1.0.0, )",
           "MonoDevelop.SourceEditor": "[1.0.0, )",
+          "Quark.Gtk": "[1.0.0, )",
           "Xwt": "[1.0.0, )",
           "Xwt.Gtk3": "[1.0.0, )"
         }
@@ -1122,7 +1120,8 @@
         "dependencies": {
           "Mono.Addins": "[1.4.1, )",
           "MonoDevelop.Core": "[1.0.0, )",
-          "MonoDevelop.Ide": "[1.0.0, )"
+          "MonoDevelop.Ide": "[1.0.0, )",
+          "Quark.Gtk": "[1.0.0, )"
         }
       },
       "monodevelop.sourceeditor": {
@@ -1134,6 +1133,7 @@
           "MonoDevelop.Debugger": "[1.0.0, )",
           "MonoDevelop.DesignerSupport": "[1.0.0, )",
           "MonoDevelop.Ide": "[1.0.0, )",
+          "Quark.Gtk": "[1.0.0, )",
           "Xwt": "[1.0.0, )",
           "Xwt.Gtk3": "[1.0.0, )"
         }
@@ -1152,6 +1152,7 @@
           "MonoDevelop.Core": "[1.0.0, )",
           "MonoDevelop.Ide": "[1.0.0, )",
           "MonoDevelop.PackageManagement": "[1.0.0, )",
+          "Quark.Gtk": "[1.0.0, )",
           "Xwt": "[1.0.0, )"
         }
       },
@@ -1163,6 +1164,7 @@
           "MonoDevelop.Core": "[1.0.0, )",
           "MonoDevelop.Ide": "[1.0.0, )",
           "MonoDevelop.SourceEditor": "[1.0.0, )",
+          "Quark.Gtk": "[1.0.0, )",
           "Xwt": "[1.0.0, )"
         }
       },
@@ -1175,6 +1177,7 @@
           "MonoDevelop.Ide": "[1.0.0, )",
           "MonoDevelop.SourceEditor": "[1.0.0, )",
           "MonoDevelop.VersionControl": "[1.0.0, )",
+          "Quark.Gtk": "[1.0.0, )",
           "Xwt": "[1.0.0, )"
         }
       },
@@ -1188,7 +1191,20 @@
           "MonoDevelop.Core": "[1.0.0, )",
           "MonoDevelop.DesignerSupport": "[1.0.0, )",
           "MonoDevelop.Ide": "[1.0.0, )",
+          "Quark.Gtk": "[1.0.0, )",
           "Xwt": "[1.0.0, )"
+        }
+      },
+      "quark.gtk": {
+        "type": "Project",
+        "dependencies": {
+          "GtkSharp": "[3.24.24.95, )",
+          "Mono.Addins": "[1.4.1, )",
+          "Mono.Addins.GuiGtk3": "[1.0.0, )",
+          "MonoDevelop.Core": "[1.0.0, )",
+          "MonoDevelop.Ide": "[1.0.0, )",
+          "Xwt": "[1.0.0, )",
+          "Xwt.Gtk3": "[1.0.0, )"
         }
       },
       "unittests": {
@@ -1226,6 +1242,16 @@
         "contentHash": "BL3eMVRnkWWS9zbz6n0H+iDVJ9ZK7hDeiuASnHlsFvwZYTJtDuBFRRVIaH//s4VlF0baOGvCeenXbobE1JLLiQ==",
         "dependencies": {
           "LibGit2Sharp.NativeBinaries": "[2.0.324]"
+        }
+      },
+      "MessagePack": {
+        "type": "CentralTransitive",
+        "requested": "[2.5.307, )",
+        "resolved": "2.5.307",
+        "contentHash": "P9LNJ2bz/wx8J5W0EQW4Bh7G5BiEikXiiDqGvw/WOMRyRI0QcxVvRM4XkqhidGJG6uzMT7iF89o0uYGLwmGifQ==",
+        "dependencies": {
+          "MessagePack.Annotations": "2.5.307",
+          "Microsoft.NET.StringTools": "17.6.3"
         }
       },
       "Microsoft.Build.Locator": {
@@ -1486,9 +1512,9 @@
       },
       "System.Security.Cryptography.Pkcs": {
         "type": "CentralTransitive",
-        "requested": "[10.0.12, )",
-        "resolved": "10.0.12",
-        "contentHash": "W6BsawU2tB2qy6u4+3cBOSOmiTUgYWW365b5WMVA1bDxQwZZeNWD+qufKJkDQNKzAKq4b6Q04DDKhmr2SNJ1eg=="
+        "requested": "[10.0.15, )",
+        "resolved": "10.0.15",
+        "contentHash": "4jEv/lXDuQkh60lPU3hlwASErXdv1ZMKmsxVuBfZWiVKT5Q2QGo58kTa6rN519+PU+m4Hsj1m3yT8fN+Xw0XZw=="
       },
       "YamlDotNet": {
         "type": "CentralTransitive",

@@ -25,8 +25,10 @@
 // THE SOFTWARE.
 
 using MonoDevelop.Components;
+using Quark.Gtk.Components;
 using MonoDevelop.Core;
 using MonoDevelop.Ide.Gui.Dialogs;
+using Quark.Gtk.Gui.Dialogs;
 
 namespace MonoDevelop.VersionControl
 {
@@ -45,7 +47,7 @@ namespace MonoDevelop.VersionControl
 			};
 			box.PackStart (disableVersionControl);
 			box.Show ();
-			return box.ToGtkWidget ();
+			return box.ToGtkWidget ().ToControl ();
 		}
 
 		public override void ApplyChanges ()

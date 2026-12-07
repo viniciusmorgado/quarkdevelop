@@ -27,7 +27,6 @@
 #nullable enable
 
 using System;
-using Gtk;
 using MonoDevelop.Components;
 
 namespace MonoDevelop.Ide.Gui

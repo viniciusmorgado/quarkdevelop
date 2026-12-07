@@ -113,16 +113,8 @@ namespace MonoDevelop.Ide.Extensions
 				return this.replaces;
 			}
 		}
-		
-		public virtual IOptionsPanel CreatePanel ()
-		{
-			if (panelType != null)
-				return (IOptionsPanel) Activator.CreateInstance (panelType);
-			IOptionsPanel p = Addin.CreateInstance (typeName, true) as IOptionsPanel;
-			if (p == null)
-				throw new System.InvalidOperationException ("Type '" + typeName + "' does not implement IOptionsPanel");
-			return p;
-		}
+
+		internal Type PanelType => panelType;
 	}
 	
 	public enum PanelGrouping

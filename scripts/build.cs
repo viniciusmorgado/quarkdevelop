@@ -88,7 +88,9 @@ static (int ExitCode, string Output) Capture (string fileName, IEnumerable<strin
 }
 
 // The C# files added by this fork: added since the upstream base commit, plus untracked files. Their formatting is
-// enforced; legacy files are reformatted per project in dedicated commits (ADR 0018).
+// enforced; legacy files are reformatted per project in dedicated commits (ADR 0018). A moved legacy file is a
+// rename, not an added file: renames are detected without the default limit of git, which the moves of ADR 0030
+// exceed.
 static List<string> NewCSharpFiles (string root)
 {
 	// The upstream mono/monodevelop commit this fork starts from, pinned so the check works in fresh clones and after
@@ -96,7 +98,7 @@ static List<string> NewCSharpFiles (string root)
 	const string baseCommit = "ba01d2d6d3c84e92a6b5f360dac76ee821547529";
 	if (Capture ("git", ["-C", root, "cat-file", "-e", baseCommit + "^{commit}"]).ExitCode != 0)
 		Die ($"upstream base commit {baseCommit} not found; fetch full history (git fetch --unshallow)");
-	var added = Capture ("git", ["-C", root, "diff", "--diff-filter=A", "--name-only", baseCommit, "--", "*.cs"]);
+	var added = Capture ("git", ["-C", root, "-c", "diff.renameLimit=0", "diff", "--find-renames", "--diff-filter=A", "--name-only", baseCommit, "--", "*.cs"]);
 	var untracked = Capture ("git", ["-C", root, "ls-files", "--others", "--exclude-standard", "--", "*.cs"]);
 	if (added.ExitCode != 0 || untracked.ExitCode != 0)
 		Die ("git could not list the new C# files");

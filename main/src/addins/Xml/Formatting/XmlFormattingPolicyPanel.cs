@@ -26,7 +26,9 @@
 
 
 using MonoDevelop.Components;
+using Quark.Gtk.Components;
 using MonoDevelop.Ide.Gui.Dialogs;
+using Quark.Gtk.Gui.Dialogs;
 
 namespace MonoDevelop.Xml.Formatting
 {
@@ -37,7 +39,7 @@ namespace MonoDevelop.Xml.Formatting
 		public override Control CreatePanelWidget ()
 		{
 			panel = new XmlFormattingPolicyPanelWidget ();
-			return panel;
+			return panel.ToControl ();
 		}
 		
 		XmlFormattingPolicy policy;

@@ -5,9 +5,13 @@ using Gtk;
 
 using MonoDevelop.Core;
 using MonoDevelop.Ide.Gui.Components;
+using Quark.Gtk.Gui.Components;
 using MonoDevelop.Ide;
+using Quark.Gtk;
 using MonoDevelop.Ide.Gui;
+using Quark.Gtk.Gui;
 using MonoDevelop.Components;
+using Quark.Gtk.Components;
 using System.Linq;
 
 namespace MonoDevelop.VersionControl.Views

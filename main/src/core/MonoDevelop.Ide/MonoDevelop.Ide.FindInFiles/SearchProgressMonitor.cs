@@ -37,9 +37,9 @@ namespace MonoDevelop.Ide.FindInFiles
 {
 	public class SearchProgressMonitor : ProgressMonitor, ISearchProgressMonitor
 	{
-		SearchResultPad outputPad;
+		ISearchResultView outputPad;
 
-		internal SearchResultPad ResultPad {
+		internal ISearchResultView ResultView {
 			get {
 				return outputPad;
 			}
@@ -54,7 +54,7 @@ namespace MonoDevelop.Ide.FindInFiles
 			stMon.CancellationToken.Register (() => { CancellationTokenSource.Cancel (); });
 			AddFollowerMonitor (stMon);
 
-			outputPad = (SearchResultPad) pad.Content;
+			outputPad = (ISearchResultView) pad.Content;
 			outputPad.CancellationTokenSource = CancellationTokenSource;
 			outputPad.BeginProgress (pad.Title);
 		}

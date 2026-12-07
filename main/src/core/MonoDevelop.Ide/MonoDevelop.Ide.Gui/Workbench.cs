@@ -49,7 +49,6 @@ using MonoDevelop.Ide.Projects;
 using MonoDevelop.Core.StringParsing;
 using MonoDevelop.Ide.Navigation;
 using MonoDevelop.Components.Docking;
-using MonoDevelop.Components.DockNotebook;
 using System.Text;
 using MonoDevelop.Ide.Editor;
 using MonoDevelop.Components;
@@ -76,7 +75,7 @@ namespace MonoDevelop.Ide.Gui
 		WorkbenchStatusBar statusBar = new WorkbenchStatusBar ();
 
 		ImmutableList<Document> documents = ImmutableList<Document>.Empty;
-		DefaultWorkbench workbench;
+		IWorkbenchShell workbench;
 		PadCollection pads;
 		bool fileEventsFrozen;
 		bool hasEverBeenShown;
@@ -101,10 +100,10 @@ namespace MonoDevelop.Ide.Gui
 				await Runtime.GetService<DocumentControllerService> ();
 
 				Counters.InitializationTracker.Trace ("Creating DefaultWorkbench");
-				workbench = (DefaultWorkbench) await Runtime.GetService<IShell> ();
+				workbench = (IWorkbenchShell) await Runtime.GetService<IShell> ();
 				monitor.Step (1);
 				
-				((Gtk.Window)workbench).Visible = false;
+				workbench.Visible = false;
 				workbench.WorkbenchTabsChanged += WorkbenchTabsChanged;
 				IdeApp.Workspace.StoringUserPreferences += OnStoringWorkspaceUserPreferences;
 				IdeApp.Workspace.LoadingUserPreferences += OnLoadingWorkspaceUserPreferences;
@@ -132,7 +131,7 @@ namespace MonoDevelop.Ide.Gui
 		void Realize ()
 		{
 			Counters.InitializationTracker.Trace ("Realizing Root Window");
-			RootWindow.Realize ();
+			workbench.Realize ();
 
 			Counters.InitializationTracker.Trace ("Initializing monitors");
 		}
@@ -164,7 +163,7 @@ namespace MonoDevelop.Ide.Gui
 				workbench.Memento = memento;
 
 				hasEverBeenShown = true;
-			} else if (!RootWindow.Visible) {
+			} else if (!workbench.Visible) {
 				// restore memento if the root window has been hidden before
 				var memento = IdeApp.Preferences.WorkbenchMemento.Value;
 				workbench.Memento = memento;
@@ -173,19 +172,19 @@ namespace MonoDevelop.Ide.Gui
 
 		internal void EnsureShown ()
 		{
-			if (!RootWindow.Visible)
+			if (!workbench.Visible)
 				Present ();
 		}
 
 		internal void Hide ()
 		{
-			if (RootWindow.Visible) {
+			if (workbench.Visible) {
 				IdeApp.Preferences.WorkbenchMemento.Value = (Properties)workbench.Memento;
 				// FIXME: On mac the window can not be hidden while in fullscreen, we should unllscreen first and then hide
-				if (Platform.IsMac && IdeServices.DesktopService.GetIsFullscreen (RootWindow)) {
+				if (Platform.IsMac && IdeServices.DesktopService.GetIsFullscreen (workbench.ToplevelWindow)) {
 					return;
 				}
-				RootWindow.Hide ();
+				workbench.Hide ();
 			}
 		}
 		
@@ -205,13 +204,8 @@ namespace MonoDevelop.Ide.Gui
 				}
 			}
 
-			if (showDirtyDialog) {
-				using (var dlg = new DirtyFilesDialog ()) {
-					dlg.Modal = true;
-					if (MessageService.ShowCustomDialog (dlg, workbench) != (int)Gtk.ResponseType.Ok)
-						return false;
-				}
-			}
+			if (showDirtyDialog && !workbench.ConfirmCloseDirtyFiles ())
+				return false;
 
 			if (!await IdeApp.Workspace.Close (false, false))
 				return false;
@@ -281,10 +275,8 @@ namespace MonoDevelop.Ide.Gui
 			}
 		}
 
-		public Gtk.Window RootWindow {
-			get { return workbench; }
-		}
-		
+		internal IWorkbenchShell Shell => workbench;
+
 		/// <summary>
 		/// When set to <c>true</c>, opened documents will automatically be reloaded when a change in the underlying
 		/// file is detected (unless the document has unsaved changes)
@@ -298,27 +290,12 @@ namespace MonoDevelop.Ide.Gui
 			get {
 				if (IdeServices.DesktopService.IsModalDialogRunning ())
 					return false;
-				var windows = Gtk.Window.ListToplevels ();
-				var toplevel = windows.FirstOrDefault (x => x.HasToplevelFocus);
-				if (toplevel == null)
-					return false;
-				if (toplevel == RootWindow)
-					return true;
-				#if WIN32
-				var app = System.Windows.Application.Current;
-				if (app != null) {
-					var wpfWindow = app.Windows.OfType<System.Windows.Window>().SingleOrDefault (x => x.IsActive);
-					if (wpfWindow != null)
-						return true;
-				}
-				#endif
-				var dock = toplevel as DockFloatingWindow;
-				return dock != null && dock.DockParent == RootWindow;
+				return workbench.HasAnyToplevelFocus;
 			}
 		}
 
 		public bool Visible {
-			get { return RootWindow.Visible; }
+			get { return workbench.Visible; }
 		}
 		
 		public void Present ()
@@ -327,20 +304,20 @@ namespace MonoDevelop.Ide.Gui
 			// Very important: see https://github.com/mono/monodevelop/pull/6064
 			// Otherwise the editor may not be focused on IDE startup and can't be
 			// focused even by clicking with the mouse.
-			RootWindow.Visible = true;
+			workbench.Visible = true;
 
 			//HACK: window resets its size on Win32 on Present if it was maximized by snapping to top edge of screen
 			//partially work around this by avoiding the present call if it's already toplevel
-			if (Platform.IsWindows && RootWindow.HasToplevelFocus)
+			if (Platform.IsWindows && workbench.HasToplevelFocus)
 				return;
 
-			RootWindow.Deiconify ();
-			RootWindow.Visible = true;
+			workbench.Deiconify ();
+			workbench.Visible = true;
 
 			//FIXME: this should do a "request for attention" dock bounce on MacOS but only in some cases.
 			//Doing it for all Present calls is excessive and annoying. Maybe we have too many Present calls...
 			//Mono.TextEditor.GtkWorkarounds.PresentWindowWithNotification (RootWindow);
-			RootWindow.Present ();
+			workbench.Present ();
 		}
 
 		public void GrabDesktopFocus ()
@@ -348,7 +325,7 @@ namespace MonoDevelop.Ide.Gui
 			if (!Visible)
 				Present ();
 			else
-				IdeServices.DesktopService.GrabDesktopFocus (RootWindow);
+				workbench.GrabDesktopFocus ();
 		}
 				
 		public bool FullScreen {
@@ -384,12 +361,12 @@ namespace MonoDevelop.Ide.Gui
 
 		public void ShowCommandBar (string barId)
 		{
-			workbench.Toolbar.ShowCommandBar (barId);
+			workbench.ShowCommandBar (barId);
 		}
 		
 		public void HideCommandBar (string barId)
 		{
-			workbench.Toolbar.HideCommandBar (barId);
+			workbench.HideCommandBar (barId);
 		}
 
 		public void ShowInfoBar (bool inActiveView, InfoBarOptions options)
@@ -401,15 +378,9 @@ namespace MonoDevelop.Ide.Gui
 			}
 
 			if (infoBarHost == null)
-				infoBarHost = IdeApp.Workbench.RootWindow as IInfoBarHost;
+				infoBarHost = IdeApp.Workbench.Shell as IInfoBarHost;
 
 			infoBarHost?.AddInfoBar (options);
-		}
-
-		internal MonoDevelop.Components.MainToolbar.MainToolbarController Toolbar {
-			get {
-				return workbench.Toolbar;
-			}
 		}
 
 		public Pad GetPad<T> ()
@@ -656,67 +627,6 @@ namespace MonoDevelop.Ide.Gui
 			return documentManager.NewDocument (defaultName, mimeType, content);
 		}
 
-		public void ShowGlobalPreferencesDialog (Gtk.Window parentWindow)
-		{
-			ShowGlobalPreferencesDialog (parentWindow, null);
-		}
-		
-		static Properties properties = ((Properties) PropertyService.Get (
-			"MonoDevelop.TextEditor.Document.Document.DefaultDocumentAggregatorProperties",
-			new Properties()));
-
-		public void ShowGlobalPreferencesDialog (Window parentWindow, string panelId, Action<OptionsDialog> configurationAction = null)
-		{
-			if (parentWindow == null && IdeApp.Workbench.RootWindow.Visible)
-				parentWindow = IdeApp.Workbench.RootWindow;
-
-			OptionsDialog ops = new OptionsDialog (
-				parentWindow,
-				properties,
-				"/MonoDevelop/Ide/GlobalOptionsDialog");
-
-			ops.Title = Platform.IsWindows
-				? GettextCatalog.GetString ("Options")
-				: GettextCatalog.GetString ("Preferences");
-
-			try {
-				if (panelId != null)
-					ops.SelectPanel (panelId);
-				if (configurationAction != null)
-					configurationAction (ops);
-				if (MessageService.RunCustomDialog (ops, parentWindow) == (int) Gtk.ResponseType.Ok) {
-					PropertyService.SaveProperties ();
-					MonoDevelop.Projects.Policies.PolicyService.SavePolicies ();
-				}
-			} finally {
-				ops.Destroy ();
-				ops.Dispose ();
-			}
-		}
-		
-		public void ShowDefaultPoliciesDialog (Window parentWindow)
-		{
-			ShowDefaultPoliciesDialog (parentWindow, null);
-		}
-		
-		public void ShowDefaultPoliciesDialog (Window parentWindow, string panelId)
-		{
-			if (parentWindow == null)
-				parentWindow = IdeServices.DesktopService.GetFocusedTopLevelWindow ();
-
-			var ops = new DefaultPolicyOptionsDialog (parentWindow);
-
-			try {
-				if (panelId != null)
-					ops.SelectPanel (panelId);
-				
-				MessageService.RunCustomDialog (ops, parentWindow);
-			} finally {
-				ops.Destroy ();
-				ops.Dispose ();
-			}
-		}
-		
 		public StringTagModelDescription GetStringTagModelDescription ()
 		{
 			StringTagModelDescription model = new StringTagModelDescription ();
@@ -789,197 +699,12 @@ namespace MonoDevelop.Ide.Gui
 		
 		void OnStoringWorkspaceUserPreferences (object s, UserPreferencesEventArgs args)
 		{
-			WorkbenchUserPrefs prefs = new WorkbenchUserPrefs ();
-			var nbId = 0;
-			var fwId = 1;
-
-			foreach (var window in DockWindow.GetAllWindows ()) {
-				int x, y;
-				window.GetPosition (out x, out y);
-				var fwp = new FloatingWindowUserPrefs {
-					WindowId = fwId,
-					X = x,
-					Y = y,
-					Width = window.Allocation.Width,
-					Height = window.Allocation.Height
-				};
-
-				foreach (var nb in window.Container.GetNotebooks ())
-					AddNotebookDocuments (args, fwp.Files, nb, nbId++);
-
-				if (fwp.Files.Count > 0) {
-					prefs.FloatingWindows.Add (fwp);
-					fwId++;
-				}
-			}
-
-			var mainContainer = workbench.TabControl.Container;
-
-			foreach (var nb in mainContainer.GetNotebooks ())
-				AddNotebookDocuments (args, prefs.Files, nb, nbId++);
-
-			foreach (Pad pad in Pads) {
-				IMementoCapable mc = pad.GetMementoCapable ();
-				if (mc != null) {
-					ICustomXmlSerializer mem = mc.Memento;
-					if (mem != null) {
-						PadUserPrefs data = new PadUserPrefs ();
-						data.Id = pad.Id;
-						StringWriter w = new StringWriter ();
-						XmlTextWriter tw = new XmlTextWriter (w);
-						mem.WriteTo (tw);
-						XmlDocument doc = new XmlDocument ();
-						doc.LoadXml (w.ToString ());
-						data.State = doc.DocumentElement;
-						prefs.Pads.Add (data);
-					}
-				}
-			}
-			
-			if (ActiveDocument != null)
-				prefs.ActiveDocument = FileService.AbsoluteToRelativePath (args.Item.BaseDirectory, ActiveDocument.FileName);
-			
-			args.Properties.SetValue ("MonoDevelop.Ide.Workbench", prefs);
-		}
-
-		static void AddNotebookDocuments (UserPreferencesEventArgs args, List<DocumentUserPrefs> files, DockNotebook notebook, int notebookId)
-		{
-			foreach (var tab in notebook.Tabs) {
-				var sdiwindow = (SdiWorkspaceWindow)tab.Content;
-				var document = sdiwindow.Document;
-				if (!String.IsNullOrEmpty (document.FileName)) {
-					var dp = CreateDocumentPrefs (args, document);
-					dp.NotebookId = notebookId;
-					dp.IsPinned = tab.IsPinned;
-					files.Add (dp);
-				}
-			}
-		}
-
-		static DocumentUserPrefs CreateDocumentPrefs (UserPreferencesEventArgs args, Document document)
-		{
-			string path = (string)document.OriginalFileName ?? document.FileName;
-
-			var dp = new DocumentUserPrefs ();
-			dp.FileName = FileService.AbsoluteToRelativePath (args.Item.BaseDirectory, path);
-			if (document.GetContent<ITextView> () is ITextView view) {
-				var pos = view.Caret.Position.BufferPosition;
-				var line = pos.Snapshot.GetLineFromPosition (pos.Position);
-				dp.Line = line.LineNumber + 1;
-				dp.Column = pos.Position - line.Start + 1;
-			}
-
-			try {
-				var tab = ((SdiWorkspaceWindow)document.Window).DockNotebookTab;
-				if (tab != null) {
-					dp.IsPinned = tab.IsPinned;
-				}
-			} catch (Exception ex) {
-				LoggingService.LogInternalError (ex);
-			}
-
-			return dp;
+			workbench.StoreUserPreferences (this, args);
 		}
 
 		async Task OnLoadingWorkspaceUserPreferences (object s, UserPreferencesEventArgs args)
 		{
-			WorkbenchUserPrefs prefs = args.Properties.GetValue<WorkbenchUserPrefs> ("MonoDevelop.Ide.Workbench");
-			if (prefs == null)
-				return;
-
-			try {
-				IdeApp.Workbench.LockActiveWindowChangeEvent ();
-				IdeServices.NavigationHistoryService.LogActiveDocument ();
-
-				var docViews = new List<Tuple<Document, string>> ();
-				FilePath baseDir = args.Item.BaseDirectory;
-				var floatingWindows = new List<DockWindow> ();
-
-				using (ProgressMonitor pm = ProgressMonitors.GetStatusProgressMonitor (GettextCatalog.GetString ("Loading workspace documents"), Stock.StatusSolutionOperation, true)) {
-
-					var docList = prefs.Files.Distinct (new DocumentUserPrefsFilenameComparer ()).OrderBy (d => d.NotebookId).ToList ();
-					await OpenDocumentsInContainer (pm, baseDir, docViews, docList, workbench.TabControl.Container);
-
-					foreach (var fw in prefs.FloatingWindows) {
-						var dockWindow = new DockWindow ();
-						dockWindow.Move (fw.X, fw.Y);
-						dockWindow.Resize (fw.Width, fw.Height);
-						docList = fw.Files.Distinct (new DocumentUserPrefsFilenameComparer ()).OrderBy (d => d.NotebookId).ToList ();
-						await OpenDocumentsInContainer (pm, baseDir, docViews, docList, dockWindow.Container);
-						floatingWindows.Add (dockWindow);
-					}
-
-					// Note: At this point, the progress monitor will be disposed which causes the gtk main-loop to be pumped.
-					// This is EXTREMELY important, because without this main-loop pumping action, the next foreach() loop will
-					// not cause the Solution tree-view to properly expand, nor will the ActiveDocument be set properly.
-				}
-
-				string currentFileName = prefs.ActiveDocument != null ? baseDir.Combine (prefs.ActiveDocument).FullPath : null;
-
-				Document activeDoc = null;
-				foreach (var t in docViews) {
-					if (t.Item2 == currentFileName)
-						activeDoc = t.Item1;
-				}
-
-				if (activeDoc == null && docViews.Count > 0)
-					activeDoc = docViews [0].Item1;
-
-				foreach (PadUserPrefs pi in prefs.Pads) {
-					foreach (Pad pad in IdeApp.Workbench.Pads) {
-
-						if (pi.Id == pad.Id) {
-							pad.InternalContent.SetPreferences(pi);
-							break;
-						}
-					}
-				}
-
-				foreach (var w in floatingWindows)
-					w.ShowAll ();
-
-				if (activeDoc != null) {
-					activeDoc.RunWhenLoaded (activeDoc.Select);
-				}
-
-			} finally {
-				IdeApp.Workbench.UnlockActiveWindowChangeEvent ();
-			}
-		}
-
-		async Task<bool> OpenDocumentsInContainer (ProgressMonitor pm, FilePath baseDir, List<Tuple<Document, string>> docViews, List<DocumentUserPrefs> list, DockNotebookContainer container)
-		{
-			int currentNotebook = -1;
-			DockNotebook nb = container.GetFirstNotebook ();
-
-			foreach (var doc in list) {
-				string fileName = baseDir.Combine (doc.FileName).FullPath;
-				if (GetDocument(fileName) == null && File.Exists (fileName)) {
-					if (doc.NotebookId != currentNotebook) {
-						if (currentNotebook != -1 || nb == null)
-							nb = container.InsertRight (null);
-						currentNotebook = doc.NotebookId;
-					}
-					// TODO: Get the correct project.
-					var document = await documentManager.BatchOpenDocument (pm, fileName, null, doc.Line, doc.Column, nb);
-
-					if (document != null) {
-
-						try {
-							var tab = ((SdiWorkspaceWindow)document.Window).DockNotebookTab;
-							if (tab != null) {
-								tab.IsPinned = doc.IsPinned;
-							}
-						} catch (Exception ex) {
-							LoggingService.LogInternalError (ex);
-						}
-
-						var t = new Tuple<Document,string> (document, fileName);
-						docViews.Add (t);
-					}
-				}
-			}
-			return true;
+			await workbench.LoadUserPreferences (this, args);
 		}
 
 		internal Pad FindPad (PadContent padContent)
@@ -1056,74 +781,6 @@ namespace MonoDevelop.Ide.Gui
 			tabsChangedTimer.AutoReset = false;
 			tabsChangedTimer.Elapsed += DisposeTimerAndSave;
 			tabsChangedTimer.Start ();
-		}
-	}
-	
-	public class FileSaveInformation
-	{
-		FilePath fileName;
-		public FilePath FileName {
-			get {
-				return fileName;
-			}
-			set {
-				fileName = value.CanonicalPath;
-				if (fileName.IsNullOrEmpty)
-					LoggingService.LogError ("FileName == null\n" + Environment.StackTrace);
-			}
-		}
-		
-		public Encoding Encoding { get; set; }
-		
-		public FileSaveInformation (FilePath fileName, Encoding encoding = null)
-		{
-			this.FileName = fileName;
-			this.Encoding = encoding;
-		}
-	}
-
-	[Flags]
-	public enum OpenDocumentOptions
-	{
-		None = 0,
-		BringToFront = 1,
-		CenterCaretLine = 1 << 1,
-		HighlightCaretLine = 1 << 2,
-		OnlyInternalViewer = 1 << 3,
-		OnlyExternalViewer = 1 << 4,
-		TryToReuseViewer = 1 << 5,
-		
-		Default = BringToFront | CenterCaretLine | HighlightCaretLine | TryToReuseViewer,
-		Debugger = BringToFront | CenterCaretLine | TryToReuseViewer,
-		DefaultInternal = Default | OnlyInternalViewer,
-	}
-
-	class OpenDocumentMetadata : CounterMetadata
-	{
-		public OpenDocumentMetadata ()
-		{
-		}
-
-		// CounterMetadata already has a Result property which isn't a string
-		// but we can overwrite the property directly in the dictionary
-		public string ResultString {
-			get => (string)Properties["Result"];
-			set => Properties["Result"] = value;
-		}
-
-		public string EditorType {
-			get => GetProperty<string> ();
-			set => SetProperty (value);
-		}
-
-		public string OwnerProjectGuid {
-			get => GetProperty<string> ();
-			set => SetProperty (value);
-		}
-
-		public string Extension {
-			get => GetProperty<string> ();
-			set => SetProperty (value);
 		}
 	}
 }

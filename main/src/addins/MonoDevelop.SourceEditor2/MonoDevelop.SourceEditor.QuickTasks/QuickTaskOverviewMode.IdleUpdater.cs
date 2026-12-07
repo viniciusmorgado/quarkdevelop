@@ -28,12 +28,15 @@ using System;
 using System.Collections.Generic;
 using Gdk;
 using MonoDevelop.Ide;
+using Quark.Gtk;
 using MonoDevelop.Components;
+using Quark.Gtk.Components;
 using MonoDevelop.Ide.Editor.Extension;
 using System.Threading;
 using MonoDevelop.Core.Text;
 using MonoDevelop.Ide.Editor.Highlighting;
 using MonoDevelop.Ide.Gui;
+using Quark.Gtk.Gui;
 
 namespace MonoDevelop.SourceEditor.QuickTasks
 {
@@ -89,7 +92,7 @@ namespace MonoDevelop.SourceEditor.QuickTasks
 				state.ColorCache [IndicatorDrawingState.UsageColor] = SyntaxHighlightingService.GetColor (mode.TextEditor.EditorTheme, EditorThemeColors.Foreground);
 				state.ColorCache [IndicatorDrawingState.UsageColor].Alpha = 0.4;
 
-				state.ColorCache [IndicatorDrawingState.FocusColor] = Styles.FocusColor.ToCairoColor ();
+				state.ColorCache [IndicatorDrawingState.FocusColor] = Styles.FocusColor.ToCairoColor ().ToHslColor ();
 
 				state.ColorCache [IndicatorDrawingState.ChangingUsagesColor] = SyntaxHighlightingService.GetColor (mode.TextEditor.EditorTheme, EditorThemeColors.ChangingUsagesRectangle);
 				if (state.ColorCache [IndicatorDrawingState.ChangingUsagesColor].Alpha == 0.0)

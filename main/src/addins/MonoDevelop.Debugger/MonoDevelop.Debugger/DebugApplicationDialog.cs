@@ -26,7 +26,7 @@
 using System;
 using System.Collections.Generic;
 
-using MonoDevelop.Components.AtkCocoaHelper;
+using Quark.Gtk.Components.AtkCocoaHelper;
 using MonoDevelop.Core;
 
 namespace MonoDevelop.Debugger

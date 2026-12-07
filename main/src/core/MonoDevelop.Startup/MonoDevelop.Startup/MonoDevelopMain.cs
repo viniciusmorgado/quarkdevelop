@@ -29,7 +29,7 @@
 using System;
 using System.Runtime.CompilerServices;
 using System.Threading.Tasks;
-using MonoDevelop.Ide;
+using Quark.Gtk;
 
 namespace MonoDevelop.Startup
 {
@@ -47,7 +47,7 @@ namespace MonoDevelop.Startup
 		[MethodImpl (MethodImplOptions.NoInlining)]
 		static int Run (string[] args)
 		{
-			return IdeStartup.Main (args);
+			return GtkIdeStartup.Main (args);
 		}
 	}
 }

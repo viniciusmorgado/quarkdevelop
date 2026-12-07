@@ -89,11 +89,11 @@ namespace MonoDevelop.Debugger
 		readonly TextEntry entryPrintExpression = new TextEntry () { PlaceholderText = GettextCatalog.GetString ("e.g. Value of 'name' is {name}") };
 
 		// Warning icon
-		readonly Components.InformationPopoverWidget warningFunction = new Components.InformationPopoverWidget () { Severity = Ide.Tasks.TaskSeverity.Warning };
-		readonly Components.InformationPopoverWidget warningLocation = new Components.InformationPopoverWidget () { Severity = Ide.Tasks.TaskSeverity.Warning };
-		readonly Components.InformationPopoverWidget warningException = new Components.InformationPopoverWidget () { Severity = Ide.Tasks.TaskSeverity.Warning };
-		readonly Components.InformationPopoverWidget warningCondition = new Components.InformationPopoverWidget () { Severity = Ide.Tasks.TaskSeverity.Warning };
-		readonly Components.InformationPopoverWidget warningPrintExpression = new Components.InformationPopoverWidget () { Severity = Ide.Tasks.TaskSeverity.Warning };
+		readonly Quark.Gtk.Components.InformationPopoverWidget warningFunction = new Quark.Gtk.Components.InformationPopoverWidget () { Severity = Ide.Tasks.TaskSeverity.Warning };
+		readonly Quark.Gtk.Components.InformationPopoverWidget warningLocation = new Quark.Gtk.Components.InformationPopoverWidget () { Severity = Ide.Tasks.TaskSeverity.Warning };
+		readonly Quark.Gtk.Components.InformationPopoverWidget warningException = new Quark.Gtk.Components.InformationPopoverWidget () { Severity = Ide.Tasks.TaskSeverity.Warning };
+		readonly Quark.Gtk.Components.InformationPopoverWidget warningCondition = new Quark.Gtk.Components.InformationPopoverWidget () { Severity = Ide.Tasks.TaskSeverity.Warning };
+		readonly Quark.Gtk.Components.InformationPopoverWidget warningPrintExpression = new Quark.Gtk.Components.InformationPopoverWidget () { Severity = Ide.Tasks.TaskSeverity.Warning };
 
 		// Combobox + Pager
 		readonly SpinButton ignoreHitCount = new SpinButton ();

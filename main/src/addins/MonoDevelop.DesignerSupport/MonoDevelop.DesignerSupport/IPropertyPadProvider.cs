@@ -27,7 +27,7 @@
 //
 
 using System;
-using MonoDevelop.Components.PropertyGrid;
+using Quark.Gtk.Components.PropertyGrid;
 using MonoDevelop.Ide.Gui;
 
 namespace MonoDevelop.DesignerSupport

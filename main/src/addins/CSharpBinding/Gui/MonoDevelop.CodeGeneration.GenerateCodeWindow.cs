@@ -16,7 +16,7 @@ namespace MonoDevelop.CodeGeneration
 
 		protected virtual void Build ()
 		{
-			MonoDevelop.Components.Gui.Initialize (this);
+			Quark.Gtk.Components.Gui.Initialize (this);
 			// Widget MonoDevelop.CodeGeneration.GenerateCodeWindow
 			this.Name = "MonoDevelop.CodeGeneration.GenerateCodeWindow";
 			this.Title = global::Mono.Unix.Catalog.GetString ("GenerateCodeWindow");

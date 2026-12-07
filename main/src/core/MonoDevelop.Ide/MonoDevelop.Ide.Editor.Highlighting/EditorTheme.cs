@@ -29,7 +29,6 @@ using Xwt.Drawing;
 using System.Collections.Generic;
 using MonoDevelop.Core;
 using System.Linq;
-using Cairo;
 using System.Collections.Immutable;
 
 namespace MonoDevelop.Ide.Editor.Highlighting
@@ -313,7 +312,7 @@ namespace MonoDevelop.Ide.Editor.Highlighting
 			return FontStyle.Normal;
 		}
 
-		internal Cairo.Color GetForeground (ChunkStyle chunkStyle)
+		internal HslColor GetForeground (ChunkStyle chunkStyle)
 		{
 			if (chunkStyle.TransparentForeground) {
 				return GetColor (ScopeStack.Empty).Foreground;

@@ -33,9 +33,11 @@ using Gtk;
 using Mono.TextEditor;
 using MonoDevelop.Core;
 using MonoDevelop.Ide.Gui;
+using Quark.Gtk.Gui;
 using MonoDevelop.Ide.Gui.Content;
 using MonoDevelop.Ide.CodeCompletion;
 using MonoDevelop.Components.Commands;
+using Quark.Gtk.Components.Commands;
 using Mono.TextEditor.Highlighting;
 using MonoDevelop.Ide.CodeTemplates;
 using Mono.Addins;
@@ -44,7 +46,9 @@ using MonoDevelop.Ide;
 using MonoDevelop.Ide.CodeFormatting;
 using MonoDevelop.Ide.TypeSystem;
 using MonoDevelop.Components;
+using Quark.Gtk.Components;
 using MonoDevelop.Ide.Editor.Extension;
+using Quark.Gtk.Editor.Extension;
 using MonoDevelop.Ide.Editor;
 using MonoDevelop.Ide.Editor.Highlighting;
 using MonoDevelop.SourceEditor.Wrappers;
@@ -492,9 +496,9 @@ namespace MonoDevelop.SourceEditor
 				if (evt == null) {
 					var pt = LocationToPoint (this.Caret.Location);
 
-					IdeApp.CommandService.ShowContextMenu (this, pt.X, pt.Y, cset, this);
+					IdeApp.CommandService.ShowContextMenu (this.ToControl (), pt.X, pt.Y, cset, this);
 				} else {
-					IdeApp.CommandService.ShowContextMenu (this, evt, cset, this);
+					IdeApp.CommandService.ShowContextMenu (this.ToControl (), evt, cset, this);
 				}
 			} else {
 				Gtk.Menu menu = IdeApp.CommandService.CreateMenu (cset);

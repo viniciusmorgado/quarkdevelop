@@ -40,12 +40,15 @@ using MonoDevelop.Ide.Tasks;
 using MonoDevelop.Gettext.Editor;
 using MonoDevelop.Ide.Gui.Components;
 using MonoDevelop.Ide;
+using Quark.Gtk;
 using System.ComponentModel;
 using System.Threading;
 using MonoDevelop.Components;
+using Quark.Gtk.Components;
 using MonoDevelop.Ide.Editor;
 using MonoDevelop.Core.Text;
 using MonoDevelop.Ide.Gui;
+using Quark.Gtk.Gui;
 
 namespace MonoDevelop.Gettext
 {
@@ -100,10 +103,10 @@ namespace MonoDevelop.Gettext
 			//FIXME: avoid unnecessary creation of old treeview
 			scrolledwindow1.Remove (treeviewEntries);
 			treeviewEntries.Destroy ();
-			treeviewEntries = new MonoDevelop.Components.ContextMenuTreeView ();
+			treeviewEntries = new Quark.Gtk.Components.ContextMenuTreeView ();
 			treeviewEntries.ShowAll ();
 			scrolledwindow1.Add (treeviewEntries);
-			((MonoDevelop.Components.ContextMenuTreeView)treeviewEntries).DoPopupMenu = ShowPopup;
+			((Quark.Gtk.Components.ContextMenuTreeView)treeviewEntries).DoPopupMenu = ShowPopup;
 			
 			this.headersEditor = new CatalogHeadersWidget ();
 			this.notebookPages.AppendPage (headersEditor, new Gtk.Label ());
@@ -244,8 +247,8 @@ namespace MonoDevelop.Gettext
 			scrolledwindowOriginal.ReplaceWithWidget (CreateEditorFrame (texteditorOriginal)).ShowAll ();
 			scrolledwindowPlural.ReplaceWithWidget (CreateEditorFrame (texteditorPlural)).ShowAll ();
 			var insensitiveBase = this.GetStyleBaseColor (Gtk.StateType.Insensitive).ToGdkColor ();
-			Gtk3BaseColor.Set (texteditorOriginal, insensitiveBase);
-			Gtk3BaseColor.Set (texteditorPlural, insensitiveBase);
+			Gtk3BaseColor.Set (texteditorOriginal.ToGtkWidget (), insensitiveBase);
+			Gtk3BaseColor.Set (texteditorPlural.ToGtkWidget (), insensitiveBase);
 			this.texteditorOriginal.Options = DefaultSourceEditorOptions.PlainEditor;
 			this.texteditorPlural.Options = DefaultSourceEditorOptions.PlainEditor;
 			this.texteditorOriginal.IsReadOnly = true;
@@ -260,7 +263,7 @@ namespace MonoDevelop.Gettext
 		static Frame CreateEditorFrame (TextEditor editor)
 		{
 			var frame = new Frame { ShadowType = ShadowType.In };
-			frame.Add (editor);
+			frame.Add (editor.ToGtkWidget ());
 			return frame;
 		}
 

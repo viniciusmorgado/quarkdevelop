@@ -30,6 +30,7 @@
 
 using System;
 using MonoDevelop.Components;
+using Quark.Gtk.Components;
 using MonoDevelop.Core;
 using MonoDevelop.Ide.Gui.Content;
 using System.Threading.Tasks;
@@ -72,7 +73,7 @@ namespace MonoDevelop.Gettext.Editor
 			poEditorWidget.Catalog = catalog;
 			poEditorWidget.POFileName = fileName;
 			poEditorWidget.UpdateRules (System.IO.Path.GetFileNameWithoutExtension (fileName));
-			return poEditorWidget;
+			return poEditorWidget.ToControl ();
 		}
 
 		protected override Task OnSave ()

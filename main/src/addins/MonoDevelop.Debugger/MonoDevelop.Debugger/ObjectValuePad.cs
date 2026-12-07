@@ -33,7 +33,9 @@ using Mono.Debugging.Client;
 
 using MonoDevelop.Core;
 using MonoDevelop.Ide.Gui;
+using Quark.Gtk.Gui;
 using MonoDevelop.Components;
+using Quark.Gtk.Components;
 
 namespace MonoDevelop.Debugger
 {
@@ -71,7 +73,7 @@ namespace MonoDevelop.Debugger
 					var treeView = controller.GetGtkControl (ObjectValueTreeViewFlags.ObjectValuePadFlags);
 					treeView.Show ();
 
-					fontChanger = new PadFontChanger (treeView, treeView.SetCustomFont, treeView.QueueResize);
+					fontChanger = new PadFontChanger (treeView.ToControl (), treeView.SetCustomFont, treeView.QueueResize);
 
 					var scrolled = new ScrolledWindow {
 						HscrollbarPolicy = PolicyType.Automatic,
@@ -80,7 +82,7 @@ namespace MonoDevelop.Debugger
 					scrolled.Add (treeView);
 					scrolled.Show ();
 
-					control = scrolled;
+					control = scrolled.ToControl ();
 				}
 			} else {
 				LoggingService.LogInfo ("Using old ObjectValueTreeView for {0}", allowWatchExpressions ? "Watch Pad" : "Locals Pad");
@@ -89,7 +91,7 @@ namespace MonoDevelop.Debugger
 				tree.AllowEditing = true;
 				tree.Show ();
 
-				fontChanger = new PadFontChanger (tree, tree.SetCustomFont, tree.QueueResize);
+				fontChanger = new PadFontChanger (tree.ToControl (), tree.SetCustomFont, tree.QueueResize);
 
 				var scrolled = new ScrolledWindow {
 					HscrollbarPolicy = PolicyType.Automatic,
@@ -98,7 +100,7 @@ namespace MonoDevelop.Debugger
 				scrolled.Add (tree);
 				scrolled.Show ();
 
-				control = scrolled;
+				control = scrolled.ToControl ();
 			}
 
 			DebuggingService.CurrentFrameChanged += OnFrameChanged;

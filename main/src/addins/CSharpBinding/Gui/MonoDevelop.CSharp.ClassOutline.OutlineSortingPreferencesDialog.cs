@@ -8,7 +8,7 @@ namespace MonoDevelop.CSharp.ClassOutline
 		
 		private global::Gtk.Label label;
 		
-		private global::MonoDevelop.Ide.Gui.Components.PriorityList priorityList;
+		private global::Quark.Gtk.Gui.Components.PriorityList priorityList;
 		
 		private global::Gtk.Button buttonCancel;
 		
@@ -16,7 +16,7 @@ namespace MonoDevelop.CSharp.ClassOutline
 
 		protected virtual void Build ()
 		{
-			MonoDevelop.Components.Gui.Initialize (this);
+			Quark.Gtk.Components.Gui.Initialize (this);
 			// Widget MonoDevelop.CSharp.ClassOutline.OutlineSortingPreferencesDialog
 			this.Name = "MonoDevelop.CSharp.ClassOutline.OutlineSortingPreferencesDialog";
 			this.Title = global::Mono.Unix.Catalog.GetString ("Document Outline Preferences");
@@ -44,7 +44,7 @@ namespace MonoDevelop.CSharp.ClassOutline
 			w2.Expand = false;
 			w2.Fill = false;
 			// Container child vbox2.Gtk.Box+BoxChild
-			this.priorityList = new global::MonoDevelop.Ide.Gui.Components.PriorityList ();
+			this.priorityList = new global::Quark.Gtk.Gui.Components.PriorityList ();
 			this.priorityList.Name = "priorityList";
 			this.vbox2.Add (this.priorityList);
 			global::Gtk.Box.BoxChild w3 = ((global::Gtk.Box.BoxChild)(this.vbox2 [this.priorityList]));

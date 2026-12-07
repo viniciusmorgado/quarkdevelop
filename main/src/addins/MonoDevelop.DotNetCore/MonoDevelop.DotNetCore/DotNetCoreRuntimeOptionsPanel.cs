@@ -25,8 +25,10 @@
 // THE SOFTWARE.
 
 using MonoDevelop.Components;
+using Quark.Gtk.Components;
 using MonoDevelop.DotNetCore.Gui;
 using MonoDevelop.Ide.Gui.Dialogs;
+using Quark.Gtk.Gui.Dialogs;
 using MonoDevelop.Projects;
 
 namespace MonoDevelop.DotNetCore
@@ -38,7 +40,7 @@ namespace MonoDevelop.DotNetCore
 		public override Control CreatePanelWidget ()
 		{
 			widget = new DotNetCoreRuntimeOptionsPanelWidget ((DotNetProject)ConfiguredProject);
-			return widget;
+			return widget.ToControl ();
 		}
 
 		public override void ApplyChanges()

@@ -37,7 +37,7 @@ namespace MonoDevelop.Ide.Gui.Components
 	public class NodeCommandHandler: ICommandRouter
 	{
 		ITreeNavigator[] currentNodes;
-		ExtensibleTreeView tree;
+		IExtensibleTreeView tree;
 		object nextTarget;
 		CanDeleteFlags canDeleteFlags;
 
@@ -49,7 +49,7 @@ namespace MonoDevelop.Ide.Gui.Components
 			Multiple = 4
 		}
 		
-		internal void Initialize (ExtensibleTreeView tree)
+		internal void Initialize (IExtensibleTreeView tree)
 		{
 			this.tree = tree;
 		}
@@ -82,7 +82,7 @@ namespace MonoDevelop.Ide.Gui.Components
 			get { return currentNodes [0]; }
 		}
 		
-		protected ExtensibleTreeView Tree {
+		protected IExtensibleTreeView Tree {
 			get { return tree; }
 		}
 

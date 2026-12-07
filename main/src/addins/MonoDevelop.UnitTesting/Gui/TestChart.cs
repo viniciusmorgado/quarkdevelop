@@ -30,7 +30,7 @@ using System;
 using System.Collections;
 using Gtk;
 using Gdk;
-using MonoDevelop.Components.Chart;
+using Quark.Gtk.Components.Chart;
 using MonoDevelop.Core;
 
 namespace MonoDevelop.UnitTesting

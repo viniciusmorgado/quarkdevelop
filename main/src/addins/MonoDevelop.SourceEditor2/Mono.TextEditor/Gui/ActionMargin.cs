@@ -26,6 +26,7 @@
 using System;
 using System.Linq;
 using MonoDevelop.Components;
+using Quark.Gtk.Components;
 using MonoDevelop.Ide.Editor;
 using MonoDevelop.Ide.Editor.Highlighting;
 
@@ -73,7 +74,7 @@ namespace Mono.TextEditor
 			}
 			cr.Rectangle (x, y, Width, lineHeight);
 
-			cr.SetSourceColor (SyntaxHighlightingService.GetColor (editor.EditorTheme, EditorThemeColors.LineNumbersBackground));
+			cr.SetSourceColor (SyntaxHighlightingService.GetColor (editor.EditorTheme, EditorThemeColors.LineNumbersBackground).ToCairoColor ());
 			cr.Fill ();
 		}
 

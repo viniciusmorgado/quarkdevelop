@@ -29,7 +29,6 @@
 using System;
 using MonoDevelop.Core;
 using MonoDevelop.Core.ProgressMonitoring;
-using Gtk;
 
 namespace MonoDevelop.Ide.Gui
 {
@@ -42,8 +41,8 @@ namespace MonoDevelop.Ide.Gui
 		{
 			this.title = title;
 			if (!iconName.IsNull) {
-				Application.Invoke ((o, args) => {
-					var img = ImageService.GetIcon (iconName, IconSize.Menu);
+				DispatchService.Invoke (() => {
+					var img = ImageService.GetIcon (iconName, StockIconSize.Menu);
 					icon = IdeApp.Workbench.StatusBar.ShowStatusIcon (img);
 					icon.Title = GettextCatalog.GetString ("Background Progress");
 					icon.Help = GettextCatalog.GetString ("An operation is occuring in the background");
@@ -63,7 +62,7 @@ namespace MonoDevelop.Ide.Gui
 			else
 				tip = string.Format ("{0} ({1}%)\n{2}", title, (int)(Progress * 100), CurrentTaskName);
 				
-			Application.Invoke ((o, args) => {
+			DispatchService.Invoke (() => {
 				if (icon != null)
 					icon.ToolTip = tip;
 			});
@@ -72,7 +71,7 @@ namespace MonoDevelop.Ide.Gui
 		protected override void OnDispose (bool disposing)
 		{
 			base.OnDispose (disposing);
-			Application.Invoke ((o, args) => {
+			DispatchService.Invoke (() => {
 				if (icon != null) {
 					icon.Dispose ();
 					icon = null;

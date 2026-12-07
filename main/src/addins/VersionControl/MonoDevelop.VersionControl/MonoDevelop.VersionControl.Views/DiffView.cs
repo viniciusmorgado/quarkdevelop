@@ -27,6 +27,7 @@ using System;
 using MonoDevelop.Ide.Gui;
 using System.Collections.Generic;
 using MonoDevelop.Components;
+using Quark.Gtk.Components;
 using MonoDevelop.Core;
 using MonoDevelop.Ide.Gui.Content;
 using MonoDevelop.Ide.Gui.Documents;
@@ -65,7 +66,7 @@ namespace MonoDevelop.VersionControl.Views
 		{
 			CreateWiget ();
 			widget.SetToolbar (view.GetToolbar ());
-			return widget;
+			return widget.ToControl ();
 		}
 
 		public ComparisonWidget ComparisonWidget {

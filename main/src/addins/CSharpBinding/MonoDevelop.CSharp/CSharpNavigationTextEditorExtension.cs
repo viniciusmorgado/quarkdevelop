@@ -30,6 +30,7 @@ using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.CSharp;
 using Microsoft.CodeAnalysis.Text;
 using MonoDevelop.Ide.Editor.Extension;
+using Quark.Gtk.Editor.Extension;
 using System.Threading;
 using Microsoft.CodeAnalysis.CSharp.Syntax;
 using MonoDevelop.Ide;

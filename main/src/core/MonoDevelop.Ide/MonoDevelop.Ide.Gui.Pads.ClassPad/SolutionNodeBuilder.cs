@@ -36,6 +36,7 @@ using MonoDevelop.Ide.Gui;
 using MonoDevelop.Components.Commands;
 using MonoDevelop.Ide.Gui.Components;
 using MonoDevelop.Ide.FindInFiles;
+using MonoDevelop.Ide.Presentation;
 
 namespace MonoDevelop.Ide.Gui.Pads.ClassPad
 {
@@ -290,7 +291,7 @@ namespace MonoDevelop.Ide.Gui.Pads.ClassPad
 		public void OnFindInFiles ()
 		{
 			Solution solution = (Solution) CurrentNode.DataItem;
-			FindInFilesDialog.FindInPath (solution.BaseDirectory);
+			NativeDialogs.Host.FindInFiles.FindInPath (solution.BaseDirectory);
 		}
 	}
 }

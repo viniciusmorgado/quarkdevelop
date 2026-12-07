@@ -26,12 +26,14 @@
 using System;
 using MonoDevelop.Ide.Gui.Content;
 using MonoDevelop.Components;
+using Quark.Gtk.Components;
 using System.Collections.Generic;
 using MonoDevelop.Ide.TypeSystem;
 using MonoDevelop.Core;
 using MonoDevelop.CSharp.Completion;
 using System.Linq;
 using MonoDevelop.Ide;
+using Quark.Gtk;
 using System.Text;
 using MonoDevelop.Ide.Editor;
 using MonoDevelop.Ide.Editor.Extension;
@@ -654,7 +656,7 @@ namespace MonoDevelop.CSharp
 			window.FixedRowHeight = 22;
 			window.MaxVisibleRows = 14;
 			window.SelectItem (path [index].Tag);
-			return (Window)window;
+			return window.ToWindow ();
 		}
 
 		PathEntry[] currentPath;

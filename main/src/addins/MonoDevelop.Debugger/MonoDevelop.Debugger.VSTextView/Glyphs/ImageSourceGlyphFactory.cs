@@ -2,6 +2,7 @@ using Microsoft.VisualStudio.Text.Editor;
 using Microsoft.VisualStudio.Text.Formatting;
 using Microsoft.VisualStudio.Core.Imaging;
 using MonoDevelop.Ide;
+using Quark.Gtk;
 using System;
 
 namespace MonoDevelop.Debugger

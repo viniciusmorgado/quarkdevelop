@@ -29,7 +29,8 @@ using Gtk;
 using Gdk;
 using MonoDevelop.Ide.Editor.Highlighting;
 using MonoDevelop.Components;
-using MonoDevelop.Components.AtkCocoaHelper;
+using Quark.Gtk.Components;
+using Quark.Gtk.Components.AtkCocoaHelper;
 
 namespace Mono.TextEditor
 {
@@ -80,7 +81,7 @@ namespace Mono.TextEditor
 
 		internal protected override void OptionsChanged ()
 		{
-			backgroundColor = SyntaxHighlightingService.GetColor (editor.EditorTheme, EditorThemeColors.LineNumbersBackground);
+			backgroundColor = SyntaxHighlightingService.GetColor (editor.EditorTheme, EditorThemeColors.LineNumbersBackground).ToCairoColor ();
 		}
 
 		internal protected override void MousePressed (MarginMouseEventArgs args)

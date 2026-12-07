@@ -28,9 +28,11 @@
 
 using System;
 using MonoDevelop.Components;
-using MonoDevelop.Components.AtkCocoaHelper;
+using Quark.Gtk.Components;
+using Quark.Gtk.Components.AtkCocoaHelper;
 using MonoDevelop.Projects;
 using MonoDevelop.Ide.Gui.Dialogs;
+using Quark.Gtk.Gui.Dialogs;
 using System.Collections.Generic;
 using System.Linq;
 using MonoDevelop.Core;
@@ -216,7 +218,7 @@ namespace MonoDevelop.CSharp.Project
 		
 		public override Control CreatePanelWidget()
 		{
-			return widget = new  CodeGenerationPanelWidget ();
+			return (widget = new  CodeGenerationPanelWidget ()).ToControl ();
 		}
 		
 		public override void LoadConfigData ()

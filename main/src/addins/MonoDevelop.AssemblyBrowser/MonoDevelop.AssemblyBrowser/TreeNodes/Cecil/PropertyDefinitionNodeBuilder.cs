@@ -31,6 +31,7 @@ using System.Text;
 
 using MonoDevelop.Ide.Gui.Components;
 using MonoDevelop.Ide;
+using Quark.Gtk;
 using MonoDevelop.Projects.Text;
 using ICSharpCode.Decompiler;
 using System.Threading;

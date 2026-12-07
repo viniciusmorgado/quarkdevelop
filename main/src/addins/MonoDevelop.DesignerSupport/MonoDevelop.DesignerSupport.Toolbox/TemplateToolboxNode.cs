@@ -29,6 +29,7 @@ using System.ComponentModel;
 using MonoDevelop.Core;
 using MonoDevelop.Ide.CodeTemplates;
 using MonoDevelop.Ide.Gui;
+using Quark.Gtk.Gui;
 
 namespace MonoDevelop.DesignerSupport.Toolbox
 {

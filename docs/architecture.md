@@ -19,16 +19,20 @@ flowchart TB
         tools["DotNetCore · PackageManagement · UnitTesting<br/>VersionControl.Git · Debugger · Xml · …"]
         csharpcore["CSharpBinding.Core (headless)"]
     end
-    idelib["MonoDevelop.Ide<br/>workbench, pads, commands, editor model, Roslyn workspace, MEF"]
+    gtkui["Quark.Gtk<br/>GTK 3 presentation: workbench, docking, pads, dialogs, menus, main loop"]
+    idelib["MonoDevelop.Ide<br/>application layer: commands, editor model, Roslyn workspace, MEF, presentation contracts"]
     core["MonoDevelop.Core<br/>runtime, add-in engine, project model, MSBuild evaluator, services"]
     vendor["main/vendor<br/>Xwt + Xwt.Gtk3 · vs-editor-api · Mono.Debugging · Mono.Addins.GuiGtk3"]
     pkgs["NuGet packages<br/>GtkSharp 3.24 · Mono.Addins · Roslyn 5.9 · VS Composition · LibGit2Sharp · …"]
     sdk[".NET 10 SDK (installed)<br/>MSBuild · NuGet client · netcoredbg (debugger)"]
 
-    ide --> idelib
+    ide --> gtkui
+    gtkui --> idelib
+    gtkui --> vendor
     mdtool --> core
     tests --> core
     addins --> idelib
+    addins --> gtkui
     csharpcore --> core
     idelib --> core
     idelib --> vendor
@@ -41,7 +45,8 @@ flowchart TB
 |---|---|---|
 | Core | `main/src/core/MonoDevelop.Core` | Headless. Holds the runtime and service registry, logging, the Mono.Addins engine, the project and solution model (`.sln`/`.csproj`), the in-process MSBuild evaluator (`DefaultMSBuildEngine`), `DotNetCoreTargetRuntime` ([ADR 0007](adr/0007-dotnet-target-runtime.md)) and gettext ([ADR 0014](adr/0014-localization-ngettext.md)). |
 | Builder | `main/src/core/MonoDevelop.Projects.Formats.MSBuild` (`MonoDevelop.MSBuildBuilder.dll`) | A separate process that runs real MSBuild builds and design-time builds ([ADR 0008](adr/0008-msbuild-hosting.md)). |
-| IDE | `main/src/core/MonoDevelop.Ide` | The GTK 3 workbench (docking, pads, commands), the text editor abstraction and the VS editor API, the Roslyn workspace and MEF composition, and the theme ([ADR 0011](adr/0011-gtk3-port-strategy.md), [ADR 0012](adr/0012-text-editor.md)). |
+| IDE | `main/src/core/MonoDevelop.Ide` | The application layer, without GTK: the command model, the text editor abstraction and the VS editor API, the Roslyn workspace and MEF composition, icons, and the presentation contracts (`MonoDevelop.Ide.Presentation`) that logic calls when it needs the user interface ([ADR 0012](adr/0012-text-editor.md), [ADR 0030](adr/0030-presentation-layer.md)). |
+| Presentation | `main/src/ui/Quark.Gtk` | The GTK 3 presentation, a root add-in that implements the presentation contracts: the workbench, docking, pads, dialogs, menus and toolbars, the theme and the GTK main loop ([ADR 0011](adr/0011-gtk3-port-strategy.md), [ADR 0030](adr/0030-presentation-layer.md)). `scripts/check-assemblies.cs` fails when `MonoDevelop.Core` or `MonoDevelop.Ide` references a GTK assembly. |
 | Hosts | `MonoDevelop.Startup` (the IDE executable `MonoDevelop.dll`), `src/tools/mdtool` | Framework-dependent `net10.0` executables, started with `dotnet <host>.dll`. |
 | Add-ins | `main/src/addins/*` | One assembly, or a few, per feature, each with a `*.addin.xml` manifest. |
 | Vendored forks | `main/vendor/*` | Forks with an `UPSTREAM.md` each ([ADR 0005](adr/0005-third-party-dependencies.md)): Xwt and its GTK 3 backend, the VS editor API subset, Mono.Debugging, and Mono.Addins.Gui on GTK 3. |
@@ -57,8 +62,11 @@ MonoDevelop is a set of Mono.Addins extension points. The engine is Mono.Addins 
 add-in loaded in the default `AssemblyLoadContext` ([ADR 0006](adr/0006-mono-addins-on-coreclr.md)):
 
 - `MonoDevelop.Core` and `MonoDevelop.Ide` declare extension points in their manifests, for example
-  `/MonoDevelop/Core/Runtimes`, `/MonoDevelop/ProjectModel/MSBuildItemTypes`, `/MonoDevelop/Ide/Pads`,
-  `/MonoDevelop/Ide/Commands` and `/MonoDevelop/Ide/Composition` (the assemblies scanned for MEF parts).
+  `/MonoDevelop/Core/Runtimes`, `/MonoDevelop/ProjectModel/MSBuildItemTypes`, `/MonoDevelop/Ide/Commands` and
+  `/MonoDevelop/Ide/Composition` (the assemblies scanned for MEF parts). `Quark.Gtk` declares the extension points
+  whose nodes are GTK classes, such as `/MonoDevelop/Ide/Pads`, and holds the extensions that name GTK classes
+  ([ADR 0030](adr/0030-presentation-layer.md)). `scripts/check-manifests.cs` resolves every type and extension path
+  that a manifest names.
 - Each add-in builds into `main/build/AddIns/<AddinBuildDir>`. References between add-ins are
   `Private=false`, so each assembly is shipped once. `scripts/check-assemblies.cs` rejects duplicates.
 - A host finds its add-ins through a `*.addins` file next to it. The IDE scans all of `main/build/AddIns`.
@@ -73,10 +81,10 @@ add-in loaded in the default `AssemblyLoadContext` ([ADR 0006](adr/0006-mono-add
 
 1. `MonoDevelopMain.Main` registers the MSBuild of the newest installed .NET SDK
    (`MSBuildRegistration.EnsureRegistered`, Microsoft.Build.Locator) before any MSBuild type is loaded.
-   It then calls `IdeStartup.Main`.
-2. `IdeStartup` parses the options (`--smoke-test`, `-no-redirect`, files to open), initializes GTK 3 and Xwt
-   (`ToolkitType.Gtk3`), applies the GTK theme (`GtkThemes`, `Name:dark` for dark variants) and starts
-   `Runtime.Initialize`: logging, the add-in engine and the Core services.
+   It then calls `Quark.Gtk.GtkIdeStartup.Main`, which passes the GTK presentation layer to `IdeStartup.Main`.
+2. `IdeStartup` parses the options (`--smoke-test`, `-no-redirect`, files to open). Through the presentation layer
+   it initializes GTK 3 and Xwt (`ToolkitType.Gtk3`) and applies the GTK theme (`GtkThemes`, `Name:dark` for dark
+   variants). It then starts `Runtime.Initialize`: logging, the add-in engine and the Core services.
 3. The IDE services start: the desktop service from `GnomePlatform`, fonts, tasks, project operations, the
    workbench shell, and the type system with the Roslyn workspace and the MEF composition (cached under the
    profile's cache directory).
@@ -139,7 +147,8 @@ Errors pad navigation when the build fails, and writes `ide.log` and `screenshot
 | Project loading and saving, MSBuild evaluation | `MonoDevelop.Core/MonoDevelop.Projects.MSBuild` |
 | Builds, the builder process | `MonoDevelop.Core/…/RemoteBuildEngineManager.cs`, `MonoDevelop.Projects.Formats.MSBuild` |
 | Target frameworks and SDK discovery | `MonoDevelop.Core/MonoDevelop.Core.Assemblies` (`DotNetCoreTargetRuntime`, `MSBuildRegistration`) |
-| Workbench, pads, docking | `MonoDevelop.Ide/MonoDevelop.Ide.Gui*`, `MonoDevelop.Ide/MonoDevelop.Components.Docking` |
-| Themes and CSS | `MonoDevelop.Ide/MonoDevelop.Components/IdeTheme.cs`, `GtkThemes.cs`, `GtkCss.cs` |
+| Workbench, pads, docking | `Quark.Gtk/Quark.Gtk.Gui*`, `Quark.Gtk/Quark.Gtk.Components.Docking` |
+| Presentation contracts | `MonoDevelop.Ide/MonoDevelop.Ide.Presentation`, implemented by `Quark.Gtk/GtkPresentationLayer.cs` |
+| Themes and CSS | `MonoDevelop.Ide/MonoDevelop.Components/IdeTheme.cs`, `Quark.Gtk/Quark.Gtk.Components/IdeThemeGtk.cs`, `GtkThemes.cs`, `GtkCss.cs` |
 | Text editor | `main/src/core/Mono.TextEditor.Shared` (shared project compiled into the SourceEditor2 add-in), `main/src/addins/MonoDevelop.SourceEditor2` |
-| Start-up | `MonoDevelop.Startup`, `MonoDevelop.Ide/IdeStartup.cs` |
+| Start-up | `MonoDevelop.Startup`, `Quark.Gtk/GtkIdeStartup.cs`, `MonoDevelop.Ide/IdeStartup.cs` |

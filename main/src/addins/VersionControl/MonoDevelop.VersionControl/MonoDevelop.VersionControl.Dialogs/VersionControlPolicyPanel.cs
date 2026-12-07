@@ -26,8 +26,10 @@
 //
 
 using MonoDevelop.Components;
+using Quark.Gtk.Components;
 using MonoDevelop.Core;
 using MonoDevelop.Ide.Gui.Dialogs;
+using Quark.Gtk.Gui.Dialogs;
 using MonoDevelop.Projects;
 
 namespace MonoDevelop.VersionControl
@@ -45,7 +47,7 @@ namespace MonoDevelop.VersionControl
 				UpdateSelectedNamedPolicy ();
 			};
 			widget.Show ();
-			return widget;
+			return widget.ToControl ();
 		}
 		
 		protected override string PolicyTitleWithMnemonic {

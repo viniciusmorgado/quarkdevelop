@@ -30,6 +30,7 @@ using System.Linq;
 using System.Threading.Tasks;
 using MonoDevelop.Core;
 using MonoDevelop.Ide.Gui;
+using Quark.Gtk.Gui;
 using MonoDevelop.PackageManagement.NodeBuilders;
 using MonoDevelop.PackageManagement.Tests.Helpers;
 using NuGet.Packaging;

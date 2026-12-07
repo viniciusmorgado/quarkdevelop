@@ -36,9 +36,11 @@ using Gtk;
 
 
 using MonoDevelop.Components;
+using Quark.Gtk.Components;
 using MonoDevelop.Core;
 using MonoDevelop.DesignerSupport;
 using MonoDevelop.Ide;
+using Quark.Gtk;
 using MonoDevelop.Ide.CodeCompletion;
 using MonoDevelop.Ide.Gui.Content;
 using MonoDevelop.Ide.TypeSystem;
@@ -53,6 +55,7 @@ using System.Threading;
 using MonoDevelop.Components.Commands;
 using MonoDevelop.Ide.Commands;
 using MonoDevelop.Ide.Gui;
+using Quark.Gtk.Gui;
 using MonoDevelop.Core.Text;
 using MonoDevelop.Ide.Gui.Documents;
 
@@ -65,7 +68,7 @@ namespace MonoDevelop.Xml.Editor
 		
 		XDocType docType;
 		
-		MonoDevelop.Ide.Gui.Components.PadTreeView outlineTreeView;
+		Quark.Gtk.Gui.Components.PadTreeView outlineTreeView;
 		TreeStore outlineTreeStore;
 		List<DotNetProject> ownerProjects = new List<DotNetProject> ();
 
@@ -872,7 +875,7 @@ namespace MonoDevelop.Xml.Editor
 				window.FixedRowHeight = 22;
 				window.MaxVisibleRows = 14;
 				window.SelectItem (currentPath [index].Tag);
-				return (MonoDevelop.Components.Window)window;
+				return window.ToWindow ();
 			} else {
 				if (ownerProjects.Count > 1)
 					index--;
@@ -888,7 +891,7 @@ namespace MonoDevelop.Xml.Editor
 				};
 				menu.Add (mi);
 				menu.ShowAll ();
-				return menu;
+				return menu.ToControl ();
 			}
 		}
 
@@ -1055,7 +1058,7 @@ namespace MonoDevelop.Xml.Editor
 				return outlineTreeView;
 			
 			outlineTreeStore = new TreeStore (typeof (object));
-			outlineTreeView = new MonoDevelop.Ide.Gui.Components.PadTreeView (outlineTreeStore);
+			outlineTreeView = new Quark.Gtk.Gui.Components.PadTreeView (outlineTreeStore);
 			
 			System.Reflection.PropertyInfo prop = typeof (TreeView).GetProperty ("EnableTreeLines");
 			if (prop != null)
@@ -1087,7 +1090,7 @@ namespace MonoDevelop.Xml.Editor
 			return null;
 		}
 		
-		protected virtual void InitializeOutlineColumns (MonoDevelop.Ide.Gui.Components.PadTreeView outlineTree)
+		protected virtual void InitializeOutlineColumns (Quark.Gtk.Gui.Components.PadTreeView outlineTree)
 		{
 			outlineTree.TextRenderer.Xpad = 0;
 			outlineTree.TextRenderer.Ypad = 0;

@@ -28,11 +28,13 @@ using System;
 using System.Text;
 using NUnit.Framework;
 using MonoDevelop.Ide.Gui;
+using Quark.Gtk.Gui;
 using MonoDevelop.Projects;
 using MonoDevelop.Core;
 using MonoDevelop.Ide.CodeCompletion;
 using MonoDevelop.Ide.Gui.Content;
 using MonoDevelop.Ide.Editor.Extension;
+using Quark.Gtk.Editor.Extension;
 using System.Linq;
 using Gtk;
 

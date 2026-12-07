@@ -31,7 +31,7 @@ using Gtk;
 using Mono.TextEditor;
 //using Mono.TextEditor.AtkCocoaHelper;
 using MonoDevelop.Ide.Gui.Content;
-using MonoDevelop.Components.AtkCocoaHelper;
+using Quark.Gtk.Components.AtkCocoaHelper;
 using MonoDevelop.Components.Commands;
 using MonoDevelop.Core;
 using MonoDevelop.Projects;
@@ -39,7 +39,9 @@ using Document = Mono.TextEditor.TextDocument;
 using Services = MonoDevelop.Projects.Services;
 using System.Threading;
 using MonoDevelop.Ide;
+using Quark.Gtk;
 using MonoDevelop.Components;
+using Quark.Gtk.Components;
 using Mono.TextEditor.Theatrics;
 using System.ComponentModel;
 using MonoDevelop.Ide.TypeSystem;
@@ -51,6 +53,7 @@ using MonoDevelop.Ide.Editor.Extension;
 using Microsoft.CodeAnalysis;
 using MonoDevelop.Ide.Editor.Highlighting;
 using MonoDevelop.Ide.Gui;
+using Quark.Gtk.Gui;
 
 namespace MonoDevelop.SourceEditor
 {
@@ -347,7 +350,7 @@ namespace MonoDevelop.SourceEditor
 				var editor = parent?.TextEditor;
 				if (editor == null)
 					return;
-				scrolledBackground.ModifyBg (StateType.Normal, SyntaxHighlightingService.GetColor (editor.EditorTheme, EditorThemeColors.Background));
+				scrolledBackground.ModifyBg (StateType.Normal, SyntaxHighlightingService.GetColor (editor.EditorTheme, EditorThemeColors.Background).ToGdkColor ());
 			}
 			
 			void RemoveEvents ()
@@ -671,7 +674,7 @@ namespace MonoDevelop.SourceEditor
 //			this.splitContainer.SizeRequested += SplitContainerSizeRequested;
 //		}
 //		
-		MonoDevelop.Components.InfoBar messageBar;
+		Quark.Gtk.Components.InfoBar messageBar;
 		
 		internal static string EllipsizeMiddle (string str, int truncLen)
 		{
@@ -691,7 +694,7 @@ namespace MonoDevelop.SourceEditor
 			RemoveMessageBar ();
 			
 			if (messageBar == null) {
-				messageBar = new MonoDevelop.Components.InfoBar (MessageType.Warning);
+				messageBar = new Quark.Gtk.Components.InfoBar (MessageType.Warning);
 				messageBar.SetMessageLabel (GettextCatalog.GetString (
 					"<b>The file \"{0}\" has been changed outside of {1}.</b>\n" +
 					"Do you want to keep your changes, or reload the file from disk?",
@@ -867,7 +870,7 @@ namespace MonoDevelop.SourceEditor
 			hbox.PackStart (image, false, false, 0);
 			var label = new Label (GettextCatalog.GetString ("This file has line endings ({0}) which differ from the policy settings ({1}).", GetEolString (DetectedEolMarker), GetEolString (textEditor.Options.DefaultEolMarker)));
 			var color = (HslColor)SyntaxHighlightingService.GetColor (textEditor.EditorTheme, EditorThemeColors.NotificationText);
-			label.ModifyFg (StateType.Normal, color);
+			label.ModifyFg (StateType.Normal, color.ToGdkColor ());
 
 			int w, h;
 			label.Layout.GetPixelSize (out w, out h);
@@ -943,7 +946,7 @@ namespace MonoDevelop.SourceEditor
 			RemoveMessageBar ();
 			TextEditor.Visible = false;
 			if (messageBar == null) {
-				messageBar = new MonoDevelop.Components.InfoBar (MessageType.Warning);
+				messageBar = new Quark.Gtk.Components.InfoBar (MessageType.Warning);
 				messageBar.SetMessageLabel (BrandingService.BrandApplicationName (GettextCatalog.GetString (
 						"<b>An autosave file has been found for this file.</b>\n" +
 						"This could mean that another instance of MonoDevelop is editing this " +
@@ -1072,9 +1075,9 @@ namespace MonoDevelop.SourceEditor
 		#endregion
 		
 		#region Search and Replace
-		Components.RoundedFrame searchAndReplaceWidgetFrame;
+		Quark.Gtk.Components.RoundedFrame searchAndReplaceWidgetFrame;
 		SearchAndReplaceWidget searchAndReplaceWidget;
-		Components.RoundedFrame gotoLineNumberWidgetFrame;
+		Quark.Gtk.Components.RoundedFrame gotoLineNumberWidgetFrame;
 		GotoLineNumberWidget   gotoLineNumberWidget;
 		
 		bool KillWidgets ()
@@ -1203,9 +1206,9 @@ namespace MonoDevelop.SourceEditor
 				KillWidgets ();
 				
 				
-				gotoLineNumberWidgetFrame = new MonoDevelop.Components.RoundedFrame ();
+				gotoLineNumberWidgetFrame = new Quark.Gtk.Components.RoundedFrame ();
 				//searchAndReplaceWidgetFrame.SetFillColor (MonoDevelop.Components.CairoExtensions.GdkColorToCairoColor (widget.TextEditor.ColorStyle.Default.BackgroundColor));
-				gotoLineNumberWidgetFrame.SetFillColor (MonoDevelop.Components.CairoExtensions.GdkColorToCairoColor (vbox.GetStyleBackground (StateType.Normal)));
+				gotoLineNumberWidgetFrame.SetFillColor (Quark.Gtk.Components.CairoExtensions.GdkColorToCairoColor (vbox.GetStyleBackground (StateType.Normal)));
 				
 				gotoLineNumberWidgetFrame.Child = gotoLineNumberWidget = new GotoLineNumberWidget (textEditor, gotoLineNumberWidgetFrame);
 				gotoLineNumberWidget.Destroyed += (sender, e) => RemoveSearchWidget ();
@@ -1243,7 +1246,7 @@ namespace MonoDevelop.SourceEditor
 
 		internal static string FormatPatternToSelectionOption (string pattern)
 		{
-			return MonoDevelop.Ide.FindInFiles.FindInFilesDialog.FormatPatternToSelectionOption (pattern, SearchAndReplaceWidget.SearchEngine == SearchAndReplaceWidget.RegexSearchEngine);
+			return Quark.Gtk.FindInFiles.FindInFilesDialog.FormatPatternToSelectionOption (pattern, SearchAndReplaceWidget.SearchEngine == SearchAndReplaceWidget.RegexSearchEngine);
 		}
 		
 		void SetSearchPatternToSelection ()

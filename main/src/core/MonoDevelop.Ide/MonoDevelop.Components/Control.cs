@@ -27,7 +27,7 @@ using System;
 using System.Collections.Generic;
 using MonoDevelop.Components.Commands;
 using System.Runtime.CompilerServices;
-using System.Diagnostics;
+using MonoDevelop.Ide.Presentation;
 
 #if MAC
 using AppKit;
@@ -69,14 +69,10 @@ namespace MonoDevelop.Components
 					}
 					w = ConvertToType (typeof (T), w);
 				}
-				if (w is Gtk.Widget) {
-					var gtkWidget = (Gtk.Widget)w;
-					var c = new CommandRouterContainer (gtkWidget, this, true);
-					c.FocusChain = new [] { gtkWidget };
-					c.Show ();
-					nativeWidget = c;
-					c.Destroyed += OnGtkDestroyed;
-					toCache = c;
+				var router = NativeWidgets.Host.CreateCommandRouter (w, this, OnNativeWidgetDestroyed);
+				if (router != null) {
+					nativeWidget = router;
+					toCache = NativeWidgets.Host.ToControl (router);
 				} else {
 					nativeWidget = w;
 				}
@@ -102,10 +98,23 @@ namespace MonoDevelop.Components
 			return false;
 		}
 
-		void OnGtkDestroyed (object sender, EventArgs args)
+		void OnNativeWidgetDestroyed (object sender, EventArgs args)
 		{
 			GC.SuppressFinalize (this);
 			Dispose (true);
+		}
+
+		internal void TrackNativeWidgetDestroyed (object widget)
+		{
+			NativeWidgets.Host.AddDestroyedHandler (widget, delegate {
+				GC.SuppressFinalize (this);
+				Dispose (true);
+			});
+		}
+
+		internal static Control CreateForNativeWidget (object widget)
+		{
+			return new Control (widget);
 		}
 
 		static object ConvertToType (Type t, object w)
@@ -141,40 +150,17 @@ namespace MonoDevelop.Components
 		}
 #endif
 
-		public static implicit operator Gtk.Widget (Control d)
-		{
-			return d?.GetNativeWidget<Gtk.Widget> ();
-		}
-
-		public static implicit operator Control (Gtk.Widget d)
-		{
-			if (d == null)
-				return null;
-
-			var control = GetImplicit<Control, Gtk.Widget>(d);
-			if (control == null) {
-				Debug.Assert (!(d is Gtk.Window));
-
-				control = new Control (d);
-				d.Destroyed += delegate {
-					GC.SuppressFinalize (control);
-					control.Dispose (true);
-				};
-			}
-			return control;
-		}
-
 		public static implicit operator Xwt.Widget (Control d)
 		{
 			if (d is AbstractXwtControl)
 				return ((AbstractXwtControl)d).Widget;
 			
-			object nativeWidget;
-			if (Xwt.Toolkit.CurrentEngine.Type == Xwt.ToolkitType.Gtk3 && (nativeWidget = d?.GetNativeWidget<Gtk.Widget> ()) != null) {
-				return Xwt.Toolkit.CurrentEngine.WrapWidget (nativeWidget, Xwt.NativeWidgetSizing.DefaultPreferredSize);
-			}
+			var hosted = NativeWidgets.Host.ToXwtWidget (d);
+			if (hosted != null)
+				return hosted;
 #if MAC
-			else if (Xwt.Toolkit.CurrentEngine.Type == Xwt.ToolkitType.XamMac && (nativeWidget = d?.GetNativeWidget<NSView> ()) != null) {
+			object nativeWidget;
+			if (Xwt.Toolkit.CurrentEngine.Type == Xwt.ToolkitType.XamMac && (nativeWidget = d?.GetNativeWidget<NSView> ()) != null) {
 				return Xwt.Toolkit.CurrentEngine.WrapWidget (nativeWidget, Xwt.NativeWidgetSizing.DefaultPreferredSize);
 			}
 #endif
@@ -191,31 +177,24 @@ namespace MonoDevelop.Components
 
 		public virtual void GrabFocus ()
 		{
-			if (nativeWidget is Gtk.Widget)
-				((Gtk.Widget)nativeWidget).GrabFocus ();
-			// TODO
+			if (nativeWidget != null)
+				NativeWidgets.Host.GrabFocus (nativeWidget);
 		}
 
-
 		public virtual bool HasFocus {
-			get
-			{
-				// TODO
-				if (nativeWidget is Gtk.Widget)
-					return ((Gtk.Widget)nativeWidget).HasFocus;
-				return false;
+			get {
+				return nativeWidget != null && NativeWidgets.Host.HasFocus (nativeWidget);
 			}
 		}
 
 		public void Dispose ()
 		{
-			var gtkWidget = nativeWidget as Gtk.Widget;
-			if (gtkWidget != null) {
-				gtkWidget.Destroy ();
-			}
 #if MAC
-			else if (nativeWidget is NSView)
+			if (!(nativeWidget != null && NativeWidgets.Host.Destroy (nativeWidget)) && nativeWidget is NSView)
 				((NSView)nativeWidget).Dispose ();
+#else
+			if (nativeWidget != null)
+				NativeWidgets.Host.Destroy (nativeWidget);
 #endif
 
 			Dispose (true);
@@ -223,12 +202,9 @@ namespace MonoDevelop.Components
 
 		protected virtual void Dispose (bool disposing)
 		{
-			if (nativeWidget != null)
+			if (nativeWidget != null) {
 				cache.Remove (nativeWidget);
-
-			var gtkWidget = nativeWidget as Gtk.Widget;
-			if (gtkWidget != null) {
-				gtkWidget.Destroyed -= OnGtkDestroyed;
+				NativeWidgets.Host.RemoveDestroyedHandler (nativeWidget, OnNativeWidgetDestroyed);
 			}
 		}
 

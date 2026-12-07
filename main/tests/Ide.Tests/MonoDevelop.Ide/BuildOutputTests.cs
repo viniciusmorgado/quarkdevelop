@@ -26,7 +26,7 @@
 
 using System;
 using NUnit.Framework;
-using MonoDevelop.Ide.BuildOutputView;
+using Quark.Gtk.BuildOutputView;
 using MonoDevelop.Projects;
 using MonoDevelop.Ide.Editor;
 using System.Threading.Tasks;

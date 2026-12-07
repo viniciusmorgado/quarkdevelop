@@ -3,7 +3,8 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using MonoDevelop.Components;
-using MonoDevelop.Components.AtkCocoaHelper;
+using Quark.Gtk.Components;
+using Quark.Gtk.Components.AtkCocoaHelper;
 using MonoDevelop.Core;
 
 namespace MonoDevelop.VersionControl
@@ -40,7 +41,7 @@ namespace MonoDevelop.VersionControl
 		}
 
 		Control IRepositoryEditor.Widget {
-			get { return this; }
+			get { return this.ToControl (); }
 		}
 
 		void SetupAccessibility ()

@@ -40,10 +40,10 @@ namespace MonoDevelop.Ide.Gui
 	{
 		IPadWindow window;
 		PadCodon content;
-		DefaultWorkbench workbench;
+		IPadHost workbench;
 		string[]? categories;
 		
-		internal Pad (DefaultWorkbench workbench, PadCodon content)
+		internal Pad (IPadHost workbench, PadCodon content)
 		{
 			this.window    = workbench.GetPadWindow (content);
 			this.window.PadHidden += delegate {
@@ -149,7 +149,7 @@ namespace MonoDevelop.Ide.Gui
 		public void Destroy ()
 		{
 			Visible = false;
-			((DefaultWorkbench)workbench).RemovePad (content);
+			workbench.RemovePad (content);
 		}
 	}
 }

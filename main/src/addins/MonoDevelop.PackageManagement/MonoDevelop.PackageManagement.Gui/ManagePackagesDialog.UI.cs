@@ -24,11 +24,12 @@
 // OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 // THE SOFTWARE.
 
-using ExtendedTitleBarDialog = MonoDevelop.Components.ExtendedTitleBarDialog;
-using InformationPopoverWidget = MonoDevelop.Components.InformationPopoverWidget;
+using ExtendedTitleBarDialog = Quark.Gtk.Components.ExtendedTitleBarDialog;
+using InformationPopoverWidget = Quark.Gtk.Components.InformationPopoverWidget;
 using System;
 using MonoDevelop.Core;
 using MonoDevelop.Ide;
+using Quark.Gtk;
 using Xwt;
 using Xwt.Drawing;
 

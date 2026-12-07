@@ -34,6 +34,7 @@ using Mono.Debugging.Client;
 
 using MonoDevelop.Core;
 using MonoDevelop.Components;
+using Quark.Gtk.Components;
 
 using Microsoft.VisualStudio.Imaging;
 using Microsoft.VisualStudio.Core.Imaging;
@@ -209,7 +210,7 @@ namespace MonoDevelop.Debugger
 		// Linux: GetMacControl (the macOS NSOutlineView tree view) was removed.
 		public Control GetControl (ObjectValueTreeViewFlags flags)
 		{
-			return GetGtkControl (flags);
+			return GetGtkControl (flags).ToControl ();
 		}
 
 		public void CancelAsyncTasks ()

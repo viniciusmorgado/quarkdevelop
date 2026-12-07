@@ -30,10 +30,13 @@ using MonoDevelop.Ide;
 using MonoDevelop.Projects;
 using System.Linq;
 using MonoDevelop.Ide.ProgressMonitoring;
+using Quark.Gtk.ProgressMonitoring;
 using System.Threading;
 using LibGit2Sharp;
 using MonoDevelop.Core;
 using System.Threading.Tasks;
+using MonoDevelop.Components;
+using Quark.Gtk.Components;
 
 namespace MonoDevelop.VersionControl.Git
 {
@@ -150,7 +153,7 @@ namespace MonoDevelop.VersionControl.Git
 		{
 			var dlg = new NewStashDialog ();
 			try {
-				if (MessageService.RunCustomDialog (dlg) == (int) Gtk.ResponseType.Ok) {
+				if (MessageService.RunCustomDialog (dlg.ToDialog ()) == (int) Gtk.ResponseType.Ok) {
 					string comment = dlg.Comment;
 					var monitor = new MessageDialogProgressMonitor (true, false, false, true);
 					FileService.FreezeEvents ();

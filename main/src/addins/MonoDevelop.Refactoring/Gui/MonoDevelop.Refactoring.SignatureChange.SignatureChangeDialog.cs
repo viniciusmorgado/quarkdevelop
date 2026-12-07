@@ -38,7 +38,7 @@ namespace MonoDevelop.Refactoring.SignatureChange
 
 		protected virtual void Build ()
 		{
-			MonoDevelop.Components.Gui.Initialize (this);
+			Quark.Gtk.Components.Gui.Initialize (this);
 			// Widget MonoDevelop.Refactoring.SignatureChange.SignatureChangeDialog
 			this.Name = "MonoDevelop.Refactoring.SignatureChange.SignatureChangeDialog";
 			this.WindowPosition = ((global::Gtk.WindowPosition)(4));

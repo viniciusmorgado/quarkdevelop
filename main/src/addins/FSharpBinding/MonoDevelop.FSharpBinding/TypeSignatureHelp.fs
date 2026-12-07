@@ -6,6 +6,7 @@ open ExtCore.Control
 open Mono.TextEditor
 open MonoDevelop
 open MonoDevelop.Components
+open Quark.Gtk.Components
 open MonoDevelop.Components.Commands
 open MonoDevelop.Core
 open MonoDevelop.Ide.Editor

@@ -27,10 +27,12 @@ using System;
 using MonoDevelop.Core;
 using Gtk;
 using MonoDevelop.Ide;
+using Quark.Gtk;
 using System.Reflection;
 using System.Collections.Generic;
 using System.Linq;
 using MonoDevelop.Components;
+using Quark.Gtk.Components;
 using MonoDevelop.Ide.Editor;
 using MonoDevelop.Ide.Gui.Content;
 using Microsoft.CodeAnalysis.CSharp.Formatting;
@@ -137,7 +139,7 @@ namespace MonoDevelop.CSharp.Formatting
 			texteditor.Options = DefaultSourceEditorOptions.PlainEditor;
 			texteditor.IsReadOnly = true;
 			texteditor.MimeType = CSharpFormatter.MimeType;
-			scrolledwindow.AddWithViewport (texteditor);
+			scrolledwindow.AddWithViewport (texteditor.ToGtkWidget ());
 			
 			#region Indent options
 			indentationOptions = new TreeStore (typeof(string), typeof(string), typeof(string), typeof(bool), typeof(bool));

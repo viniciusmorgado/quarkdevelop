@@ -6,9 +6,9 @@ namespace MonoDevelop.SourceEditor
 	{
 		protected virtual void Build()
 		{
-			MonoDevelop.Components.Gui.Initialize(this);
+			Quark.Gtk.Components.Gui.Initialize(this);
 			// Widget MonoDevelop.SourceEditor.PrintSettingsWidget
-			MonoDevelop.Components.BinContainer.Attach(this);
+			Quark.Gtk.Components.BinContainer.Attach(this);
 			this.Name = "MonoDevelop.SourceEditor.PrintSettingsWidget";
 			if ((this.Child != null))
 			{

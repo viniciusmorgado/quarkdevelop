@@ -28,6 +28,7 @@ using System;
 using Gdk;
 using Mono.TextEditor.Highlighting;
 using MonoDevelop.Components;
+using Quark.Gtk.Components;
 using MonoDevelop.Core.Text;
 
 namespace Mono.TextEditor
@@ -134,7 +135,7 @@ namespace Mono.TextEditor
 			} else {
 				HslColor color;
 				editor.EditorTheme.TryGetColor (ColorName, out color);
-				cr.SetSourceColor (color);
+				cr.SetSourceColor (color.ToCairoColor ());
 			}
 			//}
 			if (Wave) {	

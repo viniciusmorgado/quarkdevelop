@@ -40,7 +40,7 @@ namespace Mono.TextEditor
 		public void InitializeEditorEnvironment ()
 		{
 			IdeUnitTests.GuiTestHost.EnsureInitialized ();
-			MonoDevelop.Ide.Gtk3.Tests.EditorTestEnvironment.EnsureInitialized ();
+			Quark.Gtk.Tests.EditorTestEnvironment.EnsureInitialized ();
 		}
 	}
 }

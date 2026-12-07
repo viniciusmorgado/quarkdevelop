@@ -65,9 +65,9 @@ type FSharpFormattingPolicyPanelWidget() =
             appendSettings s
 
     member private this.Build() =
-        MonoDevelop.Components.Gui.Initialize(this)
+        Quark.Gtk.Components.Gui.Initialize(this)
         // Widget MonoDevelop.Xml.Formatting.XmlFormattingPolicyPanelWidget
-        MonoDevelop.Components.BinContainer.Attach (this) |> ignore
+        Quark.Gtk.Components.BinContainer.Attach (this) |> ignore
         this.Name <- "MonoDevelop.FSharp.FSharpFormattingPolicyPanelWidget"
         // Container child MonoDevelop.Xml.Formatting.XmlFormattingPolicyPanelWidget.Gtk.Container+ContainerChild
         vbox2 <- new Gtk.VBox()

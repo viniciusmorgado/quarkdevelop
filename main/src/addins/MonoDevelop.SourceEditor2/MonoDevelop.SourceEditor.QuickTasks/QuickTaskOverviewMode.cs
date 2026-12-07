@@ -31,16 +31,18 @@ using Gdk;
 using MonoDevelop.Core;
 using System.Linq;
 using MonoDevelop.Components;
+using Quark.Gtk.Components;
 using Mono.TextEditor.Theatrics;
 using MonoDevelop.Ide.Editor;
 using MonoDevelop.Ide.Editor.Extension;
 using Microsoft.CodeAnalysis;
 using Mono.TextEditor;
 using System.Threading;
-using MonoDevelop.Components.AtkCocoaHelper;
+using Quark.Gtk.Components.AtkCocoaHelper;
 using MonoDevelop.Core.Text;
 using MonoDevelop.Ide.Editor.Highlighting;
 using MonoDevelop.Ide.Gui;
+using Quark.Gtk.Gui;
 using System.Reflection.Metadata.Ecma335;
 
 namespace MonoDevelop.SourceEditor.QuickTasks
@@ -717,7 +719,7 @@ namespace MonoDevelop.SourceEditor.QuickTasks
 			drawnCaretLine = TextEditor.Caret.Line;
 			drawnCaretY = (int)((GetYPosition (drawnCaretLine) - 1) * displayScale);
 
-			cr.SetSourceColor (SyntaxHighlightingService.GetColor (TextEditor.EditorTheme, EditorThemeColors.Foreground));
+			cr.SetSourceColor (SyntaxHighlightingService.GetColor (TextEditor.EditorTheme, EditorThemeColors.Foreground).ToCairoColor ());
 			var w = Math.Floor (Allocation.Width * 0.618);
 			cr.Rectangle (Allocation.Width - w, drawnCaretY, w, 2);
 			cr.Fill ();
@@ -735,7 +737,7 @@ namespace MonoDevelop.SourceEditor.QuickTasks
 			foreach (var point in breakPoints) {
 				int y = (int)GetYPosition (point.Line);
 
-				cr.SetSourceColor (SyntaxHighlightingService.GetColor (TextEditor.EditorTheme, EditorThemeColors.BreakpointMarker));
+				cr.SetSourceColor (SyntaxHighlightingService.GetColor (TextEditor.EditorTheme, EditorThemeColors.BreakpointMarker).ToCairoColor ());
 				int r = 4;
 				cr.Rectangle (0, y - r / 2, r, r);
 				cr.Fill ();
@@ -805,7 +807,7 @@ namespace MonoDevelop.SourceEditor.QuickTasks
 		{
 			if (i < state.UsageRectangles.Count) {
 				var (y, color) = state.UsageRectangles [i];
-				cr.SetSourceColor (state.ColorCache [color]);
+				cr.SetSourceColor (state.ColorCache [color].ToCairoColor ());
 				cr.MoveTo (0, y - 3);
 				cr.LineTo (5, y);
 				cr.LineTo (0, y + 3);
@@ -817,7 +819,7 @@ namespace MonoDevelop.SourceEditor.QuickTasks
 			var ti = i - state.UsageRectangles.Count;
 			if (ti < state.TaskRectangles.Count) {
 				var (y, color) = state.TaskRectangles [ti];
-				cr.SetSourceColor (state.ColorCache [color]);
+				cr.SetSourceColor (state.ColorCache [color].ToCairoColor ());
 				cr.Rectangle (1, y - 1, Allocation.Width - 1, 2);
 				cr.Fill ();
 				return;
@@ -875,7 +877,7 @@ namespace MonoDevelop.SourceEditor.QuickTasks
 			if (MonoDevelop.Core.Platform.IsWindows) {
 				cr.Rectangle (x, y, w, h);
 			} else {
-				MonoDevelop.Components.CairoExtensions.RoundedRectangle (cr, x, y, w, h, 4);
+				Quark.Gtk.Components.CairoExtensions.RoundedRectangle (cr, x, y, w, h, 4);
 			}
 
 			// Linux build: the Windows-only prelight slider color is removed.
@@ -928,7 +930,7 @@ namespace MonoDevelop.SourceEditor.QuickTasks
 			if (Math.Abs (HslColor.Brightness (color) - HslColor.Brightness (SyntaxHighlightingService.GetColor (TextEditor.EditorTheme, EditorThemeColors.Background))) < 0.1)
 				color = isSelected ? Styles.Editor.SearchMarkerSelectedFallbackColor : Styles.Editor.SearchMarkerFallbackColor;
 			
-			cr.SetSourceColor (color);
+			cr.SetSourceColor (color.ToCairoColor ());
 			cr.Rectangle (barPadding, state.SearchResultIndicators[i], Allocation.Width - barPadding * 2, 2);
 			cr.Fill ();
 		}
@@ -936,7 +938,7 @@ namespace MonoDevelop.SourceEditor.QuickTasks
 		SurfaceWrapper backgroundSurface, indicatorSurface, swapIndicatorSurface;
 		protected override bool OnDrawn (Cairo.Context gtk3cr)
 		{
-			var e = new MonoDevelop.Components.Gtk3ExposeEvent (this, gtk3cr);
+			var e = new Quark.Gtk.Components.Gtk3ExposeEvent (this, gtk3cr);
 			if (TextEditor == null)
 				return true;
 
@@ -1066,12 +1068,12 @@ namespace MonoDevelop.SourceEditor.QuickTasks
 			if (TextEditor.EditorTheme != null) {
 				var bgColor = SyntaxHighlightingService.GetColor (TextEditor.EditorTheme, EditorThemeColors.Background);
 				if (MonoDevelop.Core.Platform.IsWindows) {
-					using (var pattern = new Cairo.SolidPattern (bgColor)) {
+					using (var pattern = new Cairo.SolidPattern (bgColor.ToCairoColor ())) {
 						cr.SetSource (pattern);
 						cr.Fill ();
 					}
 				} else {
-					cr.SetSourceColor (bgColor);
+					cr.SetSourceColor (bgColor.ToCairoColor ());
 					cr.Fill ();
 				}
 			}

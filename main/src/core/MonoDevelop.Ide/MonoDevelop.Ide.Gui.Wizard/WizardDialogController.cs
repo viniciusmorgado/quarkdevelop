@@ -33,6 +33,7 @@ using System.Threading.Tasks;
 using MonoDevelop.Components;
 using MonoDevelop.Core;
 using Xwt.Drawing;
+using MonoDevelop.Ide.Presentation;
 namespace MonoDevelop.Ide.Gui.Wizard
 {
 	public abstract class WizardDialogControllerBase : IWizardDialogController
@@ -125,16 +126,12 @@ namespace MonoDevelop.Ide.Gui.Wizard
 
 		public bool RunWizard ()
 		{
-			using (var dialog = new WizardDialog (this)) {
-				return dialog.Run (Xwt.MessageDialog.RootWindow);
-			}
+			return NativeDialogs.Host.RunWizard (this, Xwt.MessageDialog.RootWindow);
 		}
 
 		public bool RunWizard (Xwt.WindowFrame parentWindow)
 		{
-			using (var dialog = new WizardDialog (this)) {
-				return dialog.Run (parentWindow);
-			}
+			return NativeDialogs.Host.RunWizard (this, parentWindow);
 		}
 
 		public event EventHandler Completed;

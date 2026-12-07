@@ -42,6 +42,7 @@ using ICSharpCode.Decompiler.TypeSystem.Implementation;
 using MonoDevelop.Core;
 using MonoDevelop.Core.Text;
 using MonoDevelop.Ide;
+using Quark.Gtk;
 using MonoDevelop.Ide.Editor;
 using MonoDevelop.Ide.Gui.Components;
 

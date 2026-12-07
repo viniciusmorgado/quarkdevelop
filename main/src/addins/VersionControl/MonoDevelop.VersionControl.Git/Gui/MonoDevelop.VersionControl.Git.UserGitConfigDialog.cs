@@ -28,7 +28,7 @@ namespace MonoDevelop.VersionControl.Git
 
 		protected virtual void Build ()
 		{
-			MonoDevelop.Components.Gui.Initialize (this);
+			Quark.Gtk.Components.Gui.Initialize (this);
 			// Widget MonoDevelop.VersionControl.Git.UserGitConfigDialog
 			this.Name = "MonoDevelop.VersionControl.Git.UserGitConfigDialog";
 			this.WindowPosition = ((global::Gtk.WindowPosition)(4));

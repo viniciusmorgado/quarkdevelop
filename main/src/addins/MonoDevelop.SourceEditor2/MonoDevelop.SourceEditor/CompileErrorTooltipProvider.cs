@@ -27,7 +27,9 @@
 
 using System;
 using MonoDevelop.Ide.Editor;
+using Quark.Gtk.Editor;
 using MonoDevelop.Components;
+using Quark.Gtk.Components;
 using System.Threading.Tasks;
 using System.Threading;
 
@@ -62,12 +64,12 @@ namespace MonoDevelop.SourceEditor
 			var result = new LanguageItemWindow (GetExtensibleTextEditor (editor), modifierState, null, (string)item.Item, null);
 			if (result.IsEmpty)
 				return null;
-			return result;
+			return result.ToWindow ();
 		}
 		
 		public override void GetRequiredPosition (TextEditor editor, Window tipWindow, out int requiredWidth, out double xalign)
 		{
-			var win = (LanguageItemWindow) tipWindow;
+			var win = (LanguageItemWindow) tipWindow.ToGtkWindow ();
 			requiredWidth = win.SetMaxWidth (win.Screen.Width / 4);
 			xalign = 0.5;
 		}

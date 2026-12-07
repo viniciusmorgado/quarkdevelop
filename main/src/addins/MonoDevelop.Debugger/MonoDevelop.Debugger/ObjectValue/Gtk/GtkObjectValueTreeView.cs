@@ -37,13 +37,18 @@ using Gtk;
 using Mono.Debugging.Client;
 
 using MonoDevelop.Components;
+using Quark.Gtk.Components;
 using MonoDevelop.Core;
 using MonoDevelop.Ide;
+using Quark.Gtk;
 using MonoDevelop.Ide.CodeCompletion;
 using MonoDevelop.Components.Commands;
+using Quark.Gtk.Components.Commands;
 using MonoDevelop.Ide.Commands;
 using MonoDevelop.Ide.Editor.Extension;
+using Quark.Gtk.Editor.Extension;
 using MonoDevelop.Ide.Fonts;
+using Quark.Gtk.Fonts;
 
 namespace MonoDevelop.Debugger
 {
@@ -1359,7 +1364,7 @@ namespace MonoDevelop.Debugger
 						} else {
 							SetPreviewButtonIcon (PreviewButtonIcon.Selected, it);
 						}
-						DebuggingService.ShowPreviewVisualizer (val, this, startPreviewCaret);
+						DebuggingService.ShowPreviewVisualizer (val, this.ToControl (), startPreviewCaret);
 						closePreviewWindow = false;
 					} else {
 						if (editing)
@@ -1788,12 +1793,6 @@ namespace MonoDevelop.Debugger
 			}
 		}
 
-		Style ICompletionWidget.GtkStyle {
-			get {
-				return editEntry.Style;
-			}
-		}
-
 		#endregion
 
 		internal void SetCustomFont (Pango.FontDescription font)
@@ -2117,7 +2116,7 @@ namespace MonoDevelop.Debugger
 			{
 				base.OnGetPreferredWidth (widget, out _, out width);
 				base.OnGetPreferredHeightForWidth (widget, width, out _, out height);
-				MonoDevelop.Components.Gtk3CompatExtensions.Gtk3CalcOffset (this, widget, cell_area, width, height, out x_offset, out y_offset);
+				Quark.Gtk.Components.Gtk3CompatExtensions.Gtk3CalcOffset (this, widget, cell_area, width, height, out x_offset, out y_offset);
 			}
 
 			protected override void OnRender (Cairo.Context gtk3cr, Gtk.Widget widget, Gdk.Rectangle background_area, Gdk.Rectangle cell_area, Gtk.CellRendererState flags)
@@ -2205,7 +2204,7 @@ namespace MonoDevelop.Debugger
 			{
 				base.OnGetPreferredWidth (widget, out _, out width);
 				base.OnGetPreferredHeightForWidth (widget, width, out _, out height);
-				MonoDevelop.Components.Gtk3CompatExtensions.Gtk3CalcOffset (this, widget, cell_area, width, height, out x_offset, out y_offset);
+				Quark.Gtk.Components.Gtk3CompatExtensions.Gtk3CalcOffset (this, widget, cell_area, width, height, out x_offset, out y_offset);
 			}
 		}
 
@@ -2352,7 +2351,7 @@ namespace MonoDevelop.Debugger
 			{
 				base.OnGetPreferredWidth (widget, out _, out width);
 				base.OnGetPreferredHeightForWidth (widget, width, out _, out height);
-				MonoDevelop.Components.Gtk3CompatExtensions.Gtk3CalcOffset (this, widget, cell_area, width, height, out x_offset, out y_offset);
+				Quark.Gtk.Components.Gtk3CompatExtensions.Gtk3CalcOffset (this, widget, cell_area, width, height, out x_offset, out y_offset);
 			}
 		}
 

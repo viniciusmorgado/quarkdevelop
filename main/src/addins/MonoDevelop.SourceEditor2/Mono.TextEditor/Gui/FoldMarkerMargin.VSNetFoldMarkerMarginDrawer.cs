@@ -29,6 +29,7 @@ using System.Linq;
 using System.Collections.Generic;
 using Cairo;
 using MonoDevelop.Components;
+using Quark.Gtk.Components;
 using MonoDevelop.Ide.Editor.Highlighting;
 
 namespace Mono.TextEditor
@@ -53,9 +54,9 @@ namespace Mono.TextEditor
 			public override void OptionsChanged ()
 			{
 				base.OptionsChanged ();
-				foldBgGC = SyntaxHighlightingService.GetColor (Editor.EditorTheme, EditorThemeColors.Background);
-				foldLineGC = SyntaxHighlightingService.GetColor (Editor.EditorTheme, EditorThemeColors.FoldLine);
-				foldLineHighlightedGC = SyntaxHighlightingService.GetColor (Editor.EditorTheme, EditorThemeColors.Foreground);
+				foldBgGC = SyntaxHighlightingService.GetColor (Editor.EditorTheme, EditorThemeColors.Background).ToCairoColor ();
+				foldLineGC = SyntaxHighlightingService.GetColor (Editor.EditorTheme, EditorThemeColors.FoldLine).ToCairoColor ();
+				foldLineHighlightedGC = SyntaxHighlightingService.GetColor (Editor.EditorTheme, EditorThemeColors.Foreground).ToCairoColor ();
 
 				HslColor hslColor = SyntaxHighlightingService.GetColor (Editor.EditorTheme, EditorThemeColors.Background);
 				double brightness = HslColor.Brightness (hslColor);
@@ -65,9 +66,9 @@ namespace Mono.TextEditor
 					hslColor.L = hslColor.L * 0.9;
 				}
 
-				foldLineHighlightedGCBg = hslColor;
-				foldToggleMarkerGC = SyntaxHighlightingService.GetColor (Editor.EditorTheme, EditorThemeColors.FoldCross);
-				foldToggleMarkerBackground = SyntaxHighlightingService.GetColor (Editor.EditorTheme, EditorThemeColors.FoldCrossBackground);
+				foldLineHighlightedGCBg = hslColor.ToCairoColor ();
+				foldToggleMarkerGC = SyntaxHighlightingService.GetColor (Editor.EditorTheme, EditorThemeColors.FoldCross).ToCairoColor ();
+				foldToggleMarkerBackground = SyntaxHighlightingService.GetColor (Editor.EditorTheme, EditorThemeColors.FoldCrossBackground).ToCairoColor ();
 			}
 
 			void DrawFoldSegment (Cairo.Context ctx, double x, double y, bool isOpen, bool isSelected)

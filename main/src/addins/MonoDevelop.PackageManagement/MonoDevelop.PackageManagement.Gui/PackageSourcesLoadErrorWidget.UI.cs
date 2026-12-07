@@ -37,8 +37,8 @@ namespace MonoDevelop.PackageManagement.Gui
 
 		void Build ()
 		{
-			MonoDevelop.Components.Gui.Initialize (this);
-			MonoDevelop.Components.BinContainer.Attach (this);
+			Quark.Gtk.Components.Gui.Initialize (this);
+			Quark.Gtk.Components.BinContainer.Attach (this);
 
 			var vbox = new VBox ();
 			vbox.Spacing = 6;

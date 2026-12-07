@@ -107,7 +107,7 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "MultiCaretImpl", "vendor\vs
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "MonoDevelop.Ide", "src\core\MonoDevelop.Ide\MonoDevelop.Ide.csproj", "{542D50D1-3DE3-4143-A794-65F6613DACA0}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "MonoDevelop.Ide.Gtk3.Tests", "tests\MonoDevelop.Ide.Gtk3.Tests\MonoDevelop.Ide.Gtk3.Tests.csproj", "{6B4AF4CF-C86B-477F-AC20-A2D87F5E0B83}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Quark.Gtk.Tests", "tests\Quark.Gtk.Tests\Quark.Gtk.Tests.csproj", "{6B4AF4CF-C86B-477F-AC20-A2D87F5E0B83}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "MonoDevelop.Startup", "src\core\MonoDevelop.Startup\MonoDevelop.Startup.csproj", "{7EF90D5B-5695-4DE0-A6E0-F9F90FD5140C}"
 EndProject
@@ -188,6 +188,10 @@ EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "MonoDevelop.AspNetCore", "src\addins\MonoDevelop.AspNetCore\MonoDevelop.AspNetCore.csproj", "{AC1A0E6E-AD98-4ECA-A6FA-8494328FFDD2}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "MonoDevelop.AspNetCore.Tests", "src\addins\MonoDevelop.AspNetCore\MonoDevelop.AspNetCore.Tests\MonoDevelop.AspNetCore.Tests.csproj", "{2049D0FE-29A5-4A75-A52C-068E38E083A6}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "ui", "ui", "{FA674B5A-3394-926C-2B1E-70E5B00E4A5C}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Quark.Gtk", "src\ui\Quark.Gtk\Quark.Gtk.csproj", "{F43EF29C-F801-471C-B967-EEA87B2A1BD1}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -1243,6 +1247,18 @@ Global
 		{2049D0FE-29A5-4A75-A52C-068E38E083A6}.Release|x64.Build.0 = Release|Any CPU
 		{2049D0FE-29A5-4A75-A52C-068E38E083A6}.Release|x86.ActiveCfg = Release|Any CPU
 		{2049D0FE-29A5-4A75-A52C-068E38E083A6}.Release|x86.Build.0 = Release|Any CPU
+		{F43EF29C-F801-471C-B967-EEA87B2A1BD1}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{F43EF29C-F801-471C-B967-EEA87B2A1BD1}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{F43EF29C-F801-471C-B967-EEA87B2A1BD1}.Debug|x64.ActiveCfg = Debug|Any CPU
+		{F43EF29C-F801-471C-B967-EEA87B2A1BD1}.Debug|x64.Build.0 = Debug|Any CPU
+		{F43EF29C-F801-471C-B967-EEA87B2A1BD1}.Debug|x86.ActiveCfg = Debug|Any CPU
+		{F43EF29C-F801-471C-B967-EEA87B2A1BD1}.Debug|x86.Build.0 = Debug|Any CPU
+		{F43EF29C-F801-471C-B967-EEA87B2A1BD1}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{F43EF29C-F801-471C-B967-EEA87B2A1BD1}.Release|Any CPU.Build.0 = Release|Any CPU
+		{F43EF29C-F801-471C-B967-EEA87B2A1BD1}.Release|x64.ActiveCfg = Release|Any CPU
+		{F43EF29C-F801-471C-B967-EEA87B2A1BD1}.Release|x64.Build.0 = Release|Any CPU
+		{F43EF29C-F801-471C-B967-EEA87B2A1BD1}.Release|x86.ActiveCfg = Release|Any CPU
+		{F43EF29C-F801-471C-B967-EEA87B2A1BD1}.Release|x86.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
@@ -1336,5 +1352,6 @@ Global
 		{46809469-954C-444F-B42A-5D4100DA7C01} = {0AB3BF05-4346-4AA6-1389-037BE0695223}
 		{AC1A0E6E-AD98-4ECA-A6FA-8494328FFDD2} = {19A77816-F4A5-9C94-30B3-D22F513C9C48}
 		{2049D0FE-29A5-4A75-A52C-068E38E083A6} = {0AB3BF05-4346-4AA6-1389-037BE0695223}
+		{F43EF29C-F801-471C-B967-EEA87B2A1BD1} = {FA674B5A-3394-926C-2B1E-70E5B00E4A5C}
 	EndGlobalSection
 EndGlobal

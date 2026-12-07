@@ -8,7 +8,7 @@ namespace MonoDevelop.CodeActions
 		
 		private global::Gtk.HBox hbox1;
 		
-		private global::MonoDevelop.Components.SearchEntry searchentryFilter;
+		private global::Quark.Gtk.Components.SearchEntry searchentryFilter;
 		
 		private global::Gtk.ScrolledWindow GtkScrolledWindow;
 		
@@ -16,9 +16,9 @@ namespace MonoDevelop.CodeActions
 
 		protected virtual void Build ()
 		{
-			MonoDevelop.Components.Gui.Initialize (this);
+			Quark.Gtk.Components.Gui.Initialize (this);
 			// Widget MonoDevelop.CodeActions.ContextActionPanelWidget
-			MonoDevelop.Components.BinContainer.Attach (this);
+			Quark.Gtk.Components.BinContainer.Attach (this);
 			this.Name = "MonoDevelop.CodeActions.ContextActionPanelWidget";
 			// Container child MonoDevelop.CodeActions.ContextActionPanelWidget.Gtk.Container+ContainerChild
 			this.vbox1 = new global::Gtk.VBox ();
@@ -29,7 +29,7 @@ namespace MonoDevelop.CodeActions
 			this.hbox1.Name = "hbox1";
 			this.hbox1.Spacing = 6;
 			// Container child hbox1.Gtk.Box+BoxChild
-			this.searchentryFilter = new global::MonoDevelop.Components.SearchEntry ();
+			this.searchentryFilter = new global::Quark.Gtk.Components.SearchEntry ();
 			this.searchentryFilter.Name = "searchentryFilter";
 			this.searchentryFilter.ForceFilterButtonVisible = false;
 			this.searchentryFilter.HasFrame = false;

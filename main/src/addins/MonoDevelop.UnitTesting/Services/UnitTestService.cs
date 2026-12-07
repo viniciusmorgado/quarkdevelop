@@ -36,6 +36,7 @@ using MonoDevelop.Core.Execution;
 using Mono.Addins;
 using MonoDevelop.Projects;
 using MonoDevelop.Ide.Gui;
+using Quark.Gtk.Gui;
 using MonoDevelop.Ide;
 using System.Threading.Tasks;
 using System.Linq;

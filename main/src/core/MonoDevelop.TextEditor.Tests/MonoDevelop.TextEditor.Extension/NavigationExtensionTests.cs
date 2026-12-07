@@ -29,6 +29,7 @@ using System;
 using NUnit.Framework;
 using System.Linq;
 using MonoDevelop.Ide.Editor.Extension;
+using Quark.Gtk.Editor.Extension;
 using MonoDevelop.Ide.Editor;
 using UnitTests;
 

@@ -31,14 +31,17 @@
 //
 
 using MonoDevelop.Ide.Gui;
+using Quark.Gtk.Gui;
 
-using pg = MonoDevelop.Components.PropertyGrid;
+using pg = Quark.Gtk.Components.PropertyGrid;
 using MonoDevelop.Components.Docking;
+using Quark.Gtk.Components.Docking;
 using System.Collections.Generic;
 using MonoDevelop.Components.Commands;
 using MonoDevelop.Ide;
 using MonoDevelop.Ide.Commands;
 using MonoDevelop.Components;
+using Quark.Gtk.Components;
 using System;
 using Gtk;
 
@@ -356,7 +359,7 @@ namespace MonoDevelop.DesignerSupport
 #region AbstractPadContent implementations
 		
 		public override Control Control {
-			get { return frame; }
+			get { return frame.ToControl (); }
 		}
 		
 		public override void Dispose()
@@ -507,7 +510,7 @@ namespace MonoDevelop.DesignerSupport
 				foreach (var c in tb.Children)
 					tb.Remove (c);
 				foreach (var b in buttons)
-					tb.Add (b);
+					tb.Add (b.ToControl ());
 			}
 		}
 		
@@ -515,7 +518,7 @@ namespace MonoDevelop.DesignerSupport
 		public void Insert (Gtk.Widget w, int pos)
 		{
 			if (tb != null)
-				tb.Insert (w, pos);
+				tb.Insert (w.ToControl (), pos);
 			
 			if (pos == -1)
 				buttons.Add (w);

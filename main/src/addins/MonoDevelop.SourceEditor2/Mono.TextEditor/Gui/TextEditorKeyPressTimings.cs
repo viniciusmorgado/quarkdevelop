@@ -111,7 +111,7 @@ namespace Mono.TextEditor
 			if (telemetry == null)
 				StartTimer (TimeSpan.FromMilliseconds (eventKey.Time));
 			else
-				StartTimer (telemetry.GetEventTime (eventKey));
+				StartTimer (telemetry.GetEventTime (eventKey.Time));
 		}
 
 		public void StartTimer (TimeSpan eventTime)

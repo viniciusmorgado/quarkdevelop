@@ -37,6 +37,7 @@ using System.Threading.Tasks;
 using Gtk;
 using Mono.Addins;
 using MonoDevelop.Components;
+using Quark.Gtk.Components;
 using MonoDevelop.Core;
 using MonoDevelop.Projects;
 

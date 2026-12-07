@@ -27,7 +27,9 @@
 //
 
 using MonoDevelop.Components;
+using Quark.Gtk.Components;
 using MonoDevelop.Ide.Gui.Dialogs;
+using Quark.Gtk.Gui.Dialogs;
 
 namespace MonoDevelop.PackageManagement.Gui
 {
@@ -38,7 +40,7 @@ namespace MonoDevelop.PackageManagement.Gui
 		public override Control CreatePanelWidget()
 		{
 			optionsViewModel = new PackageManagementOptionsViewModel ();
-			return new PackageManagementOptionsWidget (optionsViewModel);
+			return new PackageManagementOptionsWidget (optionsViewModel).ToControl ();
 		}
 		
 		public override void ApplyChanges()

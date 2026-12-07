@@ -33,6 +33,7 @@ using AppKit;
 using CoreGraphics;
 using Foundation;
 using MonoDevelop.Ide.Gui;
+using Quark.Gtk.Gui;
 using System.Linq;
 using MonoDevelop.Components.Mac;
 

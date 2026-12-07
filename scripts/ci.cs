@@ -1,7 +1,8 @@
 // The whole Linux CI gate in one script, run locally (T115); the ci workflow runs the same steps inline, except the
 // smoke tests, which run only here.
 // Steps (each timed; the first failure stops the run): setup, lint, build --check (Release), duplicate-assembly check,
-// tests with coverage, vulnerability audit, mdtool smoke (build linux-smoke/Hello and linux-smoke/Modern and run them),
+// add-in manifest type check, tests with coverage, vulnerability audit, mdtool smoke (build linux-smoke/Hello and
+// linux-smoke/Modern and run them),
 // GUI smoke (the IDE's --smoke-test under Xvfb and Wayland: Smoke.sln, the Broken project, the C# 8 to 14 Modern.sln and a
 // debug session of Smoke.sln stopped at a breakpoint).
 // Writes out/ci/summary.txt (step, status, seconds) and fails when the total exceeds the budget of 15 minutes
@@ -33,6 +34,7 @@ Step ("setup", log => Script (log, "setup.cs"));
 Step ("lint", log => Script (log, "lint.cs"));
 Step ("build", log => Script (log, "build.cs", "-c", "Release", "--check"));
 Step ("assemblies", log => Script (log, "check-assemblies.cs"));
+Step ("manifests", log => Script (log, "check-manifests.cs"));
 Step ("test", log => Script (log, "test.cs", "--no-build", "--parallel"));
 Step ("audit", log => Script (log, "audit.cs"));
 Step ("mdtool-smoke", MdtoolSmoke);

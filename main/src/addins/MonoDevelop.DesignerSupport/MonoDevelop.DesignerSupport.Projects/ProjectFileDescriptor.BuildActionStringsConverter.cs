@@ -28,7 +28,7 @@ namespace MonoDevelop.DesignerSupport
 {
 	partial class ProjectFileDescriptor
 	{
-		[MonoDevelop.Components.PropertyGrid.PropertyEditors.StandardValuesSeparator ("--")]
+		[Quark.Gtk.Components.PropertyGrid.PropertyEditors.StandardValuesSeparator ("--")]
 		class BuildActionStringsConverter : StandardStringsConverter
 		{
 			public override System.Collections.ICollection GetStandardStrings (ITypeDescriptorContext context)

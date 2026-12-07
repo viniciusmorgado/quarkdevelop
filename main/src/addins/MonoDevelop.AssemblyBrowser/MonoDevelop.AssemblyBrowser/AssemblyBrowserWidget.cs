@@ -35,8 +35,10 @@ using System.Xml;
 using Gtk;
 
 using MonoDevelop.Components.Commands;
+using Quark.Gtk.Components.Commands;
 using MonoDevelop.Core;
 using MonoDevelop.Ide;
+using Quark.Gtk;
 using MonoDevelop.Ide.Commands;
 using MonoDevelop.Ide.Gui.Components;
 using System.Linq;
@@ -48,7 +50,9 @@ using MonoDevelop.Projects;
 using ICSharpCode.Decompiler.TypeSystem.Implementation;
 using XmlDocIdLib;
 using MonoDevelop.Ide.Gui;
+using Quark.Gtk.Gui;
 using MonoDevelop.Components;
+using Quark.Gtk.Components;
 using System.Threading.Tasks;
 using System.Threading;
 using MonoDevelop.Ide.Editor;
@@ -70,7 +74,7 @@ namespace MonoDevelop.AssemblyBrowser
 	partial class AssemblyBrowserWidget : Gtk.Bin
 	{
 		Gtk.ComboBoxText comboboxVisibilty;
-		MonoDevelop.Components.SearchEntry searchentry1;
+		Quark.Gtk.Components.SearchEntry searchentry1;
 		Gtk.ComboBoxText languageCombobox;
 
 		public AssemblyBrowserTreeView? TreeView {
@@ -123,7 +127,7 @@ namespace MonoDevelop.AssemblyBrowser
 				GenerateOutput (); 
 			};
 
-			searchentry1 = new MonoDevelop.Components.SearchEntry ();
+			searchentry1 = new Quark.Gtk.Components.SearchEntry ();
 			searchentry1.Ready = true;
 			searchentry1.HasFrame = true;
 			searchentry1.WidthRequest = 200;
@@ -204,7 +208,7 @@ namespace MonoDevelop.AssemblyBrowser
 			TreeView.AllowsMultipleSelection = false;
 			TreeView.SelectionChanged += HandleCursorChanged;
 
-			treeViewPlaceholder.Add (TreeView);
+			treeViewPlaceholder.Add (TreeView.ToGtkWidget ());
 
 //			this.descriptionLabel.ModifyFont (Pango.FontDescription.FromString ("Sans 9"));
 //			this.documentationLabel.ModifyFont (Pango.FontDescription.FromString ("Sans 12"));
@@ -222,7 +226,7 @@ namespace MonoDevelop.AssemblyBrowser
 //			this.inspectEditor.Document.SyntaxMode = new Mono.TextEditor.Highlighting.MarkupSyntaxMode ();
 //			this.inspectEditor.LinkRequest += InspectEditorhandleLinkRequest;
 
-			documentationScrolledWindow.PackStart (inspectEditor, true, true, 0);
+			documentationScrolledWindow.PackStart (inspectEditor.ToGtkWidget (), true, true, 0);
 
 			this.SizeAllocated += HPaneSizeAllocated; // GTK3: sized on allocation instead of on expose
 			hpaned1 = hpaned1.ReplaceWithWidget (new HPanedThin (), true);
@@ -262,19 +266,19 @@ namespace MonoDevelop.AssemblyBrowser
 		internal void SetToolbar (DocumentToolbar toolbar)
 		{
 			Gtk.Label la = new Label (GettextCatalog.GetString ("Visibility"));
-			toolbar.Add (la);
+			toolbar.Add (la.ToControl ());
 
-			toolbar.Add (comboboxVisibilty);
+			toolbar.Add (comboboxVisibilty.ToControl ());
 
 			la = new Label ("");
-			toolbar.Add (la, true);
+			toolbar.Add (la.ToControl (), true);
 
-			toolbar.Add (searchentry1);
+			toolbar.Add (searchentry1.ToControl ());
 
 			la = new Label (GettextCatalog.GetString ("Language"));
-			toolbar.Add (la);
+			toolbar.Add (la.ToControl ());
 
-			toolbar.Add (languageCombobox);
+			toolbar.Add (languageCombobox.ToControl ());
 
 			toolbar.ShowAll ();
 		}
@@ -298,7 +302,7 @@ namespace MonoDevelop.AssemblyBrowser
 			var menuSet = new CommandEntrySet ();
 			menuSet.AddItem (EditCommands.SelectAll);
 			menuSet.AddItem (EditCommands.Copy);
-			IdeApp.CommandService.ShowContextMenu (this, args.Event, menuSet, this);
+			IdeApp.CommandService.ShowContextMenu (this.ToControl (), args.Event, menuSet, this);
 		}
 
 		void SearchTreeviewhandleRowActivated (object o, RowActivatedArgs args)
@@ -1234,7 +1238,7 @@ namespace MonoDevelop.AssemblyBrowser
 				builder.Selected = builder.Expanded = selectReference;
 		}
 
-		//MonoDevelop.Components.RoundedFrame popupWidgetFrame;
+		//Quark.Gtk.Components.RoundedFrame popupWidgetFrame;
 
 		#region NavigationHistory
 		internal bool suspendNavigation;

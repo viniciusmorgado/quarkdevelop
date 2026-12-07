@@ -26,9 +26,9 @@ namespace MonoDevelop.ChangeLogAddIn
 		
 		protected virtual void Build ()
 		{
-			MonoDevelop.Components.Gui.Initialize (this);
+			Quark.Gtk.Components.Gui.Initialize (this);
 			// Widget MonoDevelop.ChangeLogAddIn.ProjectOptionPanelWidget
-			MonoDevelop.Components.BinContainer.Attach (this);
+			Quark.Gtk.Components.BinContainer.Attach (this);
 			this.Name = "MonoDevelop.ChangeLogAddIn.ProjectOptionPanelWidget";
 			// Container child MonoDevelop.ChangeLogAddIn.ProjectOptionPanelWidget.Gtk.Container+ContainerChild
 			this.notebook1 = new global::Gtk.Notebook ();

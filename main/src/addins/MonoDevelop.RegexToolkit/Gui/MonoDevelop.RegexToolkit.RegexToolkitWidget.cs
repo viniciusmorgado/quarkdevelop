@@ -64,9 +64,9 @@ namespace MonoDevelop.RegexToolkit
 
 		protected virtual void Build ()
 		{
-			MonoDevelop.Components.Gui.Initialize (this);
+			Quark.Gtk.Components.Gui.Initialize (this);
 			// Widget MonoDevelop.RegexToolkit.RegexToolkitWidget
-			MonoDevelop.Components.BinContainer.Attach (this);
+			Quark.Gtk.Components.BinContainer.Attach (this);
 			this.Name = "MonoDevelop.RegexToolkit.RegexToolkitWidget";
 			// Container child MonoDevelop.RegexToolkit.RegexToolkitWidget.Gtk.Container+ContainerChild
 			this.vbox2 = new global::Gtk.VBox ();

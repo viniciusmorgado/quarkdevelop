@@ -16,13 +16,13 @@ namespace MonoDevelop.Gettext
 		
 		private global::Gtk.Label label2;
 		
-		private global::MonoDevelop.Components.SearchEntry searchEntryFilter;
+		private global::Quark.Gtk.Components.SearchEntry searchEntryFilter;
 		
 		private global::Gtk.ToggleButton togglebuttonOk;
 		
 		private global::Gtk.HBox togglebuttonOkHbox;
 		
-		private global::MonoDevelop.Components.ImageView togglebuttonOkIcon;
+		private global::Quark.Gtk.Components.ImageView togglebuttonOkIcon;
 		
 		private global::Gtk.Label togglebuttonOkLabel;
 		
@@ -30,7 +30,7 @@ namespace MonoDevelop.Gettext
 		
 		private global::Gtk.HBox togglebuttonMissingHbox;
 		
-		private global::MonoDevelop.Components.ImageView togglebuttonMissingIcon;
+		private global::Quark.Gtk.Components.ImageView togglebuttonMissingIcon;
 		
 		private global::Gtk.Label togglebuttonMissingLabel;
 		
@@ -38,7 +38,7 @@ namespace MonoDevelop.Gettext
 		
 		private global::Gtk.HBox togglebuttonFuzzyHbox;
 		
-		private global::MonoDevelop.Components.ImageView togglebuttonFuzzyIcon;
+		private global::Quark.Gtk.Components.ImageView togglebuttonFuzzyIcon;
 		
 		private global::Gtk.Label togglebuttonFuzzyLabel;
 		
@@ -100,9 +100,9 @@ namespace MonoDevelop.Gettext
 
 		protected virtual void Build ()
 		{
-			MonoDevelop.Components.Gui.Initialize (this);
+			Quark.Gtk.Components.Gui.Initialize (this);
 			// Widget MonoDevelop.Gettext.POEditorWidget
-			var w1 = MonoDevelop.Components.BinContainer.Attach (this);
+			var w1 = Quark.Gtk.Components.BinContainer.Attach (this);
 			this.UIManager = new global::Gtk.UIManager ();
 			global::Gtk.ActionGroup w2 = new global::Gtk.ActionGroup ("Default");
 			this.UIManager.InsertActionGroup (w2, 0);
@@ -137,7 +137,7 @@ namespace MonoDevelop.Gettext
 			w3.Expand = false;
 			w3.Fill = false;
 			// Container child hbox2.Gtk.Box+BoxChild
-			this.searchEntryFilter = new global::MonoDevelop.Components.SearchEntry ();
+			this.searchEntryFilter = new global::Quark.Gtk.Components.SearchEntry ();
 			this.searchEntryFilter.Name = "searchEntryFilter";
 			this.searchEntryFilter.ForceFilterButtonVisible = false;
 			this.searchEntryFilter.HasFrame = false;
@@ -158,7 +158,7 @@ namespace MonoDevelop.Gettext
 			this.togglebuttonOkHbox.Name = "togglebuttonOkHbox";
 			this.togglebuttonOkHbox.Spacing = 2;
 			// Container child togglebuttonOkHbox.Gtk.Box+BoxChild
-			this.togglebuttonOkIcon = new global::MonoDevelop.Components.ImageView ();
+			this.togglebuttonOkIcon = new global::Quark.Gtk.Components.ImageView ();
 			this.togglebuttonOkIcon.Name = "togglebuttonOkIcon";
 			this.togglebuttonOkIcon.IconId = "md-done";
 			this.togglebuttonOkIcon.IconSize = ((global::Gtk.IconSize)(1));
@@ -192,7 +192,7 @@ namespace MonoDevelop.Gettext
 			this.togglebuttonMissingHbox.Name = "togglebuttonMissingHbox";
 			this.togglebuttonMissingHbox.Spacing = 2;
 			// Container child togglebuttonMissingHbox.Gtk.Box+BoxChild
-			this.togglebuttonMissingIcon = new global::MonoDevelop.Components.ImageView ();
+			this.togglebuttonMissingIcon = new global::Quark.Gtk.Components.ImageView ();
 			this.togglebuttonMissingIcon.Name = "togglebuttonMissingIcon";
 			this.togglebuttonMissingIcon.IconId = "md-warning";
 			this.togglebuttonMissingIcon.IconSize = ((global::Gtk.IconSize)(1));
@@ -226,7 +226,7 @@ namespace MonoDevelop.Gettext
 			this.togglebuttonFuzzyHbox.Name = "togglebuttonFuzzyHbox";
 			this.togglebuttonFuzzyHbox.Spacing = 2;
 			// Container child togglebuttonFuzzyHbox.Gtk.Box+BoxChild
-			this.togglebuttonFuzzyIcon = new global::MonoDevelop.Components.ImageView ();
+			this.togglebuttonFuzzyIcon = new global::Quark.Gtk.Components.ImageView ();
 			this.togglebuttonFuzzyIcon.Name = "togglebuttonFuzzyIcon";
 			this.togglebuttonFuzzyIcon.IconId = "md-error";
 			this.togglebuttonFuzzyIcon.IconSize = ((global::Gtk.IconSize)(1));

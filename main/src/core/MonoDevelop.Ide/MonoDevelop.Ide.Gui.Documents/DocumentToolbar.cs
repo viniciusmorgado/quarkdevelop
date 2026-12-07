@@ -25,7 +25,6 @@
 // THE SOFTWARE.
 using System;
 using System.Linq;
-using Gtk;
 using MonoDevelop.Components;
 using MonoDevelop.Ide.Gui.Shell;
 
@@ -90,76 +89,6 @@ namespace MonoDevelop.Ide.Gui.Documents
 		
 		public Control[] Children {
 			get { return shellToolbar.Children; }
-		}
-	}
-
-	public class DocumentToolButton : Control
-	{
-		public ImageView Image {
-			get { return (ImageView)button.Image; }
-			set { button.Image = value; }
-		}
-
-		public string TooltipText {
-			get { return button.TooltipText; }
-			set { button.TooltipText = value; }
-		}
-
-		public string Label {
-			get { return button.Label; }
-			set { button.Label = value; }
-		}
-
-		Gtk.Button button;
-
-		public DocumentToolButton (string stockId) : this (stockId, null)
-		{
-		}
-
-		public DocumentToolButton (string stockId, string label)
-		{
-			button = new Button ();
-			Label = label;
-			Image = new ImageView (stockId, IconSize.Menu);
-			Image.Show ();
-		}
-
-		protected override object CreateNativeWidget<T> ()
-		{
-			return button;
-		}
-
-		public event EventHandler Clicked {
-			add {
-				button.Clicked += value;
-			}
-			remove {
-				button.Clicked -= value;
-			}
-		}
-
-		public class DocumentToolButtonImage : Control
-		{
-			ImageView image;
-			internal DocumentToolButtonImage (ImageView image)
-			{
-				this.image = image;
-			}
-
-			protected override object CreateNativeWidget<T> ()
-			{
-				return image;
-			}
-
-			public static implicit operator Gtk.Widget (DocumentToolButtonImage d)
-			{
-				return d.GetNativeWidget<Gtk.Widget> ();
-			}
-
-			public static implicit operator DocumentToolButtonImage (ImageView d)
-			{
-				return new DocumentToolButtonImage (d);
-			}
 		}
 	}
 

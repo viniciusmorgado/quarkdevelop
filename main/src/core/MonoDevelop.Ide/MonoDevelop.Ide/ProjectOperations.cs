@@ -49,7 +49,7 @@ using MonoDevelop.Projects;
 using MonoDevelop.Projects.MSBuild;
 using ExecutionContext = MonoDevelop.Projects.ExecutionContext;
 using MonoDevelop.Ide.Gui.Documents;
-using MonoDevelop.Ide.Projects.OptionPanels;
+using MonoDevelop.Ide.Presentation;
 using MonoDevelop.Ide.Templates;
 using MonoDevelop.Ide.Projects.FileNesting;
 
@@ -68,7 +68,7 @@ namespace MonoDevelop.Ide
 		List<IBuildTarget> currentRunOperationOwners = new List<IBuildTarget> ();
 		RootWorkspace workspace;
 
-		SelectReferenceDialog selDialog;
+		IReferencesPrompt selDialog;
 		
 		internal ProjectOperations ()
 		{
@@ -332,7 +332,7 @@ namespace MonoDevelop.Ide
 
 		public async void RenameItem (IWorkspaceFileObject item, string newName)
 		{
-			ProjectOptionsDialog.RenameItem (item, newName);
+			WorkspaceItemRenamer.Rename (item, newName);
 			if (item is SolutionFolderItem) {
 				await SaveAsync (((SolutionFolderItem)item).ParentSolution);
 			} else {
@@ -380,17 +380,16 @@ namespace MonoDevelop.Ide
 		
 		public async void Export (IMSBuildFileObject item, MSBuildFileFormat format)
 		{
-			ExportSolutionDialog dlg = null;
+			IExportSolutionPrompt dlg = null;
 			try {
-				dlg = new ExportSolutionDialog (item, format);
+				dlg = NativeDialogs.Host.ProjectOperations.CreateExportSolutionPrompt (item, format);
 
-				if (MessageService.RunCustomDialog (dlg) == (int) Gtk.ResponseType.Ok) {
+				if (dlg.Run ()) {
 					using (ProgressMonitor monitor = IdeServices.ProgressMonitorManager.GetToolOutputProgressMonitor (true)) {
 						await Services.ProjectService.Export (monitor, item.FileName, dlg.TargetFolder, dlg.Format);
 					}
 				}
 			} finally {
-				dlg?.Destroy ();
 				dlg?.Dispose ();
 			}
 		}
@@ -601,15 +600,14 @@ namespace MonoDevelop.Ide
 		
 		bool SelectValidFileFormat (IMSBuildFileObject item)
 		{
-			var dlg = new SelectFileFormatDialog (item);
+			var dlg = NativeDialogs.Host.ProjectOperations.CreateFileFormatPrompt (item);
 			try {
-				if (MessageService.RunCustomDialog (dlg) == (int) Gtk.ResponseType.Ok && dlg.Format != null) {
+				if (dlg.Run () && dlg.Format != null) {
 					item.ConvertToFormat (dlg.Format);
 					return true;
 				}
 				return false;
 			} finally {
-				dlg.Destroy ();
 				dlg.Dispose ();
 			}
 		}
@@ -635,7 +633,7 @@ namespace MonoDevelop.Ide
 			if (entry is SolutionItem) {
 				var selectedProject = (SolutionItem) entry;
 				
-				var optionsDialog = new ProjectOptionsDialog (IdeApp.Workbench.RootWindow, selectedProject);
+				var optionsDialog = NativeDialogs.Host.ProjectOperations.CreateProjectOptionsPrompt (selectedProject);
 				var conf = selectedProject.GetConfiguration (workspace.ActiveConfiguration);
 				optionsDialog.CurrentConfig = conf != null ? conf.Name : null;
 				optionsDialog.CurrentPlatform = conf != null ? conf.Platform : null;
@@ -643,7 +641,7 @@ namespace MonoDevelop.Ide
 					if (panelId != null)
 						optionsDialog.SelectPanel (panelId);
 					
-					if (MessageService.RunCustomDialog (optionsDialog) == (int)Gtk.ResponseType.Ok) {
+					if (optionsDialog.Run ()) {
 						foreach (object ob in optionsDialog.ModifiedObjects) {
 							if (ob is Solution) {
 								await SaveAsync ((Solution)ob);
@@ -655,32 +653,30 @@ namespace MonoDevelop.Ide
 						IdeApp.Workbench.ReparseOpenDocuments ();
 					}
 				} finally {
-					optionsDialog.Destroy ();
 					optionsDialog.Dispose ();
 				}
 			} else if (entry is Solution) {
 				Solution solution = (Solution) entry;
 				
-				var optionsDialog = new CombineOptionsDialog (IdeApp.Workbench.RootWindow, solution);
+				var optionsDialog = NativeDialogs.Host.ProjectOperations.CreateSolutionOptionsPrompt (solution);
 				optionsDialog.CurrentConfig = workspace.ActiveConfigurationId;
 				try {
 					if (panelId != null)
 						optionsDialog.SelectPanel (panelId);
-					if (MessageService.RunCustomDialog (optionsDialog) == (int) Gtk.ResponseType.Ok) {
+					if (optionsDialog.Run ()) {
 						await SaveAsync (solution);
 						await workspace.SavePreferences (solution);
 					}
 				} finally {
-					optionsDialog.Destroy ();
 					optionsDialog.Dispose ();
 				}
 			}
 			else {
-				ItemOptionsDialog optionsDialog = new ItemOptionsDialog (IdeApp.Workbench.RootWindow, entry);
+				var optionsDialog = NativeDialogs.Host.ProjectOperations.CreateItemOptionsPrompt (entry);
 				try {
 					if (panelId != null)
 						optionsDialog.SelectPanel (panelId);
-					if (MessageService.RunCustomDialog (optionsDialog) == (int) Gtk.ResponseType.Ok) {
+					if (optionsDialog.Run ()) {
 						if (entry is IWorkspaceFileObject)
 							await SaveAsync ((IWorkspaceFileObject) entry);
 						else {
@@ -691,7 +687,6 @@ namespace MonoDevelop.Ide
 						await workspace.SavePreferencesAsync ();
 					}
 				} finally {
-					optionsDialog.Destroy ();
 					optionsDialog.Dispose ();
 				}
 			}
@@ -699,29 +694,19 @@ namespace MonoDevelop.Ide
 
 		public async void ShowRunConfiguration (Solution solution, MultiItemSolutionRunConfiguration runConfiguration)
 		{
-			var optionsDialog = new CombineOptionsDialog (IdeApp.Workbench.RootWindow, solution);
+			var optionsDialog = NativeDialogs.Host.ProjectOperations.CreateSolutionOptionsPrompt (solution);
 			optionsDialog.CurrentConfig = IdeApp.Workspace.ActiveConfigurationId;
 			try {
 				optionsDialog.SelectPanel ("Run");
 				if (runConfiguration != null) {
-					void shownCallback (object sender, EventArgs args)
-					{
-						var panel = optionsDialog.GetPanel<SolutionRunConfigurationsPanel> ("General");
-						if (panel != null) {
-							panel.ShowConfiguration (runConfiguration);
-						}
-						optionsDialog.Shown -= shownCallback;
-					}
-
-					optionsDialog.Shown += shownCallback;
+					optionsDialog.ShowRunConfigurationWhenShown (runConfiguration);
 				}
 
-				if (MessageService.RunCustomDialog (optionsDialog) == (int)Gtk.ResponseType.Ok) {
+				if (optionsDialog.Run ()) {
 					await SaveAsync (solution);
 					await IdeApp.Workspace.SavePreferences (solution);
 				}
 			} finally {
-				optionsDialog.Destroy ();
 				optionsDialog.Dispose ();
 			}
 		}
@@ -910,11 +895,7 @@ namespace MonoDevelop.Ide
 		
 		public bool CreateProjectFile (Project parentProject, string basePath, string selectedTemplateId)
 		{
-			using (var nfd = new NewFileDialog (parentProject, basePath)) {
-				if (selectedTemplateId != null)
-					nfd.SelectTemplate (selectedTemplateId);
-				return MessageService.ShowCustomDialog (nfd) == (int)Gtk.ResponseType.Ok;
-			}
+			return NativeDialogs.Host.ProjectOperations.RunNewFileDialog (parentProject, basePath, null, selectedTemplateId);
 		}
 
 		public bool CanCreateProjectFile (Project parentProject, string basePath, string selectedTemplateId)
@@ -940,24 +921,19 @@ namespace MonoDevelop.Ide
 
 		public bool CreateSolutionFolderFile (SolutionFolder parentSolutionFolder,string selectedTemplateId = null)
 		{
-			using (var nfd = new NewFileDialog (null, parentSolutionFolder.BaseDirectory, parentSolutionFolder)) {
-				if (selectedTemplateId != null)
-					nfd.SelectTemplate (selectedTemplateId);
-				return MessageService.ShowCustomDialog (nfd) == (int)Gtk.ResponseType.Ok;
-			}
+			return NativeDialogs.Host.ProjectOperations.RunNewFileDialog (null, parentSolutionFolder.BaseDirectory, parentSolutionFolder, selectedTemplateId);
 		}
 
 		public bool AddReferenceToProject (DotNetProject project)
 		{
 			try {
 				if (selDialog == null) {
-					selDialog = new SelectReferenceDialog ();
-					selDialog.TransientFor = MessageService.RootWindow;
+					selDialog = NativeDialogs.Host.ProjectOperations.CreateReferencesPrompt ();
 				}
 				
 				selDialog.SetProject (project);
 
-				if (MessageService.RunCustomDialog (selDialog) == (int)Gtk.ResponseType.Ok) {
+				if (selDialog.Run ()) {
 					var newRefs = selDialog.ReferenceInformations;
 					
 					var editEventArgs = new EditReferencesEventArgs (project);
@@ -1009,15 +985,15 @@ namespace MonoDevelop.Ide
 			if (result == delete) {
 				if (!workspace.RequestItemUnload (prj))
 					return;
-				ConfirmProjectDeleteDialog dlg = new ConfirmProjectDeleteDialog (prj);
+				var dlg = NativeDialogs.Host.ProjectOperations.CreateConfirmProjectDeletePrompt (prj);
 				try {
-					if (MessageService.RunCustomDialog (dlg) == (int) Gtk.ResponseType.Ok) {
+					if (dlg.Run ()) {
 
 						// Remove the project before removing the files to avoid unnecessary events
 						RemoveItemFromSolution (prj).Ignore();
 
 						List<FilePath> files = dlg.GetFilesToDelete ();
-						using (ProgressMonitor monitor = new MessageDialogProgressMonitor (true)) {
+						using (ProgressMonitor monitor = NativeDialogs.Host.CreateMessageDialogProgressMonitor (true, true, true, true, null)) {
 							monitor.BeginTask (GettextCatalog.GetString ("Deleting Files..."), files.Count);
 							foreach (FilePath file in files) {
 								try {
@@ -1034,7 +1010,6 @@ namespace MonoDevelop.Ide
 						}
 					}
 				} finally {
-					dlg.Destroy ();
 					dlg.Dispose ();
 				}
 			}
@@ -1365,7 +1340,7 @@ namespace MonoDevelop.Ide
 		void ShowErrorsPadIfNecessary ()
 		{
 			try {
-				Pad errorsPad = IdeApp.Workbench.GetPad<MonoDevelop.Ide.Gui.Pads.ErrorListPad> ();
+				Pad errorsPad = IdeApp.Workbench.Pads.ErrorsPad;
 				switch (IdeApp.Preferences.ShowErrorPadAfterBuild.Value) {
 				case BuildResultStates.Always:
 					if (!errorsPad.Visible)
@@ -1589,7 +1564,7 @@ namespace MonoDevelop.Ide
 		static bool? PromptToBuild ()
 		{
 			var bBuild = new AlertButton (GettextCatalog.GetString ("Build"));
-			var bRun = new AlertButton (Gtk.Stock.Execute, true);
+			var bRun = new AlertButton ("gtk-execute", true);
 			var res = MessageService.AskQuestion (
 				GettextCatalog.GetString ("Outdated Build"),
 				GettextCatalog.GetString ("The project you are executing has changed since the last time it was compiled. Do you want to continue or rebuild it?"),
@@ -2009,7 +1984,7 @@ namespace MonoDevelop.Ide
 			ProgressMonitor monitor = null;
 			
 			if (files.Length > 10) {
-				monitor = new MessageDialogProgressMonitor (true, true, true, true, MessageService.RootWindow);
+				monitor = NativeDialogs.Host.CreateMessageDialogProgressMonitor (true, true, true, true, MessageService.RootWindow);
 				monitor.BeginTask (GettextCatalog.GetString("Adding files..."), files.Length);
 			}
 			
@@ -2074,10 +2049,10 @@ namespace MonoDevelop.Ide
 					
 					//for files outside the project directory, we ask the user whether to move, copy or link
 					
-					AddExternalFileDialog addExternalDialog = null;
+					IAddExternalFilePrompt addExternalDialog = null;
 					
 					if (!dialogShown || !applyToAll) {
-						addExternalDialog = new AddExternalFileDialog (file);
+						addExternalDialog = NativeDialogs.Host.ProjectOperations.CreateAddExternalFilePrompt (file);
 						if (!supportsLinking)
 							addExternalDialog.DisableLinkOption ();
 						if (files.Length > 1) {
@@ -2095,9 +2070,7 @@ namespace MonoDevelop.Ide
 					
 					try {
 						if (!dialogShown || !applyToAll) {
-							int response = MessageService.RunCustomDialog (addExternalDialog);
-							// A dialog emits DeleteEvent rather than Cancel in response to Escape being pressed
-							if (response == (int) Gtk.ResponseType.Cancel || response == (int) Gtk.ResponseType.DeleteEvent) {
+							if (!addExternalDialog.Run ()) {
 								project.Files.AddRange (newFileList.Where (f => f != null));
 								return newFileList;
 							}
@@ -2158,7 +2131,6 @@ namespace MonoDevelop.Ide
 						}
 					} finally {
 						if (addExternalDialog != null) {
-							addExternalDialog.Destroy ();
 							addExternalDialog.Dispose ();
 						}
 					}

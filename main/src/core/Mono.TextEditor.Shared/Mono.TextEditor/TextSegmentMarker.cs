@@ -30,6 +30,7 @@ using Mono.TextEditor.Highlighting;
 using System.Collections.Generic;
 using MonoDevelop.Core.Text;
 using MonoDevelop.Components;
+using Quark.Gtk.Components;
 
 namespace Mono.TextEditor
 {
@@ -195,7 +196,7 @@ namespace Mono.TextEditor
 			} else {
 				HslColor color;
 				editor.EditorTheme.TryGetColor (ColorName, out color);
-				cr.SetSourceColor (color);
+				cr.SetSourceColor (color.ToCairoColor ());
 			}
 			cr.LineWidth = editor.Options.Zoom;
 

@@ -37,7 +37,7 @@ using Mono.Unix;
 using MonoDevelop.Ide.Extensions;
 using MonoDevelop.Core.Execution;
 using MonoDevelop.Components;
-using MonoDevelop.Components.MainToolbar;
+using MonoDevelop.Ide.Presentation;
 
 namespace MonoDevelop.Ide.Desktop
 {
@@ -355,56 +355,17 @@ namespace MonoDevelop.Ide.Desktop
 
 		public virtual Xwt.Rectangle GetUsableMonitorGeometry (int screenNumber, int monitorNumber)
 		{
-			var screen = Gdk.Display.Default.GetScreen (screenNumber);
-			var rect = screen.GetMonitorGeometry (monitorNumber);
-
-			return new Xwt.Rectangle {
-				X = rect.X,
-				Y = rect.Y,
-				Width = rect.Width,
-				Height = rect.Height,
-			};
-		}
-
-		/// <summary>
-		/// Grab the desktop focus for the window.
-		/// </summary>
-		internal virtual void GrabDesktopFocus (Gtk.Window window)
-		{
-			if (Platform.IsWindows && window.IsRealized) {
-				/* On Windows calling Present() will break out of window edge snapping mode. */
-				window.GdkWindow.Focus (0);
-				window.GdkWindow.Raise ();
-			} else {
-				window.Present ();
-			}
-		}
-
-		internal virtual void RemoveWindowShadow (Gtk.Window window)
-		{
-		}
-
-		internal virtual void SetMainWindowDecorations (Gtk.Window window)
-		{
+			return NativeDesktop.Host.GetUsableMonitorGeometry (screenNumber, monitorNumber);
 		}
 
 		public virtual Window GetParentForModalWindow ()
 		{
-			foreach (var w in Gtk.Window.ListToplevels ())
-				if (w.Visible && w.HasToplevelFocus && w.Modal)
-					return w;
-
-			return GetFocusedTopLevelWindow ();
+			return NativeDesktop.Host.FindFocusedModalWindow () ?? GetFocusedTopLevelWindow ();
 		}
 
 		public virtual Window GetFocusedTopLevelWindow ()
 		{
-			// use the first "normal" toplevel window (skipping docks, popups, etc.) or the main IDE window
-			Window gtkToplevel = Gtk.Window.ListToplevels ().FirstOrDefault (w => w.Visible && w.HasToplevelFocus &&
-																(w.TypeHint == Gdk.WindowTypeHint.Dialog ||
-																 w.TypeHint == Gdk.WindowTypeHint.Normal ||
-																 w.TypeHint == Gdk.WindowTypeHint.Utility));
-			return gtkToplevel ?? IdeApp.Workbench.RootWindow;
+			return NativeDesktop.Host.GetFocusedTopLevelWindow ();
 		}
 
 		public virtual void FocusWindow (Window window)
@@ -412,60 +373,19 @@ namespace MonoDevelop.Ide.Desktop
 			window.GrabFocus ();
 		}
 
-		internal virtual IMainToolbarView CreateMainToolbar (Gtk.Window window)
-		{
-			// This is overridden by MacPlatform
-#if MAC
-			return null;
-#else
-			return new MainToolbar ();
-#endif
-		}
-
-		internal virtual void AttachMainToolbar (Gtk.VBox parent, IMainToolbarView toolbar)
-		{
-#if !MAC
-			var toolbarBox = new Gtk.HBox ();
-			parent.PackStart (toolbarBox, false, false, 0);
-			toolbarBox.PackStart ((MainToolbar)toolbar, true, true, 0);
-#endif
-		}
-
 		public virtual bool GetIsFullscreen (Window window)
 		{
-			return ((bool?) window.GetNativeWidget <Gtk.Window> ().Data ["isFullScreen"]) ?? false;
+			return NativeDesktop.Host.GetIsFullscreen (window);
 		}
 
 		public virtual bool IsModalDialogRunning ()
 		{
-			var windows = Gtk.Window.ListToplevels ();
-			return windows.Any (w => w.Modal && w.Visible);
+			return NativeDesktop.Host.IsModalDialogRunning ();
 		}
 
 		public virtual void SetIsFullscreen (Window window, bool isFullscreen)
 		{
-			Gtk.Window windowControl = window;
-			windowControl.Data ["isFullScreen"] = isFullscreen;
-			if (isFullscreen) {
-				windowControl.Fullscreen ();
-			} else {
-				windowControl.Unfullscreen ();
-				SetMainWindowDecorations (windowControl);
-			}
-		}
-
-		internal virtual void AddChildWindow (Gtk.Window parent, Gtk.Window child)
-		{
-		}
-
-		internal virtual void RemoveChildWindow (Gtk.Window parent, Gtk.Window child)
-		{
-		}
-
-		internal virtual void PlaceWindow (Gtk.Window window, int x, int y, int width, int height)
-		{
-			window.Move (x, y);
-			window.Resize (width, height);
+			NativeDesktop.Host.SetIsFullscreen (this, window, isFullscreen);
 		}
 
 		/// <summary>

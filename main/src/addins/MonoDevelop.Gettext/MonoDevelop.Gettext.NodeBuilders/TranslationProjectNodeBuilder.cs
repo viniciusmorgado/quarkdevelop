@@ -32,7 +32,10 @@ using MonoDevelop.Core;
 using MonoDevelop.Components.Commands;
 using MonoDevelop.Ide.Gui.Components;
 using MonoDevelop.Ide;
+using Quark.Gtk;
 using System.Threading.Tasks;
+using MonoDevelop.Components;
+using Quark.Gtk.Components;
 
 namespace MonoDevelop.Gettext.NodeBuilders
 {
@@ -123,7 +126,7 @@ namespace MonoDevelop.Gettext.NodeBuilders
 					return;
 				
 				using (var dlg = new TranslationProjectOptionsDialog (project))
-					MessageService.ShowCustomDialog (dlg);
+					MessageService.ShowCustomDialog (dlg.ToDialog ());
 				IdeApp.Workspace.SaveAsync ();
 			}
 			
@@ -143,7 +146,7 @@ namespace MonoDevelop.Gettext.NodeBuilders
 				string monitorTitle = GettextCatalog.GetString ("Translator Output");
 				Translator.LanguageChooserDialog chooser = new Translator.LanguageChooserDialog ();
 				try {
-					if (MessageService.RunCustomDialog (chooser) == (int)ResponseType.Ok) {
+					if (MessageService.RunCustomDialog (chooser.ToDialog ()) == (int)ResponseType.Ok) {
 						string language = chooser.Language + (chooser.HasCountry ? "_" + chooser.Country : "");
 					
 						using (ProgressMonitor monitor = IdeApp.Workbench.ProgressMonitors.GetOutputProgressMonitor (monitorTitle, "md-package", true, true)) {

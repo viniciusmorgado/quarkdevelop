@@ -34,6 +34,7 @@ using MonoDevelop.Ide.Editor;
 using MonoDevelop.Ide.Editor.Highlighting;
 using MonoDevelop.Ide;
 using MonoDevelop.Ide.Fonts;
+using Quark.Gtk.Fonts;
 
 namespace Mono.TextEditor
 {

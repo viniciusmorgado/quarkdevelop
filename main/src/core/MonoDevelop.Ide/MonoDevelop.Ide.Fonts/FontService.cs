@@ -30,10 +30,6 @@ using System.Linq;
 using System.Threading.Tasks;
 using Mono.Addins;
 using MonoDevelop.Core;
-using Pango;
-#if MAC
-using AppKit;
-#endif
 
 namespace MonoDevelop.Ide.Fonts
 {
@@ -41,22 +37,17 @@ namespace MonoDevelop.Ide.Fonts
 	public class FontService: Service
 	{
 		List<FontDescriptionCodon> fontDescriptions = new List<FontDescriptionCodon> ();
-		Dictionary<string, FontDescription> loadedFonts = new Dictionary<string, FontDescription> ();
 		Properties fontProperties;
 		DesktopService desktopService;
 
 		string defaultMonospaceFontName = String.Empty;
-		FontDescription defaultMonospaceFont = new FontDescription ();
+
+		internal event Action<string> FontInvalidated;
 
 		void LoadDefaults ()
 		{
-			if (defaultMonospaceFont != null) {
-				defaultMonospaceFont.Dispose ();
-			}
-
 			#pragma warning disable 618
 			defaultMonospaceFontName = desktopService.DefaultMonospaceFont;
-			defaultMonospaceFont = FontDescription.FromString (defaultMonospaceFontName);
 			#pragma warning restore 618
 		}
 		
@@ -79,8 +70,7 @@ namespace MonoDevelop.Ide.Fonts
 					break;
 				case ExtensionChange.Remove:
 					fontDescriptions.Remove (codon);
-					if (loadedFonts.ContainsKey (codon.Name))
-						loadedFonts.Remove (codon.Name);
+					FontInvalidated?.Invoke (codon.Name);
 					break;
 				}
 			});
@@ -88,27 +78,9 @@ namespace MonoDevelop.Ide.Fonts
 			LoadDefaults ();
 		}
 
-		public FontDescription MonospaceFont { get { return defaultMonospaceFont; } }
-		public FontDescription SansFont { get { return Gui.Styles.DefaultFont; } }
-
 		public string MonospaceFontName { get { return defaultMonospaceFontName; } }
 		public string SansFontName { get { return Gui.Styles.DefaultFontName; } }
 
-		[Obsolete ("Use MonospaceFont")]
-		public FontDescription DefaultMonospaceFontDescription {
-			get {
-				if (defaultMonospaceFont == null)
-					defaultMonospaceFont = LoadFont (desktopService.DefaultMonospaceFont);
-				return defaultMonospaceFont;
-			}
-		}
-
-		FontDescription LoadFont (string name)
-		{
-			var fontName = FilterFontName (name);
-			return FontDescription.FromString (fontName);
-		}
-		
 		public string FilterFontName (string name)
 		{
 			switch (name) {
@@ -134,25 +106,6 @@ namespace MonoDevelop.Ide.Fonts
 			return result;
 		}
 
-		/// <summary>
-		/// Gets the font description for the provided font id
-		/// </summary>
-		/// <returns>
-		/// The font description.
-		/// </returns>
-		/// <param name='name'>
-		/// Identifier of the font
-		/// </param>
-		/// <param name='createDefaultFont'>
-		/// If set to <c>false</c> and no custom font has been set, the method will return null.
-		/// </param>
-		public FontDescription GetFontDescription (string name, bool createDefaultFont = true)
-		{
-			if (loadedFonts.TryGetValue (name, out var value))
-				return value;
-			return loadedFonts [name] = LoadFont (GetUnderlyingFontName (name));
-		}
-
 		public Xwt.Drawing.Font GetFont (string name)
 		{
 			var fontDescription = GetUnderlyingFontName (name);
@@ -171,7 +124,7 @@ namespace MonoDevelop.Ide.Fonts
 		
 		public void SetFont (string name, string value)
 		{
-			loadedFonts.Remove (name);
+			FontInvalidated?.Invoke (name);
 
 			var font = GetFontDescriptionCodon (name);
 			if (font != null && font.FontDescription == value) {
@@ -185,11 +138,6 @@ namespace MonoDevelop.Ide.Fonts
 			}
 		}
 
-		internal ConfigurationProperty<FontDescription> GetFontProperty (string name)
-		{
-			return new FontConfigurationProperty (name);
-		}
-		
 		Dictionary<string, List<Action>> fontChangeCallbacks = new Dictionary<string, List<Action>> ();
 		public void RegisterFontChangedCallback (string fontName, Action callback)
 		{
@@ -202,124 +150,6 @@ namespace MonoDevelop.Ide.Fonts
 		{
 			foreach (var list in fontChangeCallbacks.Values.ToList ())
 				list.Remove (callback);
-		}
-	}
-
-	class FontConfigurationProperty: ConfigurationProperty<FontDescription>
-	{
-		string name;
-
-		public FontConfigurationProperty (string name)
-		{
-			this.name = name;
-			IdeServices.FontService.RegisterFontChangedCallback (name, OnChanged);
-		}
-
-		protected override FontDescription OnGetValue ()
-		{
-			return IdeServices.FontService.GetFontDescription (name);
-		}
-
-		protected override bool OnSetValue (FontDescription value)
-		{
-			IdeServices.FontService.SetFont (name, value.ToString ());
-			return true;
-		}
-	}
-
-	public static class FontExtensions
-	{
-		public static FontDescription CopyModified (this FontDescription font, double? scale = null, Pango.Weight? weight = null)
-		{
-			font = font.Copy ();
-
-			if (scale.HasValue)
-				Scale (font, scale.Value);
-
-			if (weight.HasValue)
-				font.Weight = weight.Value;
-
-			return font;
-		}
-		public static FontDescription CopyModified (this FontDescription font, int absoluteResize, Pango.Weight? weight = null)
-		{
-			font = font.Copy ();
-
-			ResizeAbsolute (font, absoluteResize);
-
-			if (weight.HasValue)
-				font.Weight = weight.Value;
-
-			return font;
-		}
-
-		static void Scale (FontDescription font, double scale)
-		{
-			if (font.SizeIsAbsolute) {
-				font.AbsoluteSize = scale * font.Size;
-			} else {
-				var size = font.Size;
-				if (size == 0)
-					size = (int)(10 * Pango.Scale.PangoScale); 
-				font.Size = (int)(Pango.Scale.PangoScale * (int)(scale * size / Pango.Scale.PangoScale));
-			}
-		}
-
-		static void ResizeAbsolute (FontDescription font, int pt)
-		{
-			if (font.SizeIsAbsolute) {
-				font.AbsoluteSize = font.Size + pt;
-			} else {
-				var size = font.Size;
-				if (size == 0)
-					size = (int)((10 + pt) * Pango.Scale.PangoScale);
-				font.Size = (int)(Pango.Scale.PangoScale * (int)(pt + size / Pango.Scale.PangoScale));
-			}
-		}
-
-		public static FontDescription ToPangoFont (this Xwt.Drawing.Font font)
-		{
-			var backend = Xwt.Toolkit.GetBackend (font) as FontDescription;
-			if (backend != null)
-				return backend.Copy ();
-			var description = FontDescription.FromString (font.Family + " " + font.Size);
-			description.Weight = (Pango.Weight)font.Weight;
-			description.Style = (Pango.Style)font.Style;
-			description.Stretch = (Pango.Stretch)font.Stretch;
-			return description;
-		}
-#if MAC
-		public static NSFont ToNSFont (this Xwt.Drawing.Font font)
-		{
-			if (Xwt.Toolkit.GetBackend (font) is Xwt.Mac.FontData fontData)
-				return fontData.Font;
-			NSFont result = null;
-			Xwt.Toolkit.NativeEngine.Invoke (() => {
-				var nativeXwtFont = Xwt.Drawing.Font.FromName (font.ToString ());
-				if (Xwt.Toolkit.GetBackend (nativeXwtFont) is Xwt.Mac.FontData fontData)
-					result = fontData.Font;
-			});
-			return result;
-		}
-#endif
-
-		public static Xwt.Drawing.Font ToXwtFont (this FontDescription font)
-		{
-			return font.ToXwtFont (null);
-		}
-
-		public static Xwt.Drawing.Font ToXwtFont (this FontDescription font, Xwt.Toolkit withToolkit)
-		{
-			var toolkit = withToolkit ?? Xwt.Toolkit.CurrentEngine;
-
-			Xwt.Drawing.Font xwtFont = null;
-			toolkit.Invoke (() => {
-				xwtFont = Xwt.Drawing.Font.FromName (font.Family + " " + (int)(font.Size / Pango.Scale.PangoScale))
-					.WithWeight ((Xwt.Drawing.FontWeight)font.Weight)
-					.WithStyle ((Xwt.Drawing.FontStyle)font.Style)
-					.WithStretch ((Xwt.Drawing.FontStretch)font.Stretch);
-		});
-			return xwtFont;
 		}
 	}
 }

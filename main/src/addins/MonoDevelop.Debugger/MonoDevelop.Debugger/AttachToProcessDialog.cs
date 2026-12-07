@@ -29,13 +29,16 @@ using System;
 using System.Collections.Generic;
 using MonoDevelop.Core;
 using MonoDevelop.Components;
+using Quark.Gtk.Components;
 using Mono.Debugging.Client;
 using MonoDevelop.Ide.Gui;
+using Quark.Gtk.Gui;
 using System.Threading;
 using System.Linq;
 using MonoDevelop.Projects;
 using MonoDevelop.Core.Execution;
 using MonoDevelop.Ide;
+using Quark.Gtk;
 
 namespace MonoDevelop.Debugger
 {

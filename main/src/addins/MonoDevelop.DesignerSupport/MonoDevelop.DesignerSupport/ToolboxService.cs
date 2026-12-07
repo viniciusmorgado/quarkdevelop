@@ -39,6 +39,7 @@ using System.ComponentModel;
 using Mono.Addins;
 
 using MonoDevelop.Ide.Gui;
+using Quark.Gtk.Gui;
 using MonoDevelop.Core;
 using MonoDevelop.Core.Assemblies;
 using MonoDevelop.Projects;
@@ -46,6 +47,8 @@ using MonoDevelop.Core.Serialization;
 using MonoDevelop.DesignerSupport.Toolbox;
 using MonoDevelop.Ide;
 using System.Threading.Tasks;
+using MonoDevelop.Components;
+using Quark.Gtk.Components;
 
 namespace MonoDevelop.DesignerSupport
 {
@@ -132,7 +135,7 @@ namespace MonoDevelop.DesignerSupport
 					return;
 
 				dlg.Fill ();
-				MessageService.ShowCustomDialog (dlg);
+				MessageService.ShowCustomDialog (dlg.ToDialog ());
 			}
 		}
 		

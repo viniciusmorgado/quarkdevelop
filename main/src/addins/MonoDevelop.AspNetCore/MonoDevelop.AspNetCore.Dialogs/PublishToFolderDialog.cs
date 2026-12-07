@@ -4,6 +4,7 @@ using MonoDevelop.AspNetCore.Commands;
 using MonoDevelop.Core;
 using MonoDevelop.DotNetCore;
 using MonoDevelop.Ide;
+using Quark.Gtk;
 using MonoDevelop.Projects;
 using Xwt;
 

@@ -31,13 +31,17 @@ using Gtk;
 
 using Mono.TextEditor;
 using MonoDevelop.Ide.Gui;
+using Quark.Gtk.Gui;
 using MonoDevelop.Ide.Gui.Content;
+using Quark.Gtk.Gui.Content;
 using MonoDevelop.Components.Commands;
+using Quark.Gtk.Components.Commands;
 using MonoDevelop.Core;
 using MonoDevelop.Ide.CodeCompletion;
 using MonoDevelop.Projects;
 using MonoDevelop.Projects.Text;
 using MonoDevelop.Ide.Commands;
+using Quark.Gtk.Commands;
 using MonoDevelop.Debugger;
 using Mono.Debugging.Client;
 using MonoDevelop.DesignerSupport.Toolbox;
@@ -45,6 +49,7 @@ using MonoDevelop.Ide.CodeTemplates;
 using Services = MonoDevelop.Projects.Services;
 using MonoDevelop.Ide.Tasks;
 using MonoDevelop.Ide;
+using Quark.Gtk;
 using MonoDevelop.Ide.CodeFormatting;
 using MonoDevelop.Ide.TypeSystem;
 using MonoDevelop.SourceEditor.QuickTasks;
@@ -52,10 +57,12 @@ using MonoDevelop.Ide.TextEditing;
 using System.Text;
 using Mono.Addins;
 using MonoDevelop.Components;
+using Quark.Gtk.Components;
 using Mono.TextEditor.Utils;
 using MonoDevelop.Core.Text;
 using MonoDevelop.Projects.Policies;
 using MonoDevelop.Ide.Editor;
+using Quark.Gtk.Editor;
 using MonoDevelop.SourceEditor.Wrappers;
 using MonoDevelop.Ide.Editor.Extension;
 using MonoDevelop.Ide.Editor.Highlighting;
@@ -111,7 +118,7 @@ namespace MonoDevelop.SourceEditor
 
 		public Control Control {
 			get {
-				return widget != null ? widget.Vbox : null;
+				return (widget != null ? widget.Vbox : null).ToControl ();
 			}
 		}
 
@@ -433,7 +440,7 @@ namespace MonoDevelop.SourceEditor
 		{
 			if (extension is TopLevelWidgetExtension) {
 				var widgetExtension = (TopLevelWidgetExtension)extension;
-				Widget w = widgetExtension.CreateWidget ();
+				Widget w = widgetExtension.CreateWidget ().ToGtkWidget ();
 				w.SizeAllocated += (o, args) => UpdateWidgetPosition (widgetExtension, w);
 				int x, y;
 				if (!CalcWidgetPosition (widgetExtension, w, out x, out y)) {
@@ -887,7 +894,7 @@ namespace MonoDevelop.SourceEditor
 				using (var layout = new Pango.Layout (editor.PangoContext)) {
 					g.Save ();
 					editor.EditorTheme.TryGetColor (EditorThemeColors.Foreground, out HslColor color);
-					g.SetSourceColor (color);
+					g.SetSourceColor (color.ToCairoColor ());
 					g.Translate (lineArea.X, lineArea.Y - editor.LineHeight * 2);
 					layout.SetText ("Line " + lineNr);
 					g.ShowLayout (layout);
@@ -1492,7 +1499,7 @@ namespace MonoDevelop.SourceEditor
 				}
 
 				IdeApp.CommandService.ShowContextMenu (
-					TextEditor,
+					TextEditor.ToControl (),
 					args.RawEvent as Gdk.EventButton,
 					GetExtensionContext (),
 					"/MonoDevelop/SourceEditor2/IconContextMenu/Editor");
@@ -3033,7 +3040,7 @@ namespace MonoDevelop.SourceEditor
 			TextEditor.ClearTooltipProviders ();
 		}
 
-		IEnumerable<MonoDevelop.Ide.Editor.TooltipProvider> ITextEditorImpl.TooltipProvider {
+		IEnumerable<ITooltipProvider> ITextEditorImpl.TooltipProvider {
 			get {
 				foreach (var p in GetTextEditorData ().TooltipProviders) {
 					var wrapper = p as TooltipProviderWrapper;
@@ -3044,12 +3051,12 @@ namespace MonoDevelop.SourceEditor
 			}
 		}
 
-		void ITextEditorImpl.AddTooltipProvider (MonoDevelop.Ide.Editor.TooltipProvider provider)
+		void ITextEditorImpl.AddTooltipProvider (ITooltipProvider provider)
 		{
-			TextEditor.AddTooltipProvider (new TooltipProviderWrapper (provider));
+			TextEditor.AddTooltipProvider (new TooltipProviderWrapper ((Quark.Gtk.Editor.TooltipProvider)provider));
 		}
 
-		void ITextEditorImpl.RemoveTooltipProvider (MonoDevelop.Ide.Editor.TooltipProvider provider)
+		void ITextEditorImpl.RemoveTooltipProvider (ITooltipProvider provider)
 		{
 			foreach (var p in GetTextEditorData ().TooltipProviders) {
 				var wrapper = p as TooltipProviderWrapper;
@@ -3169,7 +3176,7 @@ namespace MonoDevelop.SourceEditor
 						var bracketMatch = new Cairo.Rectangle (fromX + 0.5, metrics.LineYRenderStartPosition + 0.5, toX - fromX - 1, editor.LineHeight - 2);
 						if (editor.TextViewMargin.BackgroundRenderer == null) {
 
-							cr.SetSourceColor (SyntaxHighlightingService.GetColor (editor.EditorTheme, EditorThemeColors.BracketsForeground));
+							cr.SetSourceColor (SyntaxHighlightingService.GetColor (editor.EditorTheme, EditorThemeColors.BracketsForeground).ToCairoColor ());
 							cr.Rectangle (bracketMatch);
 							cr.Fill ();
 						}
@@ -3311,7 +3318,7 @@ namespace MonoDevelop.SourceEditor
 			case TextSegmentMarkerEffect.Underline: {
 					var result = new GenericUnderlineMarker (new TextSegment (offset, length), effect);
 					if (color.HasValue)
-						result.Color = color.Value;
+						result.Color = color.Value.ToCairoColor ();
 					return result;
 				}
 

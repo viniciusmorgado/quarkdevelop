@@ -38,6 +38,8 @@ namespace MonoDevelop.Ide
 {
 	public class MonoDevelopOptions
 	{
+		internal const string DefaultSmokeTestSolution = "main/tests/linux-smoke/Smoke.sln";
+
 		MonoDevelopOptions ()
 		{
 			IpcTcp = (PlatformID.Unix != Environment.OSVersion.Platform);
@@ -55,7 +57,7 @@ namespace MonoDevelop.Ide
 				{ "version", "Show the version and exit", s => ShowVersion = true },
 				{ "perf-log", "Enable performance counter logging", s => PerfLog = true },
 				{ "no-redirect", "Disable redirection of stdout/stderr to a log file", s => RedirectOutput = false },
-				{ "smoke-test", "Open a solution (default: " + MonoDevelop.Ide.SmokeTest.DefaultSolution + "), build it and exit: 0 no errors, 1 build errors, 2 start-up/load failure or timeout", s => SmokeTest = true },
+				{ "smoke-test", "Open a solution (default: " + DefaultSmokeTestSolution + "), build it and exit: 0 no errors, 1 build errors, 2 start-up/load failure or timeout", s => SmokeTest = true },
 			};
 		}
 

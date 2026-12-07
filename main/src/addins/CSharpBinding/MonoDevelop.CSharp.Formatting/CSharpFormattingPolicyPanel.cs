@@ -25,7 +25,9 @@
 // THE SOFTWARE.
 
 using MonoDevelop.Components;
+using Quark.Gtk.Components;
 using MonoDevelop.Ide.Gui.Dialogs;
+using Quark.Gtk.Gui.Dialogs;
 using MonoDevelop.Ide.Gui.Content;
 using MonoDevelop.Ide.Editor;
 
@@ -37,7 +39,7 @@ namespace MonoDevelop.CSharp.Formatting
 		
 		public override Control CreatePanelWidget ()
 		{
-			return panel = new CSharpFormattingPolicyPanelWidget ();
+			return (panel = new CSharpFormattingPolicyPanelWidget ()).ToControl ();
 		}
 		
 		protected override void LoadFrom (CSharpFormattingPolicy policy)

@@ -30,6 +30,7 @@ using Mono.TextEditor.PopupWindow;
 using System.Threading.Tasks;
 using System.Threading;
 using MonoDevelop.Components;
+using Quark.Gtk.Components;
 using MonoDevelop.Core.Text;
 using MonoDevelop.Ide.Editor;
 using MonoDevelop.Ide.Editor.Highlighting;
@@ -568,11 +569,11 @@ namespace Mono.TextEditor
 						if (segment.Equals (link.PrimaryLink)) {
 
 
-							fillGc = SyntaxHighlightingService.GetColor (editor.EditorTheme, isPrimaryHighlighted ? EditorThemeColors.PrimaryTemplateHighlighted2 : EditorThemeColors.PrimaryTemplate2);
-							rectangleGc = SyntaxHighlightingService.GetColor (editor.EditorTheme, isPrimaryHighlighted ? EditorThemeColors.PrimaryTemplateHighlighted2 : EditorThemeColors.PrimaryTemplate2);
+							fillGc = SyntaxHighlightingService.GetColor (editor.EditorTheme, isPrimaryHighlighted ? EditorThemeColors.PrimaryTemplateHighlighted2 : EditorThemeColors.PrimaryTemplate2).ToCairoColor ();
+							rectangleGc = SyntaxHighlightingService.GetColor (editor.EditorTheme, isPrimaryHighlighted ? EditorThemeColors.PrimaryTemplateHighlighted2 : EditorThemeColors.PrimaryTemplate2).ToCairoColor ();
 						} else {
-							fillGc = SyntaxHighlightingService.GetColor (editor.EditorTheme, isPrimaryHighlighted ? EditorThemeColors.SecondaryTemplateHighlighted2 : EditorThemeColors.SecondaryTemplate2);
-							rectangleGc = SyntaxHighlightingService.GetColor (editor.EditorTheme, isPrimaryHighlighted ? EditorThemeColors.SecondaryTemplateHighlighted : EditorThemeColors.SecondaryTemplate);
+							fillGc = SyntaxHighlightingService.GetColor (editor.EditorTheme, isPrimaryHighlighted ? EditorThemeColors.SecondaryTemplateHighlighted2 : EditorThemeColors.SecondaryTemplate2).ToCairoColor ();
+							rectangleGc = SyntaxHighlightingService.GetColor (editor.EditorTheme, isPrimaryHighlighted ? EditorThemeColors.SecondaryTemplateHighlighted : EditorThemeColors.SecondaryTemplate).ToCairoColor ();
 						}
 						
 						// Draw segment
@@ -609,7 +610,7 @@ namespace Mono.TextEditor
 
 			cr.Rectangle (metrics.X, metrics.Y, metrics.Width, metrics.Height);
 			var lineNumberGC = SyntaxHighlightingService.GetColor (editor.EditorTheme, EditorThemeColors.LineNumbers);
-			cr.SetSourceColor (editor.Caret.Line == metrics.LineNumber ? SyntaxHighlightingService.GetColor (editor.EditorTheme, EditorThemeColors.LineHighlight) : lineNumberGC);
+			cr.SetSourceColor ((editor.Caret.Line == metrics.LineNumber ? SyntaxHighlightingService.GetColor (editor.EditorTheme, EditorThemeColors.LineHighlight) : lineNumberGC).ToCairoColor ());
 			cr.Fill ();
 
 			return true;
@@ -632,7 +633,7 @@ namespace Mono.TextEditor
 					layout.SetText (metrics.LineNumber.ToString ());
 					cr.Save ();
 					cr.Translate (metrics.X + (int)width + (editor.Options.ShowFoldMargin ? 0 : -2), metrics.Y);
-					cr.SetSourceColor (lineNumberBgGC);
+					cr.SetSourceColor (lineNumberBgGC.ToCairoColor ());
 					cr.ShowLayout (layout);
 					cr.Restore ();
 				}

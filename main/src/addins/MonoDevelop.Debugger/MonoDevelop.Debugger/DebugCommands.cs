@@ -30,17 +30,20 @@ using System.Collections.Generic;
 using MonoDevelop.Core;
 using Mono.Debugging.Client;
 using MonoDevelop.Components;
+using Quark.Gtk.Components;
 using MonoDevelop.Ide.Gui;
+using Quark.Gtk.Gui;
 using MonoDevelop.Components.Commands;
 using MonoDevelop.Projects;
 using MonoDevelop.Ide;
+using Quark.Gtk;
 using System.Linq;
 using System.IO;
 using MonoDevelop.Core.Execution;
 using MonoDevelop.Ide.Commands;
 using Microsoft.VisualStudio.Text.Editor;
 using Microsoft.VisualStudio.Text;
-using MonoDevelop.Components.AtkCocoaHelper;
+using Quark.Gtk.Components.AtkCocoaHelper;
 
 namespace MonoDevelop.Debugger
 {
@@ -162,7 +165,7 @@ namespace MonoDevelop.Debugger
 			try {
 				bool isOK;
 
-				while ((isOK = (MessageService.RunCustomDialog (dlg) == (int)Gtk.ResponseType.Ok)) 
+				while ((isOK = (MessageService.RunCustomDialog (dlg.ToDialog ()) == (int)Gtk.ResponseType.Ok)) 
 					&& !Validate (dlg));
 
 				if (isOK)
@@ -208,7 +211,7 @@ namespace MonoDevelop.Debugger
 		{
 			var dlg = new AttachToProcessDialog ();
 			try {
-				if (MessageService.RunCustomDialog (dlg) == (int) Gtk.ResponseType.Ok)
+				if (MessageService.RunCustomDialog (dlg.ToDialog ()) == (int) Gtk.ResponseType.Ok)
 					IdeApp.ProjectOperations.AttachToProcess (dlg.SelectedDebugger, dlg.SelectedProcess);
 			}
 			finally {

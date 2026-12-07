@@ -30,8 +30,11 @@ using System.IO;
 using System.Collections.Generic;
 using Gtk;
 using MonoDevelop.Ide;
+using Quark.Gtk;
 using MonoDevelop.Components;
+using Quark.Gtk.Components;
 using MonoDevelop.Ide.Fonts;
+using Quark.Gtk.Fonts;
 
 namespace MonoDevelop.ChangeLogAddIn
 {

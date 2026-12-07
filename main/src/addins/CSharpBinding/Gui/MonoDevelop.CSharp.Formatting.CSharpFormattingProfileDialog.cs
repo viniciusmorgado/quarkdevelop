@@ -62,7 +62,7 @@ namespace MonoDevelop.CSharp.Formatting
 
 		protected virtual void Build ()
 		{
-			MonoDevelop.Components.Gui.Initialize (this);
+			Quark.Gtk.Components.Gui.Initialize (this);
 			// Widget MonoDevelop.CSharp.Formatting.CSharpFormattingProfileDialog
 			this.Name = "MonoDevelop.CSharp.Formatting.CSharpFormattingProfileDialog";
 			this.WindowPosition = ((global::Gtk.WindowPosition)(4));

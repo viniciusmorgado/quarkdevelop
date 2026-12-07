@@ -177,13 +177,13 @@ namespace MonoDevelop.Ide.Gui.Components
 		{
 			Label = string.Empty;
 			SecondaryLabel = string.Empty;
-			Icon = CellRendererImage.NullImage;
-			ClosedIcon = CellRendererImage.NullImage;
-			OverlayBottomLeft = CellRendererImage.NullImage;
-			OverlayBottomRight = CellRendererImage.NullImage;
-			OverlayTopLeft = CellRendererImage.NullImage;
-			OverlayTopRight = CellRendererImage.NullImage;
-			StatusIcon = CellRendererImage.NullImage;
+			Icon = TreeNodeImages.NullImage;
+			ClosedIcon = TreeNodeImages.NullImage;
+			OverlayBottomLeft = TreeNodeImages.NullImage;
+			OverlayBottomRight = TreeNodeImages.NullImage;
+			OverlayTopLeft = TreeNodeImages.NullImage;
+			OverlayTopRight = TreeNodeImages.NullImage;
+			StatusIcon = TreeNodeImages.NullImage;
 			StatusMessage = null;
 			StatusSeverity = null;
 			DisabledStyle = false;
@@ -210,7 +210,7 @@ namespace MonoDevelop.Ide.Gui.Components
 		 
 		internal Xwt.Drawing.Image StatusIconInternal {
 			get { 
-				if (StatusIcon != null && StatusIcon != CellRendererImage.NullImage)
+				if (StatusIcon != null && StatusIcon != TreeNodeImages.NullImage)
 					return StatusIcon;
 				if (StatusSeverity.HasValue) {
 					switch (StatusSeverity.Value) {
@@ -223,7 +223,7 @@ namespace MonoDevelop.Ide.Gui.Components
 						return ImageService.GetIcon ("md-information");
 					}
 				}
-				return CellRendererImage.NullImage;
+				return TreeNodeImages.NullImage;
 			}
 		}
 	}

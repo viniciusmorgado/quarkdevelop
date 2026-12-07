@@ -60,21 +60,21 @@ namespace MonoDevelop.Ide.FindInFiles
 
 		public override void BeginReplace (string content, Encoding encoding)
 		{
-			Gtk.Application.Invoke ((o, args) => {
+			DispatchService.Invoke (() => {
 				textEdit = textBuffer.CreateEdit ();
 			});
 		}
 
 		public override void Replace (int offset, int offsetWithoutDelta, int length, string replacement)
 		{
-			Gtk.Application.Invoke ((o, args) => {
+			DispatchService.Invoke (() => {
 				textEdit.Replace (offsetWithoutDelta, length, replacement);
 			});
 		}
 
 		public override void EndReplace ()
 		{
-			Gtk.Application.Invoke ((o, args) => {
+			DispatchService.Invoke (() => {
 				textEdit.Apply ();
 				textEdit = null;
 			});
@@ -178,7 +178,7 @@ namespace MonoDevelop.Ide.FindInFiles
 			textBuffer = SearchDocument ()?.GetContent<ITextBuffer> ();
 			this.encoding = encoding; 
 			if (textBuffer != null) {
-				Gtk.Application.Invoke ((o, args) => {
+				DispatchService.Invoke (() => {
 					textEdit = textBuffer.CreateEdit ();
 				});
 				return;
@@ -191,7 +191,7 @@ namespace MonoDevelop.Ide.FindInFiles
 			buffer.Remove (offset, length);
 			buffer.Insert (offset, replacement);
 			if (textBuffer != null) {
-				Gtk.Application.Invoke ((o, args) => {
+				DispatchService.Invoke (() => {
 					textEdit.Replace (offsetWithoutDelta, length, replacement);
 				});
 				return;
@@ -201,7 +201,7 @@ namespace MonoDevelop.Ide.FindInFiles
 		public virtual void EndReplace ()
 		{
 			if (textBuffer != null) {
-				Gtk.Application.Invoke ((o, args) => {
+				DispatchService.Invoke (() => {
 					textEdit.Apply ();
 					textEdit = null;
 				});

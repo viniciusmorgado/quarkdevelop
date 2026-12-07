@@ -30,6 +30,7 @@ using System;
 using System.Collections.Generic;
 using Gdk;
 using MonoDevelop.Components;
+using Quark.Gtk.Components;
 using MonoDevelop.Core;
 
 namespace Mono.TextEditor
@@ -419,15 +420,15 @@ namespace Mono.TextEditor
 		public override void SelectValidShortcut (KeyboardShortcut[] accels, out Gdk.Key key, out ModifierType mod)
 		{
 			foreach (var accel in accels) {
-				int keyCode = GetKeyCode (accel.Key, accel.Modifier);
+				int keyCode = GetKeyCode ((Gdk.Key) accel.Key, (ModifierType) accel.Modifier);
 				if (keyBindings.ContainsKey (keyCode)) {
-					key = accel.Key;
-					mod = accel.Modifier;
+					key = (Gdk.Key) accel.Key;
+					mod = (ModifierType) accel.Modifier;
 					return;
 				}
 			}
-			key = accels [0].Key;
-			mod = accels [0].Modifier;
+			key = (Gdk.Key) accels [0].Key;
+			mod = (ModifierType) accels [0].Modifier;
 		}
 
 		

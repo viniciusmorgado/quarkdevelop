@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Threading.Tasks;
 using MonoDevelop.Ide;
 using MonoDevelop.Ide.Editor.Extension;
+using Quark.Gtk.Editor.Extension;
 using MonoDevelop.Xml.Editor;
 using NUnit.Framework;
 using MonoDevelop.Ide.CodeCompletion;

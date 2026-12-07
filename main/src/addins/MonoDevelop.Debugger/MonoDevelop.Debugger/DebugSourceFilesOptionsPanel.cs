@@ -27,9 +27,11 @@ using System;
 using System.Collections.Generic;
 using Gtk;
 using MonoDevelop.Components;
-using MonoDevelop.Components.AtkCocoaHelper;
+using Quark.Gtk.Components;
+using Quark.Gtk.Components.AtkCocoaHelper;
 using MonoDevelop.Core;
 using MonoDevelop.Ide.Gui.Dialogs;
+using Quark.Gtk.Gui.Dialogs;
 using MonoDevelop.Projects;
 
 namespace MonoDevelop.Debugger
@@ -40,7 +42,7 @@ namespace MonoDevelop.Debugger
 
 		public override Control CreatePanelWidget ()
 		{
-			return widget = new DebugSourceFilesOptionsPanelWidget (this.ConfiguredSolution);
+			return (widget = new DebugSourceFilesOptionsPanelWidget (this.ConfiguredSolution)).ToControl ();
 		}
 
 		public override void ApplyChanges ()

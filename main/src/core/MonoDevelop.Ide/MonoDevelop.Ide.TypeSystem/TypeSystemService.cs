@@ -164,7 +164,7 @@ namespace MonoDevelop.Ide.TypeSystem
 							await w.UpdateFileContent (file, text);
 					}
 
-					Gtk.Application.Invoke ((o, args) => {
+					DispatchService.Invoke (() => {
 						if (documentManager != null) {
 							foreach (var w in documentManager.Documents)
 								w.DocumentContext?.ReparseDocument ();

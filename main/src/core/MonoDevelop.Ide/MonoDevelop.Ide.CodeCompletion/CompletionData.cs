@@ -220,7 +220,7 @@ namespace MonoDevelop.Ide.CodeCompletion
 
 		public virtual string GetDisplayTextMarkup ()
 		{
-			return ApplyDiplayFlagsFormatting (GLib.Markup.EscapeText (DisplayText));
+			return ApplyDiplayFlagsFormatting (TextMarkup.Escape (DisplayText));
 		}
 
 		[Obsolete ("Use OverloadGroupEquals and GetOverloadGroupHashCode")]

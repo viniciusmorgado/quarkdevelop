@@ -55,6 +55,11 @@ namespace MonoDevelop.Ide.Editor.Extension
 			NativeKeyChar = nativeKeyChar;
 		}
 
+		internal static KeyDescriptor Create (SpecialKey specialKey, char keyChar, ModifierKeys modifierKeys, object nativeKeyChar)
+		{
+			return new KeyDescriptor (specialKey, keyChar, modifierKeys, nativeKeyChar);
+		}
+
 		public override string ToString ()
 		{
 			return string.Format ("[KeyDescriptor: SpecialKey={0}, KeyChar={1}, ModifierKeys={2}]", SpecialKey, KeyChar, ModifierKeys);
@@ -123,78 +128,6 @@ namespace MonoDevelop.Ide.Editor.Extension
 			if ((s & Xwt.ModifierKeys.Command) != 0)
 				m |= ModifierKeys.Command;
 			if ((s & Xwt.ModifierKeys.Command) != 0)
-				m |= ModifierKeys.Command;
-			return m;
-		}
-		#endregion
-
-		#region GTK
-		public static KeyDescriptor FromGtk (Gdk.Key key, char ch, Gdk.ModifierType state)
-		{
-			return new KeyDescriptor (ConvertKey (key), ch, ConvertModifiers (state), Tuple.Create (key, state));
-		}
-
-		static SpecialKey ConvertKey (Gdk.Key key)
-		{
-			switch (key) {
-			case Gdk.Key.BackSpace:
-				return SpecialKey.BackSpace;
-			case Gdk.Key.Tab:
-			case Gdk.Key.KP_Tab:
-			case Gdk.Key.ISO_Left_Tab:
-				return SpecialKey.Tab;
-			case Gdk.Key.Return:
-			case Gdk.Key.KP_Enter:
-			case Gdk.Key.ISO_Enter:
-				return SpecialKey.Return;
-			case Gdk.Key.Escape:
-				return SpecialKey.Escape;
-			case Gdk.Key.space:
-			case Gdk.Key.KP_Space:
-				return SpecialKey.Space;
-			case Gdk.Key.Page_Up:
-			case Gdk.Key.KP_Page_Up:
-				return SpecialKey.PageUp;
-			case Gdk.Key.Page_Down:
-			case Gdk.Key.KP_Page_Down:
-				return SpecialKey.PageDown;
-			case Gdk.Key.End:
-			case Gdk.Key.KP_End:
-				return SpecialKey.End;
-			case Gdk.Key.Home:
-			case Gdk.Key.KP_Home:
-				return SpecialKey.Home;
-			case Gdk.Key.Left:
-			case Gdk.Key.KP_Left:
-				return SpecialKey.Left;
-			case Gdk.Key.Up:
-			case Gdk.Key.KP_Up:
-				return SpecialKey.Up;
-			case Gdk.Key.Right:
-			case Gdk.Key.KP_Right:
-				return SpecialKey.Right;
-			case Gdk.Key.Down:
-			case Gdk.Key.KP_Down:
-				return SpecialKey.Down;
-			case Gdk.Key.Delete:
-			case Gdk.Key.KP_Delete:
-				return SpecialKey.Delete;
-			}
-			return SpecialKey.None;
-		}
-
-		static ModifierKeys ConvertModifiers (Gdk.ModifierType s)
-		{
-			ModifierKeys m = ModifierKeys.None;
-			if ((s & Gdk.ModifierType.ShiftMask) != 0)
-				m |= ModifierKeys.Shift;
-			if ((s & Gdk.ModifierType.ControlMask) != 0)
-				m |= ModifierKeys.Control;
-			if ((s & Gdk.ModifierType.Mod1Mask) != 0)
-				m |= ModifierKeys.Alt;
-			if ((s & Gdk.ModifierType.Mod2Mask) != 0)
-				m |= ModifierKeys.Command;
-			if ((s & Gdk.ModifierType.MetaMask) != 0)
 				m |= ModifierKeys.Command;
 			return m;
 		}

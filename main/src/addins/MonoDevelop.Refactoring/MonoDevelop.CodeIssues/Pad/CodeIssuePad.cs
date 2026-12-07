@@ -25,8 +25,10 @@
 // THE SOFTWARE.
 using System;
 using MonoDevelop.Ide.Gui;
+using Quark.Gtk.Gui;
 using Xwt;
 using MonoDevelop.Ide;
+using Quark.Gtk;
 using MonoDevelop.Projects;
 using System.Collections.Generic;
 using ICSharpCode.NRefactory.TypeSystem;

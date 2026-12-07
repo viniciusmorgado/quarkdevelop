@@ -29,6 +29,7 @@ using System;
 using MonoDevelop.Ide.Editor;
 using MonoDevelop.SourceEditor;
 using MonoDevelop.Components;
+using Quark.Gtk.Components;
 using MonoDevelop.CodeActions;
 using Gdk;
 using System.Windows.Input;

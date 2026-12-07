@@ -30,6 +30,7 @@ using AppKit;
 
 using MonoDevelop.Core;
 using MonoDevelop.Ide;
+using Quark.Gtk;
 using MonoDevelop.Ide.Gui;
 
 namespace MonoDevelop.Debugger

@@ -26,14 +26,13 @@
 using System;
 using MonoDevelop.Core;
 using Mono.Addins.Setup;
-using Gtk;
 using MonoDevelop.Core.ProgressMonitoring;
-using Mono.Addins.GuiGtk3;
 using MonoDevelop.Ide.ProgressMonitoring;
 using Mono.Addins;
 using MonoDevelop.Core.Setup;
 using System.Threading.Tasks;
 using MonoDevelop.Components;
+using MonoDevelop.Ide.Presentation;
 
 namespace MonoDevelop.Ide.Updater
 {
@@ -79,7 +78,7 @@ namespace MonoDevelop.Ide.Updater
 			if (!UpdateService.NotifyAddinUpdates)
 				return;
 			
-			updateIcon = IdeApp.Workbench.StatusBar.ShowStatusIcon (ImageService.GetIcon (Gui.Stock.Updates, IconSize.Menu));
+			updateIcon = IdeApp.Workbench.StatusBar.ShowStatusIcon (ImageService.GetIcon (Gui.Stock.Updates, StockIconSize.Menu));
 			string s = GettextCatalog.GetString ("New extension updates are available:");
 			for (int n=0; n<updates.Length && n < 10; n++)
 				s += "\n" + updates [n].Addin.Name;
@@ -104,8 +103,7 @@ namespace MonoDevelop.Ide.Updater
 
 		static void OpenAddinManagerWindow ()
 		{
-			// the macOS branch (parenting to the native welcome window) is gone on Linux
-			AddinManagerWindow.Run (IdeApp.Workbench.RootWindow);
+			NativeDialogs.Host.RunAddinManager ();
 		}
 
 		public async static void ShowManager ()
@@ -114,7 +112,7 @@ namespace MonoDevelop.Ide.Updater
 
 			if (t != null && t.IsCompleted) {
 				AggregatedProgressMonitor monitor = new AggregatedProgressMonitor (Instance.updateMonitor);
-				monitor.AddFollowerMonitor (new MessageDialogProgressMonitor (true, true, false));
+				monitor.AddFollowerMonitor (NativeDialogs.Host.CreateMessageDialogProgressMonitor (true, true, false, true, null));
 				await t;
 			}
 			HideAlert ();

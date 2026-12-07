@@ -3,9 +3,11 @@ using System;
 using Cairo;
 using Mono.TextEditor;
 using MonoDevelop.Components;
+using Quark.Gtk.Components;
 using MonoDevelop.Ide.Editor;
 using MonoDevelop.Ide.Editor.Highlighting;
 using MonoDevelop.Ide;
+using Quark.Gtk;
 
 namespace MonoDevelop.SourceEditor
 {
@@ -56,7 +58,7 @@ namespace MonoDevelop.SourceEditor
 				const int triangleWidth = 8;
 				const int triangleHeight = 4;
 
-				cr.SetSourceColor (SyntaxHighlightingService.GetColor (editor.EditorTheme, EditorThemeColors.LineNumbers));
+				cr.SetSourceColor (SyntaxHighlightingService.GetColor (editor.EditorTheme, EditorThemeColors.LineNumbers).ToCairoColor ());
 				cr.MoveTo (metrics.X + metrics.Width - triangleWidth, metrics.Y + metrics.Height - triangleHeight);
 				cr.LineTo (metrics.X + metrics.Width, metrics.Y + metrics.Height - triangleHeight);
 				cr.LineTo (metrics.X + metrics.Width - triangleWidth / 2, metrics.Y + metrics.Height);

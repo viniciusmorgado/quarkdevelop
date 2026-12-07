@@ -31,6 +31,7 @@ using UnitTests;
 using System.Linq;
 using MonoDevelop.Projects;
 using MonoDevelop.Core;
+using Quark.Gtk.Gui;
 
 namespace MonoDevelop.Ide.Gui.Documents
 {

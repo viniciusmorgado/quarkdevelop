@@ -28,10 +28,13 @@ using System;
 using Gtk;
 using MonoDevelop.Core;
 using MonoDevelop.Ide.Gui;
+using Quark.Gtk.Gui;
 using MonoDevelop.Ide;
+using Quark.Gtk;
 using System.Text;
 using System.Threading;
 using MonoDevelop.Components;
+using Quark.Gtk.Components;
 using Mono.TextEditor;
 using System.Linq;
 using MonoDevelop.Ide.Editor;
@@ -40,7 +43,8 @@ using Humanizer;
 using System.Diagnostics;
 using System.Threading.Tasks;
 using MonoDevelop.Ide.Gui.Documents;
-using SearchEntry = MonoDevelop.Components.SearchEntry;
+using Quark.Gtk.Gui.Documents;
+using SearchEntry = Quark.Gtk.Components.SearchEntry;
 
 namespace MonoDevelop.VersionControl.Views
 {
@@ -413,7 +417,7 @@ namespace MonoDevelop.VersionControl.Views
 
 			Gtk.HBox a = new Gtk.HBox ();
 			a.PackEnd (searchEntry, false, false, 0);
-			toolbar.Add (a, true);
+			toolbar.Add (a.ToControl (), true);
 
 			toolbar.ShowAll ();
 		}

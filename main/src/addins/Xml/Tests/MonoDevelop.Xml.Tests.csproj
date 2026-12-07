@@ -86,6 +86,7 @@
   <ItemGroup>
     <ProjectReference Include="../../../core/MonoDevelop.Core/MonoDevelop.Core.csproj" />
     <ProjectReference Include="../../../core/MonoDevelop.Ide/MonoDevelop.Ide.csproj" />
+    <ProjectReference Include="../../../ui/Quark.Gtk/Quark.Gtk.csproj" />
     <ProjectReference Include="../MonoDevelop.Xml.csproj" />
     <!-- The text editor of the editor extension tests, and the C# projects they create. -->
     <ProjectReference Include="../../MonoDevelop.SourceEditor2/MonoDevelop.SourceEditor.csproj" />

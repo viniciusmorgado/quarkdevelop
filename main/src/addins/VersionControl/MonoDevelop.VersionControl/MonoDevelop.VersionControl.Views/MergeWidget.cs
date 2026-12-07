@@ -33,6 +33,7 @@ using Mono.TextEditor.Utils;
 using MonoDevelop.Ide;
 using MonoDevelop.Core;
 using MonoDevelop.Ide.Gui;
+using Quark.Gtk.Gui;
 using MonoDevelop.Core.Text;
 
 namespace MonoDevelop.VersionControl.Views

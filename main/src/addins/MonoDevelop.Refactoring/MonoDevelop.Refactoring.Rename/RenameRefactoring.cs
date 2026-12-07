@@ -38,6 +38,7 @@ using Microsoft.CodeAnalysis.Text;
 using Microsoft.CodeAnalysis.FindSymbols;
 using MonoDevelop.Ide.TypeSystem;
 using MonoDevelop.Ide.Gui;
+using Quark.Gtk.Gui;
 using MonoDevelop.Core.Text;
 using MonoDevelop.Ide.Editor;
 using Microsoft.CodeAnalysis.Rename;
@@ -45,6 +46,8 @@ using System.Threading.Tasks;
 using System.Threading;
 using System.Collections.Immutable;
 using Microsoft.CodeAnalysis.CSharp;
+using MonoDevelop.Components;
+using Quark.Gtk.Components;
 
 namespace MonoDevelop.Refactoring.Rename
 {
@@ -105,7 +108,7 @@ namespace MonoDevelop.Refactoring.Rename
 			if (changedDocuments.Count > 1) {
 				using (var dlg = new RenameItemDialog (symbol, this)) {
 					dlg.ChangedDocuments = changedDocuments;
-					MessageService.ShowCustomDialog (dlg);
+					MessageService.ShowCustomDialog (dlg.ToDialog ());
 				}
 				return;
 			}
@@ -114,7 +117,7 @@ namespace MonoDevelop.Refactoring.Rename
 			var changes = projectChange.GetChangedDocuments ().ToList ();
 			if (changes.Count != 1 || symbol.Kind == SymbolKind.NamedType) {
 				using (var dlg = new RenameItemDialog (symbol, this))
-					MessageService.ShowCustomDialog (dlg);
+					MessageService.ShowCustomDialog (dlg.ToDialog ());
 				return;
 			}
 			var doc = IdeApp.Workbench.ActiveDocument;

@@ -35,9 +35,9 @@ namespace MonoDevelop.VersionControl.Views
 
 		protected virtual void Build ()
 		{
-			MonoDevelop.Components.Gui.Initialize (this);
+			Quark.Gtk.Components.Gui.Initialize (this);
 			// Widget MonoDevelop.VersionControl.Views.LogWidget
-			var w1 = MonoDevelop.Components.BinContainer.Attach (this);
+			var w1 = Quark.Gtk.Components.BinContainer.Attach (this);
 			this.UIManager = new global::Gtk.UIManager ();
 			global::Gtk.ActionGroup w2 = new global::Gtk.ActionGroup ("Default");
 			this.UIManager.InsertActionGroup (w2, 0);

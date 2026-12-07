@@ -37,25 +37,9 @@ namespace MonoDevelop.Components
 		{
 		}
 
-		public static implicit operator Gtk.Dialog (Dialog d)
+		internal static Dialog CreateForNativeDialog (object dialog)
 		{
-			return d?.GetNativeWidget<Gtk.Dialog> ();
-		}
-
-		public static implicit operator Dialog (Gtk.Dialog d)
-		{
-			if (d == null)
-				return null;
-
-			var dialog = GetImplicit<Dialog, Gtk.Dialog>(d);
-			if (dialog == null) {
-				dialog = new Dialog (d);
-				d.Destroyed += delegate {
-					GC.SuppressFinalize (dialog);
-					dialog.Dispose (true);
-				};
-			}
-			return dialog;
+			return new Dialog (dialog);
 		}
 	}
 }

@@ -30,7 +30,6 @@ using System.Collections.Generic;
 using System.IO;
 using System.Threading;
 using MonoDevelop.Core;
-using Gtk;
 using MonoDevelop.Core.Text;
 using System.Threading.Tasks;
 using System.Security.Cryptography;

@@ -26,7 +26,7 @@
 
 using System;
 using MonoDevelop.Core;
-using MonoDevelop.Components.AtkCocoaHelper;
+using Quark.Gtk.Components.AtkCocoaHelper;
 using Xwt;
 
 namespace MonoDevelop.PackageManagement

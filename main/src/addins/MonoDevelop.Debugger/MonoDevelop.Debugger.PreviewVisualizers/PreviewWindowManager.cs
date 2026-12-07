@@ -25,8 +25,10 @@
 // THE SOFTWARE.
 using System;
 using MonoDevelop.Ide;
+using Quark.Gtk;
 using Mono.Debugging.Client;
 using MonoDevelop.Components;
+using Quark.Gtk.Components;
 using MonoDevelop.Components.Commands;
 
 namespace MonoDevelop.Debugger
@@ -44,9 +46,9 @@ namespace MonoDevelop.Debugger
 		public static void Show (ObjectValue val, Control widget, Gdk.Rectangle previewButtonArea)
 		{
 			DestroyWindow ();
-			wnd = new PreviewVisualizerWindow (val, widget);
-			IdeApp.CommandService.RegisterTopWindow (wnd);
-			wnd.ShowPopup (widget, previewButtonArea, PopupPosition.Left);
+			wnd = new PreviewVisualizerWindow (val, widget.ToGtkWidget ());
+			IdeApp.CommandService.RegisterTopWindow (wnd.ToWindow ());
+			wnd.ShowPopup (widget.ToGtkWidget (), previewButtonArea, PopupPosition.Left);
 			wnd.FocusOutEvent += HandleFocusOutEvent;
 			wnd.Destroyed += HandleDestroyed;
 			OnWindowShown (EventArgs.Empty);
@@ -83,7 +85,7 @@ namespace MonoDevelop.Debugger
 
 		static void HandleKeyPressed (object sender, KeyPressArgs e)
 		{
-			if (e.Key == Gdk.Key.Escape) {
+			if ((Gdk.Key) e.Key == Gdk.Key.Escape) {
 				DestroyWindow ();
 			}
 		}

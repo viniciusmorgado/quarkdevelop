@@ -34,7 +34,6 @@ using MonoDevelop.Ide.Gui;
 using MonoDevelop.Ide;
 using MonoDevelop.Ide.TypeSystem;
 using MonoDevelop.Core.Text;
-using Gtk;
 using System.Linq;
 using Microsoft.CodeAnalysis;
 

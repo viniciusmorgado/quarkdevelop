@@ -3,6 +3,7 @@
 open MonoDevelop
 open MonoDevelop.Ide.Editor
 open MonoDevelop.Ide.Editor.Extension
+open Quark.Gtk.Editor.Extension
 open FSharp.Compiler
 open FSharp.Compiler.SourceCodeServices
 

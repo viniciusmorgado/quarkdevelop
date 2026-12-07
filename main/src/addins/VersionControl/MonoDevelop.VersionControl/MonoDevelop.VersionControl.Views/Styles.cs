@@ -26,6 +26,7 @@
 using System;
 using MonoDevelop.Ide;
 using MonoDevelop.Components;
+using Quark.Gtk.Components;
 using Xwt.Drawing;
 
 namespace MonoDevelop.VersionControl

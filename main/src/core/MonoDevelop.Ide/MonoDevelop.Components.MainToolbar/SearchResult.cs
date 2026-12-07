@@ -26,8 +26,6 @@
 
 using System;
 using System.Text;
-using Gdk;
-using Gtk;
 using MonoDevelop.Core;
 using MonoDevelop.Core.Text;
 using MonoDevelop.Projects;
@@ -173,7 +171,7 @@ namespace MonoDevelop.Components.MainToolbar
 
 		public override Xwt.Drawing.Image Icon {
 			get {
-				return IdeServices.DesktopService.GetIconForFile (file.FilePath, IconSize.Menu);
+				return IdeServices.DesktopService.GetIconForFile (file.FilePath, StockIconSize.Menu);
 			}
 		}
 
@@ -232,7 +230,7 @@ namespace MonoDevelop.Components.MainToolbar
 
 		public override Xwt.Drawing.Image Icon {
 			get {
-				return ImageService.GetIcon ("md-command", IconSize.Menu);
+				return ImageService.GetIcon ("md-command", StockIconSize.Menu);
 			}
 		}
 

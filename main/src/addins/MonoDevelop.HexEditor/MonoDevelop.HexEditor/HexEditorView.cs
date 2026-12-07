@@ -27,6 +27,7 @@
 using System;
 using System.IO;
 using MonoDevelop.Ide.Gui;
+using Quark.Gtk.Gui;
 using Mono.MHex;
 using Mono.MHex.Data;
 using MonoDevelop.Ide.Gui.Content;
@@ -36,6 +37,7 @@ using MonoDevelop.Ide.Editor;
 using System.Threading.Tasks;
 using MonoDevelop.Ide.Gui.Documents;
 using MonoDevelop.Components;
+using Quark.Gtk.Components;
 using MonoDevelop.Core;
 using System.Threading;
 using MonoDevelop.Ide;

@@ -27,8 +27,6 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading;
-using Gdk;
-using Gtk;
 using MonoDevelop.Ide.Editor.Extension;
 using Xwt.Drawing;
 using MonoDevelop.Core;
@@ -88,7 +86,7 @@ namespace MonoDevelop.Ide.CodeCompletion
 
 		bool currentVisible;
 
-		TooltipInformationWindow declarationViewWindow;
+		IDeclarationView declarationViewWindow;
 		CompletionData currentData;
 		CancellationTokenSource declarationViewCancelSource;
 		bool declarationViewHidden = true;
@@ -286,7 +284,7 @@ namespace MonoDevelop.Ide.CodeCompletion
 					return; // current data is up to date
 			}
 
-			declarationViewTimer = GLib.Timeout.Add (150, DelayedTooltipShow);
+			declarationViewTimer = DispatchService.Timeout (150, DelayedTooltipShow);
 		}
 
 		void HideDeclarationView ()
@@ -305,7 +303,7 @@ namespace MonoDevelop.Ide.CodeCompletion
 		void RemoveDeclarationViewTimer ()
 		{
 			if (declarationViewTimer != 0) {
-				GLib.Source.Remove (declarationViewTimer);
+				DispatchService.RemoveSource (declarationViewTimer);
 				declarationViewTimer = 0;
 			}
 		}
@@ -378,12 +376,11 @@ namespace MonoDevelop.Ide.CodeCompletion
 		void EnsureDeclarationViewWindow ()
 		{
 			if (declarationViewWindow == null) {
-				declarationViewWindow = new TooltipInformationWindow ();
-				declarationViewWindow.LabelMaxWidth = 380;
+				declarationViewWindow = view.CreateDeclarationView ();
 			} else {
 				declarationViewWindow.SetDefaultScheme ();
 			}
-			declarationViewWindow.Theme.SetBackgroundColor (Gui.Styles.CodeCompletion.BackgroundColor);
+			declarationViewWindow.ApplyCompletionBackground ();
 		}
 
 		void RepositionDeclarationViewWindow ()
@@ -1281,7 +1278,7 @@ namespace MonoDevelop.Ide.CodeCompletion
 			string iconName = ((CompletionData)dataList [n]).Icon;
 			if (string.IsNullOrEmpty (iconName))
 				return null;
-			return ImageService.GetIcon (iconName, Gtk.IconSize.Menu);
+			return ImageService.GetIcon (iconName, StockIconSize.Menu);
 		}
 
 		#endregion

@@ -13,6 +13,7 @@ open Mono.Addins
 
 [<AddinDependency ("Core", MonoDevelop.BuildInfo.Version)>]
 [<AddinDependency ("Ide", MonoDevelop.BuildInfo.Version)>]
+[<AddinDependency ("Quark.Gtk", MonoDevelop.BuildInfo.Version)>]
 [<AddinDependency ("SourceEditor2", MonoDevelop.BuildInfo.Version)>]
 [<AddinDependency ("Refactoring", MonoDevelop.BuildInfo.Version)>]
 [<AddinDependency ("UnitTesting", MonoDevelop.BuildInfo.Version)>]

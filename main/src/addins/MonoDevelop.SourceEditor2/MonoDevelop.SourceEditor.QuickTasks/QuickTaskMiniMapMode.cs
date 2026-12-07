@@ -30,6 +30,7 @@ using Mono.TextEditor;
 using Gdk;
 using MonoDevelop.Core;
 using MonoDevelop.Components;
+using Quark.Gtk.Components;
 using MonoDevelop.Core.Text;
 using MonoDevelop.Ide.Editor.Highlighting;
 
@@ -241,7 +242,7 @@ namespace MonoDevelop.SourceEditor.QuickTasks
 				if (TextEditor.EditorTheme != null) {
 					using (var cr = new Cairo.Context (backgroundPixbuf)) {
 						cr.Rectangle (0, 0, curWidth * displayScale, curHeight * displayScale);
-						cr.SetSourceColor (SyntaxHighlightingService.GetColor (TextEditor.EditorTheme, EditorThemeColors.Background));
+						cr.SetSourceColor (SyntaxHighlightingService.GetColor (TextEditor.EditorTheme, EditorThemeColors.Background).ToCairoColor ());
 						cr.Fill ();
 					}
 				}
@@ -272,7 +273,7 @@ namespace MonoDevelop.SourceEditor.QuickTasks
 					int h = mode.backgroundBuffer.Height;
 					cr.Rectangle (0, 0, w, h);
 					if (mode.TextEditor.EditorTheme != null)
-						cr.SetSourceColor (SyntaxHighlightingService.GetColor (mode.TextEditor.EditorTheme, EditorThemeColors.Background));
+						cr.SetSourceColor (SyntaxHighlightingService.GetColor (mode.TextEditor.EditorTheme, EditorThemeColors.Background).ToCairoColor ());
 					cr.Fill ();
 
 					maxLine = mode.TextEditor.GetTextEditorData ().VisibleLineCount;
@@ -343,7 +344,7 @@ namespace MonoDevelop.SourceEditor.QuickTasks
 
 			protected override bool OnDrawn (Cairo.Context gtk3cr)
 			{
-				var e = new MonoDevelop.Components.Gtk3ExposeEvent (this, gtk3cr);
+				var e = new Quark.Gtk.Components.Gtk3ExposeEvent (this, gtk3cr);
 				if (TextEditor == null)
 					return true;
 				using (Cairo.Context cr = e.CreateContext ()) {
@@ -358,7 +359,7 @@ namespace MonoDevelop.SourceEditor.QuickTasks
 					} else {
 						cr.Rectangle (0, 0, Allocation.Width, Allocation.Height);
 						if (TextEditor.EditorTheme != null)
-							cr.SetSourceColor (SyntaxHighlightingService.GetColor (TextEditor.EditorTheme, EditorThemeColors.Background));
+							cr.SetSourceColor (SyntaxHighlightingService.GetColor (TextEditor.EditorTheme, EditorThemeColors.Background).ToCairoColor ());
 						cr.Fill ();
 					}
 					/*

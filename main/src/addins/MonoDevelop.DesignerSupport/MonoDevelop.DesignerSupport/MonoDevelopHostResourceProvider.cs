@@ -28,6 +28,7 @@
 #if MAC
 using AppKit;
 using MonoDevelop.Components;
+using Quark.Gtk.Components;
 using MonoDevelop.Ide;
 using Xamarin.PropertyEditing.Mac;
 using static Xamarin.PropertyEditing.Mac.NamedResources;

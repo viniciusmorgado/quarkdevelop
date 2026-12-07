@@ -35,18 +35,24 @@ using Gtk;
 using Gdk;
 
 using MonoDevelop.Core;
-using MonoDevelop.Components.AtkCocoaHelper;
+using Quark.Gtk.Components.AtkCocoaHelper;
 using MonoDevelop.Components.Commands;
+using Quark.Gtk.Components.Commands;
 using MonoDevelop.UnitTesting.Commands;
 using MonoDevelop.Ide.Gui;
+using Quark.Gtk.Gui;
 using MonoDevelop.Components.Docking;
+using Quark.Gtk.Components.Docking;
 using MonoDevelop.Ide;
+using Quark.Gtk;
 using System.Text.RegularExpressions;
 using MonoDevelop.Components;
+using Quark.Gtk.Components;
 using System.Threading;
 using MonoDevelop.Ide.Commands;
 using MonoDevelop.Ide.Fonts;
-using MonoDevelop.Components.AutoTest;
+using Quark.Gtk.Fonts;
+using Quark.Gtk.Components.AutoTest;
 using System.ComponentModel;
 
 namespace MonoDevelop.UnitTesting
@@ -64,7 +70,7 @@ namespace MonoDevelop.UnitTesting
 		Label resultLabel = new Label ();
 		
 		ProgressBar progressBar = new ProgressBar ();
-		MonoDevelop.Ide.Gui.Components.PadTreeView failuresTreeView;
+		Quark.Gtk.Gui.Components.PadTreeView failuresTreeView;
 		TreeStore failuresStore;
 		TextView outputView;
 		TextTag bold;
@@ -118,7 +124,7 @@ namespace MonoDevelop.UnitTesting
 			panel.FocusChain = new Gtk.Widget [] { book };
 
 			// Failures tree
-			failuresTreeView = new MonoDevelop.Ide.Gui.Components.PadTreeView { Name = "testResultsTree" };
+			failuresTreeView = new Quark.Gtk.Gui.Components.PadTreeView { Name = "testResultsTree" };
 			failuresTreeView.HeadersVisible = false;
 			failuresStore = new TreeStore (typeof(Xwt.Drawing.Image), typeof(string), typeof(object), typeof(string), typeof(int), typeof(int));
 			SemanticModelAttribute modelAttr = new SemanticModelAttribute ("store__Image", "store__Message","store__RootTest",
@@ -135,18 +141,18 @@ namespace MonoDevelop.UnitTesting
 			failuresTreeView.AppendColumn (col);
 			failuresTreeView.Model = failuresStore;
 		
-			var sw = new MonoDevelop.Components.CompactScrolledWindow ();
+			var sw = new Quark.Gtk.Components.CompactScrolledWindow ();
 			sw.ShadowType = ShadowType.None;
 			sw.Add (failuresTreeView);
 			book.Pack1 (sw, true, true);
 
-			outputView = new MonoDevelop.Ide.Gui.Components.LogView.LogTextView { Name = "testResultOutput" };
+			outputView = new Quark.Gtk.Gui.Components.LogView.LogTextView { Name = "testResultOutput" };
 			outputView.ModifyFont (IdeServices.FontService.MonospaceFont);
 			outputView.Editable = false;
 			bold = new TextTag ("bold");
 			bold.Weight = Pango.Weight.Bold;
 			outputView.Buffer.TagTable.Add (bold);
-			sw = new MonoDevelop.Components.CompactScrolledWindow ();
+			sw = new Quark.Gtk.Components.CompactScrolledWindow ();
 			sw.ShadowType = ShadowType.None;
 			sw.Add (outputView);
 			book.Pack2 (sw, true, true);
@@ -155,7 +161,7 @@ namespace MonoDevelop.UnitTesting
 			failuresTreeView.RowActivated += OnRowActivated;
 			failuresTreeView.Selection.Changed += OnRowSelected;
 			failuresTreeView.DoPopupMenu = delegate (EventButton evt) {
-				IdeApp.CommandService.ShowContextMenu (failuresTreeView, evt,
+				IdeApp.CommandService.ShowContextMenu (failuresTreeView.ToControl (), evt,
 					"/MonoDevelop/UnitTesting/ContextMenu/TestResultsPad");
 			};
 			
@@ -179,7 +185,7 @@ namespace MonoDevelop.UnitTesting
 			buttonSuccess.Image.Show ();
 			buttonSuccess.Toggled += new EventHandler (OnShowSuccessfulToggled);
 			buttonSuccess.TooltipText = GettextCatalog.GetString ("Show Successful Tests");
-			toolbar.Add (buttonSuccess);
+			toolbar.Add (buttonSuccess.ToControl ());
 
 			buttonInconclusive = new ToggleButton ();
 			buttonInconclusive.Label = GettextCatalog.GetString ("Inconclusive Tests");
@@ -190,7 +196,7 @@ namespace MonoDevelop.UnitTesting
 			buttonInconclusive.Image.Show ();
 			buttonInconclusive.Toggled += new EventHandler (OnShowInconclusiveToggled);
 			buttonInconclusive.TooltipText = GettextCatalog.GetString ("Show Inconclusive Tests");
-			toolbar.Add (buttonInconclusive);
+			toolbar.Add (buttonInconclusive.ToControl ());
 			
 			buttonFailures = new ToggleButton ();
 			buttonFailures.Label = GettextCatalog.GetString ("Failed Tests");
@@ -201,7 +207,7 @@ namespace MonoDevelop.UnitTesting
 			buttonFailures.Image.Show ();
 			buttonFailures.Toggled += new EventHandler (OnShowFailuresToggled);
 			buttonFailures.TooltipText = GettextCatalog.GetString ("Show Failed Tests");
-			toolbar.Add (buttonFailures);
+			toolbar.Add (buttonFailures.ToControl ());
 
 			buttonIgnored = new ToggleButton ();
 			buttonIgnored.Label = GettextCatalog.GetString ("Ignored Tests");
@@ -212,7 +218,7 @@ namespace MonoDevelop.UnitTesting
 			buttonIgnored.Image.Show ();
 			buttonIgnored.Toggled += new EventHandler (OnShowIgnoredToggled);
 			buttonIgnored.TooltipText = GettextCatalog.GetString ("Show Ignored Tests");
-			toolbar.Add (buttonIgnored);
+			toolbar.Add (buttonIgnored.ToControl ());
 			
 			buttonOutput = new ToggleButton ();
 			buttonOutput.Label = GettextCatalog.GetString ("Output");
@@ -223,9 +229,9 @@ namespace MonoDevelop.UnitTesting
 			buttonOutput.Image.Show ();
 			buttonOutput.Toggled += new EventHandler (OnShowOutputToggled);
 			buttonOutput.TooltipText = GettextCatalog.GetString ("Show Output");
-			toolbar.Add (buttonOutput);
+			toolbar.Add (buttonOutput.ToControl ());
 			
-			toolbar.Add (new SeparatorToolItem ());
+			toolbar.Add (new SeparatorToolItem ().ToControl ());
 			
 			buttonRun = new Button ();
 			buttonRun.Label = GettextCatalog.GetString ("Rerun Tests");
@@ -234,13 +240,13 @@ namespace MonoDevelop.UnitTesting
 			buttonRun.Image = new ImageView ("md-execute-all", IconSize.Menu);
 			buttonRun.Image.Show ();
 			buttonRun.Sensitive = false;
-			toolbar.Add (buttonRun);
+			toolbar.Add (buttonRun.ToControl ());
 			
 			buttonStop = new Button (new ImageView (Ide.Gui.Stock.Stop, Gtk.IconSize.Menu));
 			buttonStop.Accessible.Name = "TestResultsPad.Stop";
 			buttonStop.Accessible.SetTitle (GettextCatalog.GetString ("Stop"));
 			buttonStop.Accessible.Description = GettextCatalog.GetString ("Stop the current test run");
-			toolbar.Add (buttonStop);
+			toolbar.Add (buttonStop.ToControl ());
 			toolbar.ShowAll ();
 			
 			buttonStop.Clicked += new EventHandler (OnStopClicked);
@@ -255,9 +261,9 @@ namespace MonoDevelop.UnitTesting
 			resultLabel.UseMarkup = true;
 			infoCurrent.Ellipsize = Pango.EllipsizeMode.Start;
 			infoCurrent.WidthRequest = 0;
-			runPanel.Add (resultLabel);
-			runPanel.Add (progressBar);
-			runPanel.Add (infoCurrent, true, 10);	
+			runPanel.Add (resultLabel.ToControl ());
+			runPanel.Add (progressBar.ToControl ());
+			runPanel.Add (infoCurrent.ToControl (), true, 10);	
 			
 			labels = new HBox (false, 10);
 			
@@ -265,9 +271,9 @@ namespace MonoDevelop.UnitTesting
 
 			labels.PackStart (infoLabel, true, false, 0);
 
-			runPanel.Add (new Gtk.Label (), true);
-			runPanel.Add (labels);
-			runPanel.Add (infoSep, false, 10);
+			runPanel.Add (new Gtk.Label ().ToControl (), true);
+			runPanel.Add (labels.ToControl ());
+			runPanel.Add (infoSep.ToControl (), false, 10);
 			
 			progressBar.HeightRequest = infoLabel.SizeRequest ().Height;
 			runPanel.ShowAll ();
@@ -324,7 +330,7 @@ namespace MonoDevelop.UnitTesting
 		
 		public override Control Control {
 			get {
-				return panel;
+				return panel.ToControl ();
 			}
 		}
 		

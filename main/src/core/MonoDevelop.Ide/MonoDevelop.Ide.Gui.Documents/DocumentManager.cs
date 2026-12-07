@@ -34,7 +34,6 @@ using Microsoft.VisualStudio.Platform;
 using Microsoft.VisualStudio.Text;
 using Microsoft.VisualStudio.Text.Editor;
 using Microsoft.VisualStudio.Text.Operations;
-using MonoDevelop.Components.DockNotebook;
 using MonoDevelop.Core;
 using MonoDevelop.Core.Instrumentation;
 using MonoDevelop.Ide.Composition;

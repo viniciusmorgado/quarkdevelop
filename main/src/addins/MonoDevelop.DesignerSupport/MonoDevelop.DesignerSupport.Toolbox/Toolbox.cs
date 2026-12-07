@@ -34,11 +34,16 @@ using System.Collections.Generic;
 using Gtk;
 using MonoDevelop.Core;
 using MonoDevelop.Ide.Gui;
-using MonoDevelop.Components.AtkCocoaHelper;
+using Quark.Gtk.Gui;
+using Quark.Gtk.Components.AtkCocoaHelper;
 using MonoDevelop.Components.Commands;
+using Quark.Gtk.Components.Commands;
 using MonoDevelop.Components.Docking;
+using Quark.Gtk.Components.Docking;
 using MonoDevelop.Ide;
+using Quark.Gtk;
 using MonoDevelop.Components;
+using Quark.Gtk.Components;
 
 namespace MonoDevelop.DesignerSupport.Toolbox
 {
@@ -54,8 +59,8 @@ namespace MonoDevelop.DesignerSupport.Toolbox
 		
 		ToggleButton catToggleButton;
 		ToggleButton compactModeToggleButton;
-		MonoDevelop.Components.SearchEntry filterEntry;
-		MonoDevelop.Ide.Gui.PadFontChanger fontChanger;
+		Quark.Gtk.Components.SearchEntry filterEntry;
+		Quark.Gtk.Gui.PadFontChanger fontChanger;
 		IPadWindow container;
 		Dictionary<string,int> categoryPriorities = new Dictionary<string, int> ();
 		Button toolboxAddButton;
@@ -68,7 +73,7 @@ namespace MonoDevelop.DesignerSupport.Toolbox
 			#region Toolbar
 			DockItemToolbar toolbar = container.GetToolbar (DockPositionType.Top);
 		
-			filterEntry = new MonoDevelop.Components.SearchEntry();
+			filterEntry = new Quark.Gtk.Components.SearchEntry();
 			filterEntry.Ready = true;
 			filterEntry.HasFrame = true;
 			filterEntry.WidthRequest = 150;
@@ -78,7 +83,7 @@ namespace MonoDevelop.DesignerSupport.Toolbox
 			filterEntry.Accessible.SetLabel (GettextCatalog.GetString ("Search Toolbox"));
 			filterEntry.Accessible.Description = GettextCatalog.GetString ("Enter a term to search for it in the toolbox");
 
-			toolbar.Add (filterEntry, true);
+			toolbar.Add (filterEntry.ToControl (), true);
 			
 			catToggleButton = new ToggleButton ();
 			catToggleButton.Image = new ImageView (Ide.Gui.Stock.GroupByCategory, IconSize.Menu);
@@ -87,7 +92,7 @@ namespace MonoDevelop.DesignerSupport.Toolbox
 			catToggleButton.Accessible.Name = "Toolbox.ShowCategories";
 			catToggleButton.Accessible.SetLabel (GettextCatalog.GetString ("Show Categories"));
 			catToggleButton.Accessible.Description = GettextCatalog.GetString ("Toggle to show categories");
-			toolbar.Add (catToggleButton);
+			toolbar.Add (catToggleButton.ToControl ());
 			
 			compactModeToggleButton = new ToggleButton ();
 			compactModeToggleButton.Image = new ImageView (ImageService.GetIcon ("md-compact-display", IconSize.Menu));
@@ -96,10 +101,10 @@ namespace MonoDevelop.DesignerSupport.Toolbox
 			compactModeToggleButton.Accessible.Name = "Toolbox.CompactButton";
 			compactModeToggleButton.Accessible.SetLabel (GettextCatalog.GetString ("Compact Layout"));
 			compactModeToggleButton.Accessible.Description = GettextCatalog.GetString ("Toggle for toolbox to use compact layout");
-			toolbar.Add (compactModeToggleButton);
+			toolbar.Add (compactModeToggleButton.ToControl ());
 	
 			toolboxAddButton = new Button (new ImageView (Ide.Gui.Stock.Add, IconSize.Menu));
-			toolbar.Add (toolboxAddButton);
+			toolbar.Add (toolboxAddButton.ToControl ());
 			toolboxAddButton.TooltipText = GettextCatalog.GetString ("Add toolbox items");
 			toolboxAddButton.Clicked += new EventHandler (toolboxAddButton_Clicked);
 			toolboxAddButton.Accessible.Name = "Toolbox.Add";
@@ -130,10 +135,10 @@ namespace MonoDevelop.DesignerSupport.Toolbox
 				toolboxService.UseSelectedItem ();
 			};
 			
-			fontChanger = new MonoDevelop.Ide.Gui.PadFontChanger (toolboxWidget, toolboxWidget.SetCustomFont, toolboxWidget.QueueResize);
+			fontChanger = new Quark.Gtk.Gui.PadFontChanger (toolboxWidget.ToControl (), toolboxWidget.SetCustomFont, toolboxWidget.QueueResize);
 			
 			this.toolboxWidget.DoPopupMenu = ShowPopup;
-			scrolledWindow = new MonoDevelop.Components.CompactScrolledWindow ();
+			scrolledWindow = new Quark.Gtk.Components.CompactScrolledWindow ();
 			base.PackEnd (scrolledWindow, true, true, 0);
 			base.FocusChain = new Gtk.Widget [] { scrolledWindow };
 			
@@ -214,9 +219,9 @@ namespace MonoDevelop.DesignerSupport.Toolbox
 				return;
 			CommandEntrySet eset = IdeApp.CommandService.CreateCommandEntrySet ("/MonoDevelop/DesignerSupport/ToolboxItemContextMenu");
 			if (evt != null) {
-				IdeApp.CommandService.ShowContextMenu (toolboxWidget, evt, eset, this);
+				IdeApp.CommandService.ShowContextMenu (toolboxWidget.ToControl (), evt, eset, this);
 			} else {
-				IdeApp.CommandService.ShowContextMenu (toolboxWidget, Allocation.Left, Allocation.Top, eset, this);
+				IdeApp.CommandService.ShowContextMenu (toolboxWidget.ToControl (), Allocation.Left, Allocation.Top, eset, this);
 			}
 		}
 

@@ -27,8 +27,6 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading;
-using Gdk;
-using Gtk;
 using MonoDevelop.Ide.Editor.Extension;
 
 namespace MonoDevelop.Ide.CodeCompletion
@@ -57,7 +55,9 @@ namespace MonoDevelop.Ide.CodeCompletion
 		void RepositionWindow (Xwt.Rectangle? r);
 
 		void ShowPreviewCompletionEntry ();
-		bool RepositionDeclarationViewWindow (TooltipInformationWindow declarationviewwindow, int selectedItem);
+		IDeclarationView CreateDeclarationView ();
+		bool RepositionDeclarationViewWindow (IDeclarationView declarationView, int selectedItem);
+		void UpdateTransientFor (CompletionTextEditorExtension extension, ICompletionWidget completionWidget);
 
 		int SelectedItemIndex { get; set; }
 		bool InCategoryMode { get; set; }
@@ -68,7 +68,5 @@ namespace MonoDevelop.Ide.CodeCompletion
 		Xwt.Rectangle Allocation { get; }
 		int X { get; }
 		int Y { get; }
-
-		Gtk.Window TransientFor { get; set; }
 	}
 }

@@ -59,7 +59,7 @@ if (filter.Length > 0)
 Environment.SetEnvironmentVariable ("PATH", Environment.GetEnvironmentVariable ("PATH") + ":" + Path.Combine (Environment.GetFolderPath (Environment.SpecialFolder.UserProfile), ".local", "bin"));
 
 Log (filter.Length > 0 ? $"dotnet test --filter {filter}" : "dotnet test");
-// The GTK tests (MonoDevelop.Ide.Gtk3.Tests...) need a display: Xvfb when it is installed, as in CI, so that the results
+// The GTK tests (Quark.Gtk.Tests...) need a display: Xvfb when it is installed, as in CI, so that the results
 // do not depend on the desktop and no test window opens there. GDK tries Wayland first, and without WAYLAND_DISPLAY it
 // still connects to wayland-0: GDK_BACKEND=x11 keeps the tests on the X display of Xvfb.
 string[] runner = [];

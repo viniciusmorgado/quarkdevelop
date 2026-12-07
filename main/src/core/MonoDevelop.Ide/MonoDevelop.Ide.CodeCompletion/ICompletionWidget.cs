@@ -27,7 +27,6 @@
 
 using System;
 using MonoDevelop.Projects;
-using Gtk;
 using MonoDevelop.Ide.Editor;
 
 namespace MonoDevelop.Ide.CodeCompletion
@@ -48,7 +47,6 @@ namespace MonoDevelop.Ide.CodeCompletion
 
 		void Replace (int offset, int count, string text);
 
-		Gtk.Style GtkStyle { get; }
 		double ZoomLevel { get; }
 
 		CodeCompletionContext CreateCodeCompletionContext (int triggerOffset);

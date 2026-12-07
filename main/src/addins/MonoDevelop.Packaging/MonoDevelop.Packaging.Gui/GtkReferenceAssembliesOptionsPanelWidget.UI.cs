@@ -26,6 +26,7 @@
 
 using Gtk;
 using MonoDevelop.Components;
+using Quark.Gtk.Components;
 using MonoDevelop.Core;
 using MonoDevelop.Ide;
 
@@ -40,8 +41,8 @@ namespace MonoDevelop.Packaging.Gui
 
 		void Build ()
 		{
-			MonoDevelop.Components.Gui.Initialize (this);
-			MonoDevelop.Components.BinContainer.Attach (this);
+			Quark.Gtk.Components.Gui.Initialize (this);
+			Quark.Gtk.Components.BinContainer.Attach (this);
 
 			var vbox = new VBox ();
 			vbox.Spacing = 6;

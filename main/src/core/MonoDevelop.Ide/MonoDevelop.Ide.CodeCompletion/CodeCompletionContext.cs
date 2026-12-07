@@ -26,7 +26,6 @@
 
 using System;
 using MonoDevelop.Projects;
-using Gtk;
 using System.Threading.Tasks;
 using System.Threading;
 using MonoDevelop.Core.Instrumentation;

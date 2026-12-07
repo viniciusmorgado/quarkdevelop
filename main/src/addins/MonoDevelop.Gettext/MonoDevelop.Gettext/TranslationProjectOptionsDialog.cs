@@ -30,7 +30,9 @@ using System;
 using Gtk;
 using MonoDevelop.Projects;
 using MonoDevelop.Ide.Gui;
+using Quark.Gtk.Gui;
 using MonoDevelop.Components;
+using Quark.Gtk.Components;
 
 namespace MonoDevelop.Gettext
 {

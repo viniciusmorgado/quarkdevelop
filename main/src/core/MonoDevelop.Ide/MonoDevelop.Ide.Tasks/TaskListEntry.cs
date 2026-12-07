@@ -31,7 +31,6 @@ using System.CodeDom.Compiler;
 using MonoDevelop.Projects;
 using MonoDevelop.Ide.Gui;
 using MonoDevelop.Ide.Gui.Components;
-using MonoDevelop.Ide.Gui.Pads.ProjectPad;
 using MonoDevelop.Core;
 using MonoDevelop.Core.Serialization;
 using MonoDevelop.Ide.Gui.Pads;
@@ -277,14 +276,14 @@ namespace MonoDevelop.Ide.Tasks
 					var project = WorkspaceObject as Project;
 					IdeApp.Workbench.OpenDocument (file, project, Math.Max (1, line), Math.Max (1, column));
 				} else {
-					var pad = IdeApp.Workbench.GetPad<ErrorListPad> ()?.Content as ErrorListPad;
+					var pad = IdeApp.Workbench.Pads.ErrorsPad?.Content as IErrorListPad;
 					pad?.FocusOutputView ();
 					ShowDocumentation ();
 				}
 			} else if (parentObject != null) {
-				Pad pad = IdeApp.Workbench.GetPad<ProjectSolutionPad> ();
-				ProjectSolutionPad spad = pad.Content as ProjectSolutionPad;
-				ITreeNavigator nav = spad.TreeView.GetNodeAtObject (parentObject, true);
+				Pad pad = IdeApp.Workbench.Pads.SolutionPad;
+				var spad = pad.Content as ISolutionTreePad;
+				ITreeNavigator nav = spad.GetNodeAtObject (parentObject, true);
 				if (nav != null) {
 					nav.ExpandToNode ();
 					nav.Selected = true;
@@ -297,11 +296,11 @@ namespace MonoDevelop.Ide.Tasks
 
 		public void SelectInPad()
 		{
-			var pad = IdeApp.Workbench.GetPad<ErrorListPad> ();
+			var pad = IdeApp.Workbench.Pads.ErrorsPad;
 			if (pad == null)
 				return;
 			pad.BringToFront ();
-			var errorList = pad.Content as ErrorListPad;
+			var errorList = pad.Content as IErrorListPad;
 			errorList?.SelectTaskListEntry (this);
 		}
 

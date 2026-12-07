@@ -30,6 +30,7 @@ using System;
 using System.Collections.Generic;
 using Gdk;
 using MonoDevelop.Components;
+using Quark.Gtk.Components;
 using MonoDevelop.Ide.Editor;
 using MonoDevelop.Core;
 using Microsoft.CodeAnalysis.Text;
@@ -93,8 +94,8 @@ namespace Mono.TextEditor
 
 		public virtual void SelectValidShortcut (KeyboardShortcut[] accels, out Gdk.Key key, out ModifierType mod)
 		{
-			key = accels [0].Key;
-			mod = accels [0].Modifier;
+			key = (Gdk.Key) accels [0].Key;
+			mod = (ModifierType) accels [0].Modifier;
 		}
 
 		protected CaretImpl Caret { get { return textEditorData.Caret; } }

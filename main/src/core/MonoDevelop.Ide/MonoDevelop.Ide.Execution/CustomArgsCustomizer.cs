@@ -30,6 +30,7 @@ using MonoDevelop.Core;
 using MonoDevelop.Core.Serialization;
 using MonoDevelop.Core.Execution;
 using MonoDevelop.Projects;
+using MonoDevelop.Ide.Presentation;
 
 namespace MonoDevelop.Ide.Execution
 {
@@ -38,7 +39,7 @@ namespace MonoDevelop.Ide.Execution
 	{
 		public IExecutionConfigurationEditor CreateEditor ()
 		{
-			return new CustomExecutionModeWidget ();
+			return NativeDialogs.Host.ExecutionModes.CreateCustomArgsEditor ();
 		}
 
 		public bool CanCustomize (ExecutionCommand cmd)

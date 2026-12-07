@@ -28,6 +28,7 @@ using System;
 using System.Threading.Tasks;
 using LibGit2Sharp;
 using MonoDevelop.Components;
+using Quark.Gtk.Components;
 using MonoDevelop.Core;
 using Xwt;
 using MonoDevelop.Ide;

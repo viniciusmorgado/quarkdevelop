@@ -39,7 +39,6 @@ using MonoDevelop.Ide.Tasks;
 using MonoDevelop.Projects;
 using System.Threading.Tasks;
 using MonoDevelop.Ide.Gui;
-using MonoDevelop.Ide.Gui.Pads;
 using System.ComponentModel;
 
 namespace MonoDevelop.Ide.CustomTools
@@ -321,11 +320,11 @@ namespace MonoDevelop.Ide.CustomTools
 				pad = IdeApp.Workbench.ProgressMonitors.CreateMonitorPad ("MonoDevelop.Ide.ToolOutput", GettextCatalog.GetString ("Tool Output"),
 				                                                                 Stock.PadExecute, false, true, true);
 				pad.Visible = true;
-				((DefaultMonitorPad) pad.Content).ClearOnBeginProgress = false;
+				((IOutputMonitorView) pad.Content).ClearOnBeginProgress = false;
 
 				monitorPad = new WeakReference<Pad> (pad);
 			}
-			var monitor = ((DefaultMonitorPad) pad.Content).BeginProgress (GettextCatalog.GetString ("Tool Output"));
+			var monitor = ((IOutputMonitorView) pad.Content).BeginProgress (GettextCatalog.GetString ("Tool Output"));
 			monitor.WithCancellationSource (cs);
 
 			try {

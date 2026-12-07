@@ -30,10 +30,12 @@ using System.Text;
 using MonoDevelop.Core;
 using MonoDevelop.Ide.Editor;
 using MonoDevelop.Components;
+using Quark.Gtk.Components;
 using MonoDevelop.Ide.Editor.Highlighting;
 using System.Threading;
 using MonoDevelop.Ide;
 using MonoDevelop.Ide.Fonts;
+using Quark.Gtk.Fonts;
 
 namespace MonoDevelop.SourceEditor
 {
@@ -136,7 +138,7 @@ namespace MonoDevelop.SourceEditor
 					
 						var atts = ResetAttributes ();
 
-						var foreground = (Cairo.Color)chunkStyle.Foreground;
+						var foreground = chunkStyle.Foreground.ToCairoColor ();
 						atts.Insert (new Pango.AttrForeground ((ushort)(foreground.R * ushort.MaxValue), (ushort)(foreground.G * ushort.MaxValue), (ushort)(foreground.B * ushort.MaxValue)));
 					
 						if (chunkStyle.FontWeight != Xwt.Drawing.FontWeight.Normal) {

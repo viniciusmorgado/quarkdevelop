@@ -30,8 +30,6 @@ using System.Collections.Generic;
 using MonoDevelop.Core.Text;
 using MonoDevelop.Ide.Gui.Content;
 using System.Linq;
-using Gdk;
-using Gtk;
 using MonoDevelop.Components;
 using MonoDevelop.Ide.Editor;
 using MonoDevelop.Ide.Editor.Highlighting;

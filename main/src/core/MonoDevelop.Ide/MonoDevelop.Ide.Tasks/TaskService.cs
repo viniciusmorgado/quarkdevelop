@@ -105,7 +105,7 @@ namespace MonoDevelop.Ide.Tasks
 		
 		public void ShowErrors ()
 		{
-			Pad errorsPad = IdeApp.Workbench.GetPad<MonoDevelop.Ide.Gui.Pads.ErrorListPad> ();
+			Pad errorsPad = IdeApp.Workbench.Pads.ErrorsPad;
 			if (errorsPad != null) {
 				errorsPad.Visible = true;
 				errorsPad.BringToFront ();

@@ -18,7 +18,7 @@ namespace MonoDevelop.Refactoring
 
 		protected virtual void Build ()
 		{
-			MonoDevelop.Components.Gui.Initialize (this);
+			Quark.Gtk.Components.Gui.Initialize (this);
 			// Widget MonoDevelop.Refactoring.RefactoringPreviewDialog
 			this.Name = "MonoDevelop.Refactoring.RefactoringPreviewDialog";
 			this.Title = global::Mono.Unix.Catalog.GetString ("Refactoring Preview");

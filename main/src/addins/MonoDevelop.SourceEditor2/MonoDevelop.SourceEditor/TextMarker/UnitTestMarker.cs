@@ -3,6 +3,7 @@ using MonoDevelop.Ide.Editor;
 using Mono.TextEditor;
 using MonoDevelop.Core;
 using MonoDevelop.Components;
+using Quark.Gtk.Components;
 using MonoDevelop.SourceEditor.Wrappers;
 
 namespace MonoDevelop.SourceEditor
