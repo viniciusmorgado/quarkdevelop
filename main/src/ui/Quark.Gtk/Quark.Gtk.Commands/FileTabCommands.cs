@@ -113,13 +113,14 @@ namespace Quark.Gtk.Commands
 				if (dirtyDialogShown)
 					doc.Close (true).Ignore ();
 				else
-					doc.Close ().Ignore();
+					doc.Close ().Ignore ();
 		}
 	}
 
- 	abstract class TabCommandHandler : CommandHandler
+	abstract class TabCommandHandler : CommandHandler
 	{
-		protected DockNotebookTab GetTabFromActiveDocument () {
+		protected DockNotebookTab GetTabFromActiveDocument ()
+		{
 			var document = IdeApp.Workbench.ActiveDocument;
 			if (document == null)
 				return null;
@@ -156,7 +157,7 @@ namespace Quark.Gtk.Commands
 			info.Visible = info.Enabled = IdeApp.Workbench.ActiveDocument != null;
 			if (!info.Visible)
 				return;
-			
+
 			var selectedTab = GetTabFromActiveDocument ();
 			if (selectedTab != null) {
 				info.Text = (selectedTab.IsPinned) ? GettextCatalog.GetString ("Un_pin Tab") : GettextCatalog.GetString ("_Pin Tab");
@@ -165,7 +166,7 @@ namespace Quark.Gtk.Commands
 
 		protected override void Run ()
 		{
-			var selectedTab = GetTabFromActiveDocument (); 
+			var selectedTab = GetTabFromActiveDocument ();
 			if (selectedTab != null)
 				selectedTab.IsPinned = !selectedTab.IsPinned;
 		}
@@ -201,7 +202,7 @@ namespace Quark.Gtk.Commands
 
 			// Disable if right-most document in tab strip
 			for (int i = documents.Count - 1; i >= 0; i--) {
-				var doc = documents [i];
+				var doc = documents[i];
 				if (((SdiWorkspaceWindow)doc.Window).TabControl == activeNotebook) {
 					info.Enabled = doc != activeDoc;
 					return;

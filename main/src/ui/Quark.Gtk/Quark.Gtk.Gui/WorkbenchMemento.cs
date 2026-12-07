@@ -44,7 +44,7 @@ namespace Quark.Gtk.Gui
 	/// This class contains the state of the <code>MdiWorkspace</code>, it is used to 
 	/// make the <code>MdiWorkspace</code> state persistent.
 	/// </summary>
-	public class WorkbenchMemento 
+	public class WorkbenchMemento
 	{
 		Properties properties = new Properties ();
 
@@ -52,26 +52,26 @@ namespace Quark.Gtk.Gui
 		{
 			return properties;
 		}
-		
+
 		public Gdk.WindowState WindowState {
 			get {
 				return properties.Get ("windowState", Gdk.WindowState.Maximized);
 			}
 			set {
-				 properties.Set ("windowState", value);
+				properties.Set ("windowState", value);
 			}
 		}
-		
+
 		public Rectangle Bounds {
 			get {
 				var geo = Gdk.Screen.Default.GetMonitorGeometry (0);
-				return properties.Get ("bounds", new Rectangle(geo.X + 50, geo.Y + 50, geo.Width - 100, geo.Height - 150));
+				return properties.Get ("bounds", new Rectangle (geo.X + 50, geo.Y + 50, geo.Width - 100, geo.Height - 150));
 			}
 			set {
 				properties.Set ("bounds", value);
 			}
 		}
-		
+
 		public bool FullScreen {
 			get {
 				return properties.Get ("fullscreen", false);
@@ -80,7 +80,7 @@ namespace Quark.Gtk.Gui
 				properties.Set ("fullscreen", value);
 			}
 		}
-		
+
 		public Properties LayoutMemento {
 			get {
 				return properties.Get ("layoutMemento", new Properties ());
@@ -89,7 +89,7 @@ namespace Quark.Gtk.Gui
 				properties.Set ("layoutMemento", value);
 			}
 		}
-		
+
 		/// <summary>
 		/// Creates a new instance of the <code>MdiWorkspaceMemento</code>.
 		/// </summary>

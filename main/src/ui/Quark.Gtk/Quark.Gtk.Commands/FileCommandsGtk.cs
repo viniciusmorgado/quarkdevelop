@@ -183,7 +183,7 @@ namespace Quark.Gtk.Commands
 		{
 			info.Enabled = CanPrint ();
 		}
-		
+
 		internal static bool CanPrint ()
 		{
 			IPrintable print;

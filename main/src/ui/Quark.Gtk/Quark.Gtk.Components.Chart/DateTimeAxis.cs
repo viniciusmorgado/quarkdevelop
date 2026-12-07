@@ -32,21 +32,21 @@ namespace Quark.Gtk.Components.Chart
 {
 	using MonoDevelop.Components;
 
-	public class DateTimeAxis: Axis
+	public class DateTimeAxis : Axis
 	{
 		public DateTimeAxis ()
 		{
 		}
-		
-		public DateTimeAxis (bool showLabels): base (showLabels)
+
+		public DateTimeAxis (bool showLabels) : base (showLabels)
 		{
 		}
-		
+
 		protected override TickEnumerator CreateTickEnumerator (double minTickStep)
 		{
-			long val = (long) minTickStep;
+			long val = (long)minTickStep;
 			int scale;
-			
+
 			if (val > TimeSpan.TicksPerDay * 30 * 365)
 				return null;
 			else if (val > TimeSpan.TicksPerDay * 30)
@@ -65,79 +65,79 @@ namespace Quark.Gtk.Components.Chart
 				scale = 1;
 			else
 				scale = 0;
-			
+
 			return new DateTimeTickEnumerator (scale);
 		}
 	}
-	
-	internal class DateTimeTickEnumerator: TickEnumerator
+
+	internal class DateTimeTickEnumerator : TickEnumerator
 	{
 		int scale;
 		DateTime current;
-		
+
 		public DateTimeTickEnumerator (int scale)
 		{
 			this.scale = scale;
 		}
-		
+
 		public override void Init (double startValue)
 		{
 			DateTime t = new DateTime ((long)startValue);
 			DateTime nt;
 			switch (scale) {
-				case 0: nt = new DateTime (t.Year, t.Month, t.Day, t.Hour, t.Minute, t.Second); break;
-				case 1: nt = new DateTime (t.Year, t.Month, t.Day, t.Hour, t.Minute, (t.Second / 15) * 15); break;
-				case 2: nt = new DateTime (t.Year, t.Month, t.Day, t.Hour, t.Minute, 0); break;
-				case 3: nt = new DateTime (t.Year, t.Month, t.Day, t.Hour, (t.Minute / 15) * 15, 0); break;
-				case 4: nt = new DateTime (t.Year, t.Month, t.Day, t.Hour, 0, 0); break;
-				case 5: nt = new DateTime (t.Year, t.Month, t.Day); break;
-				case 6: nt = new DateTime (t.Year, t.Month, 1); break;
-				default: nt = new DateTime (t.Year, 1, 1); break;
+			case 0: nt = new DateTime (t.Year, t.Month, t.Day, t.Hour, t.Minute, t.Second); break;
+			case 1: nt = new DateTime (t.Year, t.Month, t.Day, t.Hour, t.Minute, (t.Second / 15) * 15); break;
+			case 2: nt = new DateTime (t.Year, t.Month, t.Day, t.Hour, t.Minute, 0); break;
+			case 3: nt = new DateTime (t.Year, t.Month, t.Day, t.Hour, (t.Minute / 15) * 15, 0); break;
+			case 4: nt = new DateTime (t.Year, t.Month, t.Day, t.Hour, 0, 0); break;
+			case 5: nt = new DateTime (t.Year, t.Month, t.Day); break;
+			case 6: nt = new DateTime (t.Year, t.Month, 1); break;
+			default: nt = new DateTime (t.Year, 1, 1); break;
 			}
 			current = nt;
 		}
-		
+
 		public override void MoveNext ()
 		{
 			switch (scale) {
-				case 0: current = current.AddSeconds (1); break;
-				case 1: current = current.AddSeconds (15); break;
-				case 2: current = current.AddMinutes (1); break;
-				case 3: current = current.AddMinutes (15); break;
-				case 4: current = current.AddHours (1); break;
-				case 5: current = current.AddDays (1); break;
-				case 6: current = current.AddMonths (1); break;
-				case 7: current = current.AddYears (1); break;
+			case 0: current = current.AddSeconds (1); break;
+			case 1: current = current.AddSeconds (15); break;
+			case 2: current = current.AddMinutes (1); break;
+			case 3: current = current.AddMinutes (15); break;
+			case 4: current = current.AddHours (1); break;
+			case 5: current = current.AddDays (1); break;
+			case 6: current = current.AddMonths (1); break;
+			case 7: current = current.AddYears (1); break;
 			}
 		}
-		
+
 		public override void MovePrevious ()
 		{
 			switch (scale) {
-				case 0: current = current.AddSeconds (-1); break;
-				case 1: current = current.AddSeconds (-15); break;
-				case 2: current = current.AddMinutes (-1); break;
-				case 3: current = current.AddMinutes (-15); break;
-				case 4: current = current.AddHours (-1); break;
-				case 5: current = current.AddDays (-1); break;
-				case 6: current = current.AddMonths (-1); break;
-				case 7: current = current.AddYears (-1); break;
+			case 0: current = current.AddSeconds (-1); break;
+			case 1: current = current.AddSeconds (-15); break;
+			case 2: current = current.AddMinutes (-1); break;
+			case 3: current = current.AddMinutes (-15); break;
+			case 4: current = current.AddHours (-1); break;
+			case 5: current = current.AddDays (-1); break;
+			case 6: current = current.AddMonths (-1); break;
+			case 7: current = current.AddYears (-1); break;
 			}
 		}
-		
+
 		public override double CurrentValue {
-			get { return (double) current.Ticks; }
+			get { return (double)current.Ticks; }
 		}
-		
+
 		public override string CurrentLabel {
 			get {
 				switch (scale) {
-					case 0: case 1: return string.Format ("{0}:{1:00}:{2:00}", current.Hour, current.Minute, current.Second);
-					case 2: case 3: return string.Format ("{0}:{1:00}", current.Hour, current.Minute);
-					case 4: return string.Format ("{0}:00", current.Hour);
-					case 5: return current.ToShortDateString ();
-					case 6: return string.Format ("{0}/{1}", current.Month, current.Year);
-					default: return string.Format ("{0}", current.Year);
+				case 0: case 1: return string.Format ("{0}:{1:00}:{2:00}", current.Hour, current.Minute, current.Second);
+				case 2: case 3: return string.Format ("{0}:{1:00}", current.Hour, current.Minute);
+				case 4: return string.Format ("{0}:00", current.Hour);
+				case 5: return current.ToShortDateString ();
+				case 6: return string.Format ("{0}/{1}", current.Month, current.Year);
+				default: return string.Format ("{0}", current.Year);
 				}
 			}
 		}

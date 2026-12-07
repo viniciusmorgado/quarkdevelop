@@ -55,8 +55,8 @@ namespace Quark.Gtk.Commands
 		{
 			//Select the number of the next document
 			int nextDocumentNumber = IdeApp.Workbench.Documents.IndexOf (IdeApp.Workbench.ActiveDocument) + 1;
-			if (nextDocumentNumber >= IdeApp.Workbench.Documents.Count) 
-				nextDocumentNumber = 0; 
+			if (nextDocumentNumber >= IdeApp.Workbench.Documents.Count)
+				nextDocumentNumber = 0;
 
 			//Change window
 			IdeApp.Workbench.Documents[nextDocumentNumber].Select ();
@@ -76,8 +76,8 @@ namespace Quark.Gtk.Commands
 		{
 			//Select the number of the previous document
 			int prevDocumentNumber = IdeApp.Workbench.Documents.IndexOf (IdeApp.Workbench.ActiveDocument) - 1;
-			if (prevDocumentNumber < 0) 
-				prevDocumentNumber = IdeApp.Workbench.Documents.Count - 1; 
+			if (prevDocumentNumber < 0)
+				prevDocumentNumber = IdeApp.Workbench.Documents.Count - 1;
 
 			//Change window
 			IdeApp.Workbench.Documents[prevDocumentNumber].Select ();
@@ -141,7 +141,7 @@ namespace Quark.Gtk.Commands
 		protected override void Update (CommandInfo info)
 		{
 			if (IdeApp.Workbench.Documents.Count >= index) {
-				var document = IdeApp.Workbench.Documents [index - 1];
+				var document = IdeApp.Workbench.Documents[index - 1];
 
 				info.Text = document.Window.Title.Replace ("_", "__");
 				info.Checked = document == IdeApp.Workbench.ActiveDocument;
@@ -162,7 +162,7 @@ namespace Quark.Gtk.Commands
 
 		protected override void Run ()
 		{
-			var document = IdeApp.Workbench.Documents [index - 1];
+			var document = IdeApp.Workbench.Documents[index - 1];
 			document.Select ();
 		}
 	}
@@ -241,7 +241,7 @@ namespace Quark.Gtk.Commands
 
 	internal class OpenWindowListHandler : CommandHandler
 	{
-	
+
 		protected override void Update (CommandArrayInfo info)
 		{
 			foreach (MonoDevelop.Components.Window window in IdeApp.CommandService.TopLevelWindowStack) {
@@ -259,7 +259,7 @@ namespace Quark.Gtk.Commands
 					commandInfo.Text = GettextCatalog.GetString ("No description");
 				}
 
-				if (window.HasTopLevelFocus) 
+				if (window.HasTopLevelFocus)
 					commandInfo.Checked = true;
 				commandInfo.Description = GettextCatalog.GetString ("Activate window '{0}'", commandInfo.Text);
 
@@ -286,10 +286,10 @@ namespace Quark.Gtk.Commands
 				ISplittable splitt = IdeApp.Workbench.ActiveDocument.GetContent<ISplittable> (true);
 				if (splitt != null) {
 					info.Enabled = splitt.EnableSplitHorizontally;
-				} else 
-					info.Enabled = false; 
-			} else 
-				info.Enabled = false; 
+				} else
+					info.Enabled = false;
+			} else
+				info.Enabled = false;
 		}
 
 		protected override void Run ()
@@ -308,9 +308,9 @@ namespace Quark.Gtk.Commands
 				ISplittable splitt = IdeApp.Workbench.ActiveDocument.GetContent<ISplittable> (true);
 				if (splitt != null) {
 					info.Enabled = splitt.EnableSplitVertically;
-				} else 
-					info.Enabled = false; 
-			} else 
+				} else
+					info.Enabled = false;
+			} else
 				info.Enabled = false;
 		}
 
@@ -330,10 +330,10 @@ namespace Quark.Gtk.Commands
 				ISplittable splitt = IdeApp.Workbench.ActiveDocument.GetContent<ISplittable> (true);
 				if (splitt != null) {
 					info.Enabled = splitt.EnableUnsplit;
-				} else 
-					info.Enabled = false; 
-			} else 
-				info.Enabled = false; 
+				} else
+					info.Enabled = false;
+			} else
+				info.Enabled = false;
 		}
 
 		protected override void Run ()
@@ -352,10 +352,10 @@ namespace Quark.Gtk.Commands
 				ISplittable splitt = IdeApp.Workbench.ActiveDocument.GetContent<ISplittable> (true);
 				if (splitt != null) {
 					info.Enabled = splitt.EnableUnsplit;
-				} else 
-					info.Enabled = false; 
-			} else 
-				info.Enabled = false; 
+				} else
+					info.Enabled = false;
+			} else
+				info.Enabled = false;
 		}
 
 		protected override void Run ()
@@ -365,16 +365,16 @@ namespace Quark.Gtk.Commands
 				splittUnsplitt.SwitchWindow ();
 		}
 	}
-	
+
 	internal class SwitchNextDocument : CommandHandler
 	{
 		protected static void Switch (bool next)
 		{
 			if (!IdeApp.Preferences.EnableDocumentSwitchDialog) {
-				IdeApp.CommandService.DispatchCommand (next? WindowCommands.NextDocument : WindowCommands.PrevDocument);
+				IdeApp.CommandService.DispatchCommand (next ? WindowCommands.NextDocument : WindowCommands.PrevDocument);
 				return;
 			}
-			
+
 			var toplevel = Window.ListToplevels ().FirstOrDefault (w => w.HasToplevelFocus)
 				?? IdeApp.Workbench.RootWindow;
 
@@ -392,7 +392,7 @@ namespace Quark.Gtk.Commands
 			Switch (true);
 		}
 	}
-	
+
 	internal class SwitchPreviousDocument : SwitchNextDocument
 	{
 		protected override void Run ()
