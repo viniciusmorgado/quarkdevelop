@@ -16,6 +16,7 @@
   <ItemGroup>
     <EmbeddedResource Include="Quark.Modern.addin.xml" />
     <AvaloniaResource Include="Assets/**" />
+    <AvaloniaResource Include="../../../../assets/icons/quarkdevelop-256.png" Link="Assets/Icons/quarkdevelop-256.png" />
   </ItemGroup>
 
   <ItemGroup>

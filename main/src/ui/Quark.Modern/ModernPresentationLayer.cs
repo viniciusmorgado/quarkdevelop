@@ -65,10 +65,11 @@ namespace Quark.Modern
 		public void InitializeToolkit (string programName, ref string[] args)
 		{
 			IsolatedNativeLibraries.Load ();
+			CursorEnvironment.Apply ();
 			AppBuilder.Configure<App> ()
 				.UsePlatformDetect ()
 				.WithInterFont ()
-				.With (new X11PlatformOptions { WmClass = "quark-modern" })
+				.With (new X11PlatformOptions { WmClass = Environment.GetEnvironmentVariable ("FLATPAK_ID") ?? "quark-modern" })
 				.SetupWithoutStarting ();
 		}
 

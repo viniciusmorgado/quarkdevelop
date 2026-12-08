@@ -28,6 +28,7 @@ using Avalonia.Controls.Shapes;
 using Avalonia.Input;
 using Avalonia.Layout;
 using Avalonia.Media;
+using Avalonia.Platform;
 using MonoDevelop.Core;
 using MonoDevelop.Ide;
 
@@ -36,6 +37,7 @@ namespace Quark.Modern.Shell
 	sealed class MainWindow : Window
 	{
 		const double ResizeBorder = 6;
+		static readonly Uri AppIcon = new Uri ("avares://Quark.Modern/Assets/Icons/quarkdevelop-256.png");
 		readonly Grid root = new Grid ();
 		readonly Border titleBar;
 		readonly Border frame;
@@ -50,6 +52,7 @@ namespace Quark.Modern.Shell
 			MinWidth = 800;
 			MinHeight = 520;
 			WindowStartupLocation = WindowStartupLocation.CenterScreen;
+			Icon = new WindowIcon (AssetLoader.Open (AppIcon));
 			WindowDecorations = WindowDecorations.None;
 			TransparencyLevelHint = new[] { WindowTransparencyLevel.Transparent };
 			Classes.Add ("frameless");

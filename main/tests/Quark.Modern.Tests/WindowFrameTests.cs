@@ -57,6 +57,14 @@ namespace Quark.Modern.Tests
 		}
 
 		[Test]
+		public async Task TheWindowCarriesTheApplicationIconAsync ()
+		{
+			var hasIcon = await ModernTestSession.AwaitOnUiThreadAsync (() => Task.FromResult (new MainWindow ().Icon != null));
+
+			Assert.IsTrue (hasIcon);
+		}
+
+		[Test]
 		public async Task OnlyTheOuterCornersOfAFloatingWindowAreRoundedAsync ()
 		{
 			var frame = await ModernTestSession.AwaitOnUiThreadAsync (() => {
