@@ -21,6 +21,10 @@ A second interface, **QuarkDevelop Modern**, is built on Avalonia and runs the s
 while the debugger, version control and the other GTK-only add-ins are not in it yet. Each release ships two Flatpaks,
 **GTK Legacy** (`monodevelop-gtk.flatpak`) and **Modern** (`monodevelop-modern.flatpak`), which install side by side.
 
+<p align="center">
+  <img src="assets/screenshots/modern-editor.png" alt="QuarkDevelop Modern editing an ASP.NET Core project" width="960">
+</p>
+
 - Removed and changed features: [`docs/BREAKING-CHANGES.md`](docs/BREAKING-CHANGES.md).
 - Decisions: [`docs/adr/`](docs/adr/); what is left to do: [`docs/future-work.md`](docs/future-work.md).
 
