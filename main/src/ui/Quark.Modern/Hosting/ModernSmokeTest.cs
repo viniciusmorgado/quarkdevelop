@@ -375,22 +375,34 @@ namespace Quark.Modern.Hosting
 
 		static async Task<string> RunStartupProjectAsync (Solution sln)
 		{
-			var project = sln.StartupItem as Project ?? sln.GetAllProjects ().FirstOrDefault ();
+			var name = Environment.GetEnvironmentVariable ("MD_SMOKE_RUN_PROJECT");
+			var project = (name == null ? null : sln.GetAllProjects ().FirstOrDefault (p => p.Name == name))
+				?? sln.StartupItem as Project ?? sln.GetAllProjects ().FirstOrDefault ();
 			if (project == null)
 				return "no project to run";
 			foreach (var configuration in project.GetRunConfigurations ().OfType<ProcessRunConfiguration> ())
 				configuration.ExternalConsole = false;
-			await IdeApp.ProjectOperations.Execute (project).Task;
 			var expected = Environment.GetEnvironmentVariable ("MD_SMOKE_RUN_EXPECT") ?? "Hello, World!";
-			for (var i = 0; i < 50; i++) {
-				var output = OutputText (ModernProgressMonitorManager.ApplicationOutputId);
-				if (output != null && output.Contains (expected, StringComparison.Ordinal)) {
-					LoggingService.LogInfo ("Smoke test: the application wrote \"{0}\"", expected);
-					return null;
+			var operation = IdeApp.ProjectOperations.Execute (project);
+			try {
+				for (var i = 0; i < 600; i++) {
+					var output = OutputText (ModernProgressMonitorManager.ApplicationOutputId);
+					if (output != null && output.Contains (expected, StringComparison.Ordinal)) {
+						LoggingService.LogInfo ("Smoke test: {0} wrote \"{1}\"", project.Name, expected);
+						return null;
+					}
+					if (operation.IsCompleted && i > 0 && output != null) {
+						LoggingService.LogInfo ("Smoke test: {0} ended; its output: {1}", project.Name, output);
+						break;
+					}
+					await Task.Delay (100);
 				}
-				await Task.Delay (100);
+				return "the application output does not contain \"" + expected + "\"";
+			} finally {
+				if (!operation.IsCompleted)
+					operation.Cancel ();
+				await Task.WhenAny (operation.Task, Task.Delay (10000));
 			}
-			return "the application output does not contain \"" + expected + "\"";
 		}
 
 		static string OutputText (string typeTag) => IdeApp.Workbench.Pads
