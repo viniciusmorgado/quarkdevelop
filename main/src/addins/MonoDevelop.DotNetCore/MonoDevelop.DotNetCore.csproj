@@ -89,6 +89,7 @@
 
   <ItemGroup>
     <InternalsVisibleTo Include="MonoDevelop.AspNetCore" />
+    <InternalsVisibleTo Include="MonoDevelop.AspNetCore.Gtk" />
     <InternalsVisibleTo Include="MonoDevelop.UnitTesting" />
     <InternalsVisibleTo Include="MonoDevelop.DotNetCore.Gtk" />
     <InternalsVisibleTo Include="MonoDevelop.DotNetCore.Tests" />

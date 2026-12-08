@@ -1,4 +1,4 @@
-MonoDevelop.AspNetCore,8.6: /MonoDevelop/Ide/Commands/Project Command id: MonoDevelop.AspNetCore.Commands
+MonoDevelop.AspNetCore.Gtk,8.6: /MonoDevelop/Ide/Commands/Project Command id: MonoDevelop.AspNetCore.Commands
 MonoDevelop.AssemblyBrowser,8.6: /MonoDevelop/Ide/Commands/Tools Command id: MonoDevelop.AssemblyBrowser
 MonoDevelop.CSharpBinding,8.6: /MonoDevelop/Ide/Commands/CodeNavigation Command id: MonoDevelop.CSharp.Navigation
 MonoDevelop.CSharpBinding,8.6: /MonoDevelop/Ide/Commands/CodeNavigation Command id: MonoDevelop.CSharp.Refactoring

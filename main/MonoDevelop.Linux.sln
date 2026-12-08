@@ -203,6 +203,8 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Quark.Modern", "src\ui\Quar
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Quark.Modern.Tests", "tests\Quark.Modern.Tests\Quark.Modern.Tests.csproj", "{6A8EAFF8-338E-4281-9D91-B4238C06CD65}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "MonoDevelop.AspNetCore.Gtk", "src\addins\MonoDevelop.AspNetCore\Gtk\MonoDevelop.AspNetCore.Gtk.csproj", "{BBA05B28-FE3F-4933-8E19-A4452CDE4BC0}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -1329,6 +1331,18 @@ Global
 		{6A8EAFF8-338E-4281-9D91-B4238C06CD65}.Release|x64.Build.0 = Release|Any CPU
 		{6A8EAFF8-338E-4281-9D91-B4238C06CD65}.Release|x86.ActiveCfg = Release|Any CPU
 		{6A8EAFF8-338E-4281-9D91-B4238C06CD65}.Release|x86.Build.0 = Release|Any CPU
+		{BBA05B28-FE3F-4933-8E19-A4452CDE4BC0}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{BBA05B28-FE3F-4933-8E19-A4452CDE4BC0}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{BBA05B28-FE3F-4933-8E19-A4452CDE4BC0}.Debug|x64.ActiveCfg = Debug|Any CPU
+		{BBA05B28-FE3F-4933-8E19-A4452CDE4BC0}.Debug|x64.Build.0 = Debug|Any CPU
+		{BBA05B28-FE3F-4933-8E19-A4452CDE4BC0}.Debug|x86.ActiveCfg = Debug|Any CPU
+		{BBA05B28-FE3F-4933-8E19-A4452CDE4BC0}.Debug|x86.Build.0 = Debug|Any CPU
+		{BBA05B28-FE3F-4933-8E19-A4452CDE4BC0}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{BBA05B28-FE3F-4933-8E19-A4452CDE4BC0}.Release|Any CPU.Build.0 = Release|Any CPU
+		{BBA05B28-FE3F-4933-8E19-A4452CDE4BC0}.Release|x64.ActiveCfg = Release|Any CPU
+		{BBA05B28-FE3F-4933-8E19-A4452CDE4BC0}.Release|x64.Build.0 = Release|Any CPU
+		{BBA05B28-FE3F-4933-8E19-A4452CDE4BC0}.Release|x86.ActiveCfg = Release|Any CPU
+		{BBA05B28-FE3F-4933-8E19-A4452CDE4BC0}.Release|x86.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
@@ -1428,5 +1442,6 @@ Global
 		{F43EF29C-F801-471C-B967-EEA87B2A1BD1} = {FA674B5A-3394-926C-2B1E-70E5B00E4A5C}
 		{7C2A4B1E-5D3F-4E8A-9B6C-1F0D2E3A4B5C} = {FA674B5A-3394-926C-2B1E-70E5B00E4A5C}
 		{6A8EAFF8-338E-4281-9D91-B4238C06CD65} = {0AB3BF05-4346-4AA6-1389-037BE0695223}
+		{BBA05B28-FE3F-4933-8E19-A4452CDE4BC0} = {19A77816-F4A5-9C94-30B3-D22F513C9C48}
 	EndGlobalSection
 EndGlobal

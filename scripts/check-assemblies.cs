@@ -6,7 +6,7 @@
 //   - MonoDevelop.Core.dll or MonoDevelop.Ide.dll references a GTK or Avalonia assembly: the presentations live in
 //     Quark.Gtk and Quark.Modern;
 //   - Quark.Gtk.dll references Avalonia, or Quark.Modern.dll references GTK or Quark.Gtk;
-//   - the neutral part of a split add-in (CSharpBinding.Core, DesignerSupport, PackageManagement, DotNetCore) references
+//   - the neutral part of a split add-in (CSharpBinding.Core, DesignerSupport, PackageManagement, DotNetCore, AspNetCore) references
 //     GTK, an X.Gtk assembly or Avalonia: its presentation lives in the X.Gtk add-in (ADR 0031).
 // Usage: dotnet scripts/check-assemblies.cs
 
@@ -54,6 +54,7 @@ static bool IsGtk (string name, string[] gtk) => gtk.Contains (name) || name.End
 	("AddIns/MonoDevelop.DesignerSupport/MonoDevelop.DesignerSupport.dll", name => IsGtk (name, gtkAssemblies) || IsAvalonia (name), "neutral add-in (ADR 0031)"),
 	("AddIns/MonoDevelop.PackageManagement/MonoDevelop.PackageManagement.dll", name => IsGtk (name, gtkAssemblies) || IsAvalonia (name), "neutral add-in (ADR 0031)"),
 	("AddIns/MonoDevelop.DotNetCore/MonoDevelop.DotNetCore.dll", name => IsGtk (name, gtkAssemblies) || IsAvalonia (name), "neutral add-in (ADR 0031)"),
+	("AddIns/MonoDevelop.AspNetCore/MonoDevelop.AspNetCore.dll", name => IsGtk (name, gtkAssemblies) || IsAvalonia (name), "neutral add-in (ADR 0031)"),
 ];
 foreach (var (layer, forbidden, rule) in layers) {
 	var path = Path.Combine (build, layer);
