@@ -38,6 +38,7 @@ namespace Quark.Modern.Shell
 		const double ResizeBorder = 6;
 		readonly Grid root = new Grid ();
 		readonly Border titleBar;
+		readonly Border frame;
 		readonly ContentControl menuHost = new ContentControl { VerticalAlignment = VerticalAlignment.Center };
 		readonly ContentControl maximizeIcon = new ContentControl ();
 
@@ -50,16 +51,19 @@ namespace Quark.Modern.Shell
 			MinHeight = 520;
 			WindowStartupLocation = WindowStartupLocation.CenterScreen;
 			WindowDecorations = WindowDecorations.None;
+			TransparencyLevelHint = new[] { WindowTransparencyLevel.Transparent };
+			Classes.Add ("frameless");
 			root.RowDefinitions = new RowDefinitions ("44,Auto,*,Auto");
 			titleBar = CreateTitleBar ();
 			root.Children.Add (titleBar);
-			Content = new Border { Child = root };
+			frame = new Border { Child = root, Classes = { "window-frame" } };
+			Content = frame;
 			AddResizeEdges ();
 			PropertyChanged += (sender, args) => {
 				if (args.Property == WindowStateProperty)
-					UpdateMaximizeIcon ();
+					UpdateWindowState ();
 			};
-			UpdateMaximizeIcon ();
+			UpdateWindowState ();
 		}
 
 		public void SetMenu (Control menu) => menuHost.Content = menu;
@@ -132,7 +136,13 @@ namespace Quark.Modern.Shell
 
 		void ToggleMaximize () => WindowState = WindowState == WindowState.Maximized ? WindowState.Normal : WindowState.Maximized;
 
-		void UpdateMaximizeIcon () => maximizeIcon.Content = Icons.Create (WindowState == WindowState.Maximized ? "restore" : "maximize", 14);
+		internal Border Frame => frame;
+
+		void UpdateWindowState ()
+		{
+			maximizeIcon.Content = Icons.Create (WindowState == WindowState.Maximized ? "restore" : "maximize", 14);
+			frame.Classes.Set ("rounded", WindowState == WindowState.Normal);
+		}
 
 		void AddResizeEdges ()
 		{

@@ -189,6 +189,7 @@
 	<CornerRadius x:Key="Radius.PopupRow">5</CornerRadius>
 	<CornerRadius x:Key="Radius.Control">6</CornerRadius>
 	<CornerRadius x:Key="Radius.Popup">8</CornerRadius>
+	<CornerRadius x:Key="Radius.Window">10</CornerRadius>
 
 	<x:Double x:Key="IconSize.12">12</x:Double>
 	<x:Double x:Key="IconSize.14">14</x:Double>
