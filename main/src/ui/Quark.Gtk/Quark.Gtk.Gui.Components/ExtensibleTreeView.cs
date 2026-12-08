@@ -2374,7 +2374,7 @@ namespace Quark.Gtk.Gui.Components
 				x = this.x;
 				y = this.y;
 
-				object[] data = dragObjects ?? new object[] { selection_data };
+				object[] data = dragObjects ?? new object[] { ToDropData (selection_data) };
 				bool canDrop = tv.CheckAndDrop (x, y, dropping, context, data);
 				if (dropping) {
 					dropping = false;
@@ -2391,6 +2391,13 @@ namespace Quark.Gtk.Gui.Components
 					Gdk.Drag.Status (context, (Gdk.DragAction)0, time);
 					SetDragDestRow (null, 0);
 				}
+			}
+
+			static object ToDropData (Gtk.SelectionData selection)
+			{
+				if (selection != null && selection.DataType.Name == DroppedUriList.MimeType)
+					return new DroppedUriList (System.Text.Encoding.UTF8.GetString (selection.Data));
+				return selection;
 			}
 
 			protected override bool OnDragDrop (Gdk.DragContext context, int x, int y, uint time_)

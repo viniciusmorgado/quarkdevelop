@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ExtensionModel>
+
+	<Extension path="/MonoDevelop/Ide/Pads/ProjectPad">
+		<NodeBuilder class="MonoDevelop.DotNetCore.ProjXNodeBuilderExtension" />
+	</Extension>
+
+	<Extension path="/MonoDevelop/ProjectModel/Gui/ItemOptionPanels/Build/General">
+		<Condition id="FlavorType" value="MonoDevelop.DotNetCore.DotNetCoreProjectExtension">
+			<Panel
+				id="DotNetCoreRuntimeOptionsPanel"
+				replaces="RuntimeOptionsPanel"
+				_label="Runtime Options"
+				class="MonoDevelop.DotNetCore.DotNetCoreRuntimeOptionsPanel" />
+			<Panel
+				id="DotNetCoreMSBuildOptionsPanel"
+				replaces="MSBuildOptionsPanel"
+				_label="Build"
+				class="MonoDevelop.DotNetCore.DummyMSBuildOptionsPanel" />
+		</Condition>
+		<Condition id="ProjectTypeId" value="VisualStudioDotNetCoreCSharpProject">
+			<Panel
+				id="VisualStudioDotNetCoreCSharpCompilerOptionsPanel"
+				_label="C#"
+				class="MonoDevelop.CSharp.Project.CompilerOptionsPanel" />
+		</Condition>
+	</Extension>
+
+	<Extension path="/MonoDevelop/ProjectModel/Gui/ItemOptionPanels/Build/Compiler">
+		<Condition id="ProjectTypeId" value="VisualStudioDotNetCoreCSharpProject">
+			<Panel
+				id="VisualStudioDotNetCoreCSharpCodeGenerationPanel"
+				_label="Compiler"
+				class="MonoDevelop.CSharp.Project.CodeGenerationPanel" />
+		</Condition>
+	</Extension>
+
+	<Extension path="/MonoDevelop/Ide/CommandHandlers">
+		<Handler command="MonoDevelop.DotNetCore.Commands.DotNetMigrate" class="MonoDevelop.DotNetCore.DotNetMigrateCommandHandler" />
+	</Extension>
+
+	<Extension path = "/MonoDevelop/Ide/RunConfigurationEditors">
+		<Class class="MonoDevelop.DotNetCore.DotNetCoreRunConfigurationEditor" runConfigurationType="MonoDevelop.DotNetCore.DotNetCoreRunConfiguration" />
+	</Extension>
+
+	<Extension path="/MonoDevelop/Ide/GlobalOptionsDialog/Projects/SdkLocations">
+		<Section id="DotNetCore" _label=".NET Core" icon="md-platform-netcore">
+			<Panel
+				id="DotNetCoreSdkSettings"
+				_label=".NET Core"
+				fill="true"
+				class="MonoDevelop.DotNetCore.Gui.DotNetCoreSdkLocationPanel" />
+		</Section>
+	</Extension>
+</ExtensionModel>

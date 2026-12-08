@@ -38,7 +38,6 @@ using MonoDevelop.Core;
 using MonoDevelop.Ide.Gui.Dialogs;
 using Quark.Gtk.Gui.Dialogs;
 using MonoDevelop.Ide.Codons;
-using Quark.Gtk.Codons;
 using MonoDevelop.Components.Commands;
 using Quark.Gtk.Components.Commands;
 using MonoDevelop.Components.Docking;

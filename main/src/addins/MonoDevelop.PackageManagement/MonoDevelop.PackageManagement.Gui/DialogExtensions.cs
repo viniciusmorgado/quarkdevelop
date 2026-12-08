@@ -24,9 +24,7 @@
 // OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 // THE SOFTWARE.
 
-using System;
 using MonoDevelop.Ide;
-using Quark.Gtk;
 using Xwt;
 
 namespace MonoDevelop.PackageManagement
@@ -35,8 +33,7 @@ namespace MonoDevelop.PackageManagement
 	{
 		public static Command ShowWithParent (this Dialog dialog)
 		{
-			WindowFrame parent = Toolkit.CurrentEngine.WrapWindow (IdeApp.Workbench.RootWindow);
-			return dialog.Run (parent);
+			return dialog.Run (IdeApp.Workbench.Shell.ToplevelWindow);
 		}
 	}
 }

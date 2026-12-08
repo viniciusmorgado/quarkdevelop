@@ -66,6 +66,7 @@
 	</MimeType>
 	<MimeType id="application/x-sln" _description="MonoDevelop/MSBuild Solution" icon="md-solution" isText="true">
 		<File pattern="*.sln" />
+		<File pattern="*.slnx" />
 	</MimeType>
 	<MimeType id="application/x-mds" _description="MonoDevelop 1.0 Solution" icon="md-solution" baseType="application/xml">
 		<File pattern="*.mds" />

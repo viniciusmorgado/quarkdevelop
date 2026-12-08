@@ -45,8 +45,8 @@
       <DataCollector friendlyName="XPlat code coverage">
         <Configuration>
           <!-- Coverage counts MonoDevelop product assemblies only: vendored third-party code,
-               tests and test helpers are not measured. -->
-          <Exclude>[Xwt]*,[Xwt.*]*,[Microsoft.VisualStudio.*]*,[Mono.Addins.GuiGtk3]*,[MonoDevelop.Wpf.Primitives]*,[Mono.Debugging]*,[UnitTests]*,[*.Tests]*,[*.Tests.*]*,[MonoDevelop.TestStartupHook]*</Exclude>
+               tests, test helpers and the code that the Avalonia XAML compiler generates are not measured. -->
+          <Exclude>[Xwt]*,[Xwt.*]*,[Microsoft.VisualStudio.*]*,[Mono.Addins.GuiGtk3]*,[MonoDevelop.Wpf.Primitives]*,[Mono.Debugging]*,[UnitTests]*,[*.Tests]*,[*.Tests.*]*,[MonoDevelop.TestStartupHook]*,[Quark.Modern]CompiledAvaloniaXaml.*,[Quark.Modern]_*</Exclude>
         </Configuration>
       </DataCollector>
     </DataCollectors>

@@ -45,7 +45,7 @@ namespace Quark.Gtk.Gui.Pads
 	/// <summary>
 	/// This class implements a project browser.
 	/// </summary>
-	public class TreeViewPad : PadContent, IMementoCapable, ICommandDelegatorRouter
+	public class TreeViewPad : PadContent, IMementoCapable, ICommandDelegatorRouter, ISolutionPadContent
 	{
 		internal Action Initializer;
 		
@@ -98,6 +98,16 @@ namespace Quark.Gtk.Gui.Pads
 			treeView.Initialize (builders, options, contextMenuPath);
 		}
 		
+		void ISolutionPadContent.Configure (NodeBuilder[] builders, TreePadOption[] options, string contextMenuPath)
+		{
+			Initializer = () => Initialize (builders, options, contextMenuPath);
+		}
+
+		void ISolutionPadContent.UpdateBuilders (NodeBuilder[] builders, TreePadOption[] options)
+		{
+			treeView.UpdateBuilders (builders, options);
+		}
+
 		#region ICommandDelegatorRouter
 		object ICommandDelegatorRouter.GetNextCommandTarget ()
 		{

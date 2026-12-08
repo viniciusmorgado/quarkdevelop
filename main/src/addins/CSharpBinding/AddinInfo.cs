@@ -18,6 +18,7 @@ using Mono.Addins.Description;
 [assembly:AddinDependency ("CSharpBinding.Core", MonoDevelop.BuildInfo.Version)]
 [assembly:AddinDependency ("Refactoring", MonoDevelop.BuildInfo.Version)]
 [assembly:AddinDependency ("SourceEditor2", MonoDevelop.BuildInfo.Version)]
+[assembly:AddinDependency ("DesignerSupport.Gtk", MonoDevelop.BuildInfo.Version)]
 [assembly:AddinDependency ("UnitTesting", MonoDevelop.BuildInfo.Version)]
 // Linux: no Cocoa/WPF TextEditor add-in (ADR 0012).
 // The Autotools (removed) and ASP.NET (ADR 0017) modules are not built.

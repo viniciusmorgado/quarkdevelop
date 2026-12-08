@@ -46,6 +46,8 @@
     <Compile Include="MonoDevelop.Ide.Presentation/NativeEditor.cs" />
     <Compile Include="MonoDevelop.Ide.Presentation/IEditorHost.cs" />
     <Compile Include="MonoDevelop.Ide.Presentation/NativeWelcomePage.cs" />
+    <Compile Include="MonoDevelop.Ide.Presentation/ISolutionPadHost.cs" />
+    <Compile Include="MonoDevelop.Ide.Presentation/NativeSolutionPads.cs" />
     <Compile Include="MonoDevelop.Ide.Presentation/NativeImages.cs" />
     <Compile Include="MonoDevelop.Ide.Presentation/NativeTheme.cs" />
     <Compile Include="MonoDevelop.Ide.Presentation/IThemeHost.cs" />
@@ -98,6 +100,7 @@
     <Compile Include="MonoDevelop.Ide.Codons/ProjectTemplateCodon.cs" />
     <Compile Include="MonoDevelop.Ide.Codons/NodeBuilderCodon.cs" />
     <Compile Include="MonoDevelop.Ide.Codons/PadCodon.cs" />
+    <Compile Include="MonoDevelop.Ide.Codons/SolutionPadCodon.cs" />
     <Compile Include="MonoDevelop.Ide.Codons/PadOptionCodon.cs" />
     <Compile Include="MonoDevelop.Ide.Templates/ISolutionItemDescriptor.cs" />
     <Compile Include="MonoDevelop.Ide.Templates/SolutionItemDescriptor.cs" />
@@ -137,6 +140,18 @@
     <Compile Include="MonoDevelop.Ide.Gui.Content/IFoldable.cs" />
     <Compile Include="MonoDevelop.Ide.Gui.Content/IZoomable.cs" />
     <Compile Include="MonoDevelop.Ide.Gui.Pads.ProjectPad/WorkspaceNodeBuilder.cs" />
+    <Compile Include="MonoDevelop.Ide.Gui.Pads.ProjectPad/FolderNodeBuilder.cs" />
+    <Compile Include="MonoDevelop.Ide.Gui.Pads.ProjectPad/PortableFrameworkSubsetNodeBuilder.cs" />
+    <Compile Include="MonoDevelop.Ide.Gui.Pads.ProjectPad/ProjectFileNodeBuilder.cs" />
+    <Compile Include="MonoDevelop.Ide.Gui.Pads.ProjectPad/ProjectFolderNodeBuilder.cs" />
+    <Compile Include="MonoDevelop.Ide.Gui.Pads.ProjectPad/ProjectNodeBuilder.cs" />
+    <Compile Include="MonoDevelop.Ide.Gui.Pads.ProjectPad/ProjectReferenceFolderNodeBuilder.cs" />
+    <Compile Include="MonoDevelop.Ide.Gui.Pads.ProjectPad/ProjectReferenceNodeBuilder.cs" />
+    <Compile Include="MonoDevelop.Ide.Gui.Pads.ProjectPad/SolutionFolderFileNodeBuilder.cs" />
+    <Compile Include="MonoDevelop.Ide.Gui.Pads.ProjectPad/SolutionFolderNodeBuilder.cs" />
+    <Compile Include="MonoDevelop.Ide.Gui.Pads.ProjectPad/SolutionNodeBuilder.cs" />
+    <Compile Include="MonoDevelop.Ide.Gui.Pads.ProjectPad/SystemFileNodeBuilder.cs" />
+    <Compile Include="MonoDevelop.Ide.Gui.Pads.ProjectPad/UnknownEntryNodeBuilder.cs" />
     <Compile Include="MonoDevelop.Ide.Gui.Content/DocumentStateTracker.cs" />
     <Compile Include="MonoDevelop.Ide.Gui.Content/IPathedDocument.cs" />
     <Compile Include="MonoDevelop.Ide.Codons/CategoryNode.cs" />
@@ -152,6 +167,8 @@
     <Compile Include="MonoDevelop.Ide.Gui.Components/NodeCommandHandler.cs" />
     <Compile Include="MonoDevelop.Ide.Gui.Components/NodeState.cs" />
     <Compile Include="MonoDevelop.Ide.Gui.Components/DragOperation.cs" />
+    <Compile Include="MonoDevelop.Ide.Gui.Components/DroppedUriList.cs" />
+    <Compile Include="MonoDevelop.Ide.Gui.Components/ISolutionPadContent.cs" />
     <Compile Include="MonoDevelop.Ide.Gui.Components/TreePadOption.cs" />
     <Compile Include="MonoDevelop.Ide.Gui.Components/TypeNodeBuilder.cs" />
     <Compile Include="MonoDevelop.Ide.Gui.Components/TreeViewItem.cs" />
@@ -234,6 +251,7 @@
     <Compile Include="MonoDevelop.Components.Commands/ICommandBar.cs" />
     <Compile Include="MonoDevelop.Components.Commands.ExtensionNodes/CommandCategoryCodon.cs" />
     <Compile Include="MonoDevelop.Components.Commands.ExtensionNodes/CommandCodon.cs" />
+    <Compile Include="MonoDevelop.Components.Commands.ExtensionNodes/CommandHandlerCodon.cs" />
     <Compile Include="MonoDevelop.Components.Commands.ExtensionNodes/CommandItemCodon.cs" />
     <Compile Include="MonoDevelop.Components.Commands.ExtensionNodes/ItemSetCodon.cs" />
     <Compile Include="MonoDevelop.Components.Commands.ExtensionNodes/LinkItemCodon.cs" />
@@ -275,6 +293,7 @@
     <Compile Include="MonoDevelop.Ide/ImageService.cs" />
     <Compile Include="MonoDevelop.Ide/StockIconSize.cs" />
     <Compile Include="MonoDevelop.Ide/TextMarkup.cs" />
+    <Compile Include="MonoDevelop.Components.PropertyGrid/StandardValuesSeparatorAttribute.cs" />
     <Compile Include="MonoDevelop.Ide.Desktop/PlatformService.cs" />
     <Compile Include="MonoDevelop.Ide/MessageService.cs" />
     <Compile Include="MonoDevelop.Ide/WebBrowserService.cs" />
@@ -729,6 +748,7 @@
     <Compile Include="MonoDevelop.Ide.RoslynServices/RoslynLogger.cs" />
     <Compile Include="MonoDevelop.Ide.RoslynServices/RoslynFileLogger.cs" />
     <Compile Include="MonoDevelop.Ide.Gui.Documents/DocumentController.cs" />
+    <Compile Include="MonoDevelop.Ide.Gui.Documents/ICaretNavigator.cs" />
     <Compile Include="MonoDevelop.Ide.Gui.Documents/DocumentControllerRole.cs" />
     <Compile Include="MonoDevelop.Ide.Gui.Documents/DocumentModel.cs" />
     <Compile Include="MonoDevelop.Ide.Gui.Documents/FileModel.cs" />
@@ -5310,6 +5330,7 @@
     <EmbeddedResource Include="ExtensionModel/MainToolbar.addin.xml" />
     <EmbeddedResource Include="ExtensionModel/MimeTypes.addin.xml" />
     <EmbeddedResource Include="ExtensionModel/MonoDevelop.Ide.addin.xml" />
+    <EmbeddedResource Include="ExtensionModel/Pads.addin.xml" />
     <EmbeddedResource Include="ExtensionModel/Policies.addin.xml" />
     <EmbeddedResource Include="ExtensionModel/StockIcons.addin.xml" />
     <EmbeddedResource Include="ExtensionModel/Templates.addin.xml" />
@@ -5400,16 +5421,20 @@
     <InternalsVisibleTo Include="IdeUnitTests" />
     <InternalsVisibleTo Include="Quark.Gtk" />
     <InternalsVisibleTo Include="Quark.Gtk.Tests" />
+    <InternalsVisibleTo Include="Quark.Modern" />
+    <InternalsVisibleTo Include="Quark.Modern.Tests" />
     <InternalsVisibleTo Include="MonoDevelop.AspNetCore.Tests" />
     <InternalsVisibleTo Include="MonoDevelop.AssemblyBrowser" />
     <InternalsVisibleTo Include="MonoDevelop.CSharpBinding" />
     <InternalsVisibleTo Include="MonoDevelop.CSharpBinding.Tests" />
     <InternalsVisibleTo Include="MonoDevelop.Debugger" />
     <InternalsVisibleTo Include="MonoDevelop.DesignerSupport" />
+    <InternalsVisibleTo Include="MonoDevelop.DesignerSupport.Gtk" />
     <InternalsVisibleTo Include="MonoDevelop.DotNetCore.Tests" />
     <InternalsVisibleTo Include="MonoDevelop.FSharp.Tests" />
     <InternalsVisibleTo Include="MonoDevelop.Ide.Tests" />
     <InternalsVisibleTo Include="MonoDevelop.PackageManagement" />
+    <InternalsVisibleTo Include="MonoDevelop.PackageManagement.Gtk" />
     <InternalsVisibleTo Include="MonoDevelop.Packaging" />
     <InternalsVisibleTo Include="MonoDevelop.Packaging.Tests" />
     <InternalsVisibleTo Include="MonoDevelop.Refactoring" />

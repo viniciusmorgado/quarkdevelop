@@ -37,3 +37,4 @@ migration documents that were later removed from the repository (`specs/`, `docs
 | [0028](0028-csharp-developer-scripts.md) | Developer scripts in C# on the host | Accepted |
 | [0029](0029-aspnetcore-addin.md) | ASP.NET Core add-in in the Linux build | Accepted |
 | [0030](0030-presentation-layer.md) | GTK presentation layer in `main/src/ui/Quark.Gtk` | Accepted |
+| [0031](0031-avalonia-presentation.md) | Avalonia presentation layer in `main/src/ui/Quark.Modern` | Accepted |

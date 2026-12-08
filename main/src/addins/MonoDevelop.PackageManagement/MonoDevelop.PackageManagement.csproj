@@ -54,10 +54,6 @@
     <Compile Include="MonoDevelop.PackageManagement/SolutionExtensions.cs" />
     <Compile Include="MonoDevelop.PackageManagement/ViewModelBase.cs" />
     <Compile Include="MonoDevelop.PackageManagement.Gui/LicenseAcceptanceDialog.cs" />
-    <Compile Include="MonoDevelop.PackageManagement.Gui/PackageSourcesOptionsPanel.cs" />
-    <Compile Include="MonoDevelop.PackageManagement.Gui/PackageSourcesWidget.cs" />
-    <Compile Include="MonoDevelop.PackageManagement.Gui/PackageManagementOptionsPanel.cs" />
-    <Compile Include="MonoDevelop.PackageManagement.Gui/PackageManagementOptionsWidget.cs" />
     <Compile Include="MonoDevelop.PackageManagement.Commands/AddPackagesHandler.cs" />
     <Compile Include="MonoDevelop.PackageManagement/PackageRepositoryNodeExtensions.cs" />
     <Compile Include="MonoDevelop.PackageManagement/ProjectTemplateNuGetPackageInstaller.cs" />
@@ -88,8 +84,6 @@
     <Compile Include="MonoDevelop.PackageManagement.NodeBuilders/ProjectReferencesFromPackagesFolderNodeBuilder.cs" />
     <Compile Include="MonoDevelop.PackageManagement.NodeBuilders/ProjectReferencesNodeBuilderExtension.cs" />
     <Compile Include="MonoDevelop.PackageManagement/PackageReferenceExtensions.cs" />
-    <Compile Include="MonoDevelop.PackageManagement.Gui/AddPackageSourceDialog.cs" />
-    <Compile Include="MonoDevelop.PackageManagement.Gui/AddPackageSourceDialog.UI.cs" />
     <Compile Include="MonoDevelop.PackageManagement.Gui/DialogExtensions.cs" />
     <Compile Include="MonoDevelop.PackageManagement.Gui/Styles.cs" />
     <Compile Include="MonoDevelop.PackageManagement/ImageLoader.cs" />
@@ -97,7 +91,6 @@
     <Compile Include="MonoDevelop.PackageManagement/PackageSourceViewModelChecker.cs" />
     <Compile Include="MonoDevelop.PackageManagement/PackageSourceViewModelCheckedEventArgs.cs" />
     <Compile Include="MonoDevelop.PackageManagement/PackageSourceViewModelChangedEventArgs.cs" />
-    <Compile Include="MonoDevelop.PackageManagement.Gui/PackageSourceCellRenderer.cs" />
     <Compile Include="MonoDevelop.PackageManagement/ImageCache.cs" />
     <Compile Include="MonoDevelop.PackageManagement/ProgressMonitorExtensions.cs" />
     <Compile Include="MonoDevelop.PackageManagement/PackageListViewTextFormatter.cs" />
@@ -187,7 +180,6 @@
     <Compile Include="MonoDevelop.PackageManagement/PackageManagementPackageReferenceExtensions.cs" />
     <Compile Include="MonoDevelop.PackageManagement/NuGetPackageEventsMonitor.cs" />
     <Compile Include="MonoDevelop.PackageManagement/PackageManagementEventArgs.cs" />
-    <Compile Include="MonoDevelop.PackageManagement/AnalyzerPackageMonitor.cs" />
     <Compile Include="MonoDevelop.PackageManagement/INuGetProjectActionsProvider.cs" />
     <Compile Include="MonoDevelop.PackageManagement/IFileConflictResolver.cs" />
     <Compile Include="MonoDevelop.PackageManagement/NullDisposable.cs" />
@@ -230,8 +222,6 @@
     <Compile Include="MonoDevelop.PackageManagement/DotNetCorePath.cs" />
     <Compile Include="MonoDevelop.PackageManagement/LoggingProgressMonitor.cs" />
     <Compile Include="MonoDevelop.PackageManagement/DotNetCoreFrameworkCompatibility.cs" />
-    <Compile Include="MonoDevelop.PackageManagement.Gui/PackageSourcesLoadErrorWidget.cs" />
-    <Compile Include="MonoDevelop.PackageManagement.Gui/PackageSourcesLoadErrorWidget.UI.cs" />
     <Compile Include="MonoDevelop.PackageManagement/GlobalNuGetConfigFilePath.cs" />
     <Compile Include="MonoDevelop.PackageManagement/NuGetConfigFileChangedMonitor.cs" />
     <Compile Include="NuGet.Credentials/CredentialService.cs" />
@@ -248,7 +238,6 @@
     <Compile Include="MonoDevelop.PackageManagement/HttpClientFactory.cs" />
     <Compile Include="NuGet.CommandLine/SettingsCredentialProvider.cs" />
     <Compile Include="MonoDevelop.PackageManagement/UninstallNuGetPackagesAction.cs" />
-    <Compile Include="MonoDevelop.PackageManagement.Refactoring/NuGetPackageServicesProxy.cs" />
     <Compile Include="MonoDevelop.PackageManagement/PackageReferenceNuGetProject.cs" />
     <Compile Include="MonoDevelop.PackageManagement/HasNuGetPackageOrReferenceFileTemplateCondition.cs" />
     <Compile Include="MonoDevelop.PackageManagement.Gui/SolutionClosingDialog.UI.cs" />
@@ -262,8 +251,6 @@
     <Compile Include="MonoDevelop.PackageManagement/IMonoDevelopBuildIntegratedRestorer.cs" />
     <Compile Include="MonoDevelop.PackageManagement/NuGetProjectServices.cs" />
     <Compile Include="MonoDevelop.PackageManagement/ProjectSystemReferencesReader.cs" />
-    <Compile Include="Gui/MonoDevelop.PackageManagement.PackageManagementOptionsWidget.cs" />
-    <Compile Include="Gui/MonoDevelop.PackageManagement.PackageSourcesWidget.cs" />
     <Compile Include="MonoDevelop.PackageManagement/MonoDevelopHttpHandlerResourceV3Provider.cs" />
     <Compile Include="MonoDevelop.PackageManagement/MonoDevelopServerWarningLogHandler.cs" />
     <Compile Include="MonoDevelop.PackageManagement/NuGetHttpSourceAuthenticationHandler.cs" />
@@ -286,11 +273,8 @@
     <Compile Include="MonoDevelop.PackageManagement/SdkProjectFileRenamedHandler.cs" />
     <Compile Include="MonoDevelop.PackageManagement.Commands/ManagePackagesHandler.cs" />
     <Compile Include="MonoDevelop.PackageManagement.Commands/ManagePackagesInProjectHandler.cs" />
-    <Compile Include="MonoDevelop.PackageManagement.Gui/ManagePackagesDialog.cs" />
-    <Compile Include="MonoDevelop.PackageManagement.Gui/ManagePackagesDialog.UI.cs" />
     <Compile Include="MonoDevelop.PackageManagement.Gui/ManagePackagesDialogRunner.cs" />
-    <Compile Include="MonoDevelop.PackageManagement.Gui/SelectProjectsDialog.cs" />
-    <Compile Include="MonoDevelop.PackageManagement.Gui/SelectProjectsDialog.UI.cs" />
+    <Compile Include="MonoDevelop.PackageManagement/IManagePackagesDialogPresenter.cs" />
     <Compile Include="MonoDevelop.PackageManagement.Gui/ManagePackagesCellView.cs" />
     <Compile Include="MonoDevelop.PackageManagement.Gui/ManagePackagesCellViewEventArgs.cs" />
     <Compile Include="MonoDevelop.PackageManagement.Gui/AccessibleSpacerCellView.cs" />
@@ -425,7 +409,9 @@
 
   <ItemGroup>
     <InternalsVisibleTo Include="MonoDevelop.DotNetCore" />
+    <InternalsVisibleTo Include="MonoDevelop.DotNetCore.Gtk" />
     <InternalsVisibleTo Include="MonoDevelop.DotNetCore.Tests" />
+    <InternalsVisibleTo Include="MonoDevelop.PackageManagement.Gtk" />
     <InternalsVisibleTo Include="MonoDevelop.PackageManagement.Tests" />
     <InternalsVisibleTo Include="MonoDevelop.Packaging" />
   </ItemGroup>
@@ -433,10 +419,8 @@
   <ItemGroup>
     <ProjectReference Include="../../core/MonoDevelop.Core/MonoDevelop.Core.csproj" Private="false" />
     <ProjectReference Include="../../core/MonoDevelop.Ide/MonoDevelop.Ide.csproj" Private="false" />
-    <ProjectReference Include="../../ui/Quark.Gtk/Quark.Gtk.csproj" Private="false" />
     <ProjectReference Include="../../../vendor/xwt/Xwt/Xwt.csproj" Private="false" />
     <ProjectReference Include="../MonoDevelop.DesignerSupport/MonoDevelop.DesignerSupport.csproj" Private="false" />
-    <ProjectReference Include="../MonoDevelop.Refactoring/MonoDevelop.Refactoring.csproj" Private="false" />
   </ItemGroup>
 
   <ItemGroup>

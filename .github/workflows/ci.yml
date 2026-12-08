@@ -242,6 +242,7 @@ jobs:
           MonoDevelop.Core 66.5
           MonoDevelop.Ide 40.0
           Quark.Gtk 5.0
+          Quark.Modern 32.0
           total 29.0
           BASELINE
           exit "$status"

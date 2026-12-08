@@ -28,7 +28,7 @@
 
 using System;
 using System.Linq;
-using GLib;
+using MonoDevelop.Ide;
 
 namespace MonoDevelop.PackageManagement
 {
@@ -36,7 +36,7 @@ namespace MonoDevelop.PackageManagement
 	{
 		public static string Format (string format, params string[] args)
 		{
-			string[] escapedArgs = args.Select (Markup.EscapeText).ToArray();
+			string[] escapedArgs = args.Select (TextMarkup.Escape).ToArray();
 			return String.Format (format, escapedArgs);
 		}
 	}

@@ -33,7 +33,6 @@ using System.ComponentModel;
 using Microsoft.VisualStudio.Text.Editor;
 using MonoDevelop.Core;
 using MonoDevelop.Ide.Gui;
-using Quark.Gtk.Gui;
 
 namespace MonoDevelop.DesignerSupport.Toolbox
 {

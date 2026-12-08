@@ -22,10 +22,13 @@
   </ItemGroup>
 
   <ItemGroup>
+    <InternalsVisibleTo Include="Quark.Gtk.Tests" />
+  </ItemGroup>
+
+  <ItemGroup>
     <ProjectReference Include="../../core/MonoDevelop.Core/MonoDevelop.Core.csproj" Private="false" />
     <ProjectReference Include="../../core/MonoDevelop.Ide/MonoDevelop.Ide.csproj" Private="false" />
     <ProjectReference Include="../../../vendor/xwt/Xwt/Xwt.csproj" Private="false" />
-    <PackageReference Include="GtkSharp" />
     <PackageReference Include="Mono.Addins" />
   </ItemGroup>
 </Project>

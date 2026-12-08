@@ -30,6 +30,7 @@ using MonoDevelop.Core;
 using MonoDevelop.Core.Assemblies;
 using MonoDevelop.Projects.MSBuild;
 using MonoDevelop.Ide.Fonts;
+using MonoDevelop.Ide.Presentation;
 using MonoDevelop.Ide.Editor;
 using MonoDevelop.Ide.Editor.Highlighting;
 using System.Linq;
@@ -112,7 +113,13 @@ namespace MonoDevelop.Ide
 		public readonly ConfigurationProperty<bool> EnableDocumentSwitchDialog = ConfigurationProperty.Create ("MonoDevelop.Core.Gui.EnableDocumentSwitchDialog", true);
 		public readonly ConfigurationProperty<bool> ShowTipsAtStartup = ConfigurationProperty.Create ("MonoDevelop.Core.Gui.Dialog.TipOfTheDayView.ShowTipsAtStartup", false);
 
-		internal readonly ConfigurationProperty<Properties> WorkbenchMemento = ConfigurationProperty.Create ("SharpDevelop.Workbench.WorkbenchMemento", new Properties ());
+		ConfigurationProperty<Properties> workbenchMemento;
+
+		internal ConfigurationProperty<Properties> WorkbenchMemento => workbenchMemento ??= ConfigurationProperty.Create (WorkbenchMementoKey, new Properties ());
+
+		static string WorkbenchMementoKey => NativeHosts.PresentationId is null or "Gtk"
+			? "SharpDevelop.Workbench.WorkbenchMemento"
+			: "SharpDevelop.Workbench.WorkbenchMemento." + NativeHosts.PresentationId;
 
 		public readonly ConfigurationProperty<bool> EnableCompletionCategoryMode = ConfigurationProperty.Create ("EnableCompletionCategoryMode", false);
 		public readonly ConfigurationProperty<bool> ForceSuggestionMode = ConfigurationProperty.Create ("ForceCompletionSuggestionMode", false);

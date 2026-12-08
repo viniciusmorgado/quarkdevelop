@@ -9,6 +9,7 @@
 // It also checks that the path of every extension is an extension point or a node (the children of a condition count
 // as nodes of its parent) declared by the add-in or its dependencies: the engine does not start an add-in that
 // extends a node it cannot see.
+// Every Handler node of /MonoDevelop/Ide/CommandHandlers names a command declared in /MonoDevelop/Ide/Commands.
 // Framework types (System.*) are not checked. Fails on a name that does not resolve unless it is listed in
 // main/msbuild/Linux/manifest-types-baseline.txt (the names that already did not resolve when the check was added);
 // --update rewrites that list.
@@ -59,6 +60,8 @@ var typeAttributes = new HashSet<string> (StringComparer.Ordinal) { "class", "ty
 var commandId = new Regex (@"^[A-Za-z_]\w*(\.[A-Za-z_]\w*){2,}$");
 
 var visiblePaths = new Dictionary<string, HashSet<string>> ();
+var declaredCommands = new HashSet<string> (StringComparer.Ordinal);
+var handledCommands = new List<(string Addin, string Command)> ();
 var unresolved = new SortedSet<string> (StringComparer.Ordinal);
 foreach (var addin in addins) {
 	var description = addin.Description;
@@ -76,8 +79,10 @@ foreach (var addin in addins) {
 	foreach (ConditionTypeDescription condition in description.ConditionTypes)
 		Check ($"condition type {condition.Id}", condition.TypeName);
 	foreach (var module in new[] { description.MainModule }.Concat (description.OptionalModules.Cast<ModuleDescription> ())) {
-		foreach (Extension extension in module.Extensions)
+		foreach (Extension extension in module.Extensions) {
 			CheckNodes (extension.Path, extension.ExtensionNodes, Check);
+			CollectCommands (addin.Id, extension.Path, extension.ExtensionNodes);
+		}
 	}
 	var paths = VisiblePaths (addin);
 	foreach (var module in Modules (description)) {
@@ -85,6 +90,22 @@ foreach (var addin in addins) {
 			if (!paths.Contains (extension.Path))
 				unresolved.Add ($"{addin.Id}: extension path not declared by the add-in or its dependencies: {extension.Path}");
 		}
+	}
+}
+
+foreach (var (handlerAddin, command) in handledCommands) {
+	if (!declaredCommands.Contains (command))
+		unresolved.Add ($"{handlerAddin}: /MonoDevelop/Ide/CommandHandlers Handler command not declared: {command}");
+}
+
+void CollectCommands (string addinId, string path, ExtensionNodeDescriptionCollection nodes)
+{
+	foreach (ExtensionNodeDescription node in nodes) {
+		if (node.NodeName == "Command" && path.StartsWith ("/MonoDevelop/Ide/Commands", StringComparison.Ordinal))
+			declaredCommands.Add (node.GetAttribute ("id"));
+		else if (node.NodeName == "Handler" && path == "/MonoDevelop/Ide/CommandHandlers")
+			handledCommands.Add ((addinId, node.GetAttribute ("command")));
+		CollectCommands (addinId, path + "/" + node.Id, node.ChildNodes);
 	}
 }
 

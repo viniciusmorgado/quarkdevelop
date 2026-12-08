@@ -770,7 +770,7 @@ namespace MonoDevelop.Ide
 			};
 		
 			dlg.AddAllFilesFilter ();
-			dlg.DefaultFilter = dlg.AddFilter (GettextCatalog.GetString ("Solution Files"), "*.mds", "*.sln");
+			dlg.DefaultFilter = dlg.AddFilter (GettextCatalog.GetString ("Solution Files"), "*.mds", "*.sln", "*.slnx");
 			
 			if (dlg.Run ()) {
 				try {

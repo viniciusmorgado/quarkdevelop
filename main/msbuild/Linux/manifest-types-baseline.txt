@@ -1,4 +1,4 @@
-MonoDevelop.AspNetCore,8.6: /MonoDevelop/Ide/Commands/Project Command id: MonoDevelop.AspNetCore.Commands
+MonoDevelop.AspNetCore.Gtk,8.6: /MonoDevelop/Ide/Commands/Project Command id: MonoDevelop.AspNetCore.Commands
 MonoDevelop.AssemblyBrowser,8.6: /MonoDevelop/Ide/Commands/Tools Command id: MonoDevelop.AssemblyBrowser
 MonoDevelop.CSharpBinding,8.6: /MonoDevelop/Ide/Commands/CodeNavigation Command id: MonoDevelop.CSharp.Navigation
 MonoDevelop.CSharpBinding,8.6: /MonoDevelop/Ide/Commands/CodeNavigation Command id: MonoDevelop.CSharp.Refactoring
@@ -15,7 +15,7 @@ MonoDevelop.FSharpBinding,8.6: /MonoDevelop/Ide/Commands/Refactoring Command id:
 MonoDevelop.FSharpBinding,8.6: /MonoDevelop/Ide/ReferenceFinder ReferenceFinder class: MonoDevelop.FSharp.FSharpReferenceFinder
 MonoDevelop.Ide,8.6: extension point /MonoDevelop/Ide/ReferenceFinder node ReferenceFinder: MonoDevelop.Ide.FindInFiles.ReferenceFinderCodon
 MonoDevelop.PackageManagement,8.6: /MonoDevelop/Ide/Commands/NuGet Command id: MonoDevelop.PackageManagement.Commands
-MonoDevelop.Quark.Gtk,8.6: /MonoDevelop/Ide/Commands/Project Command defaultHandler: MonoDevelop.Ide.Commands.ExcludeFromProjectHandler
+MonoDevelop.Ide,8.6: /MonoDevelop/Ide/Commands/Project Command defaultHandler: MonoDevelop.Ide.Commands.ExcludeFromProjectHandler
 MonoDevelop.Quark.Gtk,8.6: /MonoDevelop/Ide/GlobalOptionsDialog/Other/Platform Section class: MonoDevelop.Ide.Gui.OptionPanels.D152AccessibilityPanel
 MonoDevelop.Quark.Gtk,8.6: /MonoDevelop/Ide/Pads Pad class: MonoDevelop.Ide.Gui.Pads.HelpTree
 MonoDevelop.Refactoring,8.6: /MonoDevelop/Ide/Commands/CodeNavigation Command id: MonoDevelop.Refactoring.Navigate
