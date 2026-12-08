@@ -1305,11 +1305,8 @@ namespace MonoDevelop.Projects
 
 		SolutionLoadContext currentLoadContext;
 
-		internal void ReadSolution (ProgressMonitor monitor)
+		internal void ReadSolution (ProgressMonitor monitor, SlnFile sln)
 		{
-			var sln = new SlnFile ();
-			sln.Read (FileName);
-
 			using (currentLoadContext = new SolutionLoadContext (this))
 				SolutionExtension.OnReadSolution (monitor, sln);
 			currentLoadContext = null;

@@ -41,6 +41,7 @@
     <Compile Include="MonoDevelop.Projects/SharedAssetsProjectTests.cs" />
     <Compile Include="MonoDevelop.Projects/SolutionFolderTests.cs" />
     <Compile Include="MonoDevelop.Projects/SolutionTests.cs" />
+    <Compile Include="MonoDevelop.Projects/SlnxTests.cs" />
     <Compile Include="MonoDevelop.Projects/StringTagTests.cs" />
     <Compile Include="MonoDevelop.Projects/TestProjectsChecks.cs" />
     <Compile Include="MonoDevelop.Projects/TextFileTests.cs" />

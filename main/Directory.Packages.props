@@ -37,6 +37,7 @@
     <PackageVersion Include="Microsoft.Build.Utilities.Core" Version="$(MSBuildPackageVersion)" />
     <PackageVersion Include="System.Security.Cryptography.Xml" Version="10.0.15" />
     <PackageVersion Include="Microsoft.NET.StringTools" Version="$(MSBuildPackageVersion)" />
+    <PackageVersion Include="Microsoft.VisualStudio.SolutionPersistence" Version="1.0.52" />
     <PackageVersion Include="Microsoft.Build.Locator" Version="1.11.2" />
 
     <!-- Roslyn (ADR 0010) -->
