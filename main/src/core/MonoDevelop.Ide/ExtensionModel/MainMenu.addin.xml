@@ -295,8 +295,7 @@
 		<!--<CommandItem id = "MonoDevelop.Ide.Commands.HelpCommands.TipOfTheDay" />-->
 		<SeparatorItem id = "LinksSeparator" />
 		<Condition id = "Branding" value = "MonoDevelop">
-			<LinkItem id = "MonoDevelop" _label = "MonoDevelop" link = "http://www.monodevelop.com" />
-			<LinkItem id = "Mono" _label = "Mono Project" description = "A free .NET implementation effort, worth visiting" link = "http://www.mono-project.com" />
+			<LinkItem id = "QuarkDevelop" _label = "QuarkDevelop" link = "https://github.com/viniciusmorgado/quarkdevelop" />
 		</Condition>
 		<SeparatorItem id = "Separator3" />
 		<Condition id = "Branding" value = "MonoDevelop">
