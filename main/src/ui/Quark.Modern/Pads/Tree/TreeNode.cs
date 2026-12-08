@@ -24,6 +24,7 @@
 using System.Collections.ObjectModel;
 using System.ComponentModel;
 using MonoDevelop.Ide.Gui.Components;
+using MonoDevelop.Projects;
 
 namespace Quark.Modern.Pads.Tree
 {
@@ -77,6 +78,8 @@ namespace Quark.Modern.Pads.Tree
 		public bool Disabled { get; private set; }
 
 		public string Name => model.GetNodeName (this);
+
+		public bool IsFile => DataItem is ProjectFile;
 
 		public bool IsExpanded {
 			get => expanded;

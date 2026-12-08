@@ -53,7 +53,7 @@ namespace Quark.Modern.Pads
 
 		readonly SolutionTreeModel model = new SolutionTreeModel ();
 		readonly DockPanel root = new DockPanel ();
-		readonly TreeView tree = new TreeView ();
+		readonly SolutionTreeView tree = new SolutionTreeView ();
 		readonly TextBox search = new TextBox ();
 		NodeBuilder[] builders = Array.Empty<NodeBuilder> ();
 		TreePadOption[] options = Array.Empty<TreePadOption> ();
