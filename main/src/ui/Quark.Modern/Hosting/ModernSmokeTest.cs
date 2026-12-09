@@ -25,6 +25,8 @@ using System;
 using System.Diagnostics;
 using System.IO;
 using System.Linq;
+using System.Net.Http;
+using System.Reflection;
 using System.Threading;
 using System.Threading.Tasks;
 using Avalonia;
@@ -430,6 +432,7 @@ namespace Quark.Modern.Hosting
 				line = 1;
 			foreach (var configuration in project.GetRunConfigurations ().OfType<ProcessRunConfiguration> ())
 				configuration.ExternalConsole = false;
+			sln.StartupItem = project;
 
 			await IdeApp.Workbench.OpenDocument (program.FilePath, project, line, 1);
 			CodeEditor editor = null;
@@ -451,6 +454,9 @@ namespace Quark.Modern.Hosting
 
 			if (!IdeApp.CommandService.DispatchCommand ("MonoDevelop.Debugger.DebugCommands.Debug"))
 				return "the Debug command is not available";
+			var url = Environment.GetEnvironmentVariable ("MD_SMOKE_DEBUG_URL");
+			using var http = new HttpClient { Timeout = TimeSpan.FromMinutes (3) };
+			var request = url == null ? null : RequestWhenListeningAsync (http, url);
 			for (var i = 0; i < 900 && !State ("IsPaused"); i++)
 				await Task.Delay (100);
 			if (!State ("IsPaused"))
@@ -475,8 +481,20 @@ namespace Quark.Modern.Hosting
 			LoggingService.LogInfo ("Smoke test: Locals shows {0}", string.Join (", ", locals));
 			if (locals.Length == 0)
 				return "the Locals pad is empty";
+			var stackPad = IdeApp.Workbench.Pads.FirstOrDefault (p => p.Id == "MonoDevelop.Debugger.StackTracePad");
+			if (stackPad != null) {
+				stackPad.BringToFront (true);
+				var frames = Array.Empty<string> ();
+				for (var i = 0; i < 50 && (frames = TableRows (stackPad.Content)).Length == 0; i++)
+					await Task.Delay (100);
+				LoggingService.LogInfo ("Smoke test: Call Stack shows {0}", string.Join (" | ", frames.Take (12)));
+				localsPad.BringToFront (true);
+			}
 			await Task.Delay (1000);
 			await SaveScreenshotAsync ("debug.png");
+			var tipFailure = await CheckDataTipAsync (editor, Environment.GetEnvironmentVariable ("MD_SMOKE_DEBUG_TIP") ?? "args");
+			if (tipFailure != null)
+				return "data tip: " + tipFailure;
 
 			if (!IdeApp.CommandService.DispatchCommand ("MonoDevelop.Debugger.DebugCommands.StepOver"))
 				return "the Step Over command is not available";
@@ -495,21 +513,62 @@ namespace Quark.Modern.Hosting
 
 			if (State ("IsDebugging") && !IdeApp.CommandService.DispatchCommand ("MonoDevelop.Debugger.DebugCommands.Continue"))
 				return "the Continue command is not available";
+			var expected = Environment.GetEnvironmentVariable ("MD_SMOKE_DEBUG_EXPECT") ?? "Hello, MonoDevelop!";
+			if (request != null) {
+				var response = await request;
+				LoggingService.LogInfo ("Smoke test: GET {0} answered {1}", url, response);
+				if (response?.Contains (expected, StringComparison.Ordinal) != true)
+					return $"GET {url} did not answer \"{expected}\" (debugging: {State ("IsDebugging")}, paused: {State ("IsPaused")}): {OutputText (ModernProgressMonitorManager.ApplicationOutputId)}";
+				if (!IdeApp.CommandService.DispatchCommand ("MonoDevelop.Ide.Commands.ProjectCommands.Stop"))
+					return "the Stop command is not available";
+			}
 			for (var i = 0; i < 600 && State ("IsDebugging"); i++)
 				await Task.Delay (100);
 			if (State ("IsDebugging"))
 				return "the debug session did not end";
-			var expected = Environment.GetEnvironmentVariable ("MD_SMOKE_DEBUG_EXPECT") ?? "Hello, MonoDevelop!";
-			string output = null;
-			for (var i = 0; i < 50 && (output = OutputText (ModernProgressMonitorManager.ApplicationOutputId))?.Contains (expected, StringComparison.Ordinal) != true; i++)
-				await Task.Delay (100);
-			if (output?.Contains (expected, StringComparison.Ordinal) != true)
-				return $"the application output does not contain \"{expected}\": {output}";
+			if (request == null) {
+				string output = null;
+				for (var i = 0; i < 50 && (output = OutputText (ModernProgressMonitorManager.ApplicationOutputId))?.Contains (expected, StringComparison.Ordinal) != true; i++)
+					await Task.Delay (100);
+				if (output?.Contains (expected, StringComparison.Ordinal) != true)
+					return $"the application output does not contain \"{expected}\": {output}";
+			}
 			for (var i = 0; i < 50 && (workbench.CurrentLayout == "Debug" || workbench.Toolbar.IsCommandBarVisible ("Debug")); i++)
 				await Task.Delay (100);
 			if (workbench.CurrentLayout == "Debug" || workbench.Toolbar.IsCommandBarVisible ("Debug"))
 				return "the session ended, but the debug layout is still shown";
-			LoggingService.LogInfo ("Smoke test: the debug session ended; the application wrote \"{0}\"", expected);
+			LoggingService.LogInfo (request == null ? "Smoke test: the debug session ended; the application wrote \"{0}\"" : "Smoke test: Stop ended the debug session after the response \"{0}\"", expected);
+			return null;
+		}
+
+		static async Task<string> RequestWhenListeningAsync (HttpClient http, string url)
+		{
+			for (var i = 0; i < 180; i++) {
+				try {
+					return await http.GetStringAsync (url);
+				} catch (HttpRequestException e) {
+					LoggingService.LogInfo ("Smoke test: GET {0}: {1}", url, e.InnerException?.Message ?? e.Message);
+					await Task.Delay (500);
+				}
+			}
+			return null;
+		}
+
+		static async Task<string> CheckDataTipAsync (CodeEditor editor, string expression)
+		{
+			const BindingFlags Internal = BindingFlags.Instance | BindingFlags.NonPublic | BindingFlags.Public;
+			var extension = editor.Extensions.FirstOrDefault (e => e.GetType ().Name == "DebuggerEditorExtension");
+			var tip = extension?.GetType ().GetProperty ("DataTip", Internal)?.GetValue (extension);
+			if (tip == null)
+				return "the editor has no data tip";
+			var show = (Task)tip.GetType ().GetMethod ("ShowAsync").Invoke (tip, new object[] { expression, new Point (120, 40) });
+			await show;
+			var open = (bool)tip.GetType ().GetProperty ("IsOpen").GetValue (tip);
+			var rows = PadRows (tip);
+			LoggingService.LogInfo ("Smoke test: the data tip of {0} shows {1}", expression, string.Join (", ", rows));
+			if (!open || rows.Length == 0)
+				return $"no value shown for {expression}";
+			tip.GetType ().GetMethod ("Close").Invoke (tip, null);
 			return null;
 		}
 
@@ -530,6 +589,11 @@ namespace Quark.Modern.Hosting
 				.Select (node => node.GetType ().GetProperty ("Name")?.GetValue (node) + " = " + node.GetType ().GetProperty ("Value")?.GetValue (node))
 				.ToArray ();
 		}
+
+		static string[] TableRows (object padContent) =>
+			padContent?.GetType ().GetProperty ("Rows")?.GetValue (padContent) is System.Collections.IEnumerable rows
+				? rows.Cast<object> ().Select (row => (row.GetType ().GetProperty ("Method")?.GetValue (row) ?? row).ToString ()).ToArray ()
+				: Array.Empty<string> ();
 
 		static string OutputText (string typeTag) => IdeApp.Workbench.Pads
 			.Select (p => p.Content)

@@ -21,6 +21,7 @@
 // OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 // THE SOFTWARE.
 
+using System.Linq;
 using Mono.Debugging.Client;
 using MonoDevelop.Core;
 using MonoDevelop.Ide;
@@ -35,8 +36,15 @@ namespace MonoDevelop.Debugger.Modern
 		{
 			Current = exception;
 			IdeApp.Workbench?.StatusBar.ShowWarning (GettextCatalog.GetString ("{0}: {1}", exception.Type, exception.Message));
+			var extension = file.IsNullOrEmpty ? null : DebuggerEditorExtension.Live.FirstOrDefault (e => e.Editor.FileName.FullPath == file.FullPath);
+			extension?.ShowException (exception, line);
 		}
 
-		public static void Hide () => Current = null;
+		public static void Hide ()
+		{
+			Current = null;
+			foreach (var extension in DebuggerEditorExtension.Live)
+				extension.HideException ();
+		}
 	}
 }

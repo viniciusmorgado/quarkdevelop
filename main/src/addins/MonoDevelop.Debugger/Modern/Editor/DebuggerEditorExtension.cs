@@ -22,8 +22,11 @@
 // THE SOFTWARE.
 
 using System;
+using System.Collections.Generic;
 using System.Linq;
+using Avalonia.Input;
 using Avalonia.Threading;
+using AvaloniaEdit.Document;
 using AvaloniaEdit.Rendering;
 using Mono.Debugging.Client;
 using MonoDevelop.Components.Commands;
@@ -35,10 +38,20 @@ namespace MonoDevelop.Debugger.Modern
 {
 	sealed class DebuggerEditorExtension : CodeEditorExtension
 	{
+		static readonly List<DebuggerEditorExtension> live = new List<DebuggerEditorExtension> ();
+
 		BreakpointMargin margin;
 		DebugLineRenderer lines;
+		DataTip dataTip;
+		ExceptionCardView exceptionCard;
+
+		internal static IReadOnlyList<DebuggerEditorExtension> Live => live;
 
 		internal BreakpointMargin Margin => margin;
+
+		internal DataTip DataTip => dataTip;
+
+		internal ExceptionCardView ExceptionCard => exceptionCard;
 
 		protected override void Initialize ()
 		{
@@ -47,6 +60,13 @@ namespace MonoDevelop.Debugger.Modern
 			Editor.TextArea.LeftMargins.Insert (0, margin);
 			lines = new DebugLineRenderer (Editor);
 			Editor.TextArea.TextView.BackgroundRenderers.Add (lines);
+			dataTip = new DataTip (Editor);
+			exceptionCard = new ExceptionCardView (Editor);
+			var textView = Editor.TextArea.TextView;
+			textView.PointerHover += OnPointerHover;
+			textView.PointerMoved += OnPointerMoved;
+			Editor.Document.Changed += OnDocumentChanged;
+			live.Add (this);
 			var breakpoints = DebuggingService.Breakpoints;
 			breakpoints.Changed += OnDebuggerStateChanged;
 			breakpoints.BreakpointStatusChanged += OnDebuggerStateChanged;
@@ -63,7 +83,34 @@ namespace MonoDevelop.Debugger.Modern
 		{
 			margin.InvalidateVisual ();
 			Editor.TextArea.TextView.InvalidateLayer (KnownLayer.Background);
+			if (!DebuggingService.IsPaused) {
+				dataTip.Close ();
+				exceptionCard.Hide ();
+			}
 		}
+
+		void OnPointerHover (object sender, PointerEventArgs e)
+		{
+			if (!DebuggingService.IsPaused)
+				return;
+			var textView = Editor.TextArea.TextView;
+			var point = e.GetPosition (textView);
+			var position = textView.GetPosition (point + textView.ScrollOffset);
+			if (position == null)
+				return;
+			var offset = Editor.Document.GetOffset (position.Value.Location);
+			var expression = DataTipExpression.At (Editor.Document.Text, offset, Editor.FileName);
+			if (expression != null)
+				dataTip.ShowAsync (expression, point).Ignore ();
+		}
+
+		void OnPointerMoved (object sender, PointerEventArgs e) => dataTip.OnPointerMoved (e.GetPosition (Editor.TextArea.TextView));
+
+		void OnDocumentChanged (object sender, DocumentChangeEventArgs e) => dataTip.Close ();
+
+		internal void ShowException (ExceptionInfo exception, int line) => exceptionCard.Show (exception, line);
+
+		internal void HideException () => exceptionCard.Hide ();
 
 		internal Breakpoint ToggleBreakpointAt (int line)
 		{
@@ -225,6 +272,13 @@ namespace MonoDevelop.Debugger.Modern
 			DebuggingService.StoppedEvent -= OnDebuggerStateChanged;
 			DebuggingService.CurrentFrameChanged -= OnDebuggerStateChanged;
 			DebuggingService.ExecutionLocationChanged -= OnDebuggerStateChanged;
+			live.Remove (this);
+			var textView = Editor.TextArea.TextView;
+			textView.PointerHover -= OnPointerHover;
+			textView.PointerMoved -= OnPointerMoved;
+			Editor.Document.Changed -= OnDocumentChanged;
+			dataTip.Dispose ();
+			exceptionCard.Dispose ();
 			Editor.TextArea.TextView.BackgroundRenderers.Remove (lines);
 			Editor.TextArea.LeftMargins.Remove (margin);
 			base.Dispose ();

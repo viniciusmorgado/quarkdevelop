@@ -129,6 +129,50 @@ namespace Quark.Modern.Tests
 			Assert.AreEqual (expected, ExpressionText.At (text, offset));
 		}
 
+		const string DataTipCode = "class C\n{\n    int count;\n    void M (Order order, int[] items)\n    {\n        var total = order.Lines.Count + this.count;\n        Log (order.Customer.Name);\n        foreach (var item in items)\n            items[0]++;\n    }\n}\n";
+
+		[TestCase ("order.Lines.Count", 13, "order.Lines.Count")]
+		[TestCase ("order.Lines", 9, "order.Lines")]
+		[TestCase ("order.Lines", 0, "order")]
+		[TestCase ("total", 1, "total")]
+		[TestCase ("this.count", 6, "this.count")]
+		[TestCase ("this.count", 1, "this")]
+		[TestCase ("order.Customer.Name", 16, "order.Customer.Name")]
+		[TestCase ("order.Customer.Name", 9, "order.Customer")]
+		[TestCase ("Log (", 1, null)]
+		[TestCase ("Order order", 2, null)]
+		[TestCase ("Order order", 7, "order")]
+		[TestCase ("var item", 5, "item")]
+		[TestCase ("var total", 1, null)]
+		[TestCase ("int count", 5, "count")]
+		public void TheDataTipEvaluatesTheVariableOrMemberChainUnderThePointer (string anchor, int delta, string expected)
+		{
+			var offset = DataTipCode.IndexOf (anchor, StringComparison.Ordinal) + delta;
+
+			Assert.AreEqual (expected, DataTipExpression.At (DataTipCode, offset, "/tmp/Order.cs"));
+		}
+
+		[Test]
+		public void OutsideCSharpTheDataTipUsesTheIdentifierChain ()
+		{
+			Assert.AreEqual ("person.Name", DataTipExpression.At ("let x = person.Name", 16, "/tmp/Script.fs"));
+		}
+
+		[Test]
+		public async Task TheDataTipShowsTheValueInAValueListAsync ()
+		{
+			var rows = await WithEditorAsync ((editor, extension) => {
+				var value = ObjectValue.CreatePrimitive (null, new ObjectPath ("total"), "int", new EvaluationResult ("42"), ObjectValueFlags.None);
+				extension.DataTip.Show ("total", value, null, new Avalonia.Point (10, 10));
+				var shown = (extension.DataTip.IsOpen, extension.DataTip.Expression, Describe (extension.DataTip.List));
+				extension.DataTip.Close ();
+				return (shown, closed: extension.DataTip.IsOpen);
+			});
+
+			Assert.AreEqual ((true, "total", "0 total 42"), rows.shown);
+			Assert.IsFalse (rows.closed);
+		}
+
 		[Test]
 		public async Task ExpandingAndCollapsingANodeShowsAndHidesItsChildrenAsync ()
 		{
