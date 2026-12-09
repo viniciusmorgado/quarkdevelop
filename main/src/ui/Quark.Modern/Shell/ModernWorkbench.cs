@@ -81,6 +81,8 @@ namespace Quark.Modern.Shell
 		bool initialized;
 		bool closing;
 		string currentLayout = "";
+		readonly Dictionary<PadWindow, DockSide> layoutPads = new Dictionary<PadWindow, DockSide> ();
+		Dictionary<DockSide, (bool Visible, PadWindow Current)> docksBeforeLayout;
 
 		public static ModernWorkbench Instance { get; private set; }
 
@@ -160,7 +162,65 @@ namespace Quark.Modern.Shell
 
 		public string CurrentLayout {
 			get => currentLayout;
-			set => currentLayout = value ?? "";
+			set {
+				var layout = value ?? "";
+				if (layout == currentLayout)
+					return;
+				currentLayout = layout;
+				ApplyLayout ();
+			}
+		}
+
+		static bool IsLayoutSpecific (PadCodon codon) =>
+			codon.DefaultLayouts != null && codon.DefaultLayouts.Count > 0 && !codon.DefaultLayouts.Contains ("*");
+
+		static bool IsInLayout (PadCodon codon, string layout) => !IsLayoutSpecific (codon) || codon.DefaultLayouts.Contains (layout);
+
+		void ApplyLayout ()
+		{
+			if (outer == null)
+				return;
+			var entering = layoutPads.Where (p => IsInLayout (p.Key.Codon, currentLayout)).ToList ();
+			if (entering.Count > 0)
+				docksBeforeLayout ??= docks.Keys.ToDictionary (side => side, side => (dockVisible[side], docks[side].Current));
+			foreach (var (pad, side) in layoutPads) {
+				var shown = IsInLayout (pad.Codon, currentLayout);
+				if (shown && pad.Frame == null)
+					DockPad (pad, side);
+				else if (!shown && pad.Frame != null)
+					UndockPad (pad);
+			}
+			if (entering.Count > 0) {
+				foreach (var group in entering.GroupBy (p => p.Value)) {
+					SetDockVisible (group.Key, true);
+					docks[group.Key].Select (group.First ().Key);
+				}
+				return;
+			}
+			if (docksBeforeLayout == null)
+				return;
+			foreach (var (side, (visible, current)) in docksBeforeLayout) {
+				if (current != null && current.Frame == docks[side])
+					docks[side].Select (current);
+				SetDockVisible (side, visible);
+			}
+			docksBeforeLayout = null;
+		}
+
+		void DockPad (PadWindow pad, DockSide side)
+		{
+			docks[side].Add (pad);
+			pad.Visible = dockVisible[side];
+			UpdateDockLayout (side);
+		}
+
+		void UndockPad (PadWindow pad)
+		{
+			var frame = pad.Frame;
+			frame.Remove (pad);
+			pad.Frame = null;
+			pad.Visible = false;
+			UpdateDockLayout (frame.Side);
 		}
 
 		public StatusBar StatusBar => statusBar.MainContext;
@@ -549,8 +609,12 @@ namespace Quark.Modern.Shell
 			padWindows[content] = padWindow;
 			if (side == null)
 				return;
-			docks[side.Value].Add (padWindow);
-			padWindow.Visible = dockVisible[side.Value];
+			if (IsLayoutSpecific (content))
+				layoutPads[padWindow] = side.Value;
+			if (IsInLayout (content, currentLayout)) {
+				docks[side.Value].Add (padWindow);
+				padWindow.Visible = dockVisible[side.Value];
+			}
 			if (show)
 				ActivatePad (padWindow, false);
 		}
@@ -578,6 +642,7 @@ namespace Quark.Modern.Shell
 			}
 			padContentCollection.Remove (codon);
 			if (padWindows.TryGetValue (codon, out var padWindow)) {
+				layoutPads.Remove (padWindow);
 				padWindow.Frame?.Remove (padWindow);
 				padWindow.Destroy ();
 				padWindows.Remove (codon);
@@ -598,6 +663,8 @@ namespace Quark.Modern.Shell
 
 		void ActivatePad (PadWindow padWindow, bool giveFocus)
 		{
+			if (padWindow.Frame == null && layoutPads.TryGetValue (padWindow, out var layoutSide))
+				DockPad (padWindow, layoutSide);
 			var frame = padWindow.Frame;
 			if (frame == null) {
 				Unavailable.Notify (padWindow.Codon.Label);
@@ -607,13 +674,9 @@ namespace Quark.Modern.Shell
 			padWindow.Activate (giveFocus);
 		}
 
-		public void ShowCommandBar (string barId)
-		{
-		}
+		public void ShowCommandBar (string barId) => toolbar?.ShowCommandBar (barId);
 
-		public void HideCommandBar (string barId)
-		{
-		}
+		public void HideCommandBar (string barId) => toolbar?.HideCommandBar (barId);
 
 		public void ReorderTab (int oldPlacement, int newPlacement)
 		{

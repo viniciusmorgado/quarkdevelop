@@ -21,6 +21,8 @@
 
   <ItemGroup>
     <InternalsVisibleTo Include="Quark.Modern.Tests" />
+    <InternalsVisibleTo Include="MonoDevelop.Debugger.Modern" />
+    <InternalsVisibleTo Include="MonoDevelop.Debugger.Modern.Tests" />
   </ItemGroup>
 
   <ItemGroup>

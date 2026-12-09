@@ -42,6 +42,7 @@ using MonoDevelop.Core;
 using MonoDevelop.Ide;
 using MonoDevelop.Ide.Commands;
 using MonoDevelop.Ide.Gui.Documents;
+using MonoDevelop.Ide.TextEditing;
 using MonoDevelop.Ide.TypeSystem;
 using MonoDevelop.Projects;
 using Quark.Modern.Shell;
@@ -49,7 +50,7 @@ using Quark.Modern.Styling;
 
 namespace Quark.Modern.Editor
 {
-	sealed partial class CodeEditor : Grid, IDisposable, ICaretNavigator
+	sealed partial class CodeEditor : Grid, IDisposable, ICaretNavigator, ICommandDelegator
 	{
 		const int AnalysisDelay = 350;
 
@@ -59,6 +60,7 @@ namespace Quark.Modern.Editor
 		readonly CompletionController completion;
 		readonly FoldingManager foldings;
 		readonly DispatcherTimer analysisTimer;
+		IReadOnlyList<CodeEditorExtension> extensions = Array.Empty<CodeEditorExtension> ();
 		ITextBuffer buffer;
 		IDisposable openDocument;
 		FilePath fileName;
@@ -66,6 +68,7 @@ namespace Quark.Modern.Editor
 		CancellationTokenSource analysis;
 		bool applyingBufferChange;
 		bool applyingEditorChange;
+		bool replacingText;
 		bool disposed;
 
 		public CodeEditor (ITextBuffer buffer, FilePath fileName, WorkspaceObject owner)
@@ -116,7 +119,12 @@ namespace Quark.Modern.Editor
 
 			SetFileName (fileName, owner);
 			SetBuffer (buffer);
+			extensions = CodeEditorExtensions.Create (this);
 		}
+
+		public IReadOnlyList<CodeEditorExtension> Extensions => extensions;
+
+		object ICommandDelegator.GetDelegatedCommandTarget () => extensions.Count > 0 ? extensions[0] : null;
 
 		public CompletionController Completion => completion;
 
@@ -155,10 +163,12 @@ namespace Quark.Modern.Editor
 				buffer.Changed -= OnBufferChanged;
 			buffer = value;
 			applyingBufferChange = true;
+			replacingText = true;
 			try {
 				view.Document.Text = buffer?.CurrentSnapshot.GetText () ?? "";
 			} finally {
 				applyingBufferChange = false;
+				replacingText = false;
 			}
 			view.Document.UndoStack.ClearAll ();
 			if (buffer != null)
@@ -188,6 +198,7 @@ namespace Quark.Modern.Editor
 
 		void OnEditorChanged (object sender, DocumentChangeEventArgs e)
 		{
+			NotifyLineCountChanged (e);
 			if (applyingBufferChange || buffer == null)
 				return;
 			applyingEditorChange = true;
@@ -198,6 +209,22 @@ namespace Quark.Modern.Editor
 			}
 			ScheduleAnalysis ();
 		}
+
+		void NotifyLineCountChanged (DocumentChangeEventArgs e)
+		{
+			if (replacingText || fileName.IsNullOrEmpty)
+				return;
+			var lines = CountLines (e.InsertedText.Text) - CountLines (e.RemovedText.Text);
+			if (lines == 0)
+				return;
+			var service = Runtime.ServiceProvider?.PeekService<TextEditorService> ();
+			if (service == null)
+				return;
+			var location = view.Document.GetLocation (Math.Min (e.Offset, view.Document.TextLength));
+			service.NotifyLineCountChanged (new EditorTextFile (view.Document, fileName), location.Line, lines, location.Column);
+		}
+
+		static int CountLines (string text) => text.Count (c => c == '\n');
 
 		void OnBufferChanged (object sender, TextContentChangedEventArgs e)
 		{
@@ -456,6 +483,9 @@ namespace Quark.Modern.Editor
 			analysis?.Cancel ();
 			analysis?.Dispose ();
 			completion.Dispose ();
+			foreach (var extension in extensions)
+				extension.Dispose ();
+			extensions = Array.Empty<CodeEditorExtension> ();
 			ModernTheme.Changed -= OnThemeChanged;
 			MonoDevelopWorkspace.LoadingFinished -= OnWorkspaceLoaded;
 			if (buffer != null)

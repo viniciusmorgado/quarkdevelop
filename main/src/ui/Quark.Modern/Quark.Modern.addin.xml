@@ -25,6 +25,11 @@
 		defaultLayout = "*"/>
 </Extension>
 
+<ExtensionPoint path = "/MonoDevelop/Modern/CodeEditor/Extensions" name = "Modern code editor extensions">
+	<Description>Extensions of the code editor of the Modern interface (margins, renderers, editor commands). One instance per editor; subclasses of Quark.Modern.Editor.CodeEditorExtension.</Description>
+	<ExtensionNode name="Class" objectType="Quark.Modern.Editor.CodeEditorExtension"/>
+</ExtensionPoint>
+
 <ExtensionPoint path = "/MonoDevelop/Ide/ContextMenu/ModernEditor" name = "Modern editor context menu">
 	<Description>The context menu of the code editor of the Modern interface.</Description>
 	<ExtensionNodeSet id="MonoDevelop.Components.Commands.ItemSet"/>

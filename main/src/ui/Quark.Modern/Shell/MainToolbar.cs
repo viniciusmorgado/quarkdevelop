@@ -29,7 +29,9 @@ using Avalonia.Controls;
 using Avalonia.Controls.Primitives;
 using Avalonia.Layout;
 using Avalonia.Media;
+using Mono.Addins;
 using MonoDevelop.Components.Commands;
+using MonoDevelop.Components.Commands.ExtensionNodes;
 using MonoDevelop.Core;
 using MonoDevelop.Ide;
 using MonoDevelop.Ide.Commands;
@@ -41,11 +43,14 @@ namespace Quark.Modern.Shell
 	sealed class MainToolbar : ICommandBar
 	{
 		const string DebugCommand = "MonoDevelop.Debugger.DebugCommands.Debug";
+		const string CommandBarsPath = "/MonoDevelop/Ide/CommandBar";
 
 		readonly List<(Control Control, object CommandId)> commandControls = new List<(Control, object)> ();
 		readonly ComboBox configurations = new ComboBox { MinWidth = 96, Margin = new Thickness (4, 0) };
 		readonly ComboBox targets = new ComboBox { MinWidth = 96, Margin = new Thickness (4, 0) };
 		readonly ContentControl themeIcon = new ContentControl ();
+		readonly StackPanel commandBars = new StackPanel { Orientation = Orientation.Horizontal, VerticalAlignment = VerticalAlignment.Center };
+		readonly Dictionary<string, Control> visibleBars = new Dictionary<string, Control> ();
 		bool updatingSelectors;
 		bool enabled = true;
 
@@ -69,6 +74,7 @@ namespace Quark.Modern.Shell
 			left.Children.Add (configurations);
 			left.Children.Add (targets);
 			left.Children.Add (CommandButton ("stop", ProjectCommands.Stop, GettextCatalog.GetString ("Stop")));
+			left.Children.Add (commandBars);
 
 			var rightPanel = new StackPanel { Orientation = Orientation.Horizontal, VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness (0, 0, 8, 0), Spacing = 2 };
 			rightPanel.Children.Add (DockToggle ("panel-left", DockSide.Left, GettextCatalog.GetString ("Solution Explorer")));
@@ -213,6 +219,48 @@ namespace Quark.Modern.Shell
 				IdeApp.Workspace.ActiveConfigurationId = match;
 			Workbench.StatusBarView.SetConfiguration (name);
 		}
+
+		public bool IsCommandBarVisible (string barId) => visibleBars.ContainsKey (barId);
+
+		public IEnumerable<object> CommandBarCommands (string barId) =>
+			visibleBars.TryGetValue (barId, out var bar) ? commandControls.Where (c => c.Control.Parent == bar).Select (c => c.CommandId) : Enumerable.Empty<object> ();
+
+		public void ShowCommandBar (string barId)
+		{
+			if (visibleBars.ContainsKey (barId))
+				return;
+			var codon = AddinManager.GetExtensionNodes<ItemSetCodon> (CommandBarsPath).FirstOrDefault (n => n.Id == barId);
+			if (codon == null)
+				return;
+			var bar = new StackPanel { Orientation = Orientation.Horizontal, VerticalAlignment = VerticalAlignment.Center };
+			bar.Children.Add (Separator ());
+			foreach (var item in codon.GetChildNodes ().OfType<CommandItemCodon> ()) {
+				var command = IdeApp.CommandService.GetCommand (item.Id);
+				if (command == null)
+					continue;
+				bar.Children.Add (CommandButton (CommandBarIcon (command.Icon), item.Id, command.Text.Replace ("_", "")));
+			}
+			visibleBars[barId] = bar;
+			commandBars.Children.Add (bar);
+			Update (CommandMenus.CommandTarget);
+		}
+
+		public void HideCommandBar (string barId)
+		{
+			if (!visibleBars.Remove (barId, out var bar))
+				return;
+			commandControls.RemoveAll (c => c.Control.Parent == bar);
+			commandBars.Children.Remove (bar);
+		}
+
+		static string CommandBarIcon (MonoDevelop.Core.IconId icon) => icon.Name switch {
+			"md-continue-debug" => "continue",
+			"md-pause-debug" => "pause",
+			"md-step-over-debug" => "step-over",
+			"md-step-into-debug" => "step-into",
+			"md-step-out-debug" => "step-out",
+			_ => "dot",
+		};
 
 		public void Update (object activeTarget)
 		{

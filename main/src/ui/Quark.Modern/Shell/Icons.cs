@@ -98,6 +98,12 @@ namespace Quark.Modern.Shell
 			["list"] = "M8 6h13 M8 12h13 M8 18h13 M3 6h.01 M3 12h.01 M3 18h.01",
 			["arrow-up"] = "M12 19V5 M5 12l7-7 7 7",
 			["arrow-down"] = "M12 5v14 M19 12l-7 7-7-7",
+			["continue"] = "M6 4v16 M10 4l10 8-10 8z",
+			["pause"] = "M6 4h4v16H6z M14 4h4v16h-4z",
+			["step-over"] = "M4 13a8 8 0 0 1 15-4 M20 4v5h-5 M12 19m-2 0a2 2 0 1 0 4 0a2 2 0 1 0-4 0z",
+			["step-into"] = "M12 3v10 M8 9l4 4 4-4 M12 20m-2 0a2 2 0 1 0 4 0a2 2 0 1 0-4 0z",
+			["step-out"] = "M12 14V4 M8 8l4-4 4 4 M12 20m-2 0a2 2 0 1 0 4 0a2 2 0 1 0-4 0z",
+			["breakpoint"] = "M12 12m-6 0a6 6 0 1 0 12 0a6 6 0 1 0-12 0z",
 			["dot"] = "M12 12m-4 0a4 4 0 1 0 8 0a4 4 0 1 0-8 0z",
 		};
 
