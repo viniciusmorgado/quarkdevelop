@@ -53,13 +53,6 @@ namespace MonoDevelop.Debugger
 		ExpressionChanges
 	}
 
-	public enum BreakpointType
-	{
-		Location,
-		Function,
-		Catchpoint
-	}
-
 	sealed class BreakpointPropertiesDialog : Xwt.Dialog
 	{
 		// For button sensitivity.

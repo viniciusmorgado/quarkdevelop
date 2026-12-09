@@ -2081,7 +2081,7 @@ namespace MonoDevelop.Debugger
 						} else {
 							SetPreviewButtonIcon (PreviewButtonIcons.Selected, it);
 						}
-						DebuggingService.ShowPreviewVisualizer (val, this.ToControl (), startPreviewCaret);
+						GtkDebuggerPresenter.ShowPreviewVisualizer (val, this.ToControl (), startPreviewCaret);
 						closePreviewWindow = false;
 					} else {
 						if (editing)

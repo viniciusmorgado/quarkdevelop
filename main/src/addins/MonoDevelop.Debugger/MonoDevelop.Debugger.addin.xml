@@ -10,9 +10,9 @@
 		<ExtensionNode name="ExpressionEvaluator" type="MonoDevelop.Debugger.ExpressionEvaluatorExtensionNode"/>
 	</ExtensionPoint>
 
-	<ExtensionPoint path="/MonoDevelop/Debugging/ValueVisualizers">
-		<Description>Value visualizers. Specified classes must extend MonoDevelop.Debugger.ValueVisualizer</Description>
-		<ExtensionNode name="Type"/>
+	<ExtensionPoint path="/MonoDevelop/Debugging/Presenters">
+		<Description>The presentation of the debugger: exception, busy evaluation, breakpoint properties, watches and the documents without source. The first class registered implements MonoDevelop.Debugger.IDebuggerPresenter.</Description>
+		<ExtensionNode name="Class" objectType="MonoDevelop.Debugger.IDebuggerPresenter"/>
 	</ExtensionPoint>
 
 	<ExtensionPoint path="/MonoDevelop/Debugging/DebugValueConverters">
@@ -28,25 +28,8 @@
 		<Description>Preview visualizers. Specified classes must extend MonoDevelop.Debugger.PreviewVisualizer</Description>
 		<ExtensionNode name="Type" />
 	</ExtensionPoint>
-	<Extension path = "/MonoDevelop/Ide/Pads">
-		<Category id="Debug" _name="Debug Pads">
-			<Pad id = "MonoDevelop.Debugger.BreakpointPad" defaultLayout="Debug" defaultPlacement = "Bottom" icon="md-view-debug-breakpoints" class = "MonoDevelop.Debugger.BreakpointPad" _label="Breakpoints" group="main"/>
-			<Pad id = "MonoDevelop.Debugger.LocalsPad" defaultLayout="Debug" defaultPlacement = "Bottom" icon="md-view-debug-locals" class = "MonoDevelop.Debugger.LocalsPad" _label="Locals"  group="main"/>
-			<Pad id = "MonoDevelop.Debugger.WatchPad" defaultLayout="Debug" defaultPlacement = "Bottom" icon="md-view-debug-watch" class = "MonoDevelop.Debugger.WatchPad" _label="Watch"  group="main"/>
-			<Pad id = "MonoDevelop.Debugger.ImmediatePad" defaultLayout="Debug" defaultPlacement = "MonoDevelop.Debugger.StackTracePad/Center Bottom" icon="md-view-debug-immediate" class = "MonoDevelop.Debugger.ImmediatePad" _label="Immediate"/>
-			<Pad id = "MonoDevelop.Debugger.StackTracePad" defaultLayout="Debug" defaultPlacement = "MonoDevelop.Debugger.WatchPad/Right Bottom" icon="md-view-debug-call-stack" class = "MonoDevelop.Debugger.StackTracePad" _label="Call Stack" />
-			<Pad id = "MonoDevelop.Debugger.ThreadsPad" defaultLayout="Debug" defaultPlacement = "Bottom" icon="md-view-debug-threads" class = "MonoDevelop.Debugger.ThreadsPad" _label="Threads"  group="main"/>
-		</Category>
-	</Extension>
-
 	<Extension path="/MonoDevelop/Ide/WorkbenchLayouts">
 		<Layout id="Debug" _name="Debug" />
-	</Extension>
-
-	<Extension path="/MonoDevelop/Debugging/ValueVisualizers">
-		<Type class="MonoDevelop.Debugger.Visualizer.TextVisualizer" />
-		<Type class="MonoDevelop.Debugger.Visualizer.PixbufVisualizer" />
-		<Type class="MonoDevelop.Debugger.Visualizer.CStringVisualizer" />
 	</Extension>
 
 	<Extension path = "/MonoDevelop/Ide/StartupHandlers">
@@ -271,20 +254,6 @@
 		</ItemSet>
 	</Extension>
 
-	<Extension path = "/MonoDevelop/Ide/GlobalOptionsDialog/Projects">
-		<Section id="Debugger" _label="Debugger" fill="true" class="MonoDevelop.Debugger.DebuggerOptionsPanel" icon="md-prefs-debugger" />
-	</Extension>
-
-	<Extension path = "/MonoDevelop/Ide/TextEditorExtensions">
-		<Class class="MonoDevelop.Debugger.ExceptionCaughtTextEditorExtension" />
-	</Extension>
-
-	<Extension path = "/MonoDevelop/ProjectModel/Gui/ItemOptionPanels/Common">
-		<Condition id="ItemType" value="Solution">
-			<Section id="DebugSourceFiles" _label="Debug Source Files" icon="md-prefs-debugger" fill="true"
-				class="MonoDevelop.Debugger.DebugSourceFilesOptionsPanel" />
-		</Condition>
-	</Extension>
 	<Extension path="/MonoDevelop/Ide/Composition">
 		<Assembly file="MonoDevelop.Debugger.dll"/>
 	</Extension>

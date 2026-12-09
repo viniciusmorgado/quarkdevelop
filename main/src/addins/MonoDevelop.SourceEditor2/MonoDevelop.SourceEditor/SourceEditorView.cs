@@ -87,7 +87,7 @@ namespace MonoDevelop.SourceEditor
 		DebugMarkerPair debugStackLineMarker;
 		BreakpointStore breakpoints;
 		DebugIconMarker hoverDebugLineMarker;
-		static readonly Xwt.Drawing.Image hoverBreakpointIcon = Xwt.Drawing.Image.FromResource (typeof (BreakpointPad), "gutter-breakpoint-disabled-15.png");
+		static readonly Xwt.Drawing.Image hoverBreakpointIcon = Xwt.Drawing.Image.FromResource (typeof (DebuggingService), "gutter-breakpoint-disabled-15.png");
 		List<DebugMarkerPair> breakpointSegments = new List<DebugMarkerPair> ();
 		List<PinnedWatchInfo> pinnedWatches = new List<PinnedWatchInfo> ();
 		bool writeAllowed;

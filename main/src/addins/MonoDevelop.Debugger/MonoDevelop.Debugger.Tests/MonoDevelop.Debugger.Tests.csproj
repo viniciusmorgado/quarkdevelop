@@ -28,6 +28,7 @@
     <ProjectReference Include="../../../core/MonoDevelop.Ide/MonoDevelop.Ide.csproj" />
     <ProjectReference Include="../../../ui/Quark.Gtk/Quark.Gtk.csproj" />
     <ProjectReference Include="../MonoDevelop.Debugger.csproj" />
+    <ProjectReference Include="../Gtk/MonoDevelop.Debugger.Gtk.csproj" />
     <ProjectReference Include="../../MonoDevelop.Debugger.VSCodeDebugProtocol/MonoDevelop.Debugger.VsCodeDebugProtocol/MonoDevelop.Debugger.VsCodeDebugProtocol.csproj" />
     <ProjectReference Include="../../MonoDevelop.Debugger.NetCoreDbg/MonoDevelop.Debugger.NetCoreDbg.csproj" />
     <ProjectReference Include="../../../../vendor/debugger-libs/Mono.Debugging/Mono.Debugging.csproj" />

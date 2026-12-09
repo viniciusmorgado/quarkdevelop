@@ -5428,6 +5428,8 @@
     <InternalsVisibleTo Include="MonoDevelop.CSharpBinding" />
     <InternalsVisibleTo Include="MonoDevelop.CSharpBinding.Tests" />
     <InternalsVisibleTo Include="MonoDevelop.Debugger" />
+    <InternalsVisibleTo Include="MonoDevelop.Debugger.Gtk" />
+    <InternalsVisibleTo Include="MonoDevelop.Debugger.Modern" />
     <InternalsVisibleTo Include="MonoDevelop.DesignerSupport" />
     <InternalsVisibleTo Include="MonoDevelop.DesignerSupport.Gtk" />
     <InternalsVisibleTo Include="MonoDevelop.DotNetCore.Tests" />

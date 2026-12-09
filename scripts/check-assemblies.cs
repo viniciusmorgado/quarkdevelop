@@ -6,8 +6,9 @@
 //   - MonoDevelop.Core.dll or MonoDevelop.Ide.dll references a GTK or Avalonia assembly: the presentations live in
 //     Quark.Gtk and Quark.Modern;
 //   - Quark.Gtk.dll references Avalonia, or Quark.Modern.dll references GTK or Quark.Gtk;
-//   - the neutral part of a split add-in (CSharpBinding.Core, DesignerSupport, PackageManagement, DotNetCore, AspNetCore) references
-//     GTK, an X.Gtk assembly or Avalonia: its presentation lives in the X.Gtk add-in (ADR 0031).
+//   - the neutral part of a split add-in (CSharpBinding.Core, DesignerSupport, PackageManagement, DotNetCore, AspNetCore,
+//     Debugger) or a debugger engine (NetCoreDbg, VsCodeDebugProtocol) references GTK, an X.Gtk assembly or Avalonia: its
+//     presentation lives in the X.Gtk add-in (ADR 0031, ADR 0032).
 // Usage: dotnet scripts/check-assemblies.cs
 
 using System.Diagnostics.CodeAnalysis;
@@ -55,6 +56,9 @@ static bool IsGtk (string name, string[] gtk) => gtk.Contains (name) || name.End
 	("AddIns/MonoDevelop.PackageManagement/MonoDevelop.PackageManagement.dll", name => IsGtk (name, gtkAssemblies) || IsAvalonia (name), "neutral add-in (ADR 0031)"),
 	("AddIns/MonoDevelop.DotNetCore/MonoDevelop.DotNetCore.dll", name => IsGtk (name, gtkAssemblies) || IsAvalonia (name), "neutral add-in (ADR 0031)"),
 	("AddIns/MonoDevelop.AspNetCore/MonoDevelop.AspNetCore.dll", name => IsGtk (name, gtkAssemblies) || IsAvalonia (name), "neutral add-in (ADR 0031)"),
+	("AddIns/MonoDevelop.Debugger/MonoDevelop.Debugger.dll", name => IsGtk (name, gtkAssemblies) || IsAvalonia (name), "neutral add-in (ADR 0032)"),
+	("AddIns/MonoDevelop.Debugger.NetCoreDbg/MonoDevelop.Debugger.NetCoreDbg.dll", name => IsGtk (name, gtkAssemblies) || IsAvalonia (name), "debugger engine (ADR 0032)"),
+	("AddIns/MonoDevelop.Debugger.VsCodeDebugProtocol/MonoDevelop.Debugger.VsCodeDebugProtocol.dll", name => IsGtk (name, gtkAssemblies) || IsAvalonia (name), "debugger engine (ADR 0032)"),
 ];
 foreach (var (layer, forbidden, rule) in layers) {
 	var path = Path.Combine (build, layer);

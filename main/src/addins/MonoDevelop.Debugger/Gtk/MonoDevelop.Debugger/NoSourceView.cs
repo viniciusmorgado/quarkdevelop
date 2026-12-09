@@ -238,44 +238,6 @@ namespace MonoDevelop.Debugger
 			}
 		}
 
-		public static async Task<Document> DownloadAndOpenAsync (StackFrame frame)
-		{
-			var symbolCachePath = UserProfile.Current.CacheDir.Combine ("Symbols");
-			var sourceLink = frame.SourceLocation.SourceLink;
-
-			var pm = IdeApp.Workbench.ProgressMonitors.GetStatusProgressMonitor (
-				GettextCatalog.GetString ("Downloading {0}", sourceLink.Uri),
-				Stock.StatusDownload,
-				true
-			);
-
-			Document doc = null;
-			try {
-				var downloadLocation = sourceLink.GetDownloadLocation (symbolCachePath);
-				Directory.CreateDirectory (Path.GetDirectoryName (downloadLocation));
-				DocumentRegistry.SkipNextChange (downloadLocation);
-
-				var client = HttpClientProvider.CreateHttpClient (sourceLink.Uri);
-
-				using (var stream = await client.GetStreamAsync (sourceLink.Uri).ConfigureAwait (false)) {
-					using (var fs = new FileStream (downloadLocation, FileMode.Create))
-						await stream.CopyToAsync (fs).ConfigureAwait (false);
-				}
-
-				frame.UpdateSourceFile (downloadLocation);
-
-				int line = frame.SourceLocation.Line;
-
-				doc = await Runtime.RunInMainThread (() => IdeApp.Workbench.OpenDocument (downloadLocation, null, line, 1, OpenDocumentOptions.Debugger));
-			} catch (Exception ex) {
-				LoggingService.LogInternalError ("Error downloading SourceLink file", ex);
-			} finally {
-				pm.Dispose ();
-			}
-
-			return doc;
-		}
-
 		async void OnDownloadSourceClicked (object sender, EventArgs e)
 		{
 			if (downloading)
@@ -289,7 +251,7 @@ namespace MonoDevelop.Debugger
 					DebuggingService.SetUserOptions (options);
 				}
 
-				var doc = await DownloadAndOpenAsync (frame);
+				var doc = await SourceLinkDownloader.DownloadAndOpenAsync (frame);
 
 				if (doc != null) {
 					// close the NoSourceView document tab

@@ -56,6 +56,7 @@
     <ProjectReference Include="../../core/MonoDevelop.Ide/MonoDevelop.Ide.csproj" Private="false" />
     <ProjectReference Include="../../ui/Quark.Gtk/Quark.Gtk.csproj" Private="false" />
     <ProjectReference Include="../MonoDevelop.Debugger/MonoDevelop.Debugger.csproj" Private="false" />
+    <ProjectReference Include="../MonoDevelop.Debugger/Gtk/MonoDevelop.Debugger.Gtk.csproj" Private="false" />
     <ProjectReference Include="../../../vendor/debugger-libs/Mono.Debugging/Mono.Debugging.csproj" Private="false" />
     <ProjectReference Include="../../../vendor/xwt/Xwt/Xwt.csproj" Private="false" />
     <!-- Dropped: MonoDevelop.DesignerSupport and MonoDevelop.Refactoring (no code uses them). -->

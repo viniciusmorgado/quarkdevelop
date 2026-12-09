@@ -48,8 +48,8 @@ namespace MonoDevelop.Debugger
 {
 	class ExceptionCaughtDialog : Gtk.Window
 	{
-		static readonly Xwt.Drawing.Image WarningIconPixbuf = Xwt.Drawing.Image.FromResource ("toolbar-icon.png");
-		static readonly Xwt.Drawing.Image WarningIconPixbufInner = Xwt.Drawing.Image.FromResource ("exception-outline-16.png");
+		static readonly Xwt.Drawing.Image WarningIconPixbuf = Xwt.Drawing.Image.FromResource (typeof (DebuggingService), "toolbar-icon.png");
+		static readonly Xwt.Drawing.Image WarningIconPixbufInner = Xwt.Drawing.Image.FromResource (typeof (DebuggingService), "exception-outline-16.png");
 
 		readonly Dictionary<ExceptionInfo, ExceptionInfo> reverseInnerExceptions = new Dictionary<ExceptionInfo, ExceptionInfo> ();
 		readonly bool useNewTreeView = PropertyService.Get ("MonoDevelop.Debugger.UseNewTreeView", true);
@@ -1054,7 +1054,7 @@ namespace MonoDevelop.Debugger
 
 		public override Control CreateWidget ()
 		{
-			var icon = Xwt.Drawing.Image.FromResource ("lightning-16.png");
+			var icon = Xwt.Drawing.Image.FromResource (typeof (DebuggingService), "lightning-16.png");
 			var image = new Xwt.ImageView (icon).ToGtkWidget ();
 
 			var box = new HBox (false, 6) { Name = "exceptionCaughtButtonBox" };
@@ -1160,7 +1160,7 @@ namespace MonoDevelop.Debugger
 			var box = new EventBox ();
 			box.Name = "exceptionCaughtMiniButtonEventBox";
 			box.VisibleWindow = false;
-			var icon = Xwt.Drawing.Image.FromResource ("lightning-16.png");
+			var icon = Xwt.Drawing.Image.FromResource (typeof (DebuggingService), "lightning-16.png");
 			box.Add (new Xwt.ImageView (icon).ToGtkWidget ());
 			box.ButtonPressEvent += (o, e) => dlg.ShowButton ();
 			var eb = new PopoverWidget ();
@@ -1178,17 +1178,17 @@ namespace MonoDevelop.Debugger
 	{
 		public override bool KeyPress (KeyDescriptor descriptor)
 		{
-			if (DebuggingService.ExceptionCaughtMessage != null &&
-				!DebuggingService.ExceptionCaughtMessage.IsMinimized &&
-				DebuggingService.ExceptionCaughtMessage.File.CanonicalPath == new FilePath (DocumentContext.Name).CanonicalPath) {
+			if (GtkDebuggerPresenter.ExceptionCaughtMessage != null &&
+				!GtkDebuggerPresenter.ExceptionCaughtMessage.IsMinimized &&
+				GtkDebuggerPresenter.ExceptionCaughtMessage.File.CanonicalPath == new FilePath (DocumentContext.Name).CanonicalPath) {
 
 				if (descriptor.SpecialKey == SpecialKey.Escape) {
-					DebuggingService.ExceptionCaughtMessage.ShowMiniButton ();
+					GtkDebuggerPresenter.ExceptionCaughtMessage.ShowMiniButton ();
 					return true;
 				}
 
 				if (descriptor.SpecialKey == SpecialKey.Return) {
-					DebuggingService.ExceptionCaughtMessage.ShowDialog ();
+					GtkDebuggerPresenter.ExceptionCaughtMessage.ShowDialog ();
 					return false;
 				}
 			}

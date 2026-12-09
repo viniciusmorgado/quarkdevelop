@@ -50,7 +50,7 @@ namespace MonoDevelop.Debugger.Viewers
 		public void Show (ObjectValue val)
 		{
 			value = val;
-			visualizers = new List<ValueVisualizer> (DebuggingService.GetValueVisualizers (val));
+			visualizers = new List<ValueVisualizer> (GtkDebuggerPresenter.GetValueVisualizers (val));
 			visualizers.Sort ((v1, v2) => string.Compare (v1.Name, v2.Name, StringComparison.CurrentCultureIgnoreCase));
 			buttons = new List<ToggleButton> ();
 

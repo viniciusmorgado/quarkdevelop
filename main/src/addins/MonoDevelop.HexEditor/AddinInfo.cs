@@ -16,3 +16,4 @@ using Mono.Addins.Description;
 [assembly:AddinDependency ("Quark.Gtk", MonoDevelop.BuildInfo.Version)]
 [assembly:AddinDependency ("AssemblyBrowser", MonoDevelop.BuildInfo.Version)]
 [assembly:AddinDependency ("Debugger", MonoDevelop.BuildInfo.Version)]
+[assembly:AddinDependency ("Debugger.Gtk", MonoDevelop.BuildInfo.Version)]
