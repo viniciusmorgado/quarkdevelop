@@ -93,9 +93,9 @@ process. To use netcoredbg from Rider, run `dotnet scripts/debug.cs` in its term
 The Flatpak bundles ([ADR 0022](../adr/0022-flatpak.md), [ADR 0031](../adr/0031-avalonia-presentation.md)), one per
 edition (`gtk`, GTK Legacy, and `modern`), are built with flatpak-builder from the Flatpak files
 (manifest, desktop entry, AppStream metadata, MIME types, launcher). The "Flatpak files" step of
-`.github/workflows/release.yml` writes them to `out/flatpak-files`; to build the bundle locally, run that step's
-script from the checkout root first. The Flathub runtimes (GNOME 51 and the .NET 10 SDK extension, about 3 GB on
-first use), the build cache and the test installation live in `~/.cache/monodevelop/flatpak` (`MD_FLATPAK_STORE`
+`.github/workflows/release.yml` writes them to `out/flatpak-files`; `package-flatpak.cs` runs that step's script
+first, so a local bundle always uses the manifests of the checkout. The Flathub runtimes (GNOME 51 and the .NET 10
+SDK extension, about 3 GB on first use), the build cache and the test installation live in `~/.cache/monodevelop/flatpak` (`MD_FLATPAK_STORE`
 overrides it). Your own flatpak installation is not touched.
 
 ```bash

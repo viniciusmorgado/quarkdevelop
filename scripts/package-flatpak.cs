@@ -11,7 +11,8 @@
 //   out/payload-<edition>/                    main/build pruned to the edition (the payload filter of the workflow)
 //   out/flatpak/                              logs and validator output
 // The Flatpak files (the editions, their manifests, desktop entries, AppStream metadata, MIME types and launchers, and
-// the payload filter) are written to out/flatpak-files by the "Flatpak files" step of the release workflow. The Flathub runtimes, the flatpak-builder cache and the build directory
+// the payload filter) are written to out/flatpak-files first, by the script of the "Flatpak files" step of the release
+// workflow, so the bundles always use the manifests of this checkout. The Flathub runtimes, the flatpak-builder cache and the build directory
 // live in ~/.cache/monodevelop/flatpak (MD_FLATPAK_STORE overrides), never in the host's flatpak installation.
 // Needs flatpak, flatpak-builder, desktop-file-validate and appstreamcli (dotnet scripts/setup.cs lists what is missing).
 
@@ -44,18 +45,26 @@ foreach (var argument in args) {
 
 if (FindTool ("flatpak-builder") == null)
 	Die ("flatpak-builder not found; install it (dotnet scripts/setup.cs lists the packages)");
-if (!File.Exists (editionsFile))
-	Die ($"{editionsFile} not found: the release workflow writes the Flatpak files");
-var editions = File.ReadAllLines (editionsFile)
-	.Select (line => line.Split (' ', StringSplitOptions.RemoveEmptyEntries))
-	.Where (fields => fields.Length == 2)
-	.Select (fields => (Name: fields[0], AppId: fields[1]))
-	.ToList ();
 Directory.CreateDirectory (store);
 Directory.CreateDirectory (work);
 var all = Stopwatch.StartNew ();
 var timings = Path.Combine (work, "timings.txt");
 File.WriteAllText (timings, "");
+
+// 0. The Flatpak files of this checkout: the script of the "Flatpak files" step of the release workflow, run from the
+// checkout root with the shell options of a GitHub Actions bash step. Files left by an older checkout are removed first.
+Timed ("flatpak-files", () => {
+	var script = Path.Combine (work, "flatpak-files.sh");
+	File.WriteAllText (script, WorkflowStepScript (Path.Combine (root, ".github", "workflows", "release.yml"), "Flatpak files"));
+	if (Directory.Exists (files))
+		Directory.Delete (files, true);
+	return Run (["bash", "--noprofile", "--norc", "-eo", "pipefail", script], null);
+});
+var editions = File.ReadAllLines (editionsFile)
+	.Select (line => line.Split (' ', StringSplitOptions.RemoveEmptyEntries))
+	.Where (fields => fields.Length == 2)
+	.Select (fields => (Name: fields[0], AppId: fields[1]))
+	.ToList ();
 
 // 1. The IDE (Release). ContinuousIntegrationBuild maps the source and PDB paths to /_/: the bundle must not carry the
 // path of the checkout it was built from.
@@ -229,6 +238,31 @@ int Flatpak (IReadOnlyList<string> command) => Run (command, FlatpakEnvironment 
 // /_/... when the script is compiled with ContinuousIntegrationBuild=true (package-flatpak.cs sets it for build.cs).
 static string RepoRoot () => Path.GetFullPath (Path.Combine (AppContext.GetData ("EntryPointFileDirectoryPath") as string
 	?? throw new InvalidOperationException ("run the script as a file-based app: dotnet scripts/<name>.cs"), ".."));
+
+// The script of a workflow step: the block after "run: |" of the step with that name, without its indentation.
+static string WorkflowStepScript (string workflow, string name)
+{
+	var lines = File.ReadAllLines (workflow);
+	var step = Array.FindIndex (lines, line => line.Trim () == "- name: " + name);
+	var run = step < 0 ? -1 : Array.FindIndex (lines, step + 1, line => line.Trim () == "run: |");
+	if (run < 0)
+		throw new InvalidOperationException ($"{workflow} has no \"{name}\" step with a run block");
+	var indent = -1;
+	var script = new StringBuilder ();
+	foreach (var line in lines.Skip (run + 1)) {
+		if (line.Trim ().Length == 0) {
+			script.Append ('\n');
+			continue;
+		}
+		var lineIndent = line.Length - line.TrimStart ().Length;
+		if (indent < 0)
+			indent = lineIndent;
+		if (lineIndent < indent)
+			break;
+		script.Append (line[indent..]).Append ('\n');
+	}
+	return script.ToString ();
+}
 
 // An environment variable, unset when empty (as ${NAME:-default} in a shell).
 static string? Env (string name) => Environment.GetEnvironmentVariable (name) is { Length: > 0 } value ? value : null;
