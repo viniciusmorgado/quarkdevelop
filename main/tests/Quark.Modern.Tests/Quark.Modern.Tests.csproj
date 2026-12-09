@@ -1,8 +1,8 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <!--
     Tests of the Avalonia presentation layer (ADR 0031): the design tokens, the key mapping to the IDE's key bindings,
-    the Structure outline, brace folding and the Roslyn classification of the editor. The tokens load in a headless
-    Avalonia session; nothing needs a display.
+    the Structure outline, brace folding, the Roslyn classification of the editor and the Modern debugger (breakpoint
+    margin, value tree, debug pads). The tokens load in a headless Avalonia session; nothing needs a display.
   -->
   <PropertyGroup>
     <AssemblyName>Quark.Modern.Tests</AssemblyName>
@@ -16,6 +16,9 @@
     <ProjectReference Include="../../src/core/MonoDevelop.Core/MonoDevelop.Core.csproj" />
     <ProjectReference Include="../../src/core/MonoDevelop.Ide/MonoDevelop.Ide.csproj" />
     <ProjectReference Include="../../src/ui/Quark.Modern/Quark.Modern.csproj" />
+    <ProjectReference Include="../../src/addins/MonoDevelop.Debugger/MonoDevelop.Debugger.csproj" />
+    <ProjectReference Include="../../src/addins/MonoDevelop.Debugger/Modern/MonoDevelop.Debugger.Modern.csproj" />
+    <ProjectReference Include="../../vendor/debugger-libs/Mono.Debugging/Mono.Debugging.csproj" />
   </ItemGroup>
 
   <ItemGroup>

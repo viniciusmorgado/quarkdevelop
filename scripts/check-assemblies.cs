@@ -8,7 +8,8 @@
 //   - Quark.Gtk.dll references Avalonia, or Quark.Modern.dll references GTK or Quark.Gtk;
 //   - the neutral part of a split add-in (CSharpBinding.Core, DesignerSupport, PackageManagement, DotNetCore, AspNetCore,
 //     Debugger) or a debugger engine (NetCoreDbg, VsCodeDebugProtocol) references GTK, an X.Gtk assembly or Avalonia: its
-//     presentation lives in the X.Gtk add-in (ADR 0031, ADR 0032).
+//     presentation lives in the X.Gtk add-in (ADR 0031, ADR 0032);
+//   - MonoDevelop.Debugger.Modern.dll references GTK or an X.Gtk assembly (ADR 0032).
 // Usage: dotnet scripts/check-assemblies.cs
 
 using System.Diagnostics.CodeAnalysis;
@@ -59,6 +60,7 @@ static bool IsGtk (string name, string[] gtk) => gtk.Contains (name) || name.End
 	("AddIns/MonoDevelop.Debugger/MonoDevelop.Debugger.dll", name => IsGtk (name, gtkAssemblies) || IsAvalonia (name), "neutral add-in (ADR 0032)"),
 	("AddIns/MonoDevelop.Debugger.NetCoreDbg/MonoDevelop.Debugger.NetCoreDbg.dll", name => IsGtk (name, gtkAssemblies) || IsAvalonia (name), "debugger engine (ADR 0032)"),
 	("AddIns/MonoDevelop.Debugger.VsCodeDebugProtocol/MonoDevelop.Debugger.VsCodeDebugProtocol.dll", name => IsGtk (name, gtkAssemblies) || IsAvalonia (name), "debugger engine (ADR 0032)"),
+	("AddIns/MonoDevelop.Debugger/MonoDevelop.Debugger.Modern.dll", name => IsGtk (name, gtkAssemblies), "the Modern debugger does not use GTK (ADR 0032)"),
 ];
 foreach (var (layer, forbidden, rule) in layers) {
 	var path = Path.Combine (build, layer);

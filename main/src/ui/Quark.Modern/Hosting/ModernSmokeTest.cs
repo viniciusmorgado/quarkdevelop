@@ -186,6 +186,12 @@ namespace Quark.Modern.Hosting
 			if (errors > 0)
 				return (ExitBuildErrors, errors + " build errors");
 
+			if (Environment.GetEnvironmentVariable ("MD_SMOKE_DEBUG") == "1") {
+				var debugFailure = await CheckDebuggingAsync (sln);
+				if (debugFailure != null)
+					return (ExitFailure, "debugging: " + debugFailure);
+			}
+
 			if (Environment.GetEnvironmentVariable ("MD_SMOKE_RUN") == "1") {
 				var runFailure = await RunStartupProjectAsync (sln);
 				await SaveScreenshotAsync ("run.png");
@@ -403,6 +409,126 @@ namespace Quark.Modern.Hosting
 					operation.Cancel ();
 				await Task.WhenAny (operation.Task, Task.Delay (10000));
 			}
+		}
+
+		async Task<string> CheckDebuggingAsync (Solution sln)
+		{
+			var service = AppDomain.CurrentDomain.GetAssemblies ()
+				.Select (a => a.GetType ("MonoDevelop.Debugger.DebuggingService"))
+				.FirstOrDefault (t => t != null);
+			if (service == null)
+				return "the debugger add-in is not loaded";
+			bool State (string name) => (bool)service.GetProperty (name).GetValue (null);
+
+			var name = Environment.GetEnvironmentVariable ("MD_SMOKE_RUN_PROJECT");
+			var project = (name == null ? null : sln.GetAllProjects ().FirstOrDefault (p => p.Name == name))
+				?? sln.StartupItem as Project ?? sln.GetAllProjects ().FirstOrDefault ();
+			var program = project?.Files.FirstOrDefault (f => f.FilePath.FileName == "Program.cs");
+			if (program == null)
+				return "the startup project has no Program.cs";
+			if (!int.TryParse (Environment.GetEnvironmentVariable ("MD_SMOKE_DEBUG_LINE"), out var line) || line < 1)
+				line = 1;
+			foreach (var configuration in project.GetRunConfigurations ().OfType<ProcessRunConfiguration> ())
+				configuration.ExternalConsole = false;
+
+			await IdeApp.Workbench.OpenDocument (program.FilePath, project, line, 1);
+			CodeEditor editor = null;
+			for (var i = 0; i < 300 && (editor = ActiveEditor (program.FilePath)) == null; i++)
+				await Task.Delay (100);
+			if (editor == null)
+				return "could not open " + program.FilePath;
+			editor.TextArea.Caret.Line = line;
+			editor.Focus ();
+			if (!IdeApp.CommandService.DispatchCommand ("MonoDevelop.Debugger.DebugCommands.ToggleBreakpoint"))
+				return "the Toggle Breakpoint command is not available";
+			var breakpoints = service.GetProperty ("Breakpoints").GetValue (null);
+			var atLine = (System.Collections.ICollection)breakpoints.GetType ()
+				.GetMethod ("GetBreakpointsAtFileLine", new[] { typeof (string), typeof (int) })
+				.Invoke (breakpoints, new object[] { (string)program.FilePath, line });
+			if (atLine.Count != 1)
+				return $"Toggle Breakpoint set {atLine.Count} breakpoints at line {line}";
+			LoggingService.LogInfo ("Smoke test: breakpoint set at {0}:{1}", program.FilePath.FileName, line);
+
+			if (!IdeApp.CommandService.DispatchCommand ("MonoDevelop.Debugger.DebugCommands.Debug"))
+				return "the Debug command is not available";
+			for (var i = 0; i < 900 && !State ("IsPaused"); i++)
+				await Task.Delay (100);
+			if (!State ("IsPaused"))
+				return "the debugger did not stop at the breakpoint";
+			for (var i = 0; i < 100 && ActiveEditor (program.FilePath)?.TextArea.Caret.Line != line; i++)
+				await Task.Delay (100);
+			editor = ActiveEditor (program.FilePath);
+			if (editor?.TextArea.Caret.Line != line)
+				return $"stopped, but the active document is {IdeApp.Workbench.ActiveDocument?.FileName.ToString () ?? "none"}:{editor?.TextArea.Caret.Line}";
+			var workbench = ModernWorkbench.Instance;
+			if (workbench.CurrentLayout != "Debug" || !workbench.Toolbar.IsCommandBarVisible ("Debug"))
+				return $"paused, but the layout is {workbench.CurrentLayout} and the debug toolbar is {(workbench.Toolbar.IsCommandBarVisible ("Debug") ? "shown" : "hidden")}";
+			LoggingService.LogInfo ("Smoke test: the debugger stopped at the breakpoint {0}:{1}", program.FilePath.FileName, line);
+
+			var localsPad = IdeApp.Workbench.Pads.FirstOrDefault (p => p.Id == "MonoDevelop.Debugger.LocalsPad");
+			if (localsPad == null)
+				return "no Locals pad";
+			localsPad.BringToFront (true);
+			var locals = Array.Empty<string> ();
+			for (var i = 0; i < 100 && (locals = PadRows (localsPad.Content)).Length == 0; i++)
+				await Task.Delay (100);
+			LoggingService.LogInfo ("Smoke test: Locals shows {0}", string.Join (", ", locals));
+			if (locals.Length == 0)
+				return "the Locals pad is empty";
+			await Task.Delay (1000);
+			await SaveScreenshotAsync ("debug.png");
+
+			if (!IdeApp.CommandService.DispatchCommand ("MonoDevelop.Debugger.DebugCommands.StepOver"))
+				return "the Step Over command is not available";
+			int? stepped = null;
+			for (var i = 0; i < 300; i++) {
+				if (!State ("IsDebugging"))
+					break;
+				stepped = State ("IsPaused") ? ActiveEditor (program.FilePath)?.TextArea.Caret.Line : null;
+				if (stepped != null && stepped != line)
+					break;
+				await Task.Delay (100);
+			}
+			LoggingService.LogInfo ("Smoke test: Step Over {0}", State ("IsDebugging") ? "stopped at line " + stepped : "ran to the end of the program");
+			if (State ("IsDebugging") && (stepped == null || stepped == line))
+				return "Step Over did not move from line " + line;
+
+			if (State ("IsDebugging") && !IdeApp.CommandService.DispatchCommand ("MonoDevelop.Debugger.DebugCommands.Continue"))
+				return "the Continue command is not available";
+			for (var i = 0; i < 600 && State ("IsDebugging"); i++)
+				await Task.Delay (100);
+			if (State ("IsDebugging"))
+				return "the debug session did not end";
+			var expected = Environment.GetEnvironmentVariable ("MD_SMOKE_DEBUG_EXPECT") ?? "Hello, MonoDevelop!";
+			string output = null;
+			for (var i = 0; i < 50 && (output = OutputText (ModernProgressMonitorManager.ApplicationOutputId))?.Contains (expected, StringComparison.Ordinal) != true; i++)
+				await Task.Delay (100);
+			if (output?.Contains (expected, StringComparison.Ordinal) != true)
+				return $"the application output does not contain \"{expected}\": {output}";
+			for (var i = 0; i < 50 && (workbench.CurrentLayout == "Debug" || workbench.Toolbar.IsCommandBarVisible ("Debug")); i++)
+				await Task.Delay (100);
+			if (workbench.CurrentLayout == "Debug" || workbench.Toolbar.IsCommandBarVisible ("Debug"))
+				return "the session ended, but the debug layout is still shown";
+			LoggingService.LogInfo ("Smoke test: the debug session ended; the application wrote \"{0}\"", expected);
+			return null;
+		}
+
+		static CodeEditor ActiveEditor (FilePath file)
+		{
+			var document = IdeApp.Workbench.ActiveDocument;
+			return document?.FileName == file ? document.GetContent<CodeEditor> () : null;
+		}
+
+		static string[] PadRows (object padContent)
+		{
+			var list = padContent?.GetType ().GetProperty ("List")?.GetValue (padContent);
+			if (list?.GetType ().GetProperty ("Rows")?.GetValue (list) is not System.Collections.IEnumerable rows)
+				return Array.Empty<string> ();
+			return rows.Cast<object> ()
+				.Select (row => row.GetType ().GetProperty ("Node")?.GetValue (row))
+				.Where (node => node != null)
+				.Select (node => node.GetType ().GetProperty ("Name")?.GetValue (node) + " = " + node.GetType ().GetProperty ("Value")?.GetValue (node))
+				.ToArray ();
 		}
 
 		static string OutputText (string typeTag) => IdeApp.Workbench.Pads
