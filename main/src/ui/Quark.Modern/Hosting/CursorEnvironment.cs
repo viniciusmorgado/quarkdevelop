@@ -38,6 +38,9 @@ namespace Quark.Modern.Hosting
 
 		public static void Apply ()
 		{
+			// The XCURSOR variables are read by X11 and XWayland only; libc.so.6 does not exist on macOS.
+			if (!OperatingSystem.IsLinux ())
+				return;
 			var desktop = Environment.GetEnvironmentVariable ("XDG_CURRENT_DESKTOP");
 			var (size, theme) = Resolve (desktop, IsKde (desktop) ? ReadKdeInputSettings () : null);
 			SetIfUnset ("XCURSOR_SIZE", size);
