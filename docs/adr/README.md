@@ -38,3 +38,4 @@ migration documents that were later removed from the repository (`specs/`, `docs
 | [0029](0029-aspnetcore-addin.md) | ASP.NET Core add-in in the Linux build | Accepted |
 | [0030](0030-presentation-layer.md) | GTK presentation layer in `main/src/ui/Quark.Gtk` | Accepted |
 | [0031](0031-avalonia-presentation.md) | Avalonia presentation layer in `main/src/ui/Quark.Modern` | Accepted |
+| [0032](0032-debugger-presentations.md) | Debugger split into a neutral add-in and one add-in per presentation | Accepted |

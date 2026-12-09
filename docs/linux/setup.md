@@ -68,7 +68,8 @@ MonoDevelop debugs .NET programs, and is debugged itself, with
 Microsoft products, so VS Code OSS / VSCodium use netcoredbg as well.
 
 **Inside the IDE.** *Run > Start Debugging* on a .NET project uses the `.NET Debugger (netcoredbg)` engine.
-It finds netcoredbg on `PATH`, or at the path in the `MonoDevelop.Debugger.NetCoreDbg.Path` property.
+It finds netcoredbg on `PATH`, or at the path in the `MonoDevelop.Debugger.NetCoreDbg.Path` property. Both
+interfaces debug ([ADR 0032](../adr/0032-debugger-presentations.md)), and both Flatpaks include netcoredbg.
 
 **Command line.** `debug.cs` starts the IDE or mdtool under netcoredbg's command-line interface
 (`break`, `run`, `bt`, `print`, `next`; `help` lists the commands):

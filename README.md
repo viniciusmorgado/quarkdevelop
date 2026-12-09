@@ -17,8 +17,8 @@ builds and debugs SDK-style .NET projects with the installed .NET SDK and netcor
 supported.
 
 A second interface, **QuarkDevelop Modern**, is built on Avalonia and runs the same IDE core next to the GTK one
-([ADR 0031](docs/adr/0031-avalonia-presentation.md)). It is a preview: it opens, edits, builds and runs C# projects,
-while the debugger, version control and the other GTK-only add-ins are not in it yet. Each release ships two Flatpaks,
+([ADR 0031](docs/adr/0031-avalonia-presentation.md)). It is a preview: it opens, edits, builds, runs and debugs C#
+projects, while version control and the other GTK-only add-ins are not in it yet. Each release ships two Flatpaks,
 **GTK Legacy** (`monodevelop-gtk.flatpak`) and **Modern** (`monodevelop-modern.flatpak`), which install side by side.
 
 <p align="center">
@@ -76,6 +76,7 @@ QuarkDevelop is licensed under the [MIT license](LICENSE), like almost all of th
 carries its own license header, and a few keep another license, whose text is in [`LICENSES/`](LICENSES/):
 [LGPL 2.1](LICENSES/LGPL-2.1.txt) for some workbench shell files, [GPL 2.0](LICENSES/GPL-2.0.txt) for two XML schemas of
 the Xml add-in (`appconfig.xsd`, `manifest.xsd`) and [Apache 2.0](LICENSES/Apache-2.0.txt) for code taken from NuGet and
-other .NET projects. Each of these files points to its license text. Vendored components record their licenses in
+other .NET projects. Each of these files points to its license text. The Flatpaks also ship netcoredbg, the debug
+adapter, under its [MIT license](LICENSES/netcoredbg-MIT.txt). Vendored components record their licenses in
 `main/vendor/*/UPSTREAM.md`.
 Authors are listed in [`docs/monodevelop/AUTHORS`](docs/monodevelop/AUTHORS).

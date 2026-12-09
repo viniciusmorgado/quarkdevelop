@@ -4,7 +4,7 @@
 // add-in manifest type check, tests with coverage, vulnerability audit, mdtool smoke (build linux-smoke/Hello and
 // linux-smoke/Modern and run them),
 // GUI smoke (the IDE's --smoke-test under Xvfb and Wayland: Smoke.sln, the Broken project, the C# 8 to 14 Modern.sln and a
-// debug session of Smoke.sln stopped at a breakpoint).
+// debug session of Smoke.sln stopped at a breakpoint), and a debug session of Smoke.sln in the Modern interface.
 // Writes out/ci/summary.txt (step, status, seconds) and fails when the total exceeds the budget of 15 minutes
 // (MD_CI_BUDGET_SECONDS overrides). Needs Xvfb, Weston and ImageMagick (dotnet scripts/setup.cs lists what is missing).
 // Usage: dotnet scripts/ci.cs
@@ -42,6 +42,7 @@ Step ("gui-smoke", GuiSmoke);
 Step ("gui-smoke-debug", GuiSmokeDebug);
 Step ("gui-smoke-errors", GuiSmokeErrors);
 Step ("gui-smoke-modern", GuiSmokeModern);
+Step ("modern-smoke-debug", ModernSmokeDebug);
 Step ("wayland-smoke", WaylandSmoke);
 
 var total = (int)all.Elapsed.TotalSeconds;
@@ -178,6 +179,27 @@ bool GuiSmokeDebug (StreamWriter log)
 		Directory.Delete (copy, true);
 	}
 	return IdeLog ("gui-smoke-debug").Contains ("the debugger stopped at the breakpoint") && status == 0;
+}
+
+bool ModernSmokeDebug (StreamWriter log)
+{
+	// ADR 0032: the Modern interface debugs Hello (Smoke.sln) with netcoredbg: a breakpoint on the first line of
+	// Program.cs, Locals, Step Over and the end of the session, without loading any GTK assembly.
+	var copy = SmokeCopy ();
+	int status;
+	try {
+		var environment = SmokeEnvironment (copy, "modern-smoke-debug");
+		environment["QUARK_UI"] = "modern";
+		environment["MD_SMOKE_DEBUG"] = "1";
+		status = RunToWriter ([.. xvfb, "dotnet", ide, "--ui=modern", "--smoke-test", "-no-redirect", Path.Combine (copy, "Smoke.sln")], log, environment);
+	} finally {
+		Directory.Delete (copy, true);
+	}
+	var ideLog = IdeLog ("modern-smoke-debug");
+	return ideLog.Contains ("the debugger stopped at the breakpoint Program.cs:1")
+		&& ideLog.Contains ("the debug session ended")
+		&& ScreenshotHasContent (Path.Combine (ci, "modern-smoke-debug", "debug.png"))
+		&& status == 0;
 }
 
 bool GuiSmokeErrors (StreamWriter log)

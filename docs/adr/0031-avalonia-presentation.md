@@ -47,7 +47,7 @@ release publishes both.
   assembly and move pads, dialogs, option panels and their handlers to a separate add-in, `X.Gtk`, in a `Gtk/` folder,
   built into the same add-in directory and depending on `Quark.Gtk`. `DotNetCore` depends on `CSharpBinding.Core`
   instead of `CSharpBinding`. The other add-ins with a user interface (`CSharpBinding`, `SourceEditor2`,
-  `Refactoring`, `Debugger`, `UnitTesting`, `VersionControl`, `Xml`, `AspNetCore`, `FSharpBinding` and others) stay
+  `Refactoring`, `UnitTesting`, `VersionControl`, `Xml`, `AspNetCore`, `FSharpBinding` and others) stay
   GTK-only for now; in Modern the variant filter disables them.
 - **Xwt engine.** `Quark.Modern.Drawing.AvaloniaEngine` is an Xwt `ToolkitEngineBackend` over the Avalonia dispatcher
   and Skia: it provides the image, font, desktop, window, image builder, drawing context and text layout backends
@@ -84,3 +84,8 @@ release publishes both.
 - Good: the application layer and the split add-ins are checked to compile and load without GTK.
 - Bad: two presentations to maintain, and add-ins that are GTK-only are missing from Modern until they are split.
 - Bad: Modern runs on XWayland under a Wayland session.
+
+**Amendment (2026-12-09): the debugger.** `Debugger` is split like the other add-ins, into a neutral add-in,
+`Debugger.Gtk` and `Debugger.Modern`, so the Modern interface debugs with netcoredbg
+([ADR 0032](0032-debugger-presentations.md)). Code editor extensions (`/MonoDevelop/Modern/CodeEditor/Extensions`),
+layouts and command bars are part of the Modern shell.

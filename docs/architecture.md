@@ -79,8 +79,9 @@ add-in loaded in the default `AssemblyLoadContext` ([ADR 0006](adr/0006-mono-add
   which registers the C# project type without any GUI.
 - A root add-in declares its presentation with `AddinProperty ("PresentationLayer", "Gtk" | "Modern")`. At startup
   `AddinVariantFilter` disables the other presentation and every add-in that depends on it, so the GTK-only add-ins
-  (`CSharpBinding`, `SourceEditor2`, `Debugger`, `VersionControl`, …) do not load in Modern. `DesignerSupport`,
-  `PackageManagement` and `DotNetCore` are split into a neutral add-in and an `X.Gtk` add-in.
+  (`CSharpBinding`, `SourceEditor2`, `VersionControl`, …) do not load in Modern. `DesignerSupport`,
+  `PackageManagement`, `DotNetCore` and `Debugger` are split into a neutral add-in and an `X.Gtk` add-in; `Debugger`
+  also has a `Debugger.Modern` add-in ([ADR 0032](adr/0032-debugger-presentations.md)).
 - Each host keeps its own add-in registry, and the IDE one per presentation. Test hosts keep theirs under
   `main/tests/config/<host>`.
 - Assemblies are resolved from the application directory

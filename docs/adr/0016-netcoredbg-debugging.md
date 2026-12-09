@@ -67,3 +67,8 @@ through `pipeTransport`), see `docs/linux/setup.md`.
 `~/.cache/monodevelop/tools`, linked from `~/.local/bin`; the IDE still takes it from the property or from `PATH`.
 MonoDevelop itself is debugged with `dotnet scripts/debug.cs -- ide|mdtool`. The repository has no
 `.vscode/launch.json`; `docs/linux/setup.md` describes a `pipeTransport` configuration.
+
+**Amendment (2026-12-09): netcoredbg in the Flatpaks and in Modern.** Both Flatpak editions ship the pinned release
+in `/app/lib/netcoredbg`, linked from `/app/bin/netcoredbg`, where the `PATH` lookup finds it. `MonoDevelop.Debugger`
+no longer depends on GTK, so this engine also loads in the Modern interface
+([ADR 0032](0032-debugger-presentations.md)).

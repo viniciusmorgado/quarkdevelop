@@ -37,7 +37,7 @@ distribution packages of MonoDevelop 8.6:
   MonoDevelop profile in `~/.config/MonoDevelop`.
 - File associations: C# files, `.sln` and `.csproj`. The legacy MonoDevelop (`.mds`, `.mdp`),
   SharpDevelop (`.prjx`, `.cmbx`), VB.NET and ASP.NET Web Forms MIME types are no longer registered.
-- No external terminal for "Run in external console", no netcoredbg debugger yet (T112).
+- No external terminal for "Run in external console". netcoredbg is included, in both bundles.
 - Each release ships two bundles: `monodevelop-gtk.flatpak` (GTK Legacy, the app id above) replaces
   `monodevelop.flatpak`, and `monodevelop-modern.flatpak` installs the Modern interface as
   `io.github.viniciusmorgado.MonoDevelop.Modern`, with its own settings directory.

@@ -139,9 +139,9 @@ jobs:
           #
           # A "binary" manifest: the IDE is built beforehand by the release workflow (Release -> main/build), pruned to
           # the edition's payload (out/payload-@EDITION@) and copied in as a directory source, so
-          # flatpak-builder never needs network access or a NuGet restore. The .NET 10 SDK of the
-          # org.freedesktop.Sdk.Extension.dotnet10 extension is copied into /app/lib/dotnet: it runs the IDE and
-          # builds user projects (MSBuild and NuGet are loaded from it, ADR 0008 and ADR 0020).
+          # flatpak-builder needs no NuGet restore; its only download is the pinned, checksummed netcoredbg archive.
+          # The .NET 10 SDK of the org.freedesktop.Sdk.Extension.dotnet10 extension is copied into /app/lib/dotnet: it
+          # runs the IDE and builds user projects (MSBuild and NuGet are loaded from it, ADR 0008 and ADR 0020).
 
           id: @APP_ID@
           runtime: org.gnome.Platform
@@ -184,6 +184,26 @@ jobs:
                     mkdir -p "/app/lib/dotnet/metadata/workloads/$band"
                     touch "/app/lib/dotnet/metadata/workloads/$band/userlocal"
                   done
+
+            # netcoredbg, the debug adapter of the IDE (ADR 0016, ADR 0032), pinned like scripts/setup.cs:
+            # /app/bin is on the PATH, where NetCoreDbgLocator finds it.
+            - name: netcoredbg
+              buildsystem: simple
+              sources:
+                - type: archive
+                  url: https://github.com/Samsung/netcoredbg/releases/download/3.2.0-1092/netcoredbg-linux-amd64.tar.gz
+                  sha256: 080eb3b2d2152465f599d3b33d1ee6e747794e11cc0a3773ec689f5e5f2c5afa
+                  only-arches:
+                    - x86_64
+                - type: archive
+                  url: https://github.com/Samsung/netcoredbg/releases/download/3.2.0-1092/netcoredbg-linux-arm64.tar.gz
+                  sha256: 065ff49badec8a695dbea2de6ab6a330c774a191e426a217ab8cc05250627ccb
+                  only-arches:
+                    - aarch64
+              build-commands:
+                - mkdir -p /app/lib/netcoredbg /app/bin
+                - cp -a . /app/lib/netcoredbg/
+                - ln -s ../lib/netcoredbg/netcoredbg /app/bin/netcoredbg
 
             - name: monodevelop
               buildsystem: simple
