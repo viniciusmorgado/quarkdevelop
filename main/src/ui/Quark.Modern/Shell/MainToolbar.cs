@@ -69,7 +69,7 @@ namespace Quark.Modern.Shell
 			left.Children.Add (CommandButton ("rebuild", ProjectCommands.RebuildSolution, GettextCatalog.GetString ("Rebuild")));
 			left.Children.Add (CommandButton ("clean", ProjectCommands.CleanSolution, GettextCatalog.GetString ("Clean")));
 			left.Children.Add (Separator ());
-			left.Children.Add (SplitButton ("run", ProjectCommands.Run, GettextCatalog.GetString ("Run"), ProjectCommands.Run, ProjectCommands.BuildSolution, ProjectCommands.Stop));
+			left.Children.Add (SplitButton ("run", ProjectCommands.Run, GettextCatalog.GetString ("Run"), ProjectCommands.Run, DebugCommand, RunWithMenu (), Command.Separator, ProjectCommands.BuildSolution, ProjectCommands.Stop));
 			left.Children.Add (CommandButton ("debug", DebugCommand, GettextCatalog.GetString ("Debug")));
 			left.Children.Add (configurations);
 			left.Children.Add (targets);
@@ -157,11 +157,22 @@ namespace Quark.Modern.Shell
 			};
 			arrow.Click += (sender, args) => {
 				var set = new CommandEntrySet ();
-				foreach (var id in menuCommands)
-					set.AddItem (id);
+				foreach (var item in menuCommands) {
+					if (item is CommandEntry entry)
+						set.Add (entry);
+					else
+						set.AddItem (item);
+				}
 				CommandMenus.ShowContextMenu (IdeApp.CommandService, arrow, default, set, CommandMenus.CommandTarget);
 			};
 			return new StackPanel { Orientation = Orientation.Horizontal, Children = { main, arrow } };
+		}
+
+		static CommandEntrySet RunWithMenu ()
+		{
+			var runWith = new CommandEntrySet (GettextCatalog.GetString ("Run With"), null);
+			runWith.AddItem (ProjectCommands.RunWithList);
+			return runWith;
 		}
 
 		ToggleButton DockToggle (string icon, DockSide side, string tooltip)
