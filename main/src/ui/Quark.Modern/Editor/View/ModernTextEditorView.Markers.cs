@@ -29,7 +29,12 @@ using System.Linq;
 using System.Text;
 using System.Threading;
 using System.Threading.Tasks;
+using Avalonia.Input;
+using Avalonia.Interactivity;
+using AvaloniaEdit.Rendering;
 using MonoDevelop.Components;
+using MonoDevelop.Core;
+using KeyModifiers = Avalonia.Input.KeyModifiers;
 using MonoDevelop.Core.Text;
 using MonoDevelop.Ide.Editor;
 using MonoDevelop.Ide.Editor.Extension;
@@ -43,6 +48,106 @@ namespace Quark.Modern.Editor
 		readonly List<ModernLineMarker> lineMarkers = new List<ModernLineMarker> ();
 		readonly List<ITextSegmentMarker> segmentMarkers = new List<ITextSegmentMarker> ();
 		readonly List<ITooltipProvider> tooltipProviders = new List<ITooltipProvider> ();
+		MarkerRenderer markerRenderer;
+		GrayOutTransformer grayOut;
+		ModernSegmentMarker hoveredMarker;
+
+		internal ModernLinkMarker HoveredLink => hoveredMarker as ModernLinkMarker;
+
+		internal MonoDevelop.Ide.Editor.Highlighting.EditorTheme EditorTheme => colorizer.ColorTheme;
+
+		void InitializeMarkers ()
+		{
+			markerRenderer = new MarkerRenderer (this, new MarkerColors (() => colorizer.ColorTheme));
+			grayOut = new GrayOutTransformer (this);
+			var view = surface.TextArea.TextView;
+			view.BackgroundRenderers.Add (markerRenderer);
+			view.LineTransformers.Add (grayOut);
+			surface.TextArea.AddHandler (InputElement.PointerPressedEvent, OnMarkerPointerPressed, RoutingStrategies.Tunnel);
+			surface.TextArea.PointerMoved += OnMarkerPointerMoved;
+			surface.TextArea.PointerExited += OnMarkerPointerExited;
+			InitializeMessageBubbles ();
+		}
+
+		int? OffsetAt (Avalonia.Point point)
+		{
+			var view = surface.TextArea.TextView;
+			if (!view.VisualLinesValid)
+				return null;
+			var position = view.GetPosition (point + view.ScrollOffset);
+			if (position == null)
+				return null;
+			return surface.Document.GetOffset (position.Value.Location);
+		}
+
+		ModernSegmentMarker InteractiveMarkerAt (int offset)
+			=> segmentMarkers.OfType<ModernSegmentMarker> ().LastOrDefault (marker => marker.IsVisible && marker.Offset <= offset && offset < marker.EndOffset);
+
+		ModernUrlLineMarker UrlAt (int offset)
+		{
+			var line = document.GetLineByOffset (offset);
+			if (line == null)
+				return null;
+			var column = offset - line.Offset;
+			return lineMarkers.OfType<ModernUrlLineMarker> ().FirstOrDefault (url => url.IsVisible && url.Line?.LineNumber == line.LineNumber && url.StartColumn <= column && column < url.EndColumn);
+		}
+
+		void OnMarkerPointerPressed (object sender, PointerPressedEventArgs e)
+		{
+			var point = e.GetCurrentPoint (surface.TextArea.TextView);
+			var offset = OffsetAt (point.Position);
+			if (offset == null)
+				return;
+			var args = new ModernTextMarkerMouseEventArgs (point.Position, point.Properties.IsRightButtonPressed);
+			var marker = InteractiveMarkerAt (offset.Value);
+			marker?.RaiseMousePressed (args);
+			if (!point.Properties.IsLeftButtonPressed || e.ClickCount != 1)
+				return;
+			var control = (e.KeyModifiers & (KeyModifiers.Control | KeyModifiers.Meta)) != 0;
+			if (marker is ModernLinkMarker link && (control || !link.OnlyShowLinkOnHover)) {
+				link.ActivateLink?.Invoke (control ? LinkRequest.RequestNewView : LinkRequest.SameView);
+				e.Handled = true;
+				return;
+			}
+			if (control && UrlAt (offset.Value) is { } url) {
+				OpenUrl (url);
+				e.Handled = true;
+			}
+		}
+
+		static void OpenUrl (ModernUrlLineMarker url)
+		{
+			var target = url.UrlType == UrlType.Email && !url.Url.StartsWith ("mailto:", StringComparison.OrdinalIgnoreCase) ? "mailto:" + url.Url : url.Url;
+			try {
+				MonoDevelop.Ide.IdeServices.DesktopService.ShowUrl (target);
+			} catch (Exception ex) {
+				LoggingService.LogError ("Could not open " + target, ex);
+			}
+		}
+
+		void OnMarkerPointerMoved (object sender, PointerEventArgs e)
+		{
+			var position = e.GetPosition (surface.TextArea.TextView);
+			var offset = OffsetAt (position);
+			var marker = offset == null ? null : InteractiveMarkerAt (offset.Value);
+			var control = (e.KeyModifiers & (KeyModifiers.Control | KeyModifiers.Meta)) != 0;
+			marker?.RaiseMouseHover (new ModernTextMarkerMouseEventArgs (position, false));
+			var overLink = marker is ModernLinkMarker || (control && offset != null && UrlAt (offset.Value) != null);
+			surface.TextArea.TextView.Cursor = overLink ? new Cursor (StandardCursorType.Hand) : null;
+			SetHoveredMarker (marker);
+		}
+
+		void OnMarkerPointerExited (object sender, PointerEventArgs e) => SetHoveredMarker (null);
+
+		void SetHoveredMarker (ModernSegmentMarker marker)
+		{
+			if (hoveredMarker == marker)
+				return;
+			var wasLink = hoveredMarker is ModernLinkMarker;
+			hoveredMarker = marker;
+			if (wasLink || marker is ModernLinkMarker)
+				surface.TextArea.TextView.InvalidateLayer (KnownLayer.Selection);
+		}
 
 		internal BraceMatchingResult? BraceMatch { get; private set; }
 
@@ -80,14 +185,16 @@ namespace Quark.Modern.Editor
 				return;
 			(marker as ModernSegmentMarker)?.Track (TextBuffer.CurrentSnapshot);
 			segmentMarkers.Add (marker);
-			MarkersChanged ();
+			MarkersChanged (marker);
 		}
 
 		public bool RemoveMarker (ITextSegmentMarker marker)
 		{
 			if (!segmentMarkers.Remove (marker))
 				return false;
-			MarkersChanged ();
+			if (hoveredMarker == marker)
+				hoveredMarker = null;
+			MarkersChanged (marker);
 			return true;
 		}
 
@@ -103,10 +210,23 @@ namespace Quark.Modern.Editor
 			MarkersChanged ();
 		}
 
-		void MarkersChanged () => surface.TextArea.TextView.InvalidateLayer (AvaloniaEdit.Rendering.KnownLayer.Selection);
+		void MarkersChanged () => surface.TextArea.TextView.InvalidateLayer (KnownLayer.Selection);
+
+		void MarkersChanged (ITextSegmentMarker marker)
+		{
+			if (marker is ModernGenericSegmentMarker { Effect: TextSegmentMarkerEffect.GrayOut })
+				surface.TextArea.TextView.Redraw ();
+			else
+				MarkersChanged ();
+		}
 
 		void DisposeMarkers ()
 		{
+			surface.TextArea.RemoveHandler (InputElement.PointerPressedEvent, OnMarkerPointerPressed);
+			surface.TextArea.PointerMoved -= OnMarkerPointerMoved;
+			surface.TextArea.PointerExited -= OnMarkerPointerExited;
+			DisposeMessageBubbles ();
+			hoveredMarker = null;
 			foreach (var marker in lineMarkers)
 				marker.Detach ();
 			lineMarkers.Clear ();

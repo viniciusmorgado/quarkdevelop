@@ -131,6 +131,7 @@ namespace Quark.Modern.Editor
 			surface.TextArea.PointerMoved += OnPointerMoved;
 			InitializeKeys ();
 			InitializeFoldings ();
+			InitializeMarkers ();
 			ModernTheme.Changed += OnThemeChanged;
 			ApplyTheme ();
 		}

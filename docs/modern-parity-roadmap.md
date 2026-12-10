@@ -115,7 +115,13 @@ decides the approach. Sized on 2026-12-10, the work goes in this order, and ever
      compose them;
    - `ICompletionWidget2` moved to step 5, with the windows that use it.
 3. **Markers:** error and generic squiggles, gray-out, usages, URLs, line separators and the matched brace, as
-   AvaloniaEdit renderers; message bubbles from the task list.
+   AvaloniaEdit renderers; message bubbles from the task list. Done on 2026-12-10:
+   - one background renderer draws the segment and line markers with the colors of the editor theme, and a line
+     transformer dims the gray-out spans;
+   - the build errors and warnings of the file show as bubbles at the end of their line, following the
+     "Show message bubbles" preference;
+   - a click on a link marker activates it, Ctrl+click opens a URL, and the markers get their mouse events;
+   - the smart tag (code action) marker is drawn with the code actions of phase 3.
 4. **Folding and bookmarks:** `IFoldable` and `IBookmarkBuffer`.
 5. **IntelliSense windows** (below), with `ICompletionWidget2`, a neutral `TooltipProvider` base and a neutral markup
    model.

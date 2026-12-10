@@ -153,7 +153,7 @@ namespace Quark.Modern.Editor
 			}
 		}
 
-		static StreamGeometry Wave (Point origin, double width)
+		internal static StreamGeometry Wave (Point origin, double width)
 		{
 			var geometry = new StreamGeometry ();
 			using var context = geometry.Open ();

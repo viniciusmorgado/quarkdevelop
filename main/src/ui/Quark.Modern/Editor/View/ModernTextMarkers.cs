@@ -104,15 +104,26 @@ namespace Quark.Modern.Editor
 
 	sealed class ModernGenericSegmentMarker : ModernSegmentMarker, IGenericTextSegmentMarker
 	{
-		public ModernGenericSegmentMarker (TextSegmentMarkerEffect effect, HslColor color, int offset, int length) : base (offset, length)
+		HslColor color;
+
+		public ModernGenericSegmentMarker (TextSegmentMarkerEffect effect, HslColor? color, int offset, int length) : base (offset, length)
 		{
 			Effect = effect;
-			Color = color;
+			if (color.HasValue)
+				Color = color.Value;
 		}
 
 		public TextSegmentMarkerEffect Effect { get; }
 
-		public HslColor Color { get; set; }
+		public bool HasColor { get; private set; }
+
+		public HslColor Color {
+			get => color;
+			set {
+				color = value;
+				HasColor = true;
+			}
+		}
 	}
 
 	sealed class ModernSmartTagMarker : ModernSegmentMarker, ISmartTagMarker
@@ -205,6 +216,10 @@ namespace Quark.Modern.Editor
 
 	sealed class ModernPlainLineMarker : ModernLineMarker
 	{
+		public const string Separator = "separator";
+
+		public const string Assembly = "asm";
+
 		public ModernPlainLineMarker (string kind)
 		{
 			Kind = kind;
@@ -238,11 +253,35 @@ namespace Quark.Modern.Editor
 
 		public IEnumerable<TaskListEntry> Tasks => tasks;
 
+		public bool IsError => tasks.Exists (task => task.Severity == TaskSeverity.Error);
+
 		public void AddTask (TaskListEntry task)
 		{
 			tasks.Add (task);
 			PrimaryTask ??= task;
 		}
+	}
+
+	sealed class ModernTextMarkerMouseEventArgs : TextMarkerMouseEventArgs
+	{
+		readonly bool contextMenu;
+
+		public ModernTextMarkerMouseEventArgs (Avalonia.Point position, bool contextMenu)
+		{
+			X = position.X;
+			Y = position.Y;
+			this.contextMenu = contextMenu;
+		}
+
+		public override double X { get; }
+
+		public override double Y { get; }
+
+		public override object OverwriteCursor { get; set; }
+
+		public override string TooltipMarkup { get; set; }
+
+		public override bool TriggersContextMenu () => contextMenu;
 	}
 
 	sealed class ModernTextMarkerFactory : ITextMarkerFactory
@@ -253,14 +292,14 @@ namespace Quark.Modern.Editor
 		public ICurrentDebugLineTextMarker CreateCurrentDebugLineTextMarker (TextEditor editor, int offset, int length)
 			=> new ModernDebugLineMarker (offset, length);
 
-		public ITextLineMarker CreateAsmLineMarker (TextEditor editor) => new ModernPlainLineMarker ("asm");
+		public ITextLineMarker CreateAsmLineMarker (TextEditor editor) => new ModernPlainLineMarker (ModernPlainLineMarker.Assembly);
 
 		public IUnitTestMarker CreateUnitTestMarker (TextEditor editor, UnitTestMarkerHost host, UnitTestLocation unitTestLocation)
 			=> new ModernUnitTestMarker (host, unitTestLocation);
 
 		public IMessageBubbleLineMarker CreateMessageBubbleLineMarker (TextEditor editor) => new ModernMessageBubbleMarker ();
 
-		public ITextLineMarker CreateLineSeparatorMarker (TextEditor editor) => new ModernPlainLineMarker ("separator");
+		public ITextLineMarker CreateLineSeparatorMarker (TextEditor editor) => new ModernPlainLineMarker (ModernPlainLineMarker.Separator);
 
 		public ITextSegmentMarker CreateUsageMarker (TextEditor editor, Usage usage) => new ModernUsageMarker (usage);
 
@@ -268,7 +307,7 @@ namespace Quark.Modern.Editor
 			=> new ModernLinkMarker (offset, length, activateLink);
 
 		public IGenericTextSegmentMarker CreateGenericTextSegmentMarker (TextEditor editor, TextSegmentMarkerEffect effect, HslColor? color, int offset, int length)
-			=> new ModernGenericSegmentMarker (effect, color ?? new HslColor (0, 0, 0), offset, length);
+			=> new ModernGenericSegmentMarker (effect, color, offset, length);
 
 		public ISmartTagMarker CreateSmartTagMarker (TextEditor editor, int offset, DocumentLocation realLocation)
 			=> new ModernSmartTagMarker (offset, realLocation);
