@@ -21,6 +21,8 @@
 // OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 // THE SOFTWARE.
 
+#pragma warning disable CS0612, CS0618
+
 using System;
 using System.Diagnostics;
 using System.IO;
@@ -41,6 +43,7 @@ using Quark.Modern.Editor;
 using Quark.Modern.Pads;
 using Quark.Modern.Shell;
 using Quark.Modern.Styling;
+using TextEditor = MonoDevelop.Ide.Editor.TextEditor;
 
 namespace Quark.Modern.Hosting
 {
@@ -132,6 +135,12 @@ namespace Quark.Modern.Hosting
 			await SaveScreenshotAsync ("loaded.png");
 			if (treeFailure != null)
 				return (ExitFailure, "solution explorer: " + treeFailure);
+			if (ModernTextEditorFactory.UsesTextEditorView) {
+				var viewFailure = await CheckTextEditorViewAsync ();
+				await SaveScreenshotAsync ("text-editor-view.png");
+				if (viewFailure != null)
+					return (ExitFailure, "text editor view: " + viewFailure);
+			}
 			switch (Environment.GetEnvironmentVariable ("MD_SMOKE_PERSIST")) {
 			case "save":
 				return await SaveLayoutAndExitAsync ();
@@ -244,6 +253,40 @@ namespace Quark.Modern.Hosting
 				await Task.Delay (100);
 			}
 			return file.FilePath.FileName + " did not open from the tree";
+		}
+
+		static async Task<string> CheckTextEditorViewAsync ()
+		{
+			var document = IdeApp.Workbench.ActiveDocument;
+			var editor = document?.GetContent<TextEditor> ();
+			if (editor == null)
+				return "the active document has no text editor";
+			if (editor.Implementation is not ModernTextEditorView view)
+				return "the text editor is a " + editor.Implementation.GetType ().FullName;
+			LoggingService.LogInfo ("Smoke test: text editor view with {0} characters, highlighting {1}", editor.Length, view.SyntaxHighlighting?.GetType ().Name ?? "none");
+			if (editor.Length == 0)
+				return "the editor is empty";
+			if (view.SyntaxHighlighting == null)
+				return "the editor has no syntax highlighting";
+			var original = await File.ReadAllTextAsync (document.FilePath);
+			const string Typed = "\n// edited in the text editor view";
+			editor.CaretOffset = editor.Length;
+			editor.InsertAtCaret (Typed);
+			if (!document.IsDirty)
+				return "the document is not dirty after an edit";
+			await document.Save ();
+			var saved = await File.ReadAllTextAsync (document.FilePath);
+			if (document.IsDirty || !saved.EndsWith (Typed, StringComparison.Ordinal))
+				return "the edit was not saved";
+			editor.RemoveText (editor.Length - Typed.Length, Typed.Length);
+			await document.Save ();
+			if (await File.ReadAllTextAsync (document.FilePath) != original)
+				return "the file was not restored";
+			var gtk = LoadedGtkAssemblies ();
+			if (gtk.Count > 0)
+				return "GTK assemblies were loaded with the editor: " + string.Join (", ", gtk);
+			LoggingService.LogInfo ("Smoke test: text editor view edited and saved {0}", document.FilePath.FileName);
+			return null;
 		}
 
 		static async Task<string> CheckEditorAsync ()

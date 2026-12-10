@@ -80,6 +80,14 @@
 	</Section>
 </Extension>
 
+<Extension path = "/MonoDevelop/Core/FeatureSwitches">
+	<FeatureSwitch id = "QuarkModernTextEditorView" _description = "Open files in the Modern text editor view over the IDE editor contract" defaultValue = "false" />
+</Extension>
+
+<Extension path = "/MonoDevelop/Ide/Composition">
+	<Assembly file = "Quark.Modern.dll" />
+</Extension>
+
 <Extension path = "/MonoDevelop/Ide/Editor/EditorFactory">
 	<Class id = "ModernEditor" class = "Quark.Modern.Editor.ModernEditorFactory" />
 </Extension>

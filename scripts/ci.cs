@@ -4,7 +4,8 @@
 // add-in manifest type check, tests with coverage, vulnerability audit, mdtool smoke (build linux-smoke/Hello and
 // linux-smoke/Modern and run them),
 // GUI smoke (the IDE's --smoke-test under Xvfb and Wayland: Smoke.sln, the Broken project, the C# 8 to 14 Modern.sln and a
-// debug session of Smoke.sln stopped at a breakpoint), and a debug session of Smoke.sln in the Modern interface.
+// debug session of Smoke.sln stopped at a breakpoint), a debug session of Smoke.sln in the Modern interface and an edit
+// saved through the Modern text editor view (QuarkModernTextEditorView switch).
 // Writes out/ci/summary.txt (step, status, seconds) and fails when the total exceeds the budget of 15 minutes
 // (MD_CI_BUDGET_SECONDS overrides). Needs Xvfb, Weston and ImageMagick (dotnet scripts/setup.cs lists what is missing).
 // Usage: dotnet scripts/ci.cs
@@ -44,6 +45,7 @@ Step ("gui-smoke-debug", GuiSmokeDebug);
 Step ("gui-smoke-errors", GuiSmokeErrors);
 Step ("gui-smoke-modern", GuiSmokeModern);
 Step ("modern-smoke-debug", ModernSmokeDebug);
+Step ("modern-smoke-view", ModernSmokeTextEditorView);
 Step ("wayland-smoke", WaylandSmoke);
 
 var total = (int)all.Elapsed.TotalSeconds;
@@ -204,6 +206,27 @@ bool ModernSmokeDebug (StreamWriter log)
 		&& ScreenshotHasContent (Path.Combine (ci, "modern-smoke-debug", "debug.png"))
 		&& ideLog.Contains ("Smoke test: preferences show")
 		&& ScreenshotHasContent (Path.Combine (ci, "modern-smoke-debug", "preferences.png"))
+		&& status == 0;
+}
+
+bool ModernSmokeTextEditorView (StreamWriter log)
+{
+	// ADR 0033: with the QuarkModernTextEditorView switch, the Modern interface opens Program.cs in the text editor view
+	// over the IDE editor contract, with syntax highlighting, edits it, saves it and restores it, loading no GTK assembly.
+	var copy = SmokeCopy ();
+	int status;
+	try {
+		var environment = SmokeEnvironment (copy, "modern-smoke-view");
+		environment["QUARK_UI"] = "modern";
+		environment["MD_FEATURES_ENABLED"] = "QuarkModernTextEditorView";
+		environment["MD_SMOKE_NO_BUILD"] = "1";
+		status = RunToWriter ([.. xvfb, "dotnet", ide, "--ui=modern", "--smoke-test", "-no-redirect", Path.Combine (copy, "Smoke.sln")], log, environment);
+	} finally {
+		Directory.Delete (copy, true);
+	}
+	var ideLog = IdeLog ("modern-smoke-view");
+	return ideLog.Contains ("Smoke test: text editor view edited and saved Program.cs")
+		&& ScreenshotHasContent (Path.Combine (ci, "modern-smoke-view", "text-editor-view.png"))
 		&& status == 0;
 }
 

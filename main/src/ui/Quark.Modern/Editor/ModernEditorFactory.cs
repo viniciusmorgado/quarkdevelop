@@ -46,22 +46,29 @@ namespace Quark.Modern.Editor
 			return new BufferTextDocument (textSource.Text, fileName, mimeType) { Encoding = textSource.Encoding, IsReadOnly = true };
 		}
 
-		public ITextEditorImpl CreateNewEditor () => EditorNotAvailable ();
+		public ITextEditorImpl CreateNewEditor () => new ModernTextEditorView (new BufferTextDocument (), true);
 
-		public ITextEditorImpl CreateNewEditor (string fileName, string mimeType) => EditorNotAvailable ();
+		public ITextEditorImpl CreateNewEditor (string fileName, string mimeType) => new ModernTextEditorView (BufferTextDocument.Load (fileName, mimeType), true);
 
-		public ITextEditorImpl CreateNewEditor (TextBufferFileModel textBufferFileModel) => EditorNotAvailable ();
+		public ITextEditorImpl CreateNewEditor (TextBufferFileModel textBufferFileModel) => new ModernTextEditorView (new BufferTextDocument (textBufferFileModel), true);
 
-		public ITextEditorImpl CreateNewEditor (IReadonlyTextDocument document) => EditorNotAvailable ();
+		public ITextEditorImpl CreateNewEditor (IReadonlyTextDocument document)
+		{
+			if (document is BufferTextDocument shared)
+				return new ModernTextEditorView (shared, false);
+			var copy = new BufferTextDocument (document.Text, document.FileName, document.MimeType) {
+				Encoding = document.Encoding,
+				IsReadOnly = document is not ITextDocument,
+			};
+			return new ModernTextEditorView (copy, true);
+		}
 
-		public ITextEditorImpl CreateNewEditor (TextEditorType textEditorType) => EditorNotAvailable ();
+		public ITextEditorImpl CreateNewEditor (TextEditorType textEditorType) => CreateNewEditor ();
 
-		public ITextEditorImpl CreateNewEditor (string fileName, string mimeType, TextEditorType textEditorType) => EditorNotAvailable ();
+		public ITextEditorImpl CreateNewEditor (string fileName, string mimeType, TextEditorType textEditorType) => CreateNewEditor (fileName, mimeType);
 
-		public ITextEditorImpl CreateNewEditor (IReadonlyTextDocument document, TextEditorType textEditorType) => EditorNotAvailable ();
+		public ITextEditorImpl CreateNewEditor (IReadonlyTextDocument document, TextEditorType textEditorType) => CreateNewEditor (document);
 
 		public string[] GetSyntaxProperties (string mimeType, string name) => null;
-
-		static ITextEditorImpl EditorNotAvailable () => throw new NotSupportedException ("The Modern presentation has no ITextEditorImpl yet (ADR 0033, step 2).");
 	}
 }

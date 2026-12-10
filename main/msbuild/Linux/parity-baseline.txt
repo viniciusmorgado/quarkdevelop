@@ -38,13 +38,6 @@ command MonoDevelop.Gettext.Commands.UpdateTranslations
 command MonoDevelop.Ide.BuildOutputView.BuildOutputCommands.CollapseAll
 command MonoDevelop.Ide.BuildOutputView.BuildOutputCommands.ExpandAll
 command MonoDevelop.Ide.BuildOutputView.BuildOutputCommands.JumpTo
-command MonoDevelop.Ide.Commands.EditCommands.AddCodeComment
-command MonoDevelop.Ide.Commands.EditCommands.IndentSelection
-command MonoDevelop.Ide.Commands.EditCommands.InsertGuid
-command MonoDevelop.Ide.Commands.EditCommands.JoinWithNextLine
-command MonoDevelop.Ide.Commands.EditCommands.RemoveCodeComment
-command MonoDevelop.Ide.Commands.EditCommands.SortSelectedLines
-command MonoDevelop.Ide.Commands.EditCommands.UnIndentSelection
 command MonoDevelop.Ide.Commands.FileCommands.NewFile
 command MonoDevelop.Ide.Commands.FileCommands.PrintDocument
 command MonoDevelop.Ide.Commands.FileCommands.PrintPageSetup
@@ -77,60 +70,12 @@ command MonoDevelop.Ide.Commands.SearchCommands.GotoFile
 command MonoDevelop.Ide.Commands.SearchCommands.GotoType
 command MonoDevelop.Ide.Commands.SearchCommands.RunCommand
 command MonoDevelop.Ide.Commands.SearchCommands.UseSelectionForReplace
-command MonoDevelop.Ide.Commands.TextEditorCommands.CompleteStatement
-command MonoDevelop.Ide.Commands.TextEditorCommands.DeleteNextSubword
-command MonoDevelop.Ide.Commands.TextEditorCommands.DeleteNextWord
-command MonoDevelop.Ide.Commands.TextEditorCommands.DeletePrevSubword
-command MonoDevelop.Ide.Commands.TextEditorCommands.DeletePrevWord
-command MonoDevelop.Ide.Commands.TextEditorCommands.DeleteToLineEnd
 command MonoDevelop.Ide.Commands.TextEditorCommands.DeleteToLineStart
-command MonoDevelop.Ide.Commands.TextEditorCommands.DuplicateLine
 command MonoDevelop.Ide.Commands.TextEditorCommands.ExpandSelection
-command MonoDevelop.Ide.Commands.TextEditorCommands.ExpandSelectionToLine
-command MonoDevelop.Ide.Commands.TextEditorCommands.GotoMatchingBrace
-command MonoDevelop.Ide.Commands.TextEditorCommands.InsertNewLine
-command MonoDevelop.Ide.Commands.TextEditorCommands.InsertNewLineAtEnd
-command MonoDevelop.Ide.Commands.TextEditorCommands.InsertNewLinePreserveCaretPosition
-command MonoDevelop.Ide.Commands.TextEditorCommands.InsertTab
-command MonoDevelop.Ide.Commands.TextEditorCommands.MoveBlockDown
-command MonoDevelop.Ide.Commands.TextEditorCommands.MoveBlockUp
-command MonoDevelop.Ide.Commands.TextEditorCommands.MoveNextSubword
-command MonoDevelop.Ide.Commands.TextEditorCommands.MoveNextWord
-command MonoDevelop.Ide.Commands.TextEditorCommands.MovePrevSubword
-command MonoDevelop.Ide.Commands.TextEditorCommands.MovePrevWord
-command MonoDevelop.Ide.Commands.TextEditorCommands.PageDown
-command MonoDevelop.Ide.Commands.TextEditorCommands.PageUp
-command MonoDevelop.Ide.Commands.TextEditorCommands.PulseCaret
-command MonoDevelop.Ide.Commands.TextEditorCommands.RemoveTab
 command MonoDevelop.Ide.Commands.TextEditorCommands.ScrollBottom
-command MonoDevelop.Ide.Commands.TextEditorCommands.ScrollLineDown
-command MonoDevelop.Ide.Commands.TextEditorCommands.ScrollLineUp
-command MonoDevelop.Ide.Commands.TextEditorCommands.ScrollPageDown
-command MonoDevelop.Ide.Commands.TextEditorCommands.ScrollPageUp
 command MonoDevelop.Ide.Commands.TextEditorCommands.ScrollTop
-command MonoDevelop.Ide.Commands.TextEditorCommands.SelectionMoveDown
-command MonoDevelop.Ide.Commands.TextEditorCommands.SelectionMoveEnd
-command MonoDevelop.Ide.Commands.TextEditorCommands.SelectionMoveHome
-command MonoDevelop.Ide.Commands.TextEditorCommands.SelectionMoveLeft
-command MonoDevelop.Ide.Commands.TextEditorCommands.SelectionMoveNextSubword
-command MonoDevelop.Ide.Commands.TextEditorCommands.SelectionMoveNextWord
-command MonoDevelop.Ide.Commands.TextEditorCommands.SelectionMovePrevSubword
-command MonoDevelop.Ide.Commands.TextEditorCommands.SelectionMovePrevWord
-command MonoDevelop.Ide.Commands.TextEditorCommands.SelectionMoveRight
-command MonoDevelop.Ide.Commands.TextEditorCommands.SelectionMoveToDocumentEnd
-command MonoDevelop.Ide.Commands.TextEditorCommands.SelectionMoveToDocumentStart
-command MonoDevelop.Ide.Commands.TextEditorCommands.SelectionMoveUp
-command MonoDevelop.Ide.Commands.TextEditorCommands.SelectionPageDownAction
-command MonoDevelop.Ide.Commands.TextEditorCommands.SelectionPageUpAction
-command MonoDevelop.Ide.Commands.TextEditorCommands.ShowCodeSurroundingsWindow
-command MonoDevelop.Ide.Commands.TextEditorCommands.ShowCodeTemplateWindow
-command MonoDevelop.Ide.Commands.TextEditorCommands.ShowParameterCompletionWindow
-command MonoDevelop.Ide.Commands.TextEditorCommands.ShowQuickInfo
 command MonoDevelop.Ide.Commands.TextEditorCommands.ShowTextMateScopesHandler
 command MonoDevelop.Ide.Commands.TextEditorCommands.ShrinkSelection
-command MonoDevelop.Ide.Commands.TextEditorCommands.SwitchCaretMode
-command MonoDevelop.Ide.Commands.TextEditorCommands.ToggleBlockSelectionMode
-command MonoDevelop.Ide.Commands.TextEditorCommands.TransposeCharacters
 command MonoDevelop.Ide.Commands.ToolCommands.EditCustomTools
 command MonoDevelop.Ide.Commands.ToolCommands.ReplaySession
 command MonoDevelop.Ide.Commands.ToolCommands.ToggleSessionRecorder
@@ -162,7 +107,6 @@ command MonoDevelop.Ide.Commands.WindowCommands.SwitchNextDocument
 command MonoDevelop.Ide.Commands.WindowCommands.SwitchNextPad
 command MonoDevelop.Ide.Commands.WindowCommands.SwitchPreviousDocument
 command MonoDevelop.Ide.Commands.WindowCommands.SwitchPreviousPad
-command MonoDevelop.Ide.Editor.MessageBubbleCommands.Toggle
 command MonoDevelop.Refactoring.AnalyzeCurrentProject
 command MonoDevelop.Refactoring.AnalyzeSource
 command MonoDevelop.Refactoring.AnalyzeWholeSolution
@@ -253,10 +197,7 @@ editor extension CSharp
 editor extension CompileError
 editor extension Debug
 editor extension FSharp
-editor extension FinalStep
-editor extension InitialStep
 editor extension MSBuildTextEditorExtension
-editor extension MidStep
 editor extension MonoDevelop.AnalysisCore.Gui.ResultsEditorExtension
 editor extension MonoDevelop.CSharp.CSharpNavigationTextEditorExtension
 editor extension MonoDevelop.CSharp.ClassOutline.CSharpOutlineTextEditorExtension
@@ -268,7 +209,6 @@ editor extension MonoDevelop.CSharp.Refactoring.CSharpFeaturesTextEditorExtensio
 editor extension MonoDevelop.CSharp.UnitTestTextEditorExtension
 editor extension MonoDevelop.CodeActions.CodeActionEditorExtension
 editor extension MonoDevelop.Debugger.ExceptionCaughtTextEditorExtension
-editor extension MonoDevelop.DesignerSupport.Projects.PropertyPadTextEditorExtension
 editor extension MonoDevelop.DocFood.DocFoodTextEditorExtension
 editor extension MonoDevelop.FSharp.ExpandSelectionTextEditorExtension
 editor extension MonoDevelop.FSharp.FSharpCommandsTextEditorExtension
@@ -284,19 +224,6 @@ editor extension MonoDevelop.FSharp.HighlightUnusedCode
 editor extension MonoDevelop.FSharp.HighlightUsagesExtension
 editor extension MonoDevelop.FSharp.IndentationTextEditorExtension
 editor extension MonoDevelop.FSharp.SignatureHelp
-editor extension MonoDevelop.Ide.Editor.Extension.AutoInsertBracketTextEditorExtension
-editor extension MonoDevelop.Ide.Editor.Extension.BlockStructureFoldingTextEditorExtension
-editor extension MonoDevelop.Ide.Editor.Extension.BraceMatcherTextEditorExtension
-editor extension MonoDevelop.Ide.Editor.Extension.DefaultCommandTextEditorExtension
-editor extension MonoDevelop.Ide.Editor.Extension.EditorFormattingServiceTextEditorExtension
-editor extension MonoDevelop.Ide.Editor.Extension.ErrorHandlerTextEditorExtension
-editor extension MonoDevelop.Ide.Editor.Extension.FoldingTextEditorExtension
-editor extension MonoDevelop.Ide.Editor.Extension.HighlightUrlExtension
-editor extension MonoDevelop.Ide.Editor.Extension.LineSeparatorTextEditorExtension
-editor extension MonoDevelop.Ide.Editor.Extension.TagCommentsTextEditorExtension
-editor extension MonoDevelop.Ide.Editor.TextMate.TextMateCompletionTextEditorExtension
-editor extension MonoDevelop.Ide.Editor.TextMate.TextMateFoldingTextEditorExtension
-editor extension MonoDevelop.Ide.Editor.TextMate.TextMateIndentationTextEditorExtension
 editor extension MonoDevelop.JSon.JSonTextEditorExtension
 editor extension MonoDevelop.SourceEditor.Braces.BraceCompletionEditorExtension
 editor extension XmlTextEditorExtension
@@ -390,7 +317,11 @@ stub addins/MonoDevelop.Debugger/Modern/ModernDebuggerPresenter.cs: public void 
 stub addins/MonoDevelop.Debugger/Modern/ModernDebuggerPresenter.cs: public void DebugApplication () => Unavailable.Notify (GettextCatalog.GetString ("Debug Application"));
 stub addins/MonoDevelop.Debugger/Modern/ModernDebuggerPresenter.cs: public void ShowDisassembly () => Unavailable.Notify (GettextCatalog.GetString ("Disassembly"));
 stub ui/Quark.Modern/Drawing/AvaloniaEngine.cs: public override object GetNativeWidget (Widget w) => throw new NotSupportedException ("Xwt widgets are not hosted by the Modern presentation.");
-stub ui/Quark.Modern/Editor/ModernEditorFactory.cs: static ITextEditorImpl EditorNotAvailable () => throw new NotSupportedException ("The Modern presentation has no ITextEditorImpl yet (ADR 0033, step 2).");
+stub ui/Quark.Modern/Editor/View/ModernEditorOperations.cs: public void ShowQuickInfo () => Hosting.Unavailable.Notify (MonoDevelop.Core.GettextCatalog.GetString ("Quick info"));
+stub ui/Quark.Modern/Editor/View/ModernTextEditorView.Markers.cs: => throw new NotSupportedException ("The Modern editor has no insertion mode yet (ADR 0033, edit modes).");
+stub ui/Quark.Modern/Editor/View/ModernTextEditorView.Markers.cs: => throw new NotSupportedException ("The Modern editor has no text link mode yet (ADR 0033, edit modes).");
+stub ui/Quark.Modern/Editor/View/ModernTextEditorView.Markers.cs: => throw new NotSupportedException ("The Modern editor shows no tooltip windows yet (ADR 0033, IntelliSense windows).");
+stub ui/Quark.Modern/Editor/View/ModernTextView.cs: => throw new NotSupportedException ("The Modern text view has no space reservation managers yet (ADR 0033, IntelliSense windows).");
 stub ui/Quark.Modern/Hosting/ModernDialogHost.cs: Unavailable.Notify (GettextCatalog.GetString ("This dialog"));
 stub ui/Quark.Modern/Hosting/ModernDialogHost.cs: Unavailable.Notify (GettextCatalog.GetString ("This wizard"));
 stub ui/Quark.Modern/Hosting/ModernDialogHost.cs: public void RunAddinManager () => Unavailable.Notify (GettextCatalog.GetString ("The extension manager"));

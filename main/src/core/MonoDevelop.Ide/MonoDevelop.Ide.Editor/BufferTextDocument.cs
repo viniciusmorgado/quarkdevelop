@@ -29,6 +29,7 @@ using System.Reflection;
 using System.Text;
 using Microsoft.VisualStudio.Platform;
 using Microsoft.VisualStudio.Text;
+using Microsoft.VisualStudio.Text.Operations;
 using Microsoft.VisualStudio.Utilities;
 using MonoDevelop.Core;
 using MonoDevelop.Core.Text;
@@ -75,6 +76,8 @@ namespace MonoDevelop.Ide.Editor
 		public event EventHandler FileNameChanged;
 
 		public event EventHandler MimeTypeChanged;
+
+		public event EventHandler TextBufferChanged;
 
 		public ITextBuffer TextBuffer => vsDocument.TextBuffer;
 
@@ -168,7 +171,11 @@ namespace MonoDevelop.Ide.Editor
 			vsDocument = null;
 		}
 
-		void OnTextBufferInstanceChanged (object sender, EventArgs e) => Attach (fileModel.TextDocument, false);
+		void OnTextBufferInstanceChanged (object sender, EventArgs e)
+		{
+			Attach (fileModel.TextDocument, false);
+			TextBufferChanged?.Invoke (this, EventArgs.Empty);
+		}
 
 		static TextChangeEventArgs ToChangeArgs (TextContentChangedEventArgs args)
 		{
@@ -226,7 +233,7 @@ namespace MonoDevelop.Ide.Editor
 		public IDisposable OpenUndoGroup ()
 		{
 			undoGroupDepth++;
-			return new UndoGroup (this);
+			return new UndoGroup (this, BeginUndoTransaction ());
 		}
 
 		public IReadonlyTextDocument CreateDocumentSnapshot () => new SnapshotReadonlyDocument (FileName, MimeType, Encoding, currentSnapshot);
@@ -264,11 +271,24 @@ namespace MonoDevelop.Ide.Editor
 			Detach ();
 		}
 
+		ITextUndoTransaction BeginUndoTransaction ()
+		{
+			var registry = PlatformCatalog.Instance?.TextUndoHistoryRegistry;
+			if (registry == null || !registry.TryGetHistory (TextBuffer, out var history))
+				return null;
+			return history.CreateTransaction (string.Empty);
+		}
+
 		sealed class UndoGroup : IDisposable
 		{
 			BufferTextDocument document;
+			readonly ITextUndoTransaction transaction;
 
-			public UndoGroup (BufferTextDocument document) => this.document = document;
+			public UndoGroup (BufferTextDocument document, ITextUndoTransaction transaction)
+			{
+				this.document = document;
+				this.transaction = transaction;
+			}
 
 			public void Dispose ()
 			{
@@ -276,6 +296,10 @@ namespace MonoDevelop.Ide.Editor
 					return;
 				document.undoGroupDepth--;
 				document = null;
+				if (transaction == null)
+					return;
+				transaction.Complete ();
+				transaction.Dispose ();
 			}
 		}
 	}

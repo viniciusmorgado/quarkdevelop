@@ -29,6 +29,7 @@ using System.Threading.Tasks;
 using Microsoft.VisualStudio.Text;
 using MonoDevelop.Components;
 using MonoDevelop.Core;
+using MonoDevelop.Core.FeatureConfiguration;
 using MonoDevelop.Ide;
 using MonoDevelop.Ide.Desktop;
 using MonoDevelop.Ide.Gui.Documents;
@@ -41,9 +42,15 @@ namespace Quark.Modern.Editor
 	{
 		public override string Id => "Quark.Modern.TextEditor";
 
+		internal const string TextEditorViewFeature = "QuarkModernTextEditorView";
+
+		internal static bool UsesTextEditorView => FeatureSwitchService.IsFeatureEnabled (TextEditorViewFeature) == true;
+
 		protected override async Task<IEnumerable<DocumentControllerDescription>> GetSupportedControllersAsync (FileDescriptor file)
 		{
 			var list = ImmutableList<DocumentControllerDescription>.Empty;
+			if (UsesTextEditorView)
+				return list;
 			var desktopService = await ServiceProvider.GetService<DesktopService> ();
 			if (!file.FilePath.IsNullOrEmpty && !await desktopService.GetFileIsTextAsync (file.FilePath, file.MimeType))
 				return list;

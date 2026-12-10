@@ -354,15 +354,7 @@ namespace Quark.Modern.Editor
 
 		void ApplyTheme ()
 		{
-			view.Background = ModernTheme.Brush ("Surface.Editor");
-			view.Foreground = ModernTheme.Brush ("Syntax.Plain");
-			view.LineNumbersForeground = ModernTheme.Brush ("Text.Tertiary");
-			view.TextArea.TextView.CurrentLineBackground = ModernTheme.Brush ("Surface.CurrentLine");
-			view.TextArea.TextView.CurrentLineBorder = new Pen (Brushes.Transparent, 0);
-			view.TextArea.SelectionBrush = new SolidColorBrush (ModernTheme.Color ("Accent.Selection"));
-			view.TextArea.SelectionForeground = null;
-			view.TextArea.SelectionBorder = null;
-			view.TextArea.Caret.CaretBrush = ModernTheme.Brush ("Accent.Base");
+			ModernEditorAppearance.Apply (view);
 			if (view.SyntaxHighlighting != null)
 				Recolor (view.SyntaxHighlighting);
 		}
