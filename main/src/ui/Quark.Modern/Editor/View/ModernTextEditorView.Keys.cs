@@ -151,7 +151,7 @@ namespace Quark.Modern.Editor
 			var shift = modifiers.HasFlag (KeyModifiers.Shift);
 			switch (special) {
 			case SpecialKey.Return:
-				actions.InsertNewLine ();
+				InsertNewLine ();
 				return true;
 			case SpecialKey.BackSpace when !shift:
 				actions.Backspace ();

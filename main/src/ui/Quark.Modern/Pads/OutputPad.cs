@@ -106,10 +106,13 @@ namespace Quark.Modern.Pads
 			return monitor;
 		}
 
-		public void EndProgress ()
+		public void EndProgress (ProgressMonitor monitor)
 		{
-			AllowReuse = true;
+			if (CurrentMonitor == monitor)
+				AllowReuse = true;
 		}
+
+		internal bool IsCurrent (ProgressMonitor monitor) => CurrentMonitor == monitor;
 
 		public void Clear ()
 		{
@@ -156,30 +159,36 @@ namespace Quark.Modern.Pads
 		public OutputMonitor (OutputPad pad) : base (Runtime.MainSynchronizationContext)
 		{
 			this.pad = pad;
-			console = new OutputConsoleWriter (pad, CancellationToken);
+			console = new OutputConsoleWriter (this, CancellationToken);
 		}
 
 		public override OperationConsole Console => console;
 
-		protected override void OnWriteLog (string message) => pad.Append (message);
+		internal void Write (string text)
+		{
+			if (pad.IsCurrent (this))
+				pad.Append (text);
+		}
 
-		protected override void OnWriteErrorLog (string message) => pad.Append (message);
+		protected override void OnWriteLog (string message) => Write (message);
+
+		protected override void OnWriteErrorLog (string message) => Write (message);
 
 		protected override void OnErrorReported (string message, Exception exception)
 		{
-			pad.Append ((message ?? exception?.Message) + Environment.NewLine);
+			Write ((message ?? exception?.Message) + Environment.NewLine);
 			base.OnErrorReported (message, exception);
 		}
 
 		protected override void OnWarningReported (string message)
 		{
-			pad.Append (message + Environment.NewLine);
+			Write (message + Environment.NewLine);
 			base.OnWarningReported (message);
 		}
 
 		protected override void OnCompleted ()
 		{
-			pad.EndProgress ();
+			pad.EndProgress (this);
 			base.OnCompleted ();
 		}
 
@@ -195,13 +204,23 @@ namespace Quark.Modern.Pads
 		readonly LogTextWriter output = new LogTextWriter ();
 		readonly LogTextWriter error = new LogTextWriter ();
 		readonly LogTextWriter log = new LogTextWriter ();
+		OutputMonitor monitor;
 
-		public OutputConsoleWriter (OutputPad pad, CancellationToken token)
+		public OutputConsoleWriter (OutputMonitor monitor, CancellationToken token)
 		{
+			this.monitor = monitor;
 			CancellationSource = CancellationTokenSource.CreateLinkedTokenSource (token);
-			output.TextWritten += pad.Append;
-			error.TextWritten += pad.Append;
-			log.TextWritten += pad.Append;
+			output.TextWritten += monitor.Write;
+			error.TextWritten += monitor.Write;
+			log.TextWritten += monitor.Write;
+		}
+
+		public override void Dispose ()
+		{
+			var owner = monitor;
+			monitor = null;
+			owner?.Dispose ();
+			base.Dispose ();
 		}
 
 		public override TextReader In => TextReader.Null;

@@ -128,6 +128,14 @@ namespace Quark.Modern.Hosting
 			return outputPads.FirstOrDefault (p => ((OutputPad)p.Content).CurrentMonitor == monitor);
 		}
 
+		internal static OutputPad FindReusablePad (IEnumerable<OutputPad> pads, string id, string title, bool allowMonitorReuse)
+		{
+			if (!allowMonitorReuse)
+				return null;
+			var candidates = pads.Where (pad => pad.TypeTag == id).ToList ();
+			return candidates.FirstOrDefault (pad => pad.Title == title) ?? candidates.FirstOrDefault (pad => pad.AllowReuse);
+		}
+
 		internal override Pad CreateMonitorPad (string id, string title, string icon, bool bringToFront, bool allowMonitorReuse, bool show)
 		{
 			Runtime.AssertMainThread ();
@@ -135,23 +143,24 @@ namespace Quark.Modern.Hosting
 			icon ??= Stock.OutputIcon;
 			var instance = -1;
 			lock (outputPads) {
-				foreach (var candidate in outputPads) {
-					var content = (OutputPad)candidate.Content;
-					if (content.TypeTag != id)
-						continue;
-					instance = System.Math.Max (instance, content.InstanceNum);
-					if (allowMonitorReuse && content.AllowReuse) {
-						content.Title = title;
-						if (bringToFront)
-							candidate.BringToFront ();
-						return candidate;
-					}
+				var contents = outputPads.Select (pad => (OutputPad)pad.Content).ToList ();
+				var reusable = FindReusablePad (contents, id, title, allowMonitorReuse);
+				if (reusable != null) {
+					var candidate = outputPads[contents.IndexOf (reusable)];
+					reusable.Title = title;
+					if (reusable.Window != null)
+						reusable.Window.Title = Label (title, reusable.InstanceNum);
+					if (bringToFront)
+						candidate.BringToFront ();
+					return candidate;
 				}
+				foreach (var content in contents.Where (content => content.TypeTag == id))
+					instance = System.Math.Max (instance, content.InstanceNum);
 			}
 			instance++;
 			var outputPad = new OutputPad (id, title, instance);
 			var padId = "OutputPad-" + id + "-" + instance;
-			var label = instance > 0 ? $"{title} ({instance + 1})" : title;
+			var label = Label (title, instance);
 			var pad = show
 				? IdeApp.Workbench.ShowPad (outputPad, padId, label, "Bottom", DockItemStatus.Dockable, icon)
 				: IdeApp.Workbench.AddPad (outputPad, padId, label, "Bottom", DockItemStatus.Dockable, icon);
@@ -163,6 +172,8 @@ namespace Quark.Modern.Hosting
 				pad.BringToFront ();
 			return pad;
 		}
+
+		static string Label (string title, int instance) => instance > 0 ? $"{title} ({instance + 1})" : title;
 
 		sealed class ApplicationConsoleFactory : OperationConsoleFactory
 		{

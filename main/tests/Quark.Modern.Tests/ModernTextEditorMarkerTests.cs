@@ -213,5 +213,45 @@ namespace Quark.Modern.Tests
 
 			Assert.AreEqual (LinkRequest.SameView, request);
 		}
+
+		static Avalonia.Point PointInWindow (ModernTextEditorView view, Window window, int column)
+		{
+			var textView = view.Surface.TextArea.TextView;
+			var point = textView.GetVisualPosition (new AvaloniaEdit.TextViewPosition (1, column), AvaloniaEdit.Rendering.VisualYPosition.LineMiddle) - textView.ScrollOffset;
+			return textView.TranslatePoint (point, window).Value;
+		}
+
+		[Test]
+		public async Task HoveringTextKeepsTheTextCursorAsync ()
+		{
+			var cursors = await WithEditorAsync ("plain words here", (editor, view, window) => {
+				var textView = view.Surface.TextArea.TextView;
+				var before = textView.Cursor;
+				window.MouseMove (PointInWindow (view, window, 3), Avalonia.Input.RawInputModifiers.None);
+				window.MouseMove (PointInWindow (view, window, 8), Avalonia.Input.RawInputModifiers.None);
+				return Task.FromResult ((before, after: textView.Cursor));
+			});
+
+			Assert.IsNotNull (cursors.before);
+			Assert.AreSame (cursors.before, cursors.after);
+		}
+
+		[Test]
+		public async Task LeavingALinkRestoresTheTextCursorAsync ()
+		{
+			var cursors = await WithEditorAsync ("see Target here", (editor, view, window) => {
+				editor.AddMarker (editor.TextMarkerFactory.CreateLinkMarker (editor, 4, 6, r => { }));
+				var textView = view.Surface.TextArea.TextView;
+				var before = textView.Cursor;
+				window.MouseMove (PointInWindow (view, window, 6), Avalonia.Input.RawInputModifiers.None);
+				var overLink = textView.Cursor;
+				window.MouseMove (PointInWindow (view, window, 14), Avalonia.Input.RawInputModifiers.None);
+				return Task.FromResult ((before, overLink, after: textView.Cursor));
+			});
+
+			Assert.IsNotNull (cursors.overLink);
+			Assert.AreNotSame (cursors.before, cursors.overLink);
+			Assert.AreSame (cursors.before, cursors.after);
+		}
 	}
 }

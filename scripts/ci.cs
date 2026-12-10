@@ -187,7 +187,8 @@ bool GuiSmokeDebug (StreamWriter log)
 bool ModernSmokeDebug (StreamWriter log)
 {
 	// ADR 0032: the Modern interface debugs Hello (Smoke.sln) with netcoredbg: a breakpoint on the first line of
-	// Program.cs, Locals, Step Over and the end of the session, without loading any GTK assembly. Before that, ADR 0034:
+	// Program.cs, Locals, Step Over and the end of the session, without loading any GTK assembly. Then it runs Hello
+	// twice (MD_SMOKE_RUN), and the second run reuses the Application Output pad of the first. Before that, ADR 0034:
 	// the Preferences dialog shows the Modern panels (MD_SMOKE_PREFERENCES).
 	var copy = SmokeCopy ();
 	int status;
@@ -196,6 +197,8 @@ bool ModernSmokeDebug (StreamWriter log)
 		environment["QUARK_UI"] = "modern";
 		environment["MD_SMOKE_DEBUG"] = "1";
 		environment["MD_SMOKE_PREFERENCES"] = "1";
+		environment["MD_SMOKE_RUN"] = "1";
+		environment["MD_SMOKE_RUN_EXPECT"] = "Hello, MonoDevelop!";
 		status = RunToWriter ([.. xvfb, "dotnet", ide, "--ui=modern", "--smoke-test", "-no-redirect", Path.Combine (copy, "Smoke.sln")], log, environment);
 	} finally {
 		Directory.Delete (copy, true);
@@ -203,6 +206,7 @@ bool ModernSmokeDebug (StreamWriter log)
 	var ideLog = IdeLog ("modern-smoke-debug");
 	return ideLog.Contains ("the debugger stopped at the breakpoint Program.cs:1")
 		&& ideLog.Contains ("the debug session ended")
+		&& ideLog.Contains ("after running twice there are 1 application output pads")
 		&& ScreenshotHasContent (Path.Combine (ci, "modern-smoke-debug", "debug.png"))
 		&& ideLog.Contains ("Smoke test: preferences show")
 		&& ScreenshotHasContent (Path.Combine (ci, "modern-smoke-debug", "preferences.png"))
@@ -212,8 +216,9 @@ bool ModernSmokeDebug (StreamWriter log)
 bool ModernSmokeEditor (StreamWriter log)
 {
 	// ADR 0033: the Modern interface opens Program.cs in the text editor view over the IDE editor contract, edits, saves
-	// and restores it (MD_SMOKE_EDIT also checks completion with an import, signature help, quick info, #region folding
-	// and moving a line); MD_SMOKE_NAV Ctrl+clicks to the declaration in Greetings.cs, finds the references, renames,
+	// and restores it (MD_SMOKE_EDIT also checks the error marker of a misspelled call while typing, completion with an
+	// import, signature help, quick info, #region folding, the indentation of Return after a C# block opener and moving
+	// a line); MD_SMOKE_NAV Ctrl+clicks to the declaration in Greetings.cs, finds the references, renames,
 	// toggles a comment and formats, loading no GTK assembly.
 	var copy = SmokeCopy ();
 	int status;
@@ -230,7 +235,9 @@ bool ModernSmokeEditor (StreamWriter log)
 	var ideLog = IdeLog ("modern-smoke-editor");
 	return ideLog.Contains ("Smoke test: text editor view edited and saved Program.cs")
 		&& ideLog.Contains ("adds the using: True")
+		&& ideLog.Contains ("a misspelled call is underlined without a build: True")
 		&& ideLog.Contains ("Smoke test: #region folds as")
+		&& System.Text.RegularExpressions.Regex.IsMatch (ideLog, "Return after a C# block opener indents to \"[^\"]+\": True")
 		&& ideLog.Contains ("Smoke test: Ctrl+click on Hello opened Greetings.cs")
 		&& ideLog.Contains ("changed the declaration and the call: True")
 		&& ScreenshotHasContent (Path.Combine (ci, "modern-smoke-editor", "text-editor-view.png"))

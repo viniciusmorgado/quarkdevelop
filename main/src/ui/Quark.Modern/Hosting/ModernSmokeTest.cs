@@ -24,6 +24,7 @@
 #pragma warning disable CS0612, CS0618
 
 using System;
+using System.Collections.Generic;
 using System.Diagnostics;
 using System.IO;
 using System.Linq;
@@ -202,7 +203,7 @@ namespace Quark.Modern.Hosting
 			}
 
 			if (Environment.GetEnvironmentVariable ("MD_SMOKE_RUN") == "1") {
-				var runFailure = await RunStartupProjectAsync (sln);
+				var runFailure = await RunStartupProjectAsync (sln) ?? await CheckRerunReusesTheConsoleAsync (sln);
 				await SaveScreenshotAsync ("run.png");
 				if (runFailure != null)
 					return (ExitFailure, "run: " + runFailure);
@@ -457,6 +458,19 @@ namespace Quark.Modern.Hosting
 			}
 		}
 
+		static async Task<string> CheckRerunReusesTheConsoleAsync (Solution sln)
+		{
+			foreach (var console in ApplicationConsoles ())
+				console.Clear ();
+			await Task.Delay (200);
+			var failure = await RunStartupProjectAsync (sln);
+			if (failure != null)
+				return "second run: " + failure;
+			var consoles = ApplicationConsoles ().Count ();
+			LoggingService.LogInfo ("Smoke test: after running twice there are {0} application output pads", consoles);
+			return consoles == 1 ? null : consoles + " application output pads after running twice";
+		}
+
 		async Task<string> CheckDebuggingAsync (Solution sln)
 		{
 			var service = AppDomain.CurrentDomain.GetAssemblies ()
@@ -639,6 +653,9 @@ namespace Quark.Modern.Hosting
 			padContent?.GetType ().GetProperty ("Rows")?.GetValue (padContent) is System.Collections.IEnumerable rows
 				? rows.Cast<object> ().Select (row => (row.GetType ().GetProperty ("Method")?.GetValue (row) ?? row).ToString ()).ToArray ()
 				: Array.Empty<string> ();
+
+		static IEnumerable<OutputPad> ApplicationConsoles ()
+			=> IdeApp.Workbench.Pads.Select (p => p.Content).OfType<OutputPad> ().Where (o => o.TypeTag == ModernProgressMonitorManager.ApplicationOutputId);
 
 		static string OutputText (string typeTag) => IdeApp.Workbench.Pads
 			.Select (p => p.Content)

@@ -294,7 +294,11 @@ namespace Quark.Modern.Editor
 
 		public bool DeleteHorizontalWhiteSpace () => inner.DeleteHorizontalWhiteSpace ();
 
-		public bool InsertNewLine () => inner.InsertNewLine ();
+		public bool InsertNewLine ()
+		{
+			owner.InsertNewLine ();
+			return true;
+		}
 
 		public bool OpenLineAbove () => inner.OpenLineAbove ();
 

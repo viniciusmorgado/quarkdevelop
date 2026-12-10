@@ -158,9 +158,20 @@ namespace Quark.Modern.Editor
 			var control = (e.KeyModifiers & (KeyModifiers.Control | KeyModifiers.Meta)) != 0;
 			marker?.RaiseMouseHover (new ModernTextMarkerMouseEventArgs (position, false));
 			var overLink = marker is ModernLinkMarker || (control && offset != null && UrlAt (offset.Value) != null);
-			surface.TextArea.TextView.Cursor = overLink ? new Cursor (StandardCursorType.Hand) : null;
+			ShowLinkCursor (overLink);
 			SetHoveredMarker (marker);
 		}
+
+		void ShowLinkCursor (bool overLink)
+		{
+			var textView = surface.TextArea.TextView;
+			if (overLink)
+				textView.Cursor = LinkCursor;
+			else
+				textView.ClearValue (InputElement.CursorProperty);
+		}
+
+		static readonly Cursor LinkCursor = new Cursor (StandardCursorType.Hand);
 
 		void OnMarkerPointerExited (object sender, PointerEventArgs e) => SetHoveredMarker (null);
 

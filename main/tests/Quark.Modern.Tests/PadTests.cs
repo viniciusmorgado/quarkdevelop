@@ -101,6 +101,95 @@ namespace Quark.Modern.Tests
 		}
 
 		[Test]
+		public async Task DisposingTheConsoleOfARunFreesThePadAsync ()
+		{
+			var result = await ModernTestSession.AwaitOnUiThreadAsync (async () => {
+				var pad = new OutputPad ("Run", "Application Output", 0);
+				var monitor = pad.BeginProgress ("Run");
+				var busy = pad.AllowReuse;
+				monitor.Console.Dispose ();
+				await SettleAsync ();
+				return (busy, free: pad.AllowReuse);
+			});
+
+			Assert.AreEqual ((false, true), result);
+		}
+
+		[Test]
+		public async Task ANewRunReplacesTheOutputOfTheOldOneAsync ()
+		{
+			var text = await ModernTestSession.AwaitOnUiThreadAsync (async () => {
+				var pad = new OutputPad ("Run", "Application Output", 0);
+				var first = pad.BeginProgress ("Run");
+				await first.Console.Out.WriteAsync ("first run ");
+				await SettleAsync ();
+				var second = pad.BeginProgress ("Run");
+				await first.Console.Out.WriteAsync ("late output of the first run ");
+				first.ReportError ("late error", null);
+				await second.Console.Out.WriteAsync ("second run");
+				first.Dispose ();
+				await SettleAsync ();
+				return (pad.Text, current: pad.CurrentMonitor == second, busy: !pad.AllowReuse);
+			});
+
+			Assert.AreEqual (("second run", true, true), text);
+		}
+
+		static OutputPad BusyPad (string id, string title)
+		{
+			var pad = new OutputPad (id, title, 0);
+			pad.BeginProgress (title);
+			return pad;
+		}
+
+		[Test]
+		public async Task ARunReusesTheConsoleOfTheSameProjectEvenWhileItStopsAsync ()
+		{
+			var chosen = await ModernTestSession.AwaitOnUiThreadAsync (() => {
+				var other = new OutputPad (ModernProgressMonitorManager.ApplicationOutputId, "Application Output - Other", 0);
+				var same = BusyPad (ModernProgressMonitorManager.ApplicationOutputId, "Application Output - Api");
+				return Task.FromResult (ModernProgressMonitorManager.FindReusablePad (new[] { other, same }, ModernProgressMonitorManager.ApplicationOutputId, "Application Output - Api", true) == same);
+			});
+
+			Assert.IsTrue (chosen);
+		}
+
+		[Test]
+		public async Task ARunReusesAFreeConsoleWhenItsProjectHasNoneAsync ()
+		{
+			var chosen = await ModernTestSession.AwaitOnUiThreadAsync (() => {
+				var busy = BusyPad (ModernProgressMonitorManager.ApplicationOutputId, "Application Output - Worker");
+				var free = new OutputPad (ModernProgressMonitorManager.ApplicationOutputId, "Application Output - Other", 1);
+				return Task.FromResult (ModernProgressMonitorManager.FindReusablePad (new[] { busy, free }, ModernProgressMonitorManager.ApplicationOutputId, "Application Output - Api", true) == free);
+			});
+
+			Assert.IsTrue (chosen);
+		}
+
+		[Test]
+		public async Task ARunNeverTakesTheBusyConsoleOfAnotherProjectAsync ()
+		{
+			var chosen = await ModernTestSession.AwaitOnUiThreadAsync (() => {
+				var busy = BusyPad (ModernProgressMonitorManager.ApplicationOutputId, "Application Output - Worker");
+				var build = new OutputPad (ModernProgressMonitorManager.BuildOutputId, "Application Output - Api", 0);
+				return Task.FromResult (ModernProgressMonitorManager.FindReusablePad (new[] { busy, build }, ModernProgressMonitorManager.ApplicationOutputId, "Application Output - Api", true));
+			});
+
+			Assert.IsNull (chosen);
+		}
+
+		[Test]
+		public async Task AMonitorThatDoesNotAllowReuseAlwaysGetsANewConsoleAsync ()
+		{
+			var chosen = await ModernTestSession.AwaitOnUiThreadAsync (() => {
+				var free = new OutputPad (ModernProgressMonitorManager.ApplicationOutputId, "Application Output - Api", 0);
+				return Task.FromResult (ModernProgressMonitorManager.FindReusablePad (new[] { free }, ModernProgressMonitorManager.ApplicationOutputId, "Application Output - Api", false));
+			});
+
+			Assert.IsNull (chosen);
+		}
+
+		[Test]
 		public async Task TheOutputPadHasAClearButtonAsync ()
 		{
 			var text = await ModernTestSession.AwaitOnUiThreadAsync (async () => {

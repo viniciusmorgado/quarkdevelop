@@ -50,14 +50,34 @@ namespace Quark.Modern.Hosting
 			LoggingService.LogInfo ("Smoke test: editor has {0} characters, highlighting {1}", editor.Length, view.SyntaxHighlighting?.GetType ().Name ?? "none");
 			var original = editor.Text;
 			try {
-				return await CheckCompletionAsync (editor)
+				return await CheckLiveDiagnosticsAsync (editor, original)
+					?? await CheckCompletionAsync (editor)
 					?? await CheckImportCompletionAsync (editor, original)
 					?? await CheckSignatureHelpAsync (editor, original)
 					?? await CheckQuickInfoAsync (editor, view, original)
 					?? await CheckRegionFoldingAsync (editor, original)
+					?? await CheckReturnIndentationAsync (editor, view, original)
 					?? CheckMoveLine (editor, original);
 			} finally {
 				CompletionWindowManager.HideWindow ();
+				editor.Text = original;
+			}
+		}
+
+		static async Task<string> CheckLiveDiagnosticsAsync (TextEditor editor, string original)
+		{
+			const string Broken = "\nSystem.Console.WriteLinee ();\n";
+			var start = editor.Length;
+			editor.InsertText (start, Broken);
+			try {
+				var underlined = false;
+				for (var i = 0; i < 300 && !underlined; i++) {
+					await Task.Delay (100);
+					underlined = editor.GetTextSegmentMarkersAt (start, Broken.Length).OfType<IGenericTextSegmentMarker> ().Any (marker => marker.Effect == TextSegmentMarkerEffect.WavedLine);
+				}
+				LoggingService.LogInfo ("Smoke test: a misspelled call is underlined without a build: {0}", underlined);
+				return underlined ? null : "a misspelled call got no error marker while typing";
+			} finally {
 				editor.Text = original;
 			}
 		}
@@ -154,6 +174,27 @@ namespace Quark.Modern.Hosting
 
 		static IFoldSegment RegionFolding (TextEditor editor)
 			=> editor.GetFoldingsIn (new MonoDevelop.Core.Text.TextSegment (0, editor.Length)).FirstOrDefault (f => f.CollapsedText?.Contains ("Smoke region", StringComparison.Ordinal) == true);
+
+		static async Task<string> CheckReturnIndentationAsync (TextEditor editor, ModernTextEditorView view, string original)
+		{
+			editor.Text = original + "\nclass SmokeIndent\n{\n\tvoid M ()\n\t{";
+			for (var i = 0; i < 100 && view.IndentationTracker == null; i++)
+				await Task.Delay (100);
+			editor.CaretOffset = editor.Length;
+			view.Surface.TextArea.RaiseEvent (new Avalonia.Input.KeyEventArgs {
+				RoutedEvent = Avalonia.Input.InputElement.KeyDownEvent,
+				Route = Avalonia.Interactivity.RoutingStrategies.Tunnel | Avalonia.Interactivity.RoutingStrategies.Bubble,
+				Key = Avalonia.Input.Key.Return,
+				Source = view.Surface.TextArea,
+			});
+			await Task.Delay (300);
+			var line = editor.GetLine (editor.CaretLine);
+			var indentation = editor.GetLineIndent (line);
+			var deeper = editor.CaretLine == editor.LineCount && indentation.Length > 1 && editor.CaretOffset == line.EndOffset;
+			LoggingService.LogInfo ("Smoke test: Return after a C# block opener indents to \"{0}\": {1}", indentation.Replace ("\t", "\\t", StringComparison.Ordinal), deeper);
+			editor.Text = original;
+			return deeper ? null : "Return after a C# block opener did not indent the new line";
+		}
 
 		static string CheckMoveLine (TextEditor editor, string original)
 		{

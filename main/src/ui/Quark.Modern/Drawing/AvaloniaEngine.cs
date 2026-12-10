@@ -56,18 +56,9 @@ namespace Quark.Modern.Drawing
 
 		public override void InvokeAsync (Action action) => Dispatcher.UIThread.Post (action);
 
-		public override object TimerInvoke (Func<bool> action, TimeSpan timeSpan)
-		{
-			var timer = new DispatcherTimer { Interval = timeSpan };
-			timer.Tick += (sender, args) => {
-				if (!action ())
-					timer.Stop ();
-			};
-			timer.Start ();
-			return timer;
-		}
+		public override object TimerInvoke (Func<bool> action, TimeSpan timeSpan) => UiTimer.Start (action, timeSpan);
 
-		public override void CancelTimerInvoke (object id) => ((DispatcherTimer)id).Stop ();
+		public override void CancelTimerInvoke (object id) => ((UiTimer)id).Cancel ();
 
 		public override object GetNativeWidget (Widget w) => throw new NotSupportedException ("Xwt widgets are not hosted by the Modern presentation.");
 
