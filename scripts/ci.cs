@@ -185,13 +185,15 @@ bool GuiSmokeDebug (StreamWriter log)
 bool ModernSmokeDebug (StreamWriter log)
 {
 	// ADR 0032: the Modern interface debugs Hello (Smoke.sln) with netcoredbg: a breakpoint on the first line of
-	// Program.cs, Locals, Step Over and the end of the session, without loading any GTK assembly.
+	// Program.cs, Locals, Step Over and the end of the session, without loading any GTK assembly. Before that, ADR 0034:
+	// the Preferences dialog shows the Modern panels (MD_SMOKE_PREFERENCES).
 	var copy = SmokeCopy ();
 	int status;
 	try {
 		var environment = SmokeEnvironment (copy, "modern-smoke-debug");
 		environment["QUARK_UI"] = "modern";
 		environment["MD_SMOKE_DEBUG"] = "1";
+		environment["MD_SMOKE_PREFERENCES"] = "1";
 		status = RunToWriter ([.. xvfb, "dotnet", ide, "--ui=modern", "--smoke-test", "-no-redirect", Path.Combine (copy, "Smoke.sln")], log, environment);
 	} finally {
 		Directory.Delete (copy, true);
@@ -200,6 +202,8 @@ bool ModernSmokeDebug (StreamWriter log)
 	return ideLog.Contains ("the debugger stopped at the breakpoint Program.cs:1")
 		&& ideLog.Contains ("the debug session ended")
 		&& ScreenshotHasContent (Path.Combine (ci, "modern-smoke-debug", "debug.png"))
+		&& ideLog.Contains ("Smoke test: preferences show")
+		&& ScreenshotHasContent (Path.Combine (ci, "modern-smoke-debug", "preferences.png"))
 		&& status == 0;
 }
 

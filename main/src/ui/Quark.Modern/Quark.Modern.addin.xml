@@ -68,4 +68,16 @@
 	<CommandItem id = "MonoDevelop.Ide.CodeFormatting.CodeFormattingCommands.FormatBuffer" />
 </Extension>
 
+<Extension path = "/MonoDevelop/Ide/GlobalOptionsDialog/Preferences">
+	<Section id = "Style" _label = "Visual Style" class = "Quark.Modern.Options.Panels.VisualStylePanel" />
+	<Section id = "GeneralAuthorInfo" _label = "Author Information" class = "Quark.Modern.Options.Panels.AuthorInformationPanel" />
+</Extension>
+
+<Extension path = "/MonoDevelop/Ide/GlobalOptionsDialog/Projects">
+	<Section id = "LoadSave" _label = "Load/Save" class = "Quark.Modern.Options.Panels.LoadSavePanel" />
+	<Section id = "Build" _label = "Build" class = "Quark.Modern.Options.Panels.BuildPanel">
+		<Panel id = "BuildMessages" _label = "Errors and Warnings" class = "Quark.Modern.Options.Panels.BuildMessagePanel" />
+	</Section>
+</Extension>
+
 </ExtensionModel>

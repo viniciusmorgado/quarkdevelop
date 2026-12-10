@@ -21,6 +21,7 @@
   <ItemGroup>
     <Compile Include="FileTransferTests.cs" />
     <Compile Include="MonoDevelop.Ide.Gui.Dialogs/OptionsPanelTests.cs" />
+    <Compile Include="MonoDevelop.Ide.Gui.Dialogs/OptionsDialogModelTests.cs" />
     <Compile Include="MonoDevelop.Ide.Projects/NewProjectDialogTests.cs" />
     <Compile Include="MonoDevelop.Ide.Projects/TestableNewProjectDialogController.cs" />
     <Compile Include="MonoDevelop.Ide.Projects/DummyNewProjectDialogBackend.cs" />

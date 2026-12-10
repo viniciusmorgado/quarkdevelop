@@ -141,6 +141,11 @@ namespace Quark.Modern.Hosting
 					return (ExitFailure, "layout: " + layoutFailure);
 				break;
 			}
+			if (Environment.GetEnvironmentVariable ("MD_SMOKE_PREFERENCES") == "1") {
+				var preferencesFailure = await CheckPreferencesAsync ();
+				if (preferencesFailure != null)
+					return (ExitFailure, "preferences: " + preferencesFailure);
+			}
 			if (Environment.GetEnvironmentVariable ("MD_SMOKE_EDIT") == "1") {
 				var padsFailure = await CheckSidePadsAsync ();
 				if (padsFailure != null)
@@ -325,6 +330,29 @@ namespace Quark.Modern.Hosting
 			if (Math.Abs (bottom - SavedBottomDockSize) > 4)
 				return "the bottom dock is " + bottom + " px instead of " + SavedBottomDockSize;
 			return rightVisible ? "the right dock is visible again" : null;
+		}
+
+		async Task<string> CheckPreferencesAsync ()
+		{
+			using var model = new MonoDevelop.Ide.Gui.Dialogs.OptionsDialogModel (Options.ModernOptionsPresenter.GlobalOptionsPath, null);
+			var dialog = new Options.ModernOptionsDialog (GettextCatalog.GetString ("Preferences"), model);
+			dialog.Show (ModernWorkbench.Instance.Window);
+			try {
+				foreach (var id in new[] { "Style", "GeneralAuthorInfo", "LoadSave", "Build" }) {
+					var page = model.FindPage (id);
+					if (page == null)
+						return "the page " + id + " is missing";
+					model.Select (page);
+					await Task.Delay (100);
+					if (page.Panels.Count == 0 || page.Panels.Any (panel => panel.Widget == null))
+						return "the page " + id + " shows no panel";
+				}
+				LoggingService.LogInfo ("Smoke test: preferences show {0}", string.Join (", ", model.AllPages.Select (page => page.Id)));
+				await SaveScreenshotAsync ("preferences.png", dialog);
+				return model.ValidateChanges () ? null : "the preferences do not validate";
+			} finally {
+				dialog.Close ();
+			}
 		}
 
 		static async Task<string> CheckSidePadsAsync ()

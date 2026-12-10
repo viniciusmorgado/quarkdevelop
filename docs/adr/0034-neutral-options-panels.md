@@ -76,6 +76,14 @@ which must stay unchanged.
   formatting policies; then debugger, NuGet and .NET Core. Project options come with the build, output,
   configurations and run configuration panels first.
 
+**Amendment, 2026-12-10.** The neutral `OptionsDialogModel` (in `MonoDevelop.Ide.Gui.Dialogs`) holds the logic of the
+dialog: the section tree, panel creation, `IsVisible`, `replaces`, validation, apply and the last selected panel. The
+Modern dialog renders it, and its tests run without a UI. It reads the global options from the add-in engine itself,
+not from a new context of `AddinManager.CreateExtensionContext`: a new context still returned the extensions of
+add-ins that the presentation filter had disabled, so the Modern Preferences loaded `Quark.Gtk`. The Modern smoke
+(`MD_SMOKE_PREFERENCES`) checks that no GTK assembly loads. Project and solution options, whose panels register
+conditions in their context, need a context that honours the filter before they come to Modern.
+
 ### Consequences
 
 - Good: one set of extension points, sections and ids. A user who switches interface sees the same settings in the

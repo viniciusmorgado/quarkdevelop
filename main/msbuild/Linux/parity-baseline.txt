@@ -39,11 +39,9 @@ command MonoDevelop.Ide.BuildOutputView.BuildOutputCommands.CollapseAll
 command MonoDevelop.Ide.BuildOutputView.BuildOutputCommands.ExpandAll
 command MonoDevelop.Ide.BuildOutputView.BuildOutputCommands.JumpTo
 command MonoDevelop.Ide.Commands.EditCommands.AddCodeComment
-command MonoDevelop.Ide.Commands.EditCommands.DefaultPolicies
 command MonoDevelop.Ide.Commands.EditCommands.IndentSelection
 command MonoDevelop.Ide.Commands.EditCommands.InsertGuid
 command MonoDevelop.Ide.Commands.EditCommands.JoinWithNextLine
-command MonoDevelop.Ide.Commands.EditCommands.MonodevelopPreferences
 command MonoDevelop.Ide.Commands.EditCommands.RemoveCodeComment
 command MonoDevelop.Ide.Commands.EditCommands.SortSelectedLines
 command MonoDevelop.Ide.Commands.EditCommands.UnIndentSelection
@@ -310,15 +308,10 @@ options panel /MonoDevelop/Ide/GlobalOptionsDialog/Other/LogAgent
 options panel /MonoDevelop/Ide/GlobalOptionsDialog/Other/MonoDevelopMaintenance
 options panel /MonoDevelop/Ide/GlobalOptionsDialog/Preferences/ExternalTools
 options panel /MonoDevelop/Ide/GlobalOptionsDialog/Preferences/Fonts
-options panel /MonoDevelop/Ide/GlobalOptionsDialog/Preferences/GeneralAuthorInfo
 options panel /MonoDevelop/Ide/GlobalOptionsDialog/Preferences/KeyBindings
-options panel /MonoDevelop/Ide/GlobalOptionsDialog/Preferences/Style
 options panel /MonoDevelop/Ide/GlobalOptionsDialog/Preferences/TaskList
 options panel /MonoDevelop/Ide/GlobalOptionsDialog/Preferences/Updates
-options panel /MonoDevelop/Ide/GlobalOptionsDialog/Projects/Build
-options panel /MonoDevelop/Ide/GlobalOptionsDialog/Projects/Build/BuildMessages
 options panel /MonoDevelop/Ide/GlobalOptionsDialog/Projects/Debugger
-options panel /MonoDevelop/Ide/GlobalOptionsDialog/Projects/LoadSave
 options panel /MonoDevelop/Ide/GlobalOptionsDialog/Projects/MonoRuntime
 options panel /MonoDevelop/Ide/GlobalOptionsDialog/Projects/SdkLocations/DotNetCore/DotNetCoreSdkSettings
 options panel /MonoDevelop/Ide/GlobalOptionsDialog/SourceCode/CodeFormattingPolicies
@@ -417,4 +410,5 @@ stub ui/Quark.Modern/Hosting/ModernPresenters.cs: public IReferencesPrompt Creat
 stub ui/Quark.Modern/Hosting/ModernPresenters.cs: public IRunWithCustomParametersPrompt CreateRunWithCustomParametersPrompt (Project project) => new UnavailableCommandPrompt ();
 stub ui/Quark.Modern/Hosting/ModernPresenters.cs: public ISolutionOptionsPrompt CreateSolutionOptionsPrompt (Solution solution) => new UnavailablePrompt (GettextCatalog.GetString ("Solution options"));
 stub ui/Quark.Modern/Hosting/ModernPresenters.cs: public void ShowExecutionModeManager (CommandExecutionContext context) => Unavailable.Notify (GettextCatalog.GetString ("Custom execution modes"));
+stub ui/Quark.Modern/Options/ModernOptionsPresenter.cs: Unavailable.Notify (GettextCatalog.GetString ("Default policies"));
 stub ui/Quark.Modern/Shell/ModernWorkbench.cs: Unavailable.Notify (padWindow.Codon.Label);

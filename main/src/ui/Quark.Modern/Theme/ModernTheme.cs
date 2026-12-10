@@ -47,9 +47,10 @@ namespace Quark.Modern.Styling
 			App.UseDarkTheme (name != LightName);
 		}
 
-		public static void Toggle ()
+		public static void Toggle () => Use (!IsDark);
+
+		public static void Use (bool dark)
 		{
-			var dark = !IsDark;
 			App.UseDarkTheme (dark);
 			IdeApp.Preferences.UserInterfaceThemeName.Value = dark ? DarkName : LightName;
 			IdeTheme.UpdateStyles ();

@@ -94,6 +94,8 @@ namespace Quark.Modern.Hosting
 		public IExecutionModePresenter ExecutionModes { get; } = new ModernExecutionModes ();
 
 		public IFindInFilesPresenter FindInFiles { get; } = new ModernFindInFiles ();
+
+		public IOptionsPresenter Options { get; } = new Options.ModernOptionsPresenter ();
 	}
 
 	sealed class AlertHandler : IDialogHandler<AlertDialogData>

@@ -70,7 +70,7 @@ namespace MonoDevelop.Ide.Gui.Dialogs
 			Assert.That (node.CreatePanel (), Is.InstanceOf<TestItemPanel> ());
 		}
 
-		class TestItemPanel : ItemOptionsPanel
+		sealed class TestItemPanel : ItemOptionsPanel
 		{
 			public IOptionsDialog Dialog => ParentDialog;
 

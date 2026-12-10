@@ -5,5 +5,13 @@
 	<ExtensionNodeSet id="MonoDevelop.Ide.OptionsDialogSection"/>
 </ExtensionPoint>
 
-</ExtensionModel>
+<Extension path = "/MonoDevelop/Ide/GlobalOptionsDialog">
+	<Section id = "Preferences" _label = "Environment" />
+	<Section id = "Projects" _label = "Projects" />
+	<Section id = "TextEditor" _label = "Text Editor" />
+	<Section id = "SourceCode" _label = "Source Code" />
+	<Section id = "VersionControl" _label = "Version Control" />
+	<Section id = "Other" _label = "Other" />
+</Extension>
 
+</ExtensionModel>

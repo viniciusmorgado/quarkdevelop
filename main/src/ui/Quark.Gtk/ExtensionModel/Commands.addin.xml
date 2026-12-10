@@ -6,9 +6,6 @@
 	<Handler command = "MonoDevelop.Ide.Commands.EditCommands.Paste" class = "Quark.Gtk.Commands.DefaultPasteHandler" />
 	<Handler command = "MonoDevelop.Ide.Commands.EditCommands.Delete" class = "Quark.Gtk.Commands.DefaultDeleteHandler" />
 	<Handler command = "MonoDevelop.Ide.Commands.EditCommands.SelectAll" class = "Quark.Gtk.Commands.DefaultSelectAllHandler" />
-	<Handler command = "MonoDevelop.Ide.Commands.EditCommands.MonodevelopPreferences" class = "Quark.Gtk.Commands.MonodevelopPreferencesHandler" />
-	<Handler command = "MonoDevelop.Ide.Commands.EditCommands.MonodevelopPreferences" class = "Quark.Gtk.Commands.MonodevelopPreferencesHandler" />
-	<Handler command = "MonoDevelop.Ide.Commands.EditCommands.DefaultPolicies" class = "Quark.Gtk.Commands.DefaultPoliciesHandler" />
 	<Handler command = "MonoDevelop.Ide.Commands.ProjectCommands.ConfigurationSelector" widget = "Quark.Gtk.Gui.ConfigurationComboBox" />
 	<Handler command = "MonoDevelop.Ide.Commands.ProjectCommands.ApplyPolicy" class = "Quark.Gtk.Commands.ApplyPolicyHandler" />
 	<Handler command = "MonoDevelop.Ide.Commands.ProjectCommands.ExportPolicy" class = "Quark.Gtk.Commands.ExportPolicyHandler" />

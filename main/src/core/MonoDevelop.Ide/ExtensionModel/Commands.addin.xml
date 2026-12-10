@@ -142,6 +142,7 @@
 	<Condition id="Platform" value="windows">
 		<Command id = "MonoDevelop.Ide.Commands.EditCommands.MonodevelopPreferences"
 				_label = "_Options..."
+				defaultHandler = "MonoDevelop.Ide.Commands.MonodevelopPreferencesHandler"
 				icon = "gtk-preferences"
 				macShortcut = "Meta|,"
 				_description = "Show MonoDevelop options window" />
@@ -149,12 +150,14 @@
 	<Condition id="Platform" value="!windows">
 		<Command id = "MonoDevelop.Ide.Commands.EditCommands.MonodevelopPreferences"
 				_label = "Pr_eferences..."
+				defaultHandler = "MonoDevelop.Ide.Commands.MonodevelopPreferencesHandler"
 				icon = "gtk-preferences"
 				macShortcut = "Meta|,"
 				_description = "Show MonoDevelop preferences window" />
 	</Condition>
 	<Command id = "MonoDevelop.Ide.Commands.EditCommands.DefaultPolicies"
 			_label = "Po_licies..."
+			defaultHandler = "MonoDevelop.Ide.Commands.DefaultPoliciesHandler"
 			_description = "Edit custom sets of policies which can be applied to solutions" />
 	<Command id = "MonoDevelop.Ide.Commands.EditCommands.InsertStandardHeader"
 			_label = "Standard _Header"
