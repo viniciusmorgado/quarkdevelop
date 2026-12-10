@@ -126,6 +126,8 @@ namespace Quark.Modern.Hosting
 				Dispatcher.UIThread.PushFrame (frame);
 			} finally {
 				modals.Pop ();
+				if (owner != null && owner.IsVisible)
+					owner.Activate ();
 			}
 			return dialog.Tag is int result ? result : 0;
 		}

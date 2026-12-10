@@ -141,11 +141,6 @@ namespace Quark.Modern.Hosting
 					return (ExitFailure, "layout: " + layoutFailure);
 				break;
 			}
-			if (Environment.GetEnvironmentVariable ("MD_SMOKE_PREFERENCES") == "1") {
-				var preferencesFailure = await CheckPreferencesAsync ();
-				if (preferencesFailure != null)
-					return (ExitFailure, "preferences: " + preferencesFailure);
-			}
 			if (Environment.GetEnvironmentVariable ("MD_SMOKE_EDIT") == "1") {
 				var padsFailure = await CheckSidePadsAsync ();
 				if (padsFailure != null)
@@ -206,6 +201,11 @@ namespace Quark.Modern.Hosting
 					return (ExitFailure, "run: " + runFailure);
 			}
 
+			if (Environment.GetEnvironmentVariable ("MD_SMOKE_PREFERENCES") == "1") {
+				var preferencesFailure = await CheckPreferencesAsync ();
+				if (preferencesFailure != null)
+					return (ExitFailure, "preferences: " + preferencesFailure);
+			}
 			if (Environment.GetEnvironmentVariable ("MD_SMOKE_THEME") == "1") {
 				ModernTheme.Toggle ();
 				await Task.Delay (500);
@@ -352,6 +352,9 @@ namespace Quark.Modern.Hosting
 				return model.ValidateChanges () ? null : "the preferences do not validate";
 			} finally {
 				dialog.Close ();
+				ModernWorkbench.Instance.Window.Activate ();
+				await Task.Delay (200);
+
 			}
 		}
 
@@ -470,6 +473,7 @@ namespace Quark.Modern.Hosting
 				return "could not open " + program.FilePath;
 			editor.TextArea.Caret.Line = line;
 			editor.Focus ();
+
 			if (!IdeApp.CommandService.DispatchCommand ("MonoDevelop.Debugger.DebugCommands.ToggleBreakpoint"))
 				return "the Toggle Breakpoint command is not available";
 			var breakpoints = service.GetProperty ("Breakpoints").GetValue (null);
