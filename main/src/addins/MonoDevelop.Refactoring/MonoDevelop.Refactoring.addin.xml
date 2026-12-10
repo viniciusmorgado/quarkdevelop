@@ -46,6 +46,10 @@
 	<Extension path = "/MonoDevelop/Ide/TextEditorExtensions">
 		<Class class = "MonoDevelop.AnalysisCore.Gui.ResultsEditorExtension" />
 	</Extension>
+
+	<Extension path = "/MonoDevelop/Ide/Editor/TooltipProviders">
+		<Provider id="Diagnostics" class="MonoDevelop.AnalysisCore.Gui.DiagnosticTooltipProvider" />
+	</Extension>
 	
 	<!-- RefactoryCommands -->
 	<Extension path = "/MonoDevelop/Ide/Commands">

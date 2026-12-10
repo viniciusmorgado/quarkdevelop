@@ -10,6 +10,7 @@
     <Compile Include="AssemblyInfo.cs" />
     <Compile Include="MonoDevelop.AnalysisCore/Gui/ResultsEditorExtension.cs" />
     <Compile Include="MonoDevelop.AnalysisCore/Gui/ResultMarker.cs" />
+    <Compile Include="MonoDevelop.AnalysisCore/Gui/DiagnosticTooltipProvider.cs" />
     <Compile Include="MonoDevelop.AnalysisCore/AnalysisCommands.cs" />
     <Compile Include="MonoDevelop.AnalysisCore/AnalysisOptions.cs" />
     <Compile Include="MonoDevelop.AnalysisCore/Result.cs" />

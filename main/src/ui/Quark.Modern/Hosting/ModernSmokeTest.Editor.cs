@@ -50,7 +50,7 @@ namespace Quark.Modern.Hosting
 			LoggingService.LogInfo ("Smoke test: editor has {0} characters, highlighting {1}", editor.Length, view.SyntaxHighlighting?.GetType ().Name ?? "none");
 			var original = editor.Text;
 			try {
-				return await CheckLiveDiagnosticsAsync (editor, original)
+				return await CheckLiveDiagnosticsAsync (editor, view, original)
 					?? await CheckCompletionAsync (editor)
 					?? await CheckImportCompletionAsync (editor, original)
 					?? await CheckSignatureHelpAsync (editor, original)
@@ -64,7 +64,7 @@ namespace Quark.Modern.Hosting
 			}
 		}
 
-		static async Task<string> CheckLiveDiagnosticsAsync (TextEditor editor, string original)
+		static async Task<string> CheckLiveDiagnosticsAsync (TextEditor editor, ModernTextEditorView view, string original)
 		{
 			const string Broken = "\nSystem.Console.WriteLinee ();\n";
 			var start = editor.Length;
@@ -76,7 +76,13 @@ namespace Quark.Modern.Hosting
 					underlined = editor.GetTextSegmentMarkersAt (start, Broken.Length).OfType<IGenericTextSegmentMarker> ().Any (marker => marker.Effect == TextSegmentMarkerEffect.WavedLine);
 				}
 				LoggingService.LogInfo ("Smoke test: a misspelled call is underlined without a build: {0}", underlined);
-				return underlined ? null : "a misspelled call got no error marker while typing";
+				if (!underlined)
+					return "a misspelled call got no error marker while typing";
+				var item = await view.ShowQuickInfoAsync (start + Broken.IndexOf ("WriteLinee", StringComparison.Ordinal) + 2);
+				var message = item?.Item as string;
+				view.HideQuickInfo ();
+				LoggingService.LogInfo ("Smoke test: hovering the misspelled call shows \"{0}\"", message);
+				return message?.Contains ("WriteLinee", StringComparison.Ordinal) == true ? null : "hovering an error marker does not show its message";
 			} finally {
 				editor.Text = original;
 			}

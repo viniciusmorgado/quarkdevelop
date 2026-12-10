@@ -186,7 +186,7 @@
 	</Extension>
 
 	<Extension path = "/MonoDevelop/Ide/Editor/TooltipProviders">
-		<Provider id="CSharp" class="MonoDevelop.SourceEditor.LanguageItemTooltipProvider" mimeType="text/x-csharp" />
+		<Provider id="CSharp" class="MonoDevelop.SourceEditor.LanguageItemTooltipProvider" mimeType="text/x-csharp" insertafter="Diagnostics" />
 	</Extension>
 
 	<Extension path = "/MonoDevelop/Ide/CompletionCharacters">

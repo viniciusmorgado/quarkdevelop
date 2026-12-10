@@ -22,6 +22,7 @@
     <Compile Include="ResultsEditorExtensionTestBase.cs" />
     <Compile Include="CodeActionEditorExtensionTestBase.cs" />
     <Compile Include="MonoDevelop.Refactoring/RenameRefactoringTests.cs" />
+    <Compile Include="MonoDevelop.AnalysisCore/DiagnosticTooltipProviderTests.cs" />
     <Compile Include="RefactoringTestsSetUp.cs" />
   </ItemGroup>
 

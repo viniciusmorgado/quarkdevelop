@@ -6,7 +6,7 @@
 	</Extension>
 
 	<Extension path = "/MonoDevelop/Ide/Editor/TooltipProviders">
-		<Provider id="AnalysisResults" class="MonoDevelop.AnalysisCore.Gui.ResultTooltipProvider" insertafter="CompileError" />
+		<Provider id="AnalysisResults" class="MonoDevelop.AnalysisCore.Gui.ResultTooltipProvider" insertafter="CompileError" insertbefore="Diagnostics" />
 	</Extension>
 
 	<Extension path = "/MonoDevelop/Ide/TextEditorExtensions">
