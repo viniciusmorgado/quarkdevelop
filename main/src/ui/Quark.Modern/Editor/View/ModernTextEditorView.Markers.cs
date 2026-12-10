@@ -255,12 +255,6 @@ namespace Quark.Modern.Editor
 
 		public void HideTooltipWindow () => HideTooltipControl ();
 
-		public void StartInsertionMode (InsertionModeOptions insertionModeOptions)
-			=> throw new NotSupportedException ("The Modern editor has no insertion mode yet (ADR 0033, edit modes).");
-
-		public void StartTextLinkMode (TextLinkModeOptions textLinkModeOptions)
-			=> throw new NotSupportedException ("The Modern editor has no text link mode yet (ADR 0033, edit modes).");
-
 		public string GetPangoMarkup (int offset, int length, bool fitIdeStyle = false)
 			=> GetMarkup (offset, length, new MarkupOptions (MarkupFormat.Pango, fitIdeStyle));
 

@@ -143,6 +143,15 @@ decides the approach. Sized on 2026-12-10, the work goes in this order, and ever
      `IdeServices` could still be empty right after awaiting a service;
    - C# completion itself arrives with step 7, when CSharpBinding loads in Modern.
 6. **Edit modes:** text link mode (rename, code fixes, templates), insertion mode, `EditSession` and overlays.
+   Done on 2026-12-10:
+   - text link mode: the links are drawn with the template colors of the theme, Tab and Shift+Tab move between them,
+     Enter accepts and Esc cancels; an edit in one occurrence is copied to the others and to the links that depend on
+     it; an edit outside the links ends the mode; the whole session is one undo step, and undo ends the mode first;
+   - code templates: the view is the `ICodeTemplateHandler`, so a template opens the link mode on its variables and
+     Enter puts the caret on `$end$`;
+   - insertion mode: an arrow line marks the chosen point, a help panel shows the operation, Up and Down move, Enter
+     accepts and Esc cancels;
+   - `EditSession` and the overlays were already in place since step 2.
 7. **The CSharpBinding and Refactoring split** (below). `TagBasedSyntaxHighlighting` first loses its casts to GTK line
    types. Then the switch becomes the default, and `ModernTextEditorController` with its factory is removed.
 

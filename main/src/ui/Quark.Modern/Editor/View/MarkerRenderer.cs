@@ -227,7 +227,7 @@ namespace Quark.Modern.Editor
 			}
 		}
 
-		static IEnumerable<Rect> Rects (TextView textView, int start, int end, int length)
+		internal static IEnumerable<Rect> Rects (TextView textView, int start, int end, int length)
 		{
 			start = Math.Clamp (start, 0, length);
 			end = Math.Clamp (end, start, length);

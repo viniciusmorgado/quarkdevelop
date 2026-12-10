@@ -134,6 +134,7 @@ namespace Quark.Modern.Editor
 			InitializeMarkers ();
 			InitializeBookmarks ();
 			InitializeCompletion ();
+			InitializeEditModes ();
 			ModernTheme.Changed += OnThemeChanged;
 			ApplyTheme ();
 		}
@@ -387,7 +388,6 @@ namespace Quark.Modern.Editor
 			SetNotDirtyState ();
 		}
 
-		public EditMode EditMode => EditMode.Edit;
 
 		public int CaretOffset {
 			get => surface.TextArea.Caret.Offset;
@@ -709,9 +709,17 @@ namespace Quark.Modern.Editor
 
 		public bool EnableSelectAll => true;
 
-		public void Undo () => actions?.Undo ();
+		public void Undo ()
+		{
+			LeaveEditModesForUndo ();
+			actions?.Undo ();
+		}
 
-		public void Redo () => actions?.Redo ();
+		public void Redo ()
+		{
+			LeaveEditModesForUndo ();
+			actions?.Redo ();
+		}
 
 		public bool EnableUndo => actions?.CanUndo ?? false;
 
@@ -838,6 +846,7 @@ namespace Quark.Modern.Editor
 			surface.TextArea.SelectionChanged -= OnSelectionChanged;
 			surface.TextArea.TextView.ScrollOffsetChanged -= OnScrollOffsetChanged;
 			surface.TextArea.TextView.VisualLinesChanged -= OnVisualLinesChanged;
+			DisposeEditModes ();
 			DisposeCompletion ();
 			DisposeKeys ();
 			DisposeFoldings ();

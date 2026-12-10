@@ -83,6 +83,8 @@ namespace Quark.Modern.Editor
 		void OnKeyDown (object sender, KeyEventArgs e)
 		{
 			lastModifiers = e.KeyModifiers;
+			if (HandleInsertionModeKey (e))
+				return;
 			var special = SpecialKeyFor (e.Key);
 			if (special == SpecialKey.None || e.Handled)
 				return;
@@ -100,7 +102,7 @@ namespace Quark.Modern.Editor
 				group?.Dispose ();
 				throw;
 			}
-			if (!runDefault || RunEditingDefault (special, e.KeyModifiers)) {
+			if (!runDefault || HandleTextLinkModeKey (special, e.KeyModifiers) || RunEditingDefault (special, e.KeyModifiers)) {
 				e.Handled = true;
 				group?.Dispose ();
 				if (runDefault && session != null && CurrentSession == session)
@@ -119,7 +121,7 @@ namespace Quark.Modern.Editor
 			if (performingTextInput || string.IsNullOrEmpty (e.Text))
 				return;
 			e.Handled = true;
-			if (document.IsReadOnly)
+			if (document.IsReadOnly || insertionMode != null)
 				return;
 			var modifiers = ModifiersFor (lastModifiers);
 			foreach (var c in e.Text)
@@ -128,7 +130,7 @@ namespace Quark.Modern.Editor
 
 		void TypeCharacter (char c, EditorModifierKeys modifiers)
 		{
-			if (WrapSelection (c))
+			if (TextLinkModeSwallows (c) || WrapSelection (c))
 				return;
 			var descriptor = KeyDescriptor.Create (c == ' ' ? SpecialKey.Space : SpecialKey.None, c, modifiers, c);
 			var session = CurrentSession;
