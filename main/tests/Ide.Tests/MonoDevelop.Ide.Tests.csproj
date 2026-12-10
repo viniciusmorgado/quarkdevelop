@@ -39,6 +39,7 @@
     <Compile Include="MonoDevelop.Ide.Editor/ModernCSharpHighlightingTests.cs" />
     <Compile Include="MonoDevelop.Ide.Editor/TestCSharpHighlighting.cs" />
     <Compile Include="MonoDevelop.Ide.Editor/Tests/MonoTextEditorImplementationTests.cs" />
+    <Compile Include="MonoDevelop.Ide.Editor/Tests/BufferTextDocumentTests.cs" />
     <Compile Include="MonoDevelop.Ide.Editor/Tests/SimpleReadonlyDocument_Tests.cs" />
     <Compile Include="MonoDevelop.Ide.Editor/Tests/StringTextSource_Tests.cs" />
     <Compile Include="MonoDevelop.Ide.Editor/TestYamlHighlighting.cs" />

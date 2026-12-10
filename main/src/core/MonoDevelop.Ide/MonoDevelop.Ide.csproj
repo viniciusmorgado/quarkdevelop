@@ -503,6 +503,8 @@
     <Compile Include="MonoDevelop.Ide.Editor/IReadonlyTextDocument.cs" />
     <Compile Include="MonoDevelop.Ide.Editor.Extension/Usage.cs" />
     <Compile Include="MonoDevelop.Ide.Editor/TextEditorFactory.cs" />
+    <Compile Include="MonoDevelop.Ide.Editor/BufferTextDocument.cs" />
+    <Compile Include="MonoDevelop.Ide.Editor/SnapshotTextSource.cs" />
     <Compile Include="MonoDevelop.Ide.Editor/AutoSave.cs" />
     <Compile Include="MonoDevelop.Ide.Templates/SolutionTemplate.cs" />
     <Compile Include="MonoDevelop.Ide.Templates/TemplateCategory.cs" />

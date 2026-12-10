@@ -80,4 +80,8 @@
 	</Section>
 </Extension>
 
+<Extension path = "/MonoDevelop/Ide/Editor/EditorFactory">
+	<Class id = "ModernEditor" class = "Quark.Modern.Editor.ModernEditorFactory" />
+</Extension>
+
 </ExtensionModel>

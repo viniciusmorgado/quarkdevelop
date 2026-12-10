@@ -2088,18 +2088,18 @@ namespace Mono.TextEditor
 		public System.IO.TextReader CreateReader ()
 		{
 			var snapshot = this.currentSnapshot;
-			return new SnapshotSpanToTextReader(new Microsoft.VisualStudio.Text.SnapshotSpan(snapshot, 0, snapshot.Length));
+			return new MonoDevelop.Ide.Editor.SnapshotTextReader(new Microsoft.VisualStudio.Text.SnapshotSpan(snapshot, 0, snapshot.Length));
 		}
 
 		public System.IO.TextReader CreateReader (int offset, int length)
 		{
 			var snapshot = this.currentSnapshot;
-			return new SnapshotSpanToTextReader(new Microsoft.VisualStudio.Text.SnapshotSpan(snapshot, offset, length));
+			return new MonoDevelop.Ide.Editor.SnapshotTextReader(new Microsoft.VisualStudio.Text.SnapshotSpan(snapshot, offset, length));
 		}
 
 		public virtual ITextSourceVersion Version {
 			get {
-				return new TextVersionToTextSourceVersion(this.currentSnapshot.Version);
+				return new MonoDevelop.Ide.Editor.SnapshotTextSourceVersion(this.currentSnapshot.Version);
 			}
 		}
 
@@ -2121,13 +2121,13 @@ namespace Mono.TextEditor
 		ITextSource ITextSource.CreateSnapshot ()
 		{
 			var snapshot = this.currentSnapshot;
-			return new SnapshotSpanToTextSource(this.Encoding, new Microsoft.VisualStudio.Text.SnapshotSpan(snapshot, 0, snapshot.Length));
+			return new MonoDevelop.Ide.Editor.SnapshotTextSource(this.Encoding, new Microsoft.VisualStudio.Text.SnapshotSpan(snapshot, 0, snapshot.Length));
 		}
 
 		ITextSource ITextSource.CreateSnapshot (int offset, int length)
 		{
 			var snapshot = this.currentSnapshot;
-			return new SnapshotSpanToTextSource(this.Encoding, new Microsoft.VisualStudio.Text.SnapshotSpan(snapshot, offset, length));
+			return new MonoDevelop.Ide.Editor.SnapshotTextSource(this.Encoding, new Microsoft.VisualStudio.Text.SnapshotSpan(snapshot, offset, length));
 		}
 
 		public IReadonlyTextDocument CreateDocumentSnapshot ()
@@ -2256,7 +2256,7 @@ namespace Mono.TextEditor
 			}
 		}
 
-		class SnapshotToReadonlyTextDocument : SnapshotSpanToTextSource, IReadonlyTextDocument
+		class SnapshotToReadonlyTextDocument : MonoDevelop.Ide.Editor.SnapshotTextSource, IReadonlyTextDocument
 		{
 			public SnapshotToReadonlyTextDocument(string fileName, string mimeType, Encoding encoding, Microsoft.VisualStudio.Text.ITextSnapshot snapshot)
 				: base(encoding, new Microsoft.VisualStudio.Text.SnapshotSpan(snapshot, 0, snapshot.Length))
@@ -2309,312 +2309,6 @@ namespace Mono.TextEditor
 
 				var line = snapshot.GetLineFromPosition(offset);
 				return new DocumentLineFromTextSnapshotLine(line);
-			}
-		}
-
-		class SnapshotSpanToTextSource : ITextSource
-		{
-			protected readonly Microsoft.VisualStudio.Text.SnapshotSpan Span;
-
-			public SnapshotSpanToTextSource(Encoding encoding, Microsoft.VisualStudio.Text.SnapshotSpan span)
-			{
-				this.Encoding = encoding;
-				this.Span = span;
-			}
-
-			public ITextSourceVersion Version { get { return null; } }
-
-			/// <summary>
-			/// Encoding of the text that was read from or is going to be saved to.
-			/// </summary>
-			public Encoding Encoding { get; }
-
-			/// <summary>
-			/// Gets the total text length.
-			/// </summary>
-			/// <returns>The length of the text, in characters.</returns>
-			/// <remarks>This is the same as Text.Length, but is more efficient because
-			///  it doesn't require creating a String object.</remarks>
-			public int Length { get { return this.Span.Length; } }
-
-			/// <summary>
-			/// Gets the whole text as string.
-			/// </summary>
-			[System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Naming", "CA1721:PropertyNamesShouldNotMatchGetMethods")]
-			public string Text { get { return this.Span.GetText(); } }
-
-			/// <summary>
-			/// Gets a character at the specified position in the document.
-			/// </summary>
-			/// <paramref name="offset">The index of the character to get.</paramref>
-			/// <exception cref="ArgumentOutOfRangeException">Offset is outside the valid range (0 to TextLength-1).</exception>
-			/// <returns>The character at the specified position.</returns>
-			/// <remarks>This is the same as Text[offset], but is more efficient because
-			///  it doesn't require creating a String object.</remarks>
-			public char this[int offset] { get { return this.Span.Snapshot[offset + this.Span.Start.Position]; } }
-
-			/// <summary>
-			/// Gets a character at the specified position in the document.
-			/// </summary>
-			/// <paramref name="offset">The index of the character to get.</paramref>
-			/// <exception cref="ArgumentOutOfRangeException">Offset is outside the valid range (0 to TextLength-1).</exception>
-			/// <returns>The character at the specified position.</returns>
-			/// <remarks>This is the same as Text[offset], but is more efficient because
-			///  it doesn't require creating a String object.</remarks>
-			public char GetCharAt(int offset) { return this.Span.Snapshot[offset + this.Span.Start.Position]; }
-
-			/// <summary>
-			/// Retrieves the text for a portion of the document.
-			/// </summary>
-			/// <exception cref="ArgumentOutOfRangeException">offset or length is outside the valid range.</exception>
-			/// <remarks>This is the same as Text.Substring, but is more efficient because
-			///  it doesn't require creating a String object for the whole document.</remarks>
-			public string GetTextAt(int offset, int length) { return this.Span.Snapshot.GetText(offset + this.Span.Start.Position, length); }
-
-			/// <summary>
-			/// Creates a new TextReader to read from this text source.
-			/// </summary>
-			public TextReader CreateReader() { return new Microsoft.VisualStudio.Platform.NewTextSnapshotToTextReader(this.Span.Snapshot, this.Span.Start, this.Span.Length); }
-
-			/// <summary>
-			/// Creates a new TextReader to read from this text source.
-			/// </summary>
-			public TextReader CreateReader(int offset, int length)
-			{
-				if ((offset < 0) || (offset > this.Length))
-					throw new ArgumentOutOfRangeException(nameof (offset));
-				int end = offset + length;
-				if ((end < offset) || (end > this.Length))
-					throw new ArgumentOutOfRangeException(nameof (length));
-
-				return new Microsoft.VisualStudio.Platform.NewTextSnapshotToTextReader(this.Span.Snapshot, this.Span.Start + offset, length);
-			}
-
-			/// <summary>
-			/// Writes the text from this document into the TextWriter.
-			/// </summary>
-			public void WriteTextTo(TextWriter writer)
-			{
-				this.WriteTextTo(writer, 0, this.Span.Length);
-			}
-
-			/// <summary>
-			/// Writes the text from this document into the TextWriter.
-			/// </summary>
-			public void WriteTextTo(TextWriter writer, int offset, int length)
-			{
-				this.Span.Snapshot.Write(writer, new Microsoft.VisualStudio.Text.Span(this.Span.Start.Position + offset, length));
-			}
-
-			/// <summary>
-			/// Copies text from the source index to a destination array at destinationIndex.
-			/// </summary>
-			/// <param name="sourceIndex">The start offset copied from.</param>
-			/// <param name="destination">The destination array copied to.</param>
-			/// <param name="destinationIndex">The destination index copied to.</param>
-			/// <param name="count">The number of characters to be copied.</param>
-			public void CopyTo(int sourceIndex, char[] destination, int destinationIndex, int count)
-			{
-				this.Span.Snapshot.CopyTo(this.Span.Start.Position + sourceIndex, destination, destinationIndex, count);
-			}
-
-			/// <summary>
-			/// Creates an immutable snapshot of this text source.
-			/// Unlike all other methods in this interface, this method is thread-safe.
-			/// </summary>
-			public ITextSource CreateSnapshot() { return this; }
-
-			/// <summary>
-			/// Creates an immutable snapshot of a part of this text source.
-			/// Unlike all other methods in this interface, this method is thread-safe.
-			/// </summary>
-			public ITextSource CreateSnapshot(int offset, int length)
-			{
-				return new SnapshotSpanToTextSource(this.Encoding, new Microsoft.VisualStudio.Text.SnapshotSpan(this.Span.Snapshot, this.Span.Start.Position + offset, length));
-			}
-		}
-
-		sealed class SnapshotSpanToTextReader : TextReader
-		{
-			private readonly Microsoft.VisualStudio.Text.SnapshotSpan span;
-			private int currentPosition;
-			public SnapshotSpanToTextReader(Microsoft.VisualStudio.Text.SnapshotSpan span)
-			{
-				this.span = span;
-			}
-
-			public override int Peek()
-			{
-				if (currentPosition >= this.span.Length)
-					return -1;
-				return this.span.Snapshot[this.span.Start.Position + currentPosition];
-			}
-
-			public override int Read()
-			{
-				if (currentPosition >= this.span.Length)
-					return -1;
-				return this.span.Snapshot[this.span.Start.Position + currentPosition++];
-			}
-
-			public override int Read (char[] buffer, int index, int count) {
-				if (currentPosition == -1)
-					throw new ObjectDisposedException("SnapshotSpanToTextReader");
-				ArgumentNullException.ThrowIfNull (buffer);
-				ArgumentOutOfRangeException.ThrowIfNegative (index);
-				ArgumentOutOfRangeException.ThrowIfNegative (count);
-				if (((index + count) < 0) || ((index + count) > buffer.Length))
-					throw new ArgumentOutOfRangeException(nameof (count));
-
-				int charactersToRead = System.Math.Min(this.span.Length - currentPosition, count);
-				this.span.Snapshot.CopyTo(this.span.Start.Position + currentPosition, buffer, index, charactersToRead);
-				currentPosition += charactersToRead;
-
-				return charactersToRead;
-			}
-
-			public override int ReadBlock (char[] buffer, int index, int count) {
-				return Read(buffer, index, count);
-			}
-
-			public override string ReadLine () {
-				if (currentPosition == -1)
-					throw new ObjectDisposedException("TextSnapshotToTextReader");
-
-				if (currentPosition >= this.span.Length)
-					return null;
-
-				int position = this.span.Start.Position + currentPosition;
-				var line = this.span.Snapshot.GetLineFromPosition(position);
-				int end = System.Math.Min(line.End.Position, this.span.End.Position);
-
-				//Handle the case where the current position is between a \r\n without crashing (but returning an empty string instead).
-				string text = (end > position)
-							  ? this.span.Snapshot.GetText(position, end - position)
-							  : string.Empty;
-
-				currentPosition = System.Math.Min(line.EndIncludingLineBreak.Position, this.span.End.Position) - this.span.Start.Position;
-
-				return text;
-			}
-
-			public override string ReadToEnd () {
-				if (currentPosition == -1)
-					throw new ObjectDisposedException("TextSnapshotToTextReader");
-
-				string text = this.span.Snapshot.GetText(this.span.Start.Position + currentPosition, this.span.Length - currentPosition);
-				currentPosition = this.span.Length;
-
-				return text;
-			}
-
-			public override void Close () {
-				currentPosition = -1;
-				base.Close();
-			}
-
-			protected override void Dispose (bool disposing) {
-				currentPosition = -1;
-				base.Dispose(disposing);
-			}
-		}
-
-		public class TextVersionToTextSourceVersion : ITextSourceVersion
-		{
-			private readonly Microsoft.VisualStudio.Text.ITextVersion version;
-
-			public TextVersionToTextSourceVersion(Microsoft.VisualStudio.Text.ITextVersion version)
-			{
-				this.version = version;
-			}
-
-			public bool BelongsToSameDocumentAs(ITextSourceVersion other)
-			{
-				return (other as TextVersionToTextSourceVersion)?.version.TextBuffer == this.version.TextBuffer;
-			}
-
-			public int CompareAge(ITextSourceVersion other)
-			{
-				var otherVersion = other as TextVersionToTextSourceVersion;
-				if (otherVersion?.version.TextBuffer != this.version.TextBuffer)
-				{
-					throw new ArgumentException(nameof(other) + " is from a different document");
-				}
-
-				int cmp = this.version.VersionNumber - otherVersion.version.VersionNumber;
-				return (cmp > 0) ? 1 : ((cmp == 0) ? 0 : -1);
-			}
-
-			/// <summary>
-			/// Gets the changes from this checkpoint to the other checkpoint.
-			/// If 'other' is older than this checkpoint, reverse changes are calculated.
-			/// </summary>
-			/// <remarks>This method is thread-safe.</remarks>
-			/// <exception cref="System.ArgumentException">Raised if 'other' belongs to a different document than this checkpoint.</exception>
-			public IEnumerable<TextChangeEventArgs> GetChangesTo(ITextSourceVersion other)
-			{
-				var otherVersion = other as TextVersionToTextSourceVersion;
-				if (otherVersion?.version.TextBuffer != this.version.TextBuffer)
-				{
-					throw new ArgumentException(nameof(other) + " is from a different document");
-				}
-
-				int cmp = this.version.VersionNumber - otherVersion.version.VersionNumber;
-				if (cmp == 0)
-					yield break;
-				if (cmp > 0)
-				{
-					var v = otherVersion.version;
-					while (v != this.version)
-					{
-						if (v.Changes != null)
-						{
-							for (int i = v.Changes.Count - 1; (i >= 0); --i)
-							{
-								var change = v.Changes[i];
-								yield return new TextChangeEventArgs(change.OldPosition, change.NewPosition, change.OldText, change.NewText);
-							}
-						}
-
-						v = v.Next;
-					}
-				}
-				else
-				{
-					// Calculate the changes from the (older) this to the (newer) other & return in reverse order.
-					var changes = new List<TextChangeEventArgs>(other.GetChangesTo(this));
-					for (int i = changes.Count - 1; (i >= 0); --i)
-					{
-						yield return changes[i];
-					}
-				}
-			}
-
-			/// <summary>
-			/// Calculates where the offset has moved in the other buffer version.
-			/// </summary>
-			/// <exception cref="System.ArgumentException">Raised if 'other' belongs to a different document than this checkpoint.</exception>
-			public int MoveOffsetTo(ITextSourceVersion other, int oldOffset)
-			{
-				var otherVersion = other as TextVersionToTextSourceVersion;
-				if (otherVersion?.version.TextBuffer != this.version.TextBuffer)
-					throw new ArgumentException(nameof(other) + " is from a different document");
-				
-				int cmp = this.version.VersionNumber - otherVersion.version.VersionNumber;
-				if (cmp == 0)
-					return oldOffset;
-
-				int result;
-				if (cmp > 0) {
-					result = Microsoft.VisualStudio.Text.Tracking.TrackPositionBackwardInTime (Microsoft.VisualStudio.Text.PointTrackingMode.Positive,
-																		oldOffset,
-																		this.version, otherVersion.version);
-				} else {
-					result = Microsoft.VisualStudio.Text.Tracking.TrackPositionForwardInTime(Microsoft.VisualStudio.Text.PointTrackingMode.Positive,
-																	   oldOffset,
-																	   this.version, otherVersion.version);
-				}
-				return result;
 			}
 		}
 	}
