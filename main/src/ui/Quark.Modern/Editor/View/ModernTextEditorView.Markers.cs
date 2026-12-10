@@ -31,6 +31,7 @@ using System.Threading;
 using System.Threading.Tasks;
 using Avalonia.Input;
 using Avalonia.Interactivity;
+using Avalonia.Threading;
 using AvaloniaEdit.Rendering;
 using MonoDevelop.Components;
 using MonoDevelop.Core;
@@ -112,8 +113,32 @@ namespace Quark.Modern.Editor
 			if (control && UrlAt (offset.Value) is { } url) {
 				OpenUrl (url);
 				e.Handled = true;
+				return;
+			}
+			if (control && IsIdentifierAt (offset.Value)) {
+				e.Handled = true;
+				Dispatcher.UIThread.Post (() => GoToDeclarationAt (offset.Value));
 			}
 		}
+
+		internal bool GoToDeclarationAt (int offset)
+		{
+			surface.CaretOffset = offset;
+			var commands = MonoDevelop.Ide.IdeApp.CommandService;
+			return EditorExtension != null && commands?.GetCommand (GotoDeclarationCommand) != null
+				&& commands.DispatchCommand (GotoDeclarationCommand, null, EditorExtension, MonoDevelop.Components.Commands.CommandSource.Keybinding);
+		}
+
+		const string GotoDeclarationCommand = "MonoDevelop.Refactoring.RefactoryCommands.GotoDeclaration";
+
+		bool IsIdentifierAt (int offset)
+		{
+			var text = surface.Document;
+			return offset < text.TextLength && IsIdentifierChar (text.GetCharAt (offset)) || offset > 0 && IsIdentifierChar (text.GetCharAt (offset - 1));
+		}
+
+		static bool IsIdentifierChar (char c) => char.IsLetterOrDigit (c) || c == '_';
+
 
 		static void OpenUrl (ModernUrlLineMarker url)
 		{

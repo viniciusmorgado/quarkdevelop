@@ -21,15 +21,17 @@
 // OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 // THE SOFTWARE.
 
+#pragma warning disable CS0618
+
 using System;
 using System.Linq;
-using System.Threading;
 using System.Threading.Tasks;
 using MonoDevelop.Components.Commands;
 using MonoDevelop.Core;
 using MonoDevelop.Ide;
 using MonoDevelop.Ide.CodeFormatting;
 using MonoDevelop.Ide.Commands;
+using MonoDevelop.Ide.Editor;
 using MonoDevelop.Ide.FindInFiles;
 using MonoDevelop.Projects;
 using Quark.Modern.Editor;
@@ -41,32 +43,31 @@ namespace Quark.Modern.Hosting
 	sealed partial class ModernSmokeTest
 	{
 		const string CalledMethod = "Hello (";
+		const string FindReferencesCommand = "MonoDevelop.Refactoring.RefactoryCommands.FindReferences";
 
 		static async Task<string> CheckNavigationAsync (Solution sln)
 		{
-			var caller = IdeApp.Workbench.ActiveDocument?.GetContent<CodeEditor> ();
-			if (caller == null)
-				return "the active document has no Modern editor";
+			var caller = IdeApp.Workbench.ActiveDocument?.GetContent<TextEditor> ();
+			if (caller?.Implementation is not ModernTextEditorView callerView)
+				return "the active document has no Modern text editor view";
 			var callerFile = caller.FileName;
-			var call = caller.Document.Text.IndexOf (CalledMethod, StringComparison.Ordinal);
+			var call = caller.Text.IndexOf (CalledMethod, StringComparison.Ordinal);
 			if (call < 0)
 				return callerFile.FileName + " does not call " + CalledMethod;
-			if (!await WaitForRoslynAsync (caller))
+			if (!await WaitForAnalysisAsync (caller))
 				return "the Roslyn document of " + callerFile.FileName + " is missing";
 
-			caller.TextArea.Caret.Offset = call + 1;
-			await caller.GoToDefinitionAsync ();
-			var definition = await WaitForActiveEditorAsync (e => e.FileName != callerFile);
+			if (!callerView.GoToDeclarationAt (call + 1))
+				return "Ctrl+click on Hello did not run Go to Declaration";
+			var definition = await WaitForActiveEditorAsync (e => e.FileName != callerFile && WordAtCaret (e) == "Hello");
 			if (definition == null)
-				return "go to definition did not open another file";
-			for (var i = 0; i < 50 && definition.TextArea.Selection.IsEmpty; i++)
-				await Task.Delay (100);
-			var selected = definition.TextArea.Selection.GetText ();
-			LoggingService.LogInfo ("Smoke test: go to definition of Hello opened {0} at line {1}, selection \"{2}\"", definition.FileName.FileName, definition.TextArea.Caret.Line, selected);
-			if (selected != "Hello")
-				return "go to definition selected \"" + selected + "\"";
+				return "Ctrl+click on Hello did not open its declaration in another file (active: " + IdeApp.Workbench.ActiveDocument?.FileName + ")";
+			LoggingService.LogInfo ("Smoke test: Ctrl+click on Hello opened {0} at line {1}", definition.FileName.FileName, definition.CaretLine);
+			if (!await WaitForAnalysisAsync (definition))
+				return "the Roslyn document of " + definition.FileName.FileName + " is missing";
 
-			await definition.FindReferencesAsync ();
+			if (!IdeApp.CommandService.DispatchCommand (FindReferencesCommand, null, definition, CommandSource.Keybinding))
+				return "the Find References command did not run in " + definition.FileName.FileName;
 			var pad = await WaitForSearchRowsAsync (2);
 			var references = pad?.Rows.OfType<SearchMatchRow> ().ToList ();
 			LoggingService.LogInfo ("Smoke test: find references shows {0} results in {1} files: {2}", references?.Count ?? 0, pad?.Rows.OfType<SearchFileRow> ().Count () ?? 0, pad?.StatusText);
@@ -90,63 +91,66 @@ namespace Quark.Modern.Hosting
 			return await CheckCommentAndFormatAsync (definition);
 		}
 
-		static async Task<string> CheckRenameAsync (CodeEditor definition, CodeEditor caller)
+		static string WordAtCaret (TextEditor editor)
 		{
-			var document = await definition.CurrentRoslynDocumentAsync ();
-			var symbol = await CodeNavigation.SymbolAtAsync (document, definition.CaretOffset - 1, CancellationToken.None);
-			if (symbol?.Name != "Hello")
-				return "no Hello symbol at the definition";
-			var solution = document.Project.Solution;
-			var renamed = await CodeNavigation.RenameAsync (solution, symbol, "Greet", CancellationToken.None);
-			var files = await CodeNavigation.ApplyAsync (solution, renamed, CancellationToken.None);
-			await Task.Delay (300);
-			var callerText = caller.Document.Text;
-			LoggingService.LogInfo ("Smoke test: rename of Hello to Greet changed {0} files; the caller calls Greet: {1}", files, callerText.Contains ("Greet (", StringComparison.Ordinal));
-			if (files < 2 || !callerText.Contains ("Greet (", StringComparison.Ordinal) || !definition.Document.Text.Contains ("string Greet (", StringComparison.Ordinal))
-				return "rename did not change the definition and the call";
-			definition.TextArea.Document.UndoStack.Undo ();
-			caller.TextArea.Document.UndoStack.Undo ();
-			await Task.Delay (300);
-			return caller.Document.Text.Contains (CalledMethod, StringComparison.Ordinal) ? null : "undo did not restore the call";
+			var text = editor.Text;
+			int start = Math.Min (editor.CaretOffset, text.Length), end = start;
+			while (start > 0 && (char.IsLetterOrDigit (text[start - 1]) || text[start - 1] == '_'))
+				start--;
+			while (end < text.Length && (char.IsLetterOrDigit (text[end]) || text[end] == '_'))
+				end++;
+			return text[start..end];
 		}
 
-		static async Task<string> CheckCommentAndFormatAsync (CodeEditor editor)
+		static async Task<string> CheckRenameAsync (TextEditor definition, TextEditor caller)
 		{
-			var original = editor.Document.Text;
-			editor.TextArea.Caret.Offset = editor.Document.Text.IndexOf ("public static string", StringComparison.Ordinal);
+			var definitionText = definition.Text;
+			var callerText = caller.Text;
+			definition.GrabFocus ();
+			TextQuestionHandler.ScriptedAnswer = "Greet";
+			try {
+				IdeApp.CommandService.DispatchCommand (EditCommands.Rename, null, definition, CommandSource.Keybinding);
+				for (var i = 0; i < 100 && !(caller.Text.Contains ("Greet (", StringComparison.Ordinal) && definition.Text.Contains ("string Greet (", StringComparison.Ordinal)); i++)
+					await Task.Delay (100);
+			} finally {
+				TextQuestionHandler.ScriptedAnswer = null;
+			}
+			var renamed = caller.Text.Contains ("Greet (", StringComparison.Ordinal) && definition.Text.Contains ("string Greet (", StringComparison.Ordinal);
+			LoggingService.LogInfo ("Smoke test: rename of Hello to Greet changed the declaration and the call: {0}", renamed);
+			definition.Text = definitionText;
+			caller.Text = callerText;
+			foreach (var document in IdeApp.Workbench.Documents.Where (d => d.IsDirty && (d.FileName == definition.FileName || d.FileName == caller.FileName)).ToList ())
+				await document.Save ();
+			return renamed ? null : "rename did not change the declaration and the call";
+		}
+
+		static async Task<string> CheckCommentAndFormatAsync (TextEditor editor)
+		{
+			var original = editor.Text;
+			editor.CaretOffset = original.IndexOf ("public static string", StringComparison.Ordinal);
 			IdeApp.CommandService.DispatchCommand (EditCommands.ToggleCodeComment, null, editor, CommandSource.Keybinding);
-			var commented = editor.Document.GetText (editor.Document.GetLineByOffset (editor.CaretOffset)).TrimStart ().StartsWith ("// ", StringComparison.Ordinal);
+			var commented = editor.GetLineText (editor.CaretLine).TrimStart ().StartsWith ("//", StringComparison.Ordinal);
 			IdeApp.CommandService.DispatchCommand (EditCommands.ToggleCodeComment, null, editor, CommandSource.Keybinding);
-			var restored = editor.Document.Text == original;
+			var restored = editor.Text == original;
 			LoggingService.LogInfo ("Smoke test: toggle comment comments the line: {0}, and restores it: {1}", commented, restored);
 			if (!commented || !restored)
 				return "toggle comment did not comment and uncomment the line";
 
 			var messy = original.Replace ("public static string", "public  static   string", StringComparison.Ordinal);
-			editor.Document.Text = messy;
+			editor.Text = messy;
 			IdeApp.CommandService.DispatchCommand (CodeFormattingCommands.FormatBuffer, null, editor, CommandSource.Keybinding);
-			for (var i = 0; i < 50 && editor.Document.Text == messy; i++)
+			for (var i = 0; i < 50 && editor.Text == messy; i++)
 				await Task.Delay (100);
-			var formatted = editor.Document.Text.Contains ("public static string", StringComparison.Ordinal);
+			var formatted = editor.Text.Contains ("public static string", StringComparison.Ordinal);
 			LoggingService.LogInfo ("Smoke test: format document fixes the spacing: {0}", formatted);
-			editor.Document.Text = original;
+			editor.Text = original;
 			return formatted ? null : "format document did not fix the spacing";
 		}
 
-		static async Task<bool> WaitForRoslynAsync (CodeEditor editor)
-		{
-			for (var i = 0; i < 150; i++) {
-				if (editor.RoslynDocument != null)
-					return true;
-				await Task.Delay (100);
-			}
-			return false;
-		}
-
-		static async Task<CodeEditor> WaitForActiveEditorAsync (Func<CodeEditor, bool> predicate)
+		static async Task<TextEditor> WaitForActiveEditorAsync (Func<TextEditor, bool> predicate)
 		{
 			for (var i = 0; i < 100; i++) {
-				var editor = IdeApp.Workbench.ActiveDocument?.GetContent<CodeEditor> ();
+				var editor = IdeApp.Workbench.ActiveDocument?.GetContent<TextEditor> ();
 				if (editor != null && predicate (editor))
 					return editor;
 				await Task.Delay (100);

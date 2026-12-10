@@ -1,16 +1,7 @@
-command MonoDevelop.AnalysisCore.AnalysisCommands.ExportRules
 command MonoDevelop.AspNetCore.Commands.AspNetCoreCommands.Scaffold
 command MonoDevelop.AspNetCore.Commands.PublishToFolder
 command MonoDevelop.AspNetCore.Commands.PublishToFolderProfiles
 command MonoDevelop.AssemblyBrowser.ShowAssemblyBrowser
-command MonoDevelop.CSharp.Highlighting.MoveToUsagesCommand.NextUsage
-command MonoDevelop.CSharp.Highlighting.MoveToUsagesCommand.PrevUsage
-command MonoDevelop.CSharp.Navigation.FindExtensionMethods
-command MonoDevelop.CSharp.Navigation.FindImplementingMembers
-command MonoDevelop.CSharp.Navigation.FindMemberOverloads
-command MonoDevelop.CSharp.Refactoring.Commands.SortAndRemoveImports
-command MonoDevelop.CSharp.Refactoring.ExtractMethodCommand
-command MonoDevelop.CSharp.Refactoring.FindProjectReferenceUsages
 command MonoDevelop.ChangeLogAddIn.ChangeLogCommands.InsertEntry
 command MonoDevelop.CodeGeneration.CodeGenerationCommands.ShowCodeGenerationWindow
 command MonoDevelop.Components.MainToolbar.Commands.NavigateTo
@@ -71,11 +62,9 @@ command MonoDevelop.Ide.Commands.SearchCommands.GotoType
 command MonoDevelop.Ide.Commands.SearchCommands.RunCommand
 command MonoDevelop.Ide.Commands.SearchCommands.UseSelectionForReplace
 command MonoDevelop.Ide.Commands.TextEditorCommands.DeleteToLineStart
-command MonoDevelop.Ide.Commands.TextEditorCommands.ExpandSelection
 command MonoDevelop.Ide.Commands.TextEditorCommands.ScrollBottom
 command MonoDevelop.Ide.Commands.TextEditorCommands.ScrollTop
 command MonoDevelop.Ide.Commands.TextEditorCommands.ShowTextMateScopesHandler
-command MonoDevelop.Ide.Commands.TextEditorCommands.ShrinkSelection
 command MonoDevelop.Ide.Commands.ToolCommands.EditCustomTools
 command MonoDevelop.Ide.Commands.ToolCommands.ReplaySession
 command MonoDevelop.Ide.Commands.ToolCommands.ToggleSessionRecorder
@@ -107,19 +96,8 @@ command MonoDevelop.Ide.Commands.WindowCommands.SwitchNextDocument
 command MonoDevelop.Ide.Commands.WindowCommands.SwitchNextPad
 command MonoDevelop.Ide.Commands.WindowCommands.SwitchPreviousDocument
 command MonoDevelop.Ide.Commands.WindowCommands.SwitchPreviousPad
-command MonoDevelop.Refactoring.AnalyzeCurrentProject
-command MonoDevelop.Refactoring.AnalyzeSource
-command MonoDevelop.Refactoring.AnalyzeWholeSolution
-command MonoDevelop.Refactoring.Navigation.FindBaseSymbols
-command MonoDevelop.Refactoring.Navigation.FindDerivedSymbols
-command MonoDevelop.Refactoring.RefactoryCommands.CurrentRefactoryOperations
-command MonoDevelop.Refactoring.RefactoryCommands.FindAllReferences
 command MonoDevelop.Refactoring.RefactoryCommands.FindDerivedClasses
-command MonoDevelop.Refactoring.RefactoryCommands.FindReferences
-command MonoDevelop.Refactoring.RefactoryCommands.GotoDeclaration
-command MonoDevelop.Refactoring.RefactoryCommands.ImportSymbol
 command MonoDevelop.Refactoring.RefactoryCommands.QuickFix
-command MonoDevelop.Refactoring.RefactoryCommands.QuickFixMenu
 command MonoDevelop.RegexToolkit.Commands.ShowRegexToolkit
 command MonoDevelop.SourceEditor.QuickTasks.ScrollbarCommand.Bottom
 command MonoDevelop.SourceEditor.QuickTasks.ScrollbarCommand.PgDown
@@ -193,19 +171,14 @@ document controller MonoDevelop.Gettext.Editor.CatalogEditorView
 document controller MonoDevelop.HexEditor.HexEditorView
 document controller Quark.Gtk.BuildOutputView.BuildOutputViewContent
 editor extension AnalysisResults
-editor extension CSharp
 editor extension CompileError
 editor extension Debug
 editor extension FSharp
 editor extension MSBuildTextEditorExtension
-editor extension MonoDevelop.AnalysisCore.Gui.ResultsEditorExtension
 editor extension MonoDevelop.CSharp.CSharpNavigationTextEditorExtension
 editor extension MonoDevelop.CSharp.ClassOutline.CSharpOutlineTextEditorExtension
-editor extension MonoDevelop.CSharp.Completion.CSharpCompletionTextEditorExtension
-editor extension MonoDevelop.CSharp.Formatting.CSharpTextEditorIndentation
-editor extension MonoDevelop.CSharp.Highlighting.HighlightUsagesExtension
+editor extension MonoDevelop.CSharp.CodeGeneration.CodeGenerationTextEditorExtension
 editor extension MonoDevelop.CSharp.PathedDocumentTextEditorExtension
-editor extension MonoDevelop.CSharp.Refactoring.CSharpFeaturesTextEditorExtension
 editor extension MonoDevelop.CSharp.UnitTestTextEditorExtension
 editor extension MonoDevelop.CodeActions.CodeActionEditorExtension
 editor extension MonoDevelop.Debugger.ExceptionCaughtTextEditorExtension
@@ -224,7 +197,6 @@ editor extension MonoDevelop.FSharp.HighlightUnusedCode
 editor extension MonoDevelop.FSharp.HighlightUsagesExtension
 editor extension MonoDevelop.FSharp.IndentationTextEditorExtension
 editor extension MonoDevelop.FSharp.SignatureHelp
-editor extension MonoDevelop.JSon.JSonTextEditorExtension
 editor extension MonoDevelop.SourceEditor.Braces.BraceCompletionEditorExtension
 editor extension XmlTextEditorExtension
 options panel /MonoDevelop/Ide/GlobalOptionsDialog/NuGetPackageManagement/NuGetGeneral
@@ -318,17 +290,11 @@ stub addins/MonoDevelop.Debugger/Modern/ModernDebuggerPresenter.cs: public void 
 stub addins/MonoDevelop.Debugger/Modern/ModernDebuggerPresenter.cs: public void ShowDisassembly () => Unavailable.Notify (GettextCatalog.GetString ("Disassembly"));
 stub ui/Quark.Modern/Drawing/AvaloniaEngine.cs: public override object GetNativeWidget (Widget w) => throw new NotSupportedException ("Xwt widgets are not hosted by the Modern presentation.");
 stub ui/Quark.Modern/Editor/View/ModernEditorOperations.cs: public void ShowQuickInfo () => Hosting.Unavailable.Notify (MonoDevelop.Core.GettextCatalog.GetString ("Quick info"));
-stub ui/Quark.Modern/Editor/View/ModernTextEditorView.Markers.cs: => throw new NotSupportedException ("The Modern editor has no insertion mode yet (ADR 0033, edit modes).");
-stub ui/Quark.Modern/Editor/View/ModernTextEditorView.Markers.cs: => throw new NotSupportedException ("The Modern editor has no text link mode yet (ADR 0033, edit modes).");
-stub ui/Quark.Modern/Editor/View/ModernTextEditorView.Markers.cs: => throw new NotSupportedException ("The Modern editor shows no tooltip windows yet (ADR 0033, IntelliSense windows).");
 stub ui/Quark.Modern/Editor/View/ModernTextView.cs: => throw new NotSupportedException ("The Modern text view has no space reservation managers yet (ADR 0033, IntelliSense windows).");
 stub ui/Quark.Modern/Hosting/ModernDialogHost.cs: Unavailable.Notify (GettextCatalog.GetString ("This dialog"));
 stub ui/Quark.Modern/Hosting/ModernDialogHost.cs: Unavailable.Notify (GettextCatalog.GetString ("This wizard"));
 stub ui/Quark.Modern/Hosting/ModernDialogHost.cs: public void RunAddinManager () => Unavailable.Notify (GettextCatalog.GetString ("The extension manager"));
 stub ui/Quark.Modern/Hosting/ModernDialogHost.cs: throw new NotSupportedException ($"No Modern dialog for {typeof (T).Name}.");
-stub ui/Quark.Modern/Hosting/ModernHosts.cs: public ICompletionView CreateCompletionView () => throw new NotSupportedException ("The legacy completion window is not part of the Modern presentation.");
-stub ui/Quark.Modern/Hosting/ModernHosts.cs: public ICompletionView CreateDialogCompletionView () => throw new NotSupportedException ("The legacy completion window is not part of the Modern presentation.");
-stub ui/Quark.Modern/Hosting/ModernHosts.cs: public IParameterInformationView CreateParameterInformationView () => throw new NotSupportedException ("The legacy parameter window is not part of the Modern presentation.");
 stub ui/Quark.Modern/Hosting/ModernPresenters.cs: Unavailable.Notify (GettextCatalog.GetString ("Run with custom parameters"));
 stub ui/Quark.Modern/Hosting/ModernPresenters.cs: Unavailable.Notify (feature);
 stub ui/Quark.Modern/Hosting/ModernPresenters.cs: public IConfirmProjectDeletePrompt CreateConfirmProjectDeletePrompt (IWorkspaceFileObject item) => new UnavailablePrompt (GettextCatalog.GetString ("Delete project"));

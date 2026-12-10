@@ -38,9 +38,9 @@ namespace MonoDevelop.Debugger.Modern
 		const double MarginWidth = 18;
 		const double Radius = 5.5;
 
-		readonly CodeEditor editor;
+		readonly ICodeEditorHost editor;
 
-		public BreakpointMargin (CodeEditor editor)
+		public BreakpointMargin (ICodeEditorHost editor)
 		{
 			this.editor = editor;
 			Cursor = new Cursor (StandardCursorType.Hand);

@@ -249,7 +249,23 @@ namespace Quark.Modern.Editor
 				end = start + 1;
 			var pen = new Pen (MarkerColors.Brush (color), 1.2);
 			foreach (var rect in Rects (textView, start, end, length))
-				context.DrawGeometry (null, pen, DiagnosticRenderer.Wave (rect.BottomLeft, rect.Width));
+				context.DrawGeometry (null, pen, WaveGeometry (rect.BottomLeft, rect.Width));
+		}
+
+		internal static StreamGeometry WaveGeometry (Point origin, double width)
+		{
+			var geometry = new StreamGeometry ();
+			using var context = geometry.Open ();
+			const double Step = 2;
+			var y = origin.Y - 1;
+			context.BeginFigure (new Point (origin.X, y), false);
+			var up = true;
+			for (var x = origin.X + Step; x <= origin.X + Math.Max (width, Step * 2); x += Step) {
+				context.LineTo (new Point (x, up ? y - Step : y));
+				up = !up;
+			}
+			context.EndFigure (false);
+			return geometry;
 		}
 
 		static void Underline (TextView textView, DrawingContext context, int start, int end, int length, Color color, IDashStyle dash)

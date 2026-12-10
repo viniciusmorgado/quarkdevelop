@@ -1,5 +1,5 @@
 //
-// EditorTextFile.cs
+// ModernTextEditorView.Extensions.cs
 //
 // Copyright (c) 2026 MonoDevelop contributors
 //
@@ -22,50 +22,45 @@
 // THE SOFTWARE.
 
 using System;
+using System.Collections.Generic;
+using Avalonia.Controls;
 using AvaloniaEdit.Document;
+using AvaloniaEdit.Editing;
+using MonoDevelop.Components.Commands;
 using MonoDevelop.Core;
-using MonoDevelop.Projects.Text;
+using MonoDevelop.Ide.Editor;
 
 namespace Quark.Modern.Editor
 {
-	sealed class EditorTextFile : ITextFile
+	sealed partial class ModernTextEditorView : ICodeEditorHost, ICommandRouter
 	{
-		readonly TextDocument document;
+		IReadOnlyList<CodeEditorExtension> hostExtensions = Array.Empty<CodeEditorExtension> ();
 
-		public EditorTextFile (TextDocument document, FilePath name)
+		FilePath ICodeEditorHost.FileName => document.FileName;
+
+		TextArea ICodeEditorHost.TextArea => surface.TextArea;
+
+		TextDocument ICodeEditorHost.Document => surface.Document;
+
+		int ICodeEditorHost.CaretOffset => surface.CaretOffset;
+
+		Controls ICodeEditorHost.Children => root.Children;
+
+		internal IReadOnlyList<CodeEditorExtension> HostExtensions => hostExtensions;
+
+		void InitializeHostExtensions (TextEditorType editorType)
 		{
-			this.document = document;
-			Name = name;
+			if (editorType == TextEditorType.Default)
+				hostExtensions = CodeEditorExtensions.Create (this);
 		}
 
-		public FilePath Name { get; }
-
-		public string Text => document.Text;
-
-		public int Length => document.TextLength;
-
-		public string GetText (int startPosition, int endPosition)
+		void DisposeHostExtensions ()
 		{
-			var start = Math.Clamp (startPosition, 0, document.TextLength);
-			var end = Math.Clamp (endPosition, start, document.TextLength);
-			return document.GetText (start, end - start);
+			foreach (var extension in hostExtensions)
+				extension.Dispose ();
+			hostExtensions = Array.Empty<CodeEditorExtension> ();
 		}
 
-		public char GetCharAt (int position) => document.GetCharAt (position);
-
-		public int GetPositionFromLineColumn (int line, int column)
-		{
-			if (line > document.LineCount)
-				return document.TextLength;
-			var documentLine = document.GetLineByNumber (Math.Max (line, 1));
-			return documentLine.Offset + Math.Clamp (column - 1, 0, documentLine.Length);
-		}
-
-		public void GetLineColumnFromPosition (int position, out int line, out int column)
-		{
-			var location = document.GetLocation (Math.Clamp (position, 0, document.TextLength));
-			line = location.Line;
-			column = location.Column;
-		}
+		object ICommandRouter.GetNextCommandTarget () => hostExtensions.Count > 0 ? hostExtensions[0] : null;
 	}
 }

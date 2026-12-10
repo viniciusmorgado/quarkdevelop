@@ -50,7 +50,7 @@ namespace Quark.Modern.Pads
 			Margin = new Thickness (12),
 			TextWrapping = Avalonia.Media.TextWrapping.Wrap,
 		};
-		CodeEditor editor;
+		IModernCodeDocument editor;
 		CancellationTokenSource pending;
 
 		public StructurePad ()
@@ -64,8 +64,8 @@ namespace Quark.Modern.Pads
 			};
 			root.Children.Add (placeholder);
 			root.Children.Add (tree);
-			IdeApp.Workbench.ActiveDocumentChanged += (sender, args) => Track (IdeApp.Workbench.ActiveDocument?.GetContent<CodeEditor> ());
-			Track (IdeApp.Workbench.ActiveDocument?.GetContent<CodeEditor> ());
+			IdeApp.Workbench.ActiveDocumentChanged += (sender, args) => Track (IdeApp.Workbench.ActiveDocument?.GetContent<IModernCodeDocument> ());
+			Track (IdeApp.Workbench.ActiveDocument?.GetContent<IModernCodeDocument> ());
 		}
 
 		public override MonoDevelop.Components.Control Control => root.ToControl ();
@@ -85,7 +85,7 @@ namespace Quark.Modern.Pads
 			base.Dispose ();
 		}
 
-		void Track (CodeEditor value)
+		void Track (IModernCodeDocument value)
 		{
 			if (editor == value)
 				return;

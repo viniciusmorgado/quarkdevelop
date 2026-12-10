@@ -327,7 +327,7 @@ namespace Quark.Modern.Pads
 		static void JumpTo (SearchMatchRow match)
 		{
 			var result = match.Result;
-			CodeEditor.OpenAndSelectAsync (result.FileName, result.FileProvider?.Project, result.Offset, result.Length).Ignore ();
+			EditorNavigation.OpenAndSelectAsync (result.FileName, result.FileProvider?.Project, result.Offset, result.Length).Ignore ();
 		}
 
 		static Control CreateRow (SearchResultRow row)

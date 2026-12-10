@@ -1,5 +1,5 @@
 //
-// BraceFoldingTests.cs
+// CodeEditorHost.cs
 //
 // Copyright (c) 2026 MonoDevelop contributors
 //
@@ -21,46 +21,23 @@
 // OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 // THE SOFTWARE.
 
-using System;
-using System.Linq;
+using Avalonia.Controls;
 using AvaloniaEdit.Document;
-using NUnit.Framework;
-using Quark.Modern.Editor;
+using AvaloniaEdit.Editing;
+using MonoDevelop.Core;
 
-namespace Quark.Modern.Tests
+namespace Quark.Modern.Editor
 {
-	[TestFixture]
-	public class BraceFoldingTests
+	interface ICodeEditorHost
 	{
-		static (int Start, int End)[] Fold (string text)
-			=> BraceFolding.Create (new TextDocument (text)).Select (folding => (folding.StartOffset, folding.EndOffset)).ToArray ();
+		FilePath FileName { get; }
 
-		[Test]
-		public void NestedBlocksFoldFromTheirOpeningToTheirClosingBrace ()
-		{
-			var text = "class C\n{\n\tvoid M ()\n\t{\n\t}\n}\n";
+		TextArea TextArea { get; }
 
-			Assert.AreEqual (new[] { (text.IndexOf ('{'), text.LastIndexOf ('}') + 1), (text.IndexOf ("\t{", StringComparison.Ordinal) + 1, text.IndexOf ("\t}", StringComparison.Ordinal) + 2) }, Fold (text));
-		}
+		TextDocument Document { get; }
 
-		[Test]
-		public void BlocksOnOneLineDoNotFold ()
-		{
-			Assert.IsEmpty (Fold ("int P { get; set; }\n"));
-		}
+		int CaretOffset { get; }
 
-		[Test]
-		public void BracesInStringsAndCommentsAreIgnored ()
-		{
-			var text = "void M ()\n{\n\tvar s = \"{\\\"\";\n\t// }\n\t/* } { */\n}\n";
-
-			Assert.AreEqual (new[] { (text.IndexOf ('{'), text.LastIndexOf ('}') + 1) }, Fold (text));
-		}
-
-		[Test]
-		public void AnUnclosedBraceDoesNotFold ()
-		{
-			Assert.IsEmpty (Fold ("void M ()\n{\n"));
-		}
+		Controls Children { get; }
 	}
 }

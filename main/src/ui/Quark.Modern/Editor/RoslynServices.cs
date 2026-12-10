@@ -36,10 +36,6 @@ using MonoDevelop.Ide;
 
 namespace Quark.Modern.Editor
 {
-	readonly record struct ColoredSpan (int Start, int End, string Token);
-
-	readonly record struct EditorDiagnostic (int Start, int End, DiagnosticSeverity Severity, string Id, string Message);
-
 	readonly record struct SymbolCrumb (string Text, string Icon);
 
 	static class RoslynServices
@@ -56,68 +52,6 @@ namespace Quark.Modern.Editor
 					return current.GetDocument (id);
 			}
 			return null;
-		}
-
-		public static async Task<IReadOnlyList<ColoredSpan>> ClassifyAsync (Document document, CancellationToken token)
-		{
-			var text = await document.GetTextAsync (token).ConfigureAwait (false);
-			var spans = await Classifier.GetClassifiedSpansAsync (document, new TextSpan (0, text.Length), token).ConfigureAwait (false);
-			var result = new List<ColoredSpan> (spans.Count ());
-			foreach (var span in spans) {
-				var tokenName = TokenFor (span.ClassificationType);
-				if (tokenName != null)
-					result.Add (new ColoredSpan (span.TextSpan.Start, span.TextSpan.End, tokenName));
-			}
-			result.Sort ((a, b) => a.Start.CompareTo (b.Start));
-			return result;
-		}
-
-		static string TokenFor (string classification)
-		{
-			switch (classification) {
-			case ClassificationTypeNames.Keyword:
-			case ClassificationTypeNames.ControlKeyword:
-			case ClassificationTypeNames.PreprocessorKeyword:
-				return "Syntax.Keyword";
-			case ClassificationTypeNames.ClassName:
-			case ClassificationTypeNames.RecordClassName:
-			case ClassificationTypeNames.RecordStructName:
-			case ClassificationTypeNames.StructName:
-			case ClassificationTypeNames.InterfaceName:
-			case ClassificationTypeNames.EnumName:
-			case ClassificationTypeNames.DelegateName:
-			case ClassificationTypeNames.TypeParameterName:
-			case ClassificationTypeNames.ModuleName:
-				return "Syntax.Type";
-			case ClassificationTypeNames.MethodName:
-			case ClassificationTypeNames.ExtensionMethodName:
-				return "Syntax.Method";
-			case ClassificationTypeNames.StringLiteral:
-			case ClassificationTypeNames.VerbatimStringLiteral:
-			case ClassificationTypeNames.StringEscapeCharacter:
-				return "Syntax.String";
-			case ClassificationTypeNames.NumericLiteral:
-				return "Syntax.Number";
-			case ClassificationTypeNames.Comment:
-			case ClassificationTypeNames.ExcludedCode:
-				return "Syntax.Comment";
-			case ClassificationTypeNames.Punctuation:
-			case ClassificationTypeNames.Operator:
-			case ClassificationTypeNames.OperatorOverloaded:
-				return "Syntax.Punctuation";
-			}
-			return classification.StartsWith ("xml doc comment", StringComparison.Ordinal) ? "Syntax.Comment" : null;
-		}
-
-		public static async Task<IReadOnlyList<EditorDiagnostic>> DiagnoseAsync (Document document, CancellationToken token)
-		{
-			var model = await document.GetSemanticModelAsync (token).ConfigureAwait (false);
-			if (model == null)
-				return Array.Empty<EditorDiagnostic> ();
-			return model.GetDiagnostics (cancellationToken: token)
-				.Where (d => d.Severity >= DiagnosticSeverity.Warning && d.Location.IsInSource)
-				.Select (d => new EditorDiagnostic (d.Location.SourceSpan.Start, d.Location.SourceSpan.End, d.Severity, d.Id, d.GetMessage (System.Globalization.CultureInfo.CurrentCulture)))
-				.ToList ();
 		}
 
 		public static async Task<IReadOnlyList<SymbolCrumb>> SymbolPathAsync (Document document, int offset, CancellationToken token)

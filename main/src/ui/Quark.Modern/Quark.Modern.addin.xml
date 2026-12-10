@@ -35,29 +35,16 @@
 	<ExtensionNodeSet id="MonoDevelop.Components.Commands.ItemSet"/>
 </ExtensionPoint>
 
-<Extension path = "/MonoDevelop/Ide/Commands">
-	<Category _name = "Code Navigation" id = "CodeNavigation">
-	<Command id = "Quark.Modern.Editor.CodeCommands.GoToDefinition"
-			_label = "Go to _Definition"
-			_description = "Go to the definition of the symbol at the caret"
-			shortcut = "F12" />
-	<Command id = "Quark.Modern.Editor.CodeCommands.FindReferences"
-			_label = "Find _References"
-			_description = "Find every reference to the symbol at the caret"
-			shortcut = "Shift|F12" />
-	</Category>
-</Extension>
-
 <Extension path = "/MonoDevelop/Ide/MainMenu/Search">
-	<CommandItem id = "Quark.Modern.Editor.CodeCommands.GoToDefinition" insertbefore = "Bookmarks" />
-	<CommandItem id = "Quark.Modern.Editor.CodeCommands.FindReferences" insertbefore = "Bookmarks" />
+	<CommandItem id = "MonoDevelop.Refactoring.RefactoryCommands.GotoDeclaration" insertbefore = "Bookmarks" />
+	<CommandItem id = "MonoDevelop.Refactoring.RefactoryCommands.FindReferences" insertbefore = "Bookmarks" />
 	<CommandItem id = "MonoDevelop.Ide.Commands.EditCommands.Rename" insertbefore = "Bookmarks" />
 	<SeparatorItem id = "CodeNavigationSeparator" insertbefore = "Bookmarks" />
 </Extension>
 
 <Extension path = "/MonoDevelop/Ide/ContextMenu/ModernEditor">
-	<CommandItem id = "Quark.Modern.Editor.CodeCommands.GoToDefinition" />
-	<CommandItem id = "Quark.Modern.Editor.CodeCommands.FindReferences" />
+	<CommandItem id = "MonoDevelop.Refactoring.RefactoryCommands.GotoDeclaration" />
+	<CommandItem id = "MonoDevelop.Refactoring.RefactoryCommands.FindReferences" />
 	<CommandItem id = "MonoDevelop.Ide.Commands.EditCommands.Rename" />
 	<SeparatorItem id = "NavigationSeparator" />
 	<CommandItem id = "MonoDevelop.Ide.Commands.EditCommands.Cut" />
@@ -78,10 +65,6 @@
 	<Section id = "Build" _label = "Build" class = "Quark.Modern.Options.Panels.BuildPanel">
 		<Panel id = "BuildMessages" _label = "Errors and Warnings" class = "Quark.Modern.Options.Panels.BuildMessagePanel" />
 	</Section>
-</Extension>
-
-<Extension path = "/MonoDevelop/Core/FeatureSwitches">
-	<FeatureSwitch id = "QuarkModernTextEditorView" _description = "Open files in the Modern text editor view over the IDE editor contract" defaultValue = "false" />
 </Extension>
 
 <Extension path = "/MonoDevelop/Ide/Composition">

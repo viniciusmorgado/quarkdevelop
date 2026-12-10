@@ -31,9 +31,9 @@ namespace MonoDevelop.Debugger.Modern
 {
 	sealed class DebugLineRenderer : IBackgroundRenderer
 	{
-		readonly CodeEditor editor;
+		readonly ICodeEditorHost editor;
 
-		public DebugLineRenderer (CodeEditor editor) => this.editor = editor;
+		public DebugLineRenderer (ICodeEditorHost editor) => this.editor = editor;
 
 		public KnownLayer Layer => KnownLayer.Background;
 

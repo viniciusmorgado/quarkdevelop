@@ -36,6 +36,7 @@ using Microsoft.CodeAnalysis.Text;
 using Mono.Addins;
 using MonoDevelop.CodeActions;
 using MonoDevelop.Core;
+using MonoDevelop.Ide;
 using MonoDevelop.Ide.Editor;
 using MonoDevelop.Refactoring.Rename;
 
@@ -65,11 +66,11 @@ namespace MonoDevelop.Refactoring
 		static IRefactoringPresenter Load ()
 		{
 			AddinManager.AddExtensionNodeHandler (PresentersPath, (sender, args) => current = null);
-			return AddinManager.GetExtensionObjects<IRefactoringPresenter> (PresentersPath, true).FirstOrDefault () ?? new LoggingRefactoringPresenter ();
+			return AddinManager.GetExtensionObjects<IRefactoringPresenter> (PresentersPath, true).FirstOrDefault () ?? new DefaultRefactoringPresenter ();
 		}
 	}
 
-	sealed class LoggingRefactoringPresenter : IRefactoringPresenter
+	sealed class DefaultRefactoringPresenter : IRefactoringPresenter
 	{
 		public Task<CodeActionContainer> GetCurrentFixesAsync (TextEditor editor, CancellationToken cancellationToken) => Task.FromResult<CodeActionContainer> (null);
 
@@ -87,7 +88,29 @@ namespace MonoDevelop.Refactoring
 		{
 		}
 
-		public void ShowRenameDialog (ISymbol symbol, RenameRefactoring rename, List<string> changedDocuments) =>
-			LoggingService.LogInfo ("Refactoring: no rename dialog in this presentation for {0}", symbol?.Name);
+		public void ShowRenameDialog (ISymbol symbol, RenameRefactoring rename, List<string> changedDocuments)
+		{
+			if (symbol == null)
+				return;
+			var newName = MessageService.GetTextResponse (
+				GettextCatalog.GetString ("New name for '{0}':", symbol.Name),
+				GettextCatalog.GetString ("Rename"),
+				symbol.Name)?.Trim ();
+			if (string.IsNullOrEmpty (newName) || newName == symbol.Name)
+				return;
+			RenameAsync (symbol, rename, newName).Ignore ();
+		}
+
+		static async Task RenameAsync (ISymbol symbol, RenameRefactoring rename, string newName)
+		{
+			try {
+				var changes = await rename.PerformChangesAsync (symbol, new RenameRefactoring.RenameProperties { NewName = newName });
+				using var monitor = IdeApp.Workbench.ProgressMonitors.GetBackgroundProgressMonitor (GettextCatalog.GetString ("Rename"), null);
+				RefactoringService.AcceptChanges (monitor, changes);
+			} catch (Exception ex) {
+				LoggingService.LogError ("Error while renaming symbol " + symbol.Name, ex);
+				MessageService.ShowError (GettextCatalog.GetString ("Error while renaming symbol {0}", symbol.Name), ex);
+			}
+		}
 	}
 }

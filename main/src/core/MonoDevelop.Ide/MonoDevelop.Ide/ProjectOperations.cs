@@ -279,9 +279,17 @@ namespace MonoDevelop.Ide
 					offset = projectedOffset;
 				}
 			}
-			await IdeServices.DocumentManager.OpenDocument (new FileOpenInformation (filePath, project as Project) {
+			await IdeServices.DocumentManager.OpenDocument (new FileOpenInformation (filePath, OwnerOfFile (filePath, project)) {
 				Offset = offset
 			});
+		}
+
+		static Project OwnerOfFile (FilePath file, WorkspaceObject hint)
+		{
+			var project = hint as Project;
+			if (project != null && project.IsFileInProject (file))
+				return project;
+			return (hint as SolutionFolderItem)?.ParentSolution?.GetProjectsContainingFile (file).FirstOrDefault ();
 		}
 		
 		public void JumpToDeclaration (Microsoft.CodeAnalysis.ISymbol symbol, WorkspaceObject project = null, bool askIfMultipleLocations = true)

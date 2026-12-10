@@ -124,6 +124,8 @@ namespace Quark.Modern.Editor
 
 		internal IReadOnlyList<CompletionRow> Rows => rows;
 
+		internal IReadOnlyList<string> ItemTexts => rows.Where (row => !row.IsHeader && provider != null).Select (row => provider.GetText (row.Item)).ToList ();
+
 		internal ModernTextEditorView Editor => popup.Editor;
 
 		internal Control Frame => (Control)popup.Popup.Child;

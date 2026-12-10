@@ -41,11 +41,11 @@ namespace MonoDevelop.Debugger.Modern
 	{
 		const int MaxFrames = 12;
 
-		readonly CodeEditor editor;
+		readonly ICodeEditorHost editor;
 		readonly Popup popup = new Popup { IsLightDismissEnabled = true, Placement = PlacementMode.BottomEdgeAlignedLeft };
 		ExceptionInfo exception;
 
-		public ExceptionCardView (CodeEditor editor)
+		public ExceptionCardView (ICodeEditorHost editor)
 		{
 			this.editor = editor;
 			popup.PlacementTarget = editor.TextArea.TextView;

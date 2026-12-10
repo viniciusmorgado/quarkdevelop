@@ -153,7 +153,15 @@ decides the approach. Sized on 2026-12-10, the work goes in this order, and ever
      accepts and Esc cancels;
    - `EditSession` and the overlays were already in place since step 2.
 7. **The CSharpBinding and Refactoring split** (below). `TagBasedSyntaxHighlighting` first loses its casts to GTK line
-   types. Then the switch becomes the default, and `ModernTextEditorController` with its factory is removed.
+   types. Then the switch becomes the default, and `ModernTextEditorController` with its factory is removed. Done on
+   2026-12-10 (ADR 0033, last amendment):
+   - `MonoDevelop.Refactoring` and `CSharpBinding` are neutral add-ins with hidden `.Gtk` companions, and load in
+     Modern; their dialogs go through `IRefactoringPresenter`;
+   - `TagBasedSyntaxHighlighting` lives in `MonoDevelop.Ide` and highlights C# in both interfaces;
+   - the switch is gone: `ModernTextEditorView` opens every text file, the old `CodeEditor` was removed, and the
+     debugger extensions, the search panel, Go to Line, the context menu, the minimap and the breadcrumb moved to the
+     view;
+   - the `modern-smoke-editor` CI step covers the exit list below plus Find References, Rename, comment and format.
 
 The scope, by area:
 

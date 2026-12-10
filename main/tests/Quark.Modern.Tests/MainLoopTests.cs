@@ -87,6 +87,40 @@ namespace Quark.Modern.Tests
 		}
 
 		[Test]
+		public async Task ATimeoutAddedFromABackgroundThreadRunsOnTheUiThreadAsync ()
+		{
+			var onUiThread = await ModernTestSession.AwaitOnUiThreadAsync (async () => {
+				using var loop = new ModernMainLoop ();
+				var done = new TaskCompletionSource<bool> ();
+				await Task.Run (() => loop.Timeout (5, () => {
+					done.TrySetResult (Dispatcher.UIThread.CheckAccess ());
+					return false;
+				}));
+				return await done.Task.WaitAsync (Limit);
+			});
+
+			Assert.IsTrue (onUiThread);
+		}
+
+		[Test]
+		public async Task ATimeoutRemovedBeforeItStartsNeverRunsAsync ()
+		{
+			var calls = await ModernTestSession.AwaitOnUiThreadAsync (async () => {
+				using var loop = new ModernMainLoop ();
+				var count = 0;
+				var id = await Task.Run (() => loop.Timeout (5, () => {
+					count++;
+					return true;
+				}));
+				loop.RemoveSource (id);
+				await SettleAsync ();
+				return count;
+			});
+
+			Assert.AreEqual (0, calls);
+		}
+
+		[Test]
 		public async Task ATimeoutRepeatsWhileItsHandlerReturnsTrueAsync ()
 		{
 			var calls = await ModernTestSession.AwaitOnUiThreadAsync (async () => {

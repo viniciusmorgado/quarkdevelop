@@ -115,8 +115,15 @@ namespace Quark.Modern.Hosting
 
 	sealed class TextQuestionHandler : IDialogHandler<TextQuestionDialogData>
 	{
+		internal static string ScriptedAnswer { get; set; }
+
 		public bool Run (TextQuestionDialogData data)
 		{
+			if (ScriptedAnswer is { } answer) {
+				ScriptedAnswer = null;
+				data.Value = answer;
+				return true;
+			}
 			var dialog = new TextQuestionWindow (data.Title, data.Question, data.Caption, data.Value, data.IsPassword);
 			ModernWindows.RunModal (dialog, data.TransientFor.ToAvaloniaWindow ());
 			if (!dialog.Accepted)

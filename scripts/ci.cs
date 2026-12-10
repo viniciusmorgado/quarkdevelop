@@ -4,8 +4,8 @@
 // add-in manifest type check, tests with coverage, vulnerability audit, mdtool smoke (build linux-smoke/Hello and
 // linux-smoke/Modern and run them),
 // GUI smoke (the IDE's --smoke-test under Xvfb and Wayland: Smoke.sln, the Broken project, the C# 8 to 14 Modern.sln and a
-// debug session of Smoke.sln stopped at a breakpoint), a debug session of Smoke.sln in the Modern interface and an edit
-// saved through the Modern text editor view (QuarkModernTextEditorView switch).
+// debug session of Smoke.sln stopped at a breakpoint), a debug session of Smoke.sln in the Modern interface and the
+// Modern text editor view (edit and save, IntelliSense, folding, navigation, rename, comment and format).
 // Writes out/ci/summary.txt (step, status, seconds) and fails when the total exceeds the budget of 15 minutes
 // (MD_CI_BUDGET_SECONDS overrides). Needs Xvfb, Weston and ImageMagick (dotnet scripts/setup.cs lists what is missing).
 // Usage: dotnet scripts/ci.cs
@@ -45,7 +45,7 @@ Step ("gui-smoke-debug", GuiSmokeDebug);
 Step ("gui-smoke-errors", GuiSmokeErrors);
 Step ("gui-smoke-modern", GuiSmokeModern);
 Step ("modern-smoke-debug", ModernSmokeDebug);
-Step ("modern-smoke-view", ModernSmokeTextEditorView);
+Step ("modern-smoke-editor", ModernSmokeEditor);
 Step ("wayland-smoke", WaylandSmoke);
 
 var total = (int)all.Elapsed.TotalSeconds;
@@ -209,24 +209,31 @@ bool ModernSmokeDebug (StreamWriter log)
 		&& status == 0;
 }
 
-bool ModernSmokeTextEditorView (StreamWriter log)
+bool ModernSmokeEditor (StreamWriter log)
 {
-	// ADR 0033: with the QuarkModernTextEditorView switch, the Modern interface opens Program.cs in the text editor view
-	// over the IDE editor contract, with syntax highlighting, edits it, saves it and restores it, loading no GTK assembly.
+	// ADR 0033: the Modern interface opens Program.cs in the text editor view over the IDE editor contract, edits, saves
+	// and restores it (MD_SMOKE_EDIT also checks completion with an import, signature help, quick info, #region folding
+	// and moving a line); MD_SMOKE_NAV Ctrl+clicks to the declaration in Greetings.cs, finds the references, renames,
+	// toggles a comment and formats, loading no GTK assembly.
 	var copy = SmokeCopy ();
 	int status;
 	try {
-		var environment = SmokeEnvironment (copy, "modern-smoke-view");
+		var environment = SmokeEnvironment (copy, "modern-smoke-editor");
 		environment["QUARK_UI"] = "modern";
-		environment["MD_FEATURES_ENABLED"] = "QuarkModernTextEditorView";
+		environment["MD_SMOKE_EDIT"] = "1";
+		environment["MD_SMOKE_NAV"] = "1";
 		environment["MD_SMOKE_NO_BUILD"] = "1";
 		status = RunToWriter ([.. xvfb, "dotnet", ide, "--ui=modern", "--smoke-test", "-no-redirect", Path.Combine (copy, "Smoke.sln")], log, environment);
 	} finally {
 		Directory.Delete (copy, true);
 	}
-	var ideLog = IdeLog ("modern-smoke-view");
+	var ideLog = IdeLog ("modern-smoke-editor");
 	return ideLog.Contains ("Smoke test: text editor view edited and saved Program.cs")
-		&& ScreenshotHasContent (Path.Combine (ci, "modern-smoke-view", "text-editor-view.png"))
+		&& ideLog.Contains ("adds the using: True")
+		&& ideLog.Contains ("Smoke test: #region folds as")
+		&& ideLog.Contains ("Smoke test: Ctrl+click on Hello opened Greetings.cs")
+		&& ideLog.Contains ("changed the declaration and the call: True")
+		&& ScreenshotHasContent (Path.Combine (ci, "modern-smoke-editor", "text-editor-view.png"))
 		&& status == 0;
 }
 

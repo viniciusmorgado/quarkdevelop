@@ -135,12 +135,10 @@ namespace Quark.Modern.Hosting
 			await SaveScreenshotAsync ("loaded.png");
 			if (treeFailure != null)
 				return (ExitFailure, "solution explorer: " + treeFailure);
-			if (ModernTextEditorFactory.UsesTextEditorView) {
-				var viewFailure = await CheckTextEditorViewAsync ();
-				await SaveScreenshotAsync ("text-editor-view.png");
-				if (viewFailure != null)
-					return (ExitFailure, "text editor view: " + viewFailure);
-			}
+			var viewFailure = await CheckTextEditorViewAsync ();
+			await SaveScreenshotAsync ("text-editor-view.png");
+			if (viewFailure != null)
+				return (ExitFailure, "text editor view: " + viewFailure);
 			switch (Environment.GetEnvironmentVariable ("MD_SMOKE_PERSIST")) {
 			case "save":
 				return await SaveLayoutAndExitAsync ();
@@ -289,34 +287,6 @@ namespace Quark.Modern.Hosting
 			return null;
 		}
 
-		static async Task<string> CheckEditorAsync ()
-		{
-			var editor = IdeApp.Workbench.ActiveDocument?.GetContent<CodeEditor> ();
-			if (editor == null)
-				return "the active document has no Modern editor";
-			for (var i = 0; i < 150 && editor.ColoredSpanCount == 0; i++)
-				await Task.Delay (100);
-			LoggingService.LogInfo ("Smoke test: editor has {0} characters, {1} colored spans, {2} diagnostics", editor.Document.TextLength, editor.ColoredSpanCount, editor.Diagnostics.Count);
-			if (editor.Document.TextLength == 0)
-				return "the editor is empty";
-			if (editor.ColoredSpanCount == 0)
-				return "the editor has no syntax colors";
-			var insertAt = editor.Document.TextLength;
-			const string Typed = "\nConsole.";
-			editor.Document.Insert (insertAt, Typed);
-			editor.TextArea.Caret.Offset = insertAt + Typed.Length;
-			await Task.Delay (300);
-			editor.Completion.Show ();
-			for (var i = 0; i < 100 && !editor.Completion.IsOpen; i++)
-				await Task.Delay (100);
-			var items = editor.Completion.Items;
-			LoggingService.LogInfo ("Smoke test: completion shows {0} items", items.Count);
-			var hasWriteLine = items.Contains ("WriteLine");
-			await Task.Delay (300);
-			editor.Completion.Close ();
-			editor.Document.Remove (insertAt, Typed.Length);
-			return hasWriteLine ? null : "completion after Console. does not offer WriteLine";
-		}
 
 		async Task<string> CheckQuickSearchAsync ()
 		{
@@ -418,12 +388,12 @@ namespace Quark.Modern.Hosting
 		async Task<string> CheckErrorFlowAsync (Solution sln)
 		{
 			var document = IdeApp.Workbench.ActiveDocument;
-			var editor = document?.GetContent<CodeEditor> ();
+			var editor = document?.GetContent<TextEditor> ();
 			if (editor == null)
-				return "the active document has no Modern editor";
-			var insertAt = editor.Document.TextLength;
+				return "the active document has no text editor";
+			var insertAt = editor.Length;
 			const string Broken = "\nint broken = \"text\";\n";
-			editor.Document.Insert (insertAt, Broken);
+			editor.InsertText (insertAt, Broken);
 			try {
 				await document.Save ();
 				var result = await IdeApp.ProjectOperations.Build (sln).Task;
@@ -441,16 +411,16 @@ namespace Quark.Modern.Hosting
 					return "the error list shows no error";
 				LoggingService.LogInfo ("Smoke test: the error list shows {0} entries, the first is {1} at {2}:{3}", errorList.VisibleEntries.Count, entry.Code, entry.FileName.FileName, entry.Line);
 				await SaveScreenshotAsync ("errors.png");
-				editor.GoTo (1, 1);
+				editor.SetCaretLocation (1, 1);
 				errorList.JumpTo (entry);
-				for (var i = 0; i < 50 && editor.TextArea.Caret.Line != entry.Line; i++)
+				for (var i = 0; i < 50 && editor.CaretLine != entry.Line; i++)
 					await Task.Delay (100);
-				if (editor.TextArea.Caret.Line != entry.Line)
-					return "jumping to the error put the caret on line " + editor.TextArea.Caret.Line + " instead of " + entry.Line;
+				if (editor.CaretLine != entry.Line)
+					return "jumping to the error put the caret on line " + editor.CaretLine + " instead of " + entry.Line;
 				LoggingService.LogInfo ("Smoke test: jumped from the error list to line {0}", entry.Line);
 				return null;
 			} finally {
-				editor.Document.Remove (insertAt, Broken.Length);
+				editor.RemoveText (insertAt, Broken.Length);
 				await document.Save ();
 			}
 		}
@@ -509,13 +479,13 @@ namespace Quark.Modern.Hosting
 			sln.StartupItem = project;
 
 			await IdeApp.Workbench.OpenDocument (program.FilePath, project, line, 1);
-			CodeEditor editor = null;
+			TextEditor editor = null;
 			for (var i = 0; i < 300 && (editor = ActiveEditor (program.FilePath)) == null; i++)
 				await Task.Delay (100);
 			if (editor == null)
 				return "could not open " + program.FilePath;
-			editor.TextArea.Caret.Line = line;
-			editor.Focus ();
+			editor.CaretLine = line;
+			editor.GrabFocus ();
 
 			if (!IdeApp.CommandService.DispatchCommand ("MonoDevelop.Debugger.DebugCommands.ToggleBreakpoint"))
 				return "the Toggle Breakpoint command is not available";
@@ -536,11 +506,11 @@ namespace Quark.Modern.Hosting
 				await Task.Delay (100);
 			if (!State ("IsPaused"))
 				return "the debugger did not stop at the breakpoint";
-			for (var i = 0; i < 100 && ActiveEditor (program.FilePath)?.TextArea.Caret.Line != line; i++)
+			for (var i = 0; i < 100 && ActiveEditor (program.FilePath)?.CaretLine != line; i++)
 				await Task.Delay (100);
 			editor = ActiveEditor (program.FilePath);
-			if (editor?.TextArea.Caret.Line != line)
-				return $"stopped, but the active document is {IdeApp.Workbench.ActiveDocument?.FileName.ToString () ?? "none"}:{editor?.TextArea.Caret.Line}";
+			if (editor?.CaretLine != line)
+				return $"stopped, but the active document is {IdeApp.Workbench.ActiveDocument?.FileName.ToString () ?? "none"}:{editor?.CaretLine}";
 			var workbench = ModernWorkbench.Instance;
 			if (workbench.CurrentLayout != "Debug" || !workbench.Toolbar.IsCommandBarVisible ("Debug"))
 				return $"paused, but the layout is {workbench.CurrentLayout} and the debug toolbar is {(workbench.Toolbar.IsCommandBarVisible ("Debug") ? "shown" : "hidden")}";
@@ -577,7 +547,7 @@ namespace Quark.Modern.Hosting
 			for (var i = 0; i < 300; i++) {
 				if (!State ("IsDebugging"))
 					break;
-				stepped = State ("IsPaused") ? ActiveEditor (program.FilePath)?.TextArea.Caret.Line : null;
+				stepped = State ("IsPaused") ? ActiveEditor (program.FilePath)?.CaretLine : null;
 				if (stepped != null && stepped != line)
 					break;
 				await Task.Delay (100);
@@ -629,10 +599,10 @@ namespace Quark.Modern.Hosting
 			return null;
 		}
 
-		static async Task<string> CheckDataTipAsync (CodeEditor editor, string expression)
+		static async Task<string> CheckDataTipAsync (TextEditor editor, string expression)
 		{
 			const BindingFlags Internal = BindingFlags.Instance | BindingFlags.NonPublic | BindingFlags.Public;
-			var extension = editor.Extensions.FirstOrDefault (e => e.GetType ().Name == "DebuggerEditorExtension");
+			var extension = (editor.Implementation as ModernTextEditorView)?.HostExtensions.FirstOrDefault (e => e.GetType ().Name == "DebuggerEditorExtension");
 			var tip = extension?.GetType ().GetProperty ("DataTip", Internal)?.GetValue (extension);
 			if (tip == null)
 				return "the editor has no data tip";
@@ -647,10 +617,10 @@ namespace Quark.Modern.Hosting
 			return null;
 		}
 
-		static CodeEditor ActiveEditor (FilePath file)
+		static TextEditor ActiveEditor (FilePath file)
 		{
 			var document = IdeApp.Workbench.ActiveDocument;
-			return document?.FileName == file ? document.GetContent<CodeEditor> () : null;
+			return document?.FileName == file ? document.GetContent<TextEditor> () : null;
 		}
 
 		static string[] PadRows (object padContent)

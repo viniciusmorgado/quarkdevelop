@@ -32,17 +32,21 @@ namespace Quark.Modern.Editor
 	{
 		readonly ModernTextEditorView owner;
 		DocumentLocation lastLocation;
+		int lastOffset;
 
 		public ModernCaret (ModernTextEditorView owner)
 		{
 			this.owner = owner;
 			lastLocation = Location;
+			lastOffset = Native.Offset;
 		}
 
 		AvaloniaEdit.Editing.Caret Native => owner.Surface.TextArea.Caret;
 
+		static bool OnUiThread => Avalonia.Threading.Dispatcher.UIThread.CheckAccess ();
+
 		public override DocumentLocation Location {
-			get => new DocumentLocation (Native.Line, Native.Column);
+			get => OnUiThread ? new DocumentLocation (Native.Line, Native.Column) : lastLocation;
 			set {
 				var document = owner.Surface.Document;
 				var line = Math.Clamp (value.Line, 1, document.LineCount);
@@ -52,7 +56,7 @@ namespace Quark.Modern.Editor
 		}
 
 		public override int Offset {
-			get => Native.Offset;
+			get => OnUiThread ? Native.Offset : lastOffset;
 			set => Native.Offset = Math.Clamp (value, 0, owner.Surface.Document.TextLength);
 		}
 
@@ -60,6 +64,7 @@ namespace Quark.Modern.Editor
 		{
 			var old = lastLocation;
 			lastLocation = Location;
+			lastOffset = Native.Offset;
 			OnPositionChanged (new CaretLocationEventArgs (old, owner.TextBuffer.CurrentSnapshot, CaretChangeReason.Movement));
 		}
 	}

@@ -51,13 +51,27 @@ namespace Quark.Modern.Hosting
 
 		public uint Timeout (uint milliseconds, Func<bool> handler)
 		{
-			var timer = new DispatcherTimer (DispatcherPriority.Normal) { Interval = TimeSpan.FromMilliseconds (Math.Max (1, milliseconds)) };
-			var id = Register (timer.Stop);
-			timer.Tick += (sender, args) => {
-				if (!handler ())
-					RemoveSource (id);
-			};
-			timer.Start ();
+			DispatcherTimer timer = null;
+			var cancelled = false;
+			var id = Register (() => {
+				cancelled = true;
+				timer?.Stop ();
+			});
+			void Start ()
+			{
+				if (cancelled)
+					return;
+				timer = new DispatcherTimer (DispatcherPriority.Normal) { Interval = TimeSpan.FromMilliseconds (Math.Max (1, milliseconds)) };
+				timer.Tick += (sender, args) => {
+					if (!handler ())
+						RemoveSource (id);
+				};
+				timer.Start ();
+			}
+			if (Dispatcher.UIThread.CheckAccess ())
+				Start ();
+			else
+				Dispatcher.UIThread.Post (Start);
 			return id;
 		}
 

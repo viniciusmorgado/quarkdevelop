@@ -87,7 +87,7 @@ namespace Quark.Modern.Editor
 		double baseFontSize;
 		bool disposed;
 
-		public ModernTextEditorView (BufferTextDocument document, bool ownsDocument)
+		public ModernTextEditorView (BufferTextDocument document, bool ownsDocument, TextEditorType editorType = TextEditorType.Default)
 		{
 			this.document = document;
 			this.ownsDocument = ownsDocument;
@@ -135,6 +135,9 @@ namespace Quark.Modern.Editor
 			InitializeBookmarks ();
 			InitializeCompletion ();
 			InitializeEditModes ();
+			InitializeChrome (editorType);
+			InitializeSearch ();
+			InitializeHostExtensions (editorType);
 			ModernTheme.Changed += OnThemeChanged;
 			ApplyTheme ();
 		}
@@ -847,6 +850,9 @@ namespace Quark.Modern.Editor
 			surface.TextArea.TextView.ScrollOffsetChanged -= OnScrollOffsetChanged;
 			surface.TextArea.TextView.VisualLinesChanged -= OnVisualLinesChanged;
 			DisposeEditModes ();
+			DisposeHostExtensions ();
+			DisposeChrome ();
+			DisposeSearch ();
 			DisposeCompletion ();
 			DisposeKeys ();
 			DisposeFoldings ();

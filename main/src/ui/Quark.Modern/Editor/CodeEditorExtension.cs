@@ -33,9 +33,9 @@ namespace Quark.Modern.Editor
 	{
 		internal CodeEditorExtension Next { get; set; }
 
-		internal CodeEditor Editor { get; private set; }
+		internal ICodeEditorHost Editor { get; private set; }
 
-		internal void Attach (CodeEditor editor)
+		internal void Attach (ICodeEditorHost editor)
 		{
 			Editor = editor;
 			Initialize ();
@@ -54,7 +54,7 @@ namespace Quark.Modern.Editor
 	{
 		public const string ExtensionPath = "/MonoDevelop/Modern/CodeEditor/Extensions";
 
-		public static IReadOnlyList<CodeEditorExtension> Create (CodeEditor editor)
+		public static IReadOnlyList<CodeEditorExtension> Create (ICodeEditorHost editor)
 		{
 			var created = new List<CodeEditorExtension> ();
 			if (!AddinManager.IsInitialized)

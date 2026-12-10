@@ -52,22 +52,22 @@ namespace Quark.Modern.Editor
 
 		public ITextEditorImpl CreateNewEditor (TextBufferFileModel textBufferFileModel) => new ModernTextEditorView (new BufferTextDocument (textBufferFileModel), true);
 
-		public ITextEditorImpl CreateNewEditor (IReadonlyTextDocument document)
+		public ITextEditorImpl CreateNewEditor (IReadonlyTextDocument document) => CreateNewEditor (document, TextEditorType.Default);
+
+		public ITextEditorImpl CreateNewEditor (TextEditorType textEditorType) => new ModernTextEditorView (new BufferTextDocument (), true, textEditorType);
+
+		public ITextEditorImpl CreateNewEditor (string fileName, string mimeType, TextEditorType textEditorType) => new ModernTextEditorView (BufferTextDocument.Load (fileName, mimeType), true, textEditorType);
+
+		public ITextEditorImpl CreateNewEditor (IReadonlyTextDocument document, TextEditorType textEditorType)
 		{
 			if (document is BufferTextDocument shared)
-				return new ModernTextEditorView (shared, false);
+				return new ModernTextEditorView (shared, false, textEditorType);
 			var copy = new BufferTextDocument (document.Text, document.FileName, document.MimeType) {
 				Encoding = document.Encoding,
 				IsReadOnly = document is not ITextDocument,
 			};
-			return new ModernTextEditorView (copy, true);
+			return new ModernTextEditorView (copy, true, textEditorType);
 		}
-
-		public ITextEditorImpl CreateNewEditor (TextEditorType textEditorType) => CreateNewEditor ();
-
-		public ITextEditorImpl CreateNewEditor (string fileName, string mimeType, TextEditorType textEditorType) => CreateNewEditor (fileName, mimeType);
-
-		public ITextEditorImpl CreateNewEditor (IReadonlyTextDocument document, TextEditorType textEditorType) => CreateNewEditor (document);
 
 		public string[] GetSyntaxProperties (string mimeType, string name) => null;
 	}

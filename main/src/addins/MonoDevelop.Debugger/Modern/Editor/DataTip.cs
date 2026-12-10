@@ -36,12 +36,12 @@ namespace MonoDevelop.Debugger.Modern
 	{
 		const double CloseDistance = 24;
 
-		readonly CodeEditor editor;
+		readonly ICodeEditorHost editor;
 		readonly Popup popup = new Popup { IsLightDismissEnabled = true, Placement = PlacementMode.Pointer };
 		Point anchor;
 		int request;
 
-		public DataTip (CodeEditor editor)
+		public DataTip (ICodeEditorHost editor)
 		{
 			this.editor = editor;
 			popup.PlacementTarget = editor.TextArea.TextView;

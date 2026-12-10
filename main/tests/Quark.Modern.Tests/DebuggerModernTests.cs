@@ -21,6 +21,8 @@
 // OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 // THE SOFTWARE.
 
+#pragma warning disable CS0618
+
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -41,19 +43,22 @@ namespace Quark.Modern.Tests
 	[TestFixture]
 	public class DebuggerModernTests
 	{
+		[OneTimeSetUp]
+		public void Compose () => ModernEditorComposition.EnsureComposed ();
+
 		const string Code = "class C\n{\n    void M ()\n    {\n        int x = 1;\n    }\n}\n";
 
-		static async Task<T> WithEditorAsync<T> (Func<CodeEditor, DebuggerEditorExtension, T> action)
+		static async Task<T> WithEditorAsync<T> (Func<ICodeEditorHost, DebuggerEditorExtension, T> action)
 		{
 			return await ModernTestSession.AwaitOnUiThreadAsync (async () => {
-				var editor = new CodeEditor (null, "/tmp/quark-modern-tests/Debugged.cs", null);
-				var window = new Window { Width = 800, Height = 600, Content = editor };
+				var view = new ModernTextEditorView (new MonoDevelop.Ide.Editor.BufferTextDocument (Code, "/tmp/quark-modern-tests/Debugged.cs", "text/x-csharp"), true);
+				var editor = new MonoDevelop.Ide.Editor.TextEditor (view, MonoDevelop.Ide.Editor.TextEditorType.Default);
+				var window = new Window { Width = 800, Height = 600, Content = (Control)view.CreateNativeControl () };
 				window.Show ();
 				window.UpdateLayout ();
 				try {
-					editor.Document.Text = Code;
 					await Task.Delay (20);
-					return action (editor, editor.Extensions.OfType<DebuggerEditorExtension> ().Single ());
+					return action (view, view.HostExtensions.OfType<DebuggerEditorExtension> ().Single ());
 				} finally {
 					DebuggingService.Breakpoints.Clear ();
 					window.Close ();

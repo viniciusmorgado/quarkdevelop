@@ -115,7 +115,7 @@ namespace Quark.Modern.Hosting
 
 		static void Show (bool replace, string directory)
 		{
-			var seed = IdeApp.Workbench.ActiveDocument?.GetContent<Editor.CodeEditor> ()?.SearchSeed;
+			var seed = IdeApp.Workbench.ActiveDocument?.GetContent<Editor.IModernCodeDocument> ()?.SearchSeed;
 			var dialog = new Shell.FindInFilesDialog (replace, string.IsNullOrEmpty (seed) ? null : seed, directory);
 			ModernWindows.RunModal (dialog, ModernWindows.Main);
 			if (dialog.Request != null)

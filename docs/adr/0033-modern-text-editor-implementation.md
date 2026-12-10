@@ -131,6 +131,46 @@ feature switch: with it on, the factory of `ModernTextEditorController` offers n
   `MonoDevelop.Ide` and their commands as present (the baseline went from 415 to 346 items). Until the switch becomes
   the default, users reach them only with the switch on.
 
+**Amendment, 2026-12-10: the add-in split and the end of the switch.** Step 7 of the roadmap closed the
+implementation:
+
+- **Refactoring and CSharpBinding split.** Each became a neutral add-in plus a hidden `.Gtk` add-in in the same
+  add-in folder (`MonoDevelop.Refactoring.Gtk`, `MonoDevelop.CSharpBinding.Gtk`), like DotNetCore and AspNetCore. The
+  GTK parts (dialogs, option panels, the code generation window, the class outline, the pathed-document and GTK
+  navigation extensions, the NUnit source finder) moved with `git mv`. The neutral add-ins load in Modern and
+  `scripts/check-assemblies.cs` keeps them free of GTK.
+- **Presenters.** The neutral code reaches its UI through `IRefactoringPresenter` (`/MonoDevelop/Refactoring/Presenters`).
+  The GTK presenter keeps the old dialogs; without one, the default presenter asks the new name of a rename with
+  `MessageService.GetTextResponse` and applies it, and reports that the Fix All preview is not available.
+- **Tooltips.** The CSharpBinding tooltip providers derive from the neutral `TooltipItemProvider`; the GTK editor wraps
+  them in `TooltipItemAdapter`, which builds the GTK window, so the providers carry no toolkit code.
+- **Markup.** `SignatureMarkupCreator` keeps producing its markup string, now without Gdk colors (`HslColor` blending
+  and `ToPangoString`). That string is the neutral model: GTK renders it with Pango and Modern with `MarkupText`
+  over `TooltipMarkup`. A separate rich-text model was not needed.
+- **Highlighting.** `TagBasedSyntaxHighlighting` moved to `MonoDevelop.Ide`; it reaches the line types through the
+  internal `ISnapshotDocumentLine` and `IHighlightedTextViewLine`, which the GTK and the Modern lines implement.
+- **Host extensions.** The Modern editor extensions of `/MonoDevelop/Modern/CodeEditor/Extensions` (the breakpoint
+  margin, the debug line, the data tip and the exception card) run on `ModernTextEditorView` through
+  `ICodeEditorHost`, and the view routes commands to them after itself.
+- **The switch is gone.** `TextEditorViewContent` opens every text file in Modern. `ModernTextEditorController`, the
+  old `CodeEditor` and its own Roslyn completion, classification, diagnostics and navigation were removed; the view
+  took over the search panel, Go to Line, the context menu, the minimap and the breadcrumb. Go to Declaration, Find
+  References and Rename are the neutral `RefactoryCommands` and `EditCommands`; Ctrl+click runs Go to Declaration.
+  The `modern-smoke-editor` step of `scripts/ci.cs` replaces `modern-smoke-view` and checks completion with an
+  import, signature help, quick info, `#region` folding, a moved line, Ctrl+click, Find References, Rename, comment
+  and format.
+- **Found on the way.**
+  - C# completion reads `Editor.CaretOffset` on a background thread; the Modern caret now answers there with the
+    position it last saw on the UI thread.
+  - `ParameterInformationWindowManager` took the screen of `Xwt.MessageDialog.RootWindow`, which Modern does not have;
+    it falls back to the window's screen and tolerates none.
+  - `ModernMainLoop.Timeout` created its timer on the calling thread, so a reparse requested from a background
+    thread never ran; timers now start on the UI thread.
+  - Go to Declaration opened the target file with the project of the source file as its owner, and the document
+    context only parses a file for its owner project, so the target stayed unparsed and Find References stayed
+    disabled until the first edit. `ProjectOperations.JumpTo` now opens the file with the project that contains it.
+    The bug was in the shared code, so GTK gets the fix too.
+
 ### Consequences
 
 - Good: one contract for both interfaces; the CSharpBinding, Refactoring and Ide tests cover the features that

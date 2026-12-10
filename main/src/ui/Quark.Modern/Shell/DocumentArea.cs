@@ -311,7 +311,7 @@ namespace Quark.Modern.Shell
 				for (var i = 0; i < segments.Length - 1; i++)
 					parts.Add ((segments[i], "folder"));
 			}
-			var symbols = (tab.Controller as Quark.Modern.Editor.ModernTextEditorController)?.Editor?.SymbolPath.Where (s => s.Icon != "namespace").ToList ();
+			var symbols = tab.Controller.GetContent<Quark.Modern.Editor.IModernCodeDocument> ()?.SymbolPath.Where (s => s.Icon != "namespace").ToList ();
 			if (symbols != null && symbols.Count > 0)
 				parts.AddRange (symbols.Select (s => (s.Text, s.Icon)));
 			else
