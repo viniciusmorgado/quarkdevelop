@@ -176,6 +176,15 @@ jobs:
           dotnet scripts/check-manifests.cs
           EOF
 
+      # What the GTK presentation registers and Modern does not (commands with a handler, pads, options panels,
+      # document controllers, run configuration editors, editor extensions) and the Modern stubs: no new item beyond
+      # main/msbuild/Linux/parity-baseline.txt (docs/modern-parity-roadmap.md).
+      - name: Parity
+        run: |
+          in-container <<'EOF'
+          dotnet scripts/check-parity.cs
+          EOF
+
       # The test projects in two lanes of similar length: Core, DotNetCore and PackageManagement in one, the
       # others in the second. One assembly at a time per lane, each lane with its own MonoDevelop profile. Tests in
       # the Quarantine category are excluded. Then the coverage ratchet: each assembly below keeps at least its line

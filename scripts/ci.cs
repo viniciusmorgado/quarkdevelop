@@ -35,6 +35,7 @@ Step ("lint", log => Script (log, "lint.cs"));
 Step ("build", log => Script (log, "build.cs", "-c", "Release", "--check"));
 Step ("assemblies", log => Script (log, "check-assemblies.cs"));
 Step ("manifests", log => Script (log, "check-manifests.cs"));
+Step ("parity", log => Script (log, "check-parity.cs"));
 Step ("test", log => Script (log, "test.cs", "--no-build", "--parallel"));
 Step ("audit", log => Script (log, "audit.cs"));
 Step ("mdtool-smoke", MdtoolSmoke);
