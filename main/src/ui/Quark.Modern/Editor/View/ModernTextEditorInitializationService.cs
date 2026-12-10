@@ -69,6 +69,7 @@ namespace Quark.Modern.Editor
 			var model = new ModernTextViewModel (new ModernTextDataModel (implementation.TextBuffer));
 			var view = implementation.CreateTextView (model, DefaultRoles, EditorOptionsFactoryService.GlobalOptions, this);
 			view.Properties.AddProperty (typeof (TextEditor), textEditor);
+			implementation.Owner = textEditor;
 			FeatureServiceFactory.GetOrCreate (view).Disable (PredefinedEditorFeatureNames.AsyncCompletion, DisabledFeature.Instance);
 			return view;
 		}

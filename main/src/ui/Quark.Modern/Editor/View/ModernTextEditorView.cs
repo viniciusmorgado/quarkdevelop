@@ -133,6 +133,7 @@ namespace Quark.Modern.Editor
 			InitializeFoldings ();
 			InitializeMarkers ();
 			InitializeBookmarks ();
+			InitializeCompletion ();
 			ModernTheme.Changed += OnThemeChanged;
 			ApplyTheme ();
 		}
@@ -837,6 +838,7 @@ namespace Quark.Modern.Editor
 			surface.TextArea.SelectionChanged -= OnSelectionChanged;
 			surface.TextArea.TextView.ScrollOffsetChanged -= OnScrollOffsetChanged;
 			surface.TextArea.TextView.VisualLinesChanged -= OnVisualLinesChanged;
+			DisposeCompletion ();
 			DisposeKeys ();
 			DisposeFoldings ();
 			DisposeMarkers ();

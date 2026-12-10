@@ -273,6 +273,12 @@ namespace Quark.Modern.Editor
 			_ => SpecialKey.None,
 		};
 
+		internal static KeyDescriptor DescriptorFor (KeyEventArgs e)
+		{
+			var special = SpecialKeyFor (e.Key);
+			return KeyDescriptor.Create (special, CharFor (special), ModifiersFor (e.KeyModifiers), e.Key);
+		}
+
 		static char CharFor (SpecialKey key) => key switch {
 			SpecialKey.Tab => '\t',
 			SpecialKey.Return => '\n',

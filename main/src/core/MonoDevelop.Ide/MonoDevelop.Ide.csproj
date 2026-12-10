@@ -392,6 +392,7 @@
     <Compile Include="MonoDevelop.Ide.Extensions/MimeTypeExtensionNode.cs" />
     <Compile Include="MonoDevelop.Components.MainToolbar/CommandSearchCategory.cs" />
     <Compile Include="MonoDevelop.Ide.CodeCompletion/TooltipInformation.cs" />
+    <Compile Include="MonoDevelop.Ide.CodeCompletion/TooltipMarkup.cs" />
     <Compile Include="MonoDevelop.Ide.TypeSystem/TypeSystemParser.cs" />
     <Compile Include="MonoDevelop.Components.MainToolbar/SearchPopupSearchPattern.cs" />
     <Compile Include="MonoDevelop.Ide/EditReferencesEventArgs.cs" />
@@ -459,6 +460,7 @@
     <Compile Include="MonoDevelop.Ide.Editor/ITextLineMarker.cs" />
     <Compile Include="MonoDevelop.Ide.Editor/TooltipItem.cs" />
     <Compile Include="MonoDevelop.Ide.Editor/ITooltipProvider.cs" />
+    <Compile Include="MonoDevelop.Ide.Editor/TooltipItemProvider.cs" />
     <Compile Include="MonoDevelop.Ide.Editor/ITextSegmentMarker.cs" />
     <Compile Include="MonoDevelop.Ide.Editor/DocumentRegion.cs" />
     <Compile Include="MonoDevelop.Ide.Editor/TextMarkerMouseEventArgs.cs" />

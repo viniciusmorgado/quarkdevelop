@@ -251,12 +251,9 @@ namespace Quark.Modern.Editor
 
 		public void RemoveTooltipProvider (ITooltipProvider provider) => tooltipProviders.Remove (provider);
 
-		public void ShowTooltipWindow (Window window, TooltipWindowOptions options)
-			=> throw new NotSupportedException ("The Modern editor shows no tooltip windows yet (ADR 0033, IntelliSense windows).");
+		public void ShowTooltipWindow (Window window, TooltipWindowOptions options) => ShowTooltipControl (window);
 
-		public void HideTooltipWindow ()
-		{
-		}
+		public void HideTooltipWindow () => HideTooltipControl ();
 
 		public void StartInsertionMode (InsertionModeOptions insertionModeOptions)
 			=> throw new NotSupportedException ("The Modern editor has no insertion mode yet (ADR 0033, edit modes).");

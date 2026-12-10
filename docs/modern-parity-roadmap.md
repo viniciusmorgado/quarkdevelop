@@ -127,7 +127,21 @@ decides the approach. Sized on 2026-12-10, the work goes in this order, and ever
    line markers that follow the edits, shown in a margin left of the line numbers, with next, previous (both wrap)
    and clear.
 5. **IntelliSense windows** (below), with `ICompletionWidget2`, a neutral `TooltipProvider` base and a neutral markup
-   model.
+   model. Done on 2026-12-10:
+   - the view implements `ICompletionWidget2` (context, coordinates, completion text with the `|` caret marker, one
+     undo step);
+   - `ModernCompletionHost` creates Avalonia views for the IDE completion controller: the list (filtering, selection,
+     categories, loading footer, preview entry), the declaration tooltip with its overloads, and parameter info; they
+     are popups anchored in the editor, so they need no screen geometry;
+   - `TooltipItemProvider` in `MonoDevelop.Ide` is the neutral base of the tooltip providers (the GTK
+     `TooltipProvider` derives from it); the view shows quick info on hover for any `TooltipItem` whose item is a
+     `TooltipInformation`, a string or an error;
+   - `TooltipMarkup` in `MonoDevelop.Ide` parses the Pango markup of `TooltipInformation` into runs that Modern
+     renders, until `SignatureMarkupCreator` produces the neutral model directly (step 7);
+   - found on the way: `BufferTextDocument.OpenUndoGroup` threw (the VS undo history refuses an empty description),
+     and `BasicServiceProvider` completed `GetService` before running the `WhenServiceInitialized` callbacks, so
+     `IdeServices` could still be empty right after awaiting a service;
+   - C# completion itself arrives with step 7, when CSharpBinding loads in Modern.
 6. **Edit modes:** text link mode (rename, code fixes, templates), insertion mode, `EditSession` and overlays.
 7. **The CSharpBinding and Refactoring split** (below). `TagBasedSyntaxHighlighting` first loses its casts to GTK line
    types. Then the switch becomes the default, and `ModernTextEditorController` with its factory is removed.

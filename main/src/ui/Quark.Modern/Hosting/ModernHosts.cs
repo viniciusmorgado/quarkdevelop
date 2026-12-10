@@ -298,13 +298,17 @@ namespace Quark.Modern.Hosting
 		public static readonly ModernCompletionHost Instance = new ModernCompletionHost ();
 
 		[Obsolete ("Use the Microsoft.VisualStudio.Language.Intellisense.AsyncCompletion APIs")]
-		public ICompletionView CreateCompletionView () => throw new NotSupportedException ("The legacy completion window is not part of the Modern presentation.");
+		public ICompletionView CreateCompletionView () => LastCompletionView = new Quark.Modern.Editor.ModernCompletionListView ();
+
+		internal Quark.Modern.Editor.ModernCompletionListView LastCompletionView { get; private set; }
+
+		internal Quark.Modern.Editor.ModernParameterInformationView LastParameterView { get; private set; }
 
 		[Obsolete ("Use the Microsoft.VisualStudio.Language.Intellisense.AsyncCompletion APIs")]
-		public ICompletionView CreateDialogCompletionView () => throw new NotSupportedException ("The legacy completion window is not part of the Modern presentation.");
+		public ICompletionView CreateDialogCompletionView () => new Quark.Modern.Editor.ModernCompletionListView ();
 
 		[Obsolete ("Use the Microsoft.VisualStudio.Language.Intellisense.AsyncCompletion APIs")]
-		public IParameterInformationView CreateParameterInformationView () => throw new NotSupportedException ("The legacy parameter window is not part of the Modern presentation.");
+		public IParameterInformationView CreateParameterInformationView () => LastParameterView = new Quark.Modern.Editor.ModernParameterInformationView ();
 
 		public void TrackMainWindow (Action destroyed, Action stateChanged)
 		{

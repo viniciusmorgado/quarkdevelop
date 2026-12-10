@@ -39,10 +39,8 @@ namespace Quark.Gtk.Editor
 
 	[Obsolete ("Use the Microsoft.VisualStudio.Language.Intellisense IAsyncQuickInfo* APIs")]
 	// TODO: Improve tooltip API - that really looks messy
-	public abstract class TooltipProvider : ITooltipProvider
+	public abstract class TooltipProvider : TooltipItemProvider
 	{
-		public abstract Task<TooltipItem> GetItem (TextEditor editor, DocumentContext ctx, int offset, CancellationToken token = default (CancellationToken));
-
 		public virtual bool IsInteractive (TextEditor editor, Window tipWindow)
 		{
 			return false;
@@ -163,16 +161,6 @@ namespace Quark.Gtk.Editor
 			} 
 			tipWindow.Dispose ();
 			return true;
-		}
-
-		protected bool IsDisposed {
-			get;
-			private set;
-		}
-
-		public virtual void Dispose ()
-		{
-			IsDisposed = true;
 		}
 	}
 }

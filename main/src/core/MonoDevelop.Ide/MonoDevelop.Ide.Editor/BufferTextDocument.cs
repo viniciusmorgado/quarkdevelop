@@ -271,12 +271,14 @@ namespace MonoDevelop.Ide.Editor
 			Detach ();
 		}
 
+		const string UndoGroupDescription = "Edit";
+
 		ITextUndoTransaction BeginUndoTransaction ()
 		{
 			var registry = PlatformCatalog.Instance?.TextUndoHistoryRegistry;
 			if (registry == null || !registry.TryGetHistory (TextBuffer, out var history))
 				return null;
-			return history.CreateTransaction (string.Empty);
+			return history.CreateTransaction (UndoGroupDescription);
 		}
 
 		sealed class UndoGroup : IDisposable
