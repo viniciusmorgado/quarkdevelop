@@ -122,7 +122,10 @@ decides the approach. Sized on 2026-12-10, the work goes in this order, and ever
      "Show message bubbles" preference;
    - a click on a link marker activates it, Ctrl+click opens a URL, and the markers get their mouse events;
    - the smart tag (code action) marker is drawn with the code actions of phase 3.
-4. **Folding and bookmarks:** `IFoldable` and `IBookmarkBuffer`.
+4. **Folding and bookmarks:** `IFoldable` and `IBookmarkBuffer`. Done on 2026-12-10: Toggle Fold, Toggle All
+   Folds and Fold Definitions work on the foldings the extensions set (their `FoldingType` is kept); bookmarks are
+   line markers that follow the edits, shown in a margin left of the line numbers, with next, previous (both wrap)
+   and clear.
 5. **IntelliSense windows** (below), with `ICompletionWidget2`, a neutral `TooltipProvider` base and a neutral markup
    model.
 6. **Edit modes:** text link mode (rename, code fixes, templates), insertion mode, `EditSession` and overlays.

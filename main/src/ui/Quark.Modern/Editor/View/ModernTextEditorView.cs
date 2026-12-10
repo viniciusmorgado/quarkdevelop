@@ -132,6 +132,7 @@ namespace Quark.Modern.Editor
 			InitializeKeys ();
 			InitializeFoldings ();
 			InitializeMarkers ();
+			InitializeBookmarks ();
 			ModernTheme.Changed += OnThemeChanged;
 			ApplyTheme ();
 		}

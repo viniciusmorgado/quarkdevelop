@@ -61,9 +61,69 @@ namespace Quark.Modern.Editor
 				DefaultClosed = folding.IsCollapsed,
 			});
 			foldingManager.UpdateFoldings (wanted, -1);
-			foreach (var folding in requested.OfType<ModernFoldSegment> ())
-				folding.Bind (foldingManager.GetFoldingsAt (folding.Offset).FirstOrDefault (section => section.EndOffset == folding.EndOffset));
+			foreach (var folding in requested) {
+				var section = foldingManager.GetFoldingsAt (folding.Offset).FirstOrDefault (candidate => candidate.EndOffset == folding.EndOffset);
+				if (section != null)
+					section.Tag = folding.FoldingType;
+				(folding as ModernFoldSegment)?.Bind (section);
+			}
 		}
+
+		public void ToggleAllFoldings ()
+		{
+			if (foldingManager == null)
+				return;
+			var all = foldingManager.AllFoldings.ToList ();
+			var fold = !all.Any (section => section.IsFolded);
+			foreach (var section in all)
+				section.IsFolded = fold;
+			AfterFoldingChange ();
+		}
+
+		public void FoldDefinitions ()
+		{
+			if (foldingManager == null)
+				return;
+			var all = foldingManager.AllFoldings.ToList ();
+			var members = all.Where (section => IsMemberOrComment (section)).ToList ();
+			var fold = !members.Any (section => section.IsFolded);
+			foreach (var section in all) {
+				if (TypeOf (section) == FoldingType.TypeDefinition)
+					section.IsFolded = false;
+			}
+			foreach (var section in members)
+				section.IsFolded = fold;
+			AfterFoldingChange ();
+		}
+
+		public void ToggleFolding ()
+		{
+			if (foldingManager == null)
+				return;
+			var caretLine = surface.Document.GetLineByOffset (surface.TextArea.Caret.Offset);
+			var innermost = foldingManager.AllFoldings
+				.Where (section => surface.Document.GetLineByOffset (section.StartOffset).LineNumber <= caretLine.LineNumber && section.EndOffset >= caretLine.Offset)
+				.Where (section => section.StartOffset <= caretLine.EndOffset)
+				.OrderByDescending (section => section.StartOffset)
+				.FirstOrDefault ();
+			if (innermost == null)
+				return;
+			innermost.IsFolded = !innermost.IsFolded;
+			AfterFoldingChange ();
+		}
+
+		void AfterFoldingChange ()
+		{
+			var offset = surface.TextArea.Caret.Offset;
+			var hidden = foldingManager.GetFoldingsContaining (offset).Where (section => section.IsFolded && section.StartOffset < offset).OrderBy (section => section.StartOffset).FirstOrDefault ();
+			if (hidden != null)
+				surface.TextArea.Caret.Offset = hidden.StartOffset;
+			surface.TextArea.Caret.BringCaretToView ();
+		}
+
+		static FoldingType TypeOf (FoldingSection section) => section.Tag is FoldingType type ? type : FoldingType.Unknown;
+
+		static bool IsMemberOrComment (FoldingSection section) => TypeOf (section) is FoldingType.TypeMember or FoldingType.Comment;
 
 		public IEnumerable<IFoldSegment> GetFoldingsContaining (int offset)
 			=> foldingManager?.GetFoldingsContaining (offset).Select (Wrap) ?? Enumerable.Empty<IFoldSegment> ();
@@ -81,7 +141,7 @@ namespace Quark.Modern.Editor
 
 		static IFoldSegment Wrap (FoldingSection section)
 		{
-			var folding = new ModernFoldSegment (section.StartOffset, section.Length, section.IsFolded);
+			var folding = new ModernFoldSegment (section.StartOffset, section.Length, section.IsFolded) { FoldingType = TypeOf (section) };
 			folding.Bind (section);
 			return folding;
 		}
