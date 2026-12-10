@@ -100,13 +100,25 @@ decides the approach. Sized on 2026-12-10, the work goes in this order, and ever
 2. **A minimal `ModernTextEditorView` behind a switch.** Load and save, dirty state, caret, selection, point and
    location conversion, scrolling. An `ITextView` over AvaloniaEdit with real `TextViewLines`, the Modern
    `ITextEditorInitializationService` export, `IEditorOperations` from the vendored implementation, and the content
-   interfaces `ICompletionWidget2`, `IClipboardHandler`, `IUndoHandler` and `IZoomable`. Keys go to the extension
-   chain. `TextEditorViewContent` becomes the controller when the switch is on, with the extensions of
-   `MonoDevelop.Ide` only: default commands, brace matcher, folding, URLs, line separators and TextMate.
+   interfaces `IClipboardHandler`, `IUndoHandler` and `IZoomable`. Keys go to the extension chain.
+   `TextEditorViewContent` becomes the controller when the switch is on, with the extensions of `MonoDevelop.Ide`
+   only: default commands, brace matcher, folding, URLs, line separators and TextMate. Done on 2026-12-10:
+   - the switch is the `QuarkModernTextEditorView` feature switch (`MD_FEATURES_ENABLED=QuarkModernTextEditorView`);
+   - typing, Return, Backspace, Delete and Tab go through `IEditorOperations`, so undo is the VS undo history of the
+     buffer, and the `EditSession` hooks, selection wrapping and the paste handler run as in GTK;
+   - the selection broker follows the AvaloniaEdit caret and selection both ways;
+   - syntax highlighting comes from the TextMate definitions and the editor theme, semantic highlighting on top;
+   - the marker model and factory are in place (markers track their spans); they are drawn in step 3;
+   - `IFoldSegment` over `FoldingManager` came early, from step 4;
+   - the editor platform exports the vendored implementations import (smart indentation, editor logging, obscuring
+     tips, the brace completion option) moved from `SourceEditor2` to `MonoDevelop.Ide`, so both presentations
+     compose them;
+   - `ICompletionWidget2` moved to step 5, with the windows that use it.
 3. **Markers:** error and generic squiggles, gray-out, usages, URLs, line separators and the matched brace, as
    AvaloniaEdit renderers; message bubbles from the task list.
-4. **Folding and bookmarks:** `IFoldSegment` over `FoldingManager`, `IFoldable` and `IBookmarkBuffer`.
-5. **IntelliSense windows** (below), with a neutral `TooltipProvider` base and a neutral markup model.
+4. **Folding and bookmarks:** `IFoldable` and `IBookmarkBuffer`.
+5. **IntelliSense windows** (below), with `ICompletionWidget2`, a neutral `TooltipProvider` base and a neutral markup
+   model.
 6. **Edit modes:** text link mode (rename, code fixes, templates), insertion mode, `EditSession` and overlays.
 7. **The CSharpBinding and Refactoring split** (below). `TagBasedSyntaxHighlighting` first loses its casts to GTK line
    types. Then the switch becomes the default, and `ModernTextEditorController` with its factory is removed.

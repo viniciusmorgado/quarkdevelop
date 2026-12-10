@@ -114,6 +114,23 @@ neutral folder, so they exist once. Both documents pass the same contract tests 
 `ReadonlyTextDocumentTestBase`), which keeps them from drifting apart. `ModernEditorFactory` creates the documents
 now; its editor methods throw `NotSupportedException` until `ModernTextEditorView` exists.
 
+**Amendment, 2026-12-10: the first `ModernTextEditorView`.** The view exists behind the `QuarkModernTextEditorView`
+feature switch: with it on, the factory of `ModernTextEditorController` offers no controller, so
+`TextEditorViewContent` opens the files. Building it settled three points:
+
+- **Undo.** The undo stack is the Visual Studio `ITextUndoHistory` of the buffer, not `TextDocument`'s, which Modern
+  does not have. Typed characters, Return, Backspace, Delete and Tab go through the vendored `IEditorOperations`, so
+  typing merges into one undo step as in the VS editor, and `OpenUndoGroup` of `BufferTextDocument` opens a
+  transaction of that history. AvaloniaEdit's own undo stays off.
+- **Editor platform exports.** The vendored operations and feature service import `ISmartIndentationService` and
+  `ILoggingServiceInternal`, which `SourceEditor2` exported; they and the obscuring tip manager and the brace
+  completion option hold no GTK code, so they moved to `MonoDevelop.Ide` and compose in both presentations.
+- **Extensions.** The text editor's extension context loads only the extensions of enabled add-ins: opening and
+  editing a file in Modern loads no GTK assembly (checked by the `modern-smoke-view` step of `scripts/ci.cs`).
+- **Parity.** Since Modern implements `ITextEditorImpl`, `scripts/check-parity.cs` counts the editor extensions of
+  `MonoDevelop.Ide` and their commands as present (the baseline went from 415 to 346 items). Until the switch becomes
+  the default, users reach them only with the switch on.
+
 ### Consequences
 
 - Good: one contract for both interfaces; the CSharpBinding, Refactoring and Ide tests cover the features that
