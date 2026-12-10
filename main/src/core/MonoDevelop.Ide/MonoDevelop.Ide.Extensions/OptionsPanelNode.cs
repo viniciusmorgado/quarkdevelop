@@ -115,6 +115,15 @@ namespace MonoDevelop.Ide.Extensions
 		}
 
 		internal Type PanelType => panelType;
+
+		public IOptionsPanel CreatePanel ()
+		{
+			if (panelType != null)
+				return (IOptionsPanel)Activator.CreateInstance (panelType);
+			if (Addin.CreateInstance (typeName, true) is IOptionsPanel panel)
+				return panel;
+			throw new InvalidOperationException ("Type '" + typeName + "' does not implement IOptionsPanel");
+		}
 	}
 	
 	public enum PanelGrouping

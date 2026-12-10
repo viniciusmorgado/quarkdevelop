@@ -49,7 +49,6 @@ using MonoDevelop.Components;
 using Quark.Gtk.Components;
 using Quark.Gtk.Components.AtkCocoaHelper;
 using MonoDevelop.Ide.Extensions;
-using Quark.Gtk.Extensions;
 using MonoDevelop.Components.MainToolbar;
 using Quark.Gtk.Components.MainToolbar;
 using Quark.Gtk.Components.DockNotebook;

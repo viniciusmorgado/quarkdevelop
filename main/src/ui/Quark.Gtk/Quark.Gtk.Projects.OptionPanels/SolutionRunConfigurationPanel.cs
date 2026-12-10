@@ -53,7 +53,7 @@ namespace Quark.Gtk.Projects.OptionPanels
 		{
 		}
 
-		public override void Initialize (OptionsDialog dialog, object dataObject)
+		public override void Initialize (IOptionsDialog dialog, object dataObject)
 		{
 			base.Initialize (dialog, dataObject);
 

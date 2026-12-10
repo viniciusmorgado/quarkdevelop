@@ -43,7 +43,6 @@ using MonoDevelop.Core;
 using MonoDevelop.Ide.Commands;
 using Quark.Gtk.Commands;
 using MonoDevelop.Ide.Extensions;
-using Quark.Gtk.Extensions;
 using MonoDevelop.Ide.Gui.Pads;
 using Quark.Gtk.Gui.Pads;
 using MonoDevelop.Projects.Extensions;

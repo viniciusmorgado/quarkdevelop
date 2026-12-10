@@ -59,7 +59,7 @@ namespace Quark.Gtk.Gui.OptionPanels
 				solution.LocalAuthorInformation = widget.Get ();
 		}
 
-		public override void Initialize (Quark.Gtk.Gui.Dialogs.OptionsDialog dialog, object dataObject)
+		public override void Initialize (MonoDevelop.Ide.Gui.Dialogs.IOptionsDialog dialog, object dataObject)
 		{
 			solution = dataObject as Solution;
 			base.Initialize (dialog, dataObject);

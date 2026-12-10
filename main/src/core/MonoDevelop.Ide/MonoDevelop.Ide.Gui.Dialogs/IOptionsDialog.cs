@@ -1,9 +1,7 @@
-// IOptionsPanel.cs
 //
-// Author:
-//   Lluis Sanchez Gual <lluis@novell.com>
+// IOptionsDialog.cs
 //
-// Copyright (c) 2008 Novell, Inc (http://www.novell.com)
+// Copyright (c) 2026 MonoDevelop contributors
 //
 // Permission is hereby granted, free of charge, to any person obtaining a copy
 // of this software and associated documentation files (the "Software"), to deal
@@ -22,27 +20,32 @@
 // LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 // OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 // THE SOFTWARE.
-//
-//
 
-using System;
-using MonoDevelop.Components;
-using Quark.Gtk.Components;
+using System.Collections.Generic;
+using Mono.Addins;
+using MonoDevelop.Projects;
 
-namespace Quark.Gtk.Gui.Dialogs
+namespace MonoDevelop.Ide.Gui.Dialogs
 {
-	using MonoDevelop.Ide.Gui.Dialogs;
-	using MonoDevelop.Ide.Gui;
-	using MonoDevelop.Ide;
-
-	public interface IOptionsPanel
+	public interface IOptionsDialog
 	{
-		void Initialize (OptionsDialog dialog, object dataObject);
-		
-		Control CreatePanelWidget ();
-		
-		bool IsVisible ();
-		bool ValidateChanges ();
-		void ApplyChanges ();
+		object DataObject { get; }
+
+		ExtensionContext ExtensionContext { get; }
+
+		HashSet<object> ModifiedObjects { get; }
+
+		T GetPanel<T> (string id) where T : class, IOptionsPanel;
+
+		void SelectPanel (string id);
+	}
+
+	public interface IMultiConfigOptionsDialog : IOptionsDialog
+	{
+		ItemConfigurationCollection<ItemConfiguration> Configurations { get; }
+
+		string CurrentConfig { get; set; }
+
+		string CurrentPlatform { get; set; }
 	}
 }

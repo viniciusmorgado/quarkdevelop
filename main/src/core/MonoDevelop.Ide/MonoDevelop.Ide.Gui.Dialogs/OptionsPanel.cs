@@ -1,4 +1,4 @@
-// OptionsPanelExtensionNode.cs
+// OptionsPanel.cs
 //
 // Author:
 //   Lluis Sanchez Gual <lluis@novell.com>
@@ -26,27 +26,45 @@
 //
 
 using System;
-using MonoDevelop.Ide.Gui.Dialogs;
-using Quark.Gtk.Gui.Dialogs;
+using MonoDevelop.Components;
 
-namespace Quark.Gtk.Extensions
+namespace MonoDevelop.Ide.Gui.Dialogs
 {
-	using MonoDevelop.Ide.Extensions;
-	using MonoDevelop.Ide;
-
-	static class OptionsPanelNodeGtkExtensions
+	public abstract class OptionsPanel: IOptionsPanel, IDisposable
 	{
-		extension(OptionsPanelNode node)
+		IOptionsDialog dlg;
+		object dataObject;
+		
+		public virtual void Initialize (IOptionsDialog dialog, object dataObject)
 		{
-			public IOptionsPanel CreatePanel ()
-			{
-				if (node.PanelType != null)
-					return (IOptionsPanel)Activator.CreateInstance (node.PanelType);
-				IOptionsPanel p = node.Addin.CreateInstance (node.TypeName, true) as IOptionsPanel;
-				if (p == null)
-					throw new System.InvalidOperationException ("Type '" + node.TypeName + "' does not implement IOptionsPanel");
-				return p;
-			}
+			dlg = dialog;
+			this.dataObject = dataObject;
+		}
+		
+		public abstract Control CreatePanelWidget ();
+		
+		public virtual bool IsVisible ()
+		{
+			return true;
+		}
+
+		public virtual bool ValidateChanges ()
+		{
+			return true;
+		}
+		
+		public abstract void ApplyChanges ();
+		
+		protected IOptionsDialog ParentDialog {
+			get { return dlg; }
+		}
+		
+		public object DataObject {
+			get { return dataObject; }
+		}
+		
+		public virtual void Dispose ()
+		{
 		}
 	}
 }

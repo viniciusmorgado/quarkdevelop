@@ -26,16 +26,10 @@
 //
 
 using System;
-using MonoDevelop.Core;
-using MonoDevelop.Ide.Gui.Dialogs;
-using Quark.Gtk.Gui.Dialogs;
 using MonoDevelop.Projects;
 
-namespace Quark.Gtk.Gui.Dialogs
+namespace MonoDevelop.Ide.Gui.Dialogs
 {
-	using MonoDevelop.Ide.Gui;
-	using MonoDevelop.Ide;
-
 	public abstract class ItemOptionsPanel: OptionsPanel
 	{
 		SolutionItem solutionItem;
@@ -65,8 +59,8 @@ namespace Quark.Gtk.Gui.Dialogs
 		
 		public System.Collections.Generic.IEnumerable<ItemConfiguration> ItemConfigurations {
 			get {
-				if (ParentDialog is MultiConfigItemOptionsDialog)
-					return ((MultiConfigItemOptionsDialog)ParentDialog).Configurations;
+				if (ParentDialog is IMultiConfigOptionsDialog multiConfigDialog)
+					return multiConfigDialog.Configurations;
 				else if (solutionItem != null)
 					return solutionItem.Configurations;
 				else if (ConfiguredSolution != null)
@@ -76,7 +70,7 @@ namespace Quark.Gtk.Gui.Dialogs
 			}
 		}
 
-		public override void Initialize (OptionsDialog dialog, object dataObject)
+		public override void Initialize (IOptionsDialog dialog, object dataObject)
 		{
 			base.Initialize (dialog, dataObject);
 			

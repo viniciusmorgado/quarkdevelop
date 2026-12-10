@@ -208,7 +208,11 @@
     <Compile Include="MonoDevelop.Ide.Tasks/TaskStore.cs" />
     <Compile Include="MonoDevelop.Ide.CodeTemplates/CodeTemplateCodon.cs" />
     <Compile Include="MonoDevelop.Ide.Gui.Content/ILocationList.cs" />
+    <Compile Include="MonoDevelop.Ide.Gui.Dialogs/IOptionsDialog.cs" />
+    <Compile Include="MonoDevelop.Ide.Gui.Dialogs/IOptionsPanel.cs" />
+    <Compile Include="MonoDevelop.Ide.Gui.Dialogs/ItemOptionsPanel.cs" />
     <Compile Include="MonoDevelop.Ide.Gui.Dialogs/OpenFileDialog.cs" />
+    <Compile Include="MonoDevelop.Ide.Gui.Dialogs/OptionsPanel.cs" />
     <Compile Include="MonoDevelop.Ide.Extensions/IOpenFileDialogHandler.cs" />
     <Compile Include="MonoDevelop.Ide.Extensions/IAddFileDialogHandler.cs" />
     <Compile Include="MonoDevelop.Ide.Extensions/TextEditorExtensionNode.cs" />

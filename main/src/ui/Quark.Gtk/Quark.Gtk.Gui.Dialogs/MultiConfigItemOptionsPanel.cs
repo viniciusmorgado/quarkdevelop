@@ -65,7 +65,7 @@ namespace Quark.Gtk.Gui.Dialogs
 			get { return dialog.ConfigurationData; }
 		}
 		
-		public override void Initialize (OptionsDialog dialog, object dataObject)
+		public override void Initialize (IOptionsDialog dialog, object dataObject)
 		{
 			base.Initialize (dialog, dataObject);
 			this.dialog = dialog as MultiConfigItemOptionsDialog;

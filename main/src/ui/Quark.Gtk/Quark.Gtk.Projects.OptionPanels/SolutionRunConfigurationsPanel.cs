@@ -31,7 +31,6 @@ using Mono.Addins;
 using MonoDevelop.Ide.Gui.Dialogs;
 using Quark.Gtk.Gui.Dialogs;
 using MonoDevelop.Ide.Extensions;
-using Quark.Gtk.Extensions;
 using MonoDevelop.Projects;
 using MonoDevelop.Core;
 using MonoDevelop.Projects.Policies;
@@ -48,12 +47,14 @@ namespace Quark.Gtk.Projects.OptionPanels
 
 	class SolutionRunConfigurationsPanel: OptionsPanel
 	{
+		OptionsDialog Dialog => (OptionsDialog)ParentDialog;
+
 		List<SolutionRunConfigInfo> configs = new List<SolutionRunConfigInfo> ();
 		Dictionary<SolutionRunConfigInfo, SolutionRunConfigurationOptionsDialogSection> sections = new Dictionary<SolutionRunConfigInfo, SolutionRunConfigurationOptionsDialogSection> ();
 		SolutionRunConfigurationsPanelWidget widget;
 		XwtControl control;
 
-		public override void Initialize (OptionsDialog dialog, object dataObject)
+		public override void Initialize (IOptionsDialog dialog, object dataObject)
 		{
 			base.Initialize (dialog, dataObject);
 
@@ -64,7 +65,7 @@ namespace Quark.Gtk.Projects.OptionPanels
 				configs.Add (c);
 				AddPanel (c);
 			}
-			ParentDialog.ExpandChildren (this);
+			Dialog.ExpandChildren (this);
 		}
 
 		public Solution Solution { get; set; }
@@ -90,14 +91,14 @@ namespace Quark.Gtk.Projects.OptionPanels
 			var sec = new SolutionRunConfigurationOptionsDialogSection (configInfo);
 			sec.Fill = true;
 			sections [configInfo] = sec;
-			ParentDialog.AddChildSection (this, sec, configInfo);
+			Dialog.AddChildSection (this, sec, configInfo);
 		}
 		
 		void RemovePanel (SolutionRunConfigInfo rc)
 		{
 			var section = sections [rc];
 			sections.Remove (rc);
-			ParentDialog.RemoveSection (section);
+			Dialog.RemoveSection (section);
 		}
 		
 		internal void RemoveConfiguration (MultiItemSolutionRunConfiguration editedConfig)
@@ -128,12 +129,12 @@ namespace Quark.Gtk.Projects.OptionPanels
 		{
 			var rc = configs.First (ci => ci.EditedConfig.Name == editedConfig.Name);
 			var section = sections [rc];
-			ParentDialog.ShowPage (section);
+			Dialog.ShowPage (section);
 		}
 
 		public override Control CreatePanelWidget ()
 		{
-			widget = new SolutionRunConfigurationsPanelWidget (this, ParentDialog);
+			widget = new SolutionRunConfigurationsPanelWidget (this, Dialog);
 			return control = new XwtControl (widget);
 		}
 		

@@ -1,4 +1,4 @@
-// OptionsPanel.cs
+// IOptionsPanel.cs
 //
 // Author:
 //   Lluis Sanchez Gual <lluis@novell.com>
@@ -25,51 +25,18 @@
 //
 //
 
-using System;
 using MonoDevelop.Components;
-using Quark.Gtk.Components;
 
-namespace Quark.Gtk.Gui.Dialogs
+namespace MonoDevelop.Ide.Gui.Dialogs
 {
-	using MonoDevelop.Ide.Gui.Dialogs;
-	using MonoDevelop.Ide.Gui;
-	using MonoDevelop.Ide;
-
-	public abstract class OptionsPanel: IOptionsPanel, IDisposable
+	public interface IOptionsPanel
 	{
-		OptionsDialog dlg;
-		object dataObject;
+		void Initialize (IOptionsDialog dialog, object dataObject);
 		
-		public virtual void Initialize (OptionsDialog dialog, object dataObject)
-		{
-			dlg = dialog;
-			this.dataObject = dataObject;
-		}
+		Control CreatePanelWidget ();
 		
-		public abstract Control CreatePanelWidget ();
-		
-		public virtual bool IsVisible ()
-		{
-			return true;
-		}
-
-		public virtual bool ValidateChanges ()
-		{
-			return true;
-		}
-		
-		public abstract void ApplyChanges ();
-		
-		protected OptionsDialog ParentDialog {
-			get { return dlg; }
-		}
-		
-		public object DataObject {
-			get { return dataObject; }
-		}
-		
-		public virtual void Dispose ()
-		{
-		}
+		bool IsVisible ();
+		bool ValidateChanges ();
+		void ApplyChanges ();
 	}
 }

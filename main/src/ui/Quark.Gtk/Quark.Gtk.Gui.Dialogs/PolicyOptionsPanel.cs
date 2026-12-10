@@ -288,7 +288,7 @@ namespace Quark.Gtk.Gui.Dialogs
 		protected abstract void LoadFrom (T policy);
 		protected abstract T GetPolicy ();
 		
-		public override void Initialize (Quark.Gtk.Gui.Dialogs.OptionsDialog dialog, object dataObject)
+		public override void Initialize (MonoDevelop.Ide.Gui.Dialogs.IOptionsDialog dialog, object dataObject)
 		{
 			base.Initialize (dialog, dataObject);
 			IPolicyProvider provider = dataObject as IPolicyProvider;
