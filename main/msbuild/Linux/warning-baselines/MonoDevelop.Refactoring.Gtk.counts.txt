@@ -1,0 +1,15 @@
+     66 CS0618
+     54 CS0612
+     12 CS0436
+     10 CA1822
+     10 CA1305
+      8 VSTHRD100
+      6 VSTHRD103
+      6 CA1010
+      4 VSTHRD002
+      2 VSTHRD200
+      2 VSTHRD110
+      2 VSTHRD001
+      2 CA1863
+      2 CA1861
+      2 CA1805

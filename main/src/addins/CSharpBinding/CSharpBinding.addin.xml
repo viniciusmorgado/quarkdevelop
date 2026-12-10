@@ -76,22 +76,6 @@
 		            extensions = "*.cs"/>
 	</Extension>
 
-	<Extension path = "/MonoDevelop/ProjectModel/Gui/ItemOptionPanels/Build/General">
-		<Condition id="ProjectTypeId" value="C#">
-			<Panel id = "CSharpCompilerOptionsPanel"
-			             _label = "C#"
-			             class = "MonoDevelop.CSharp.Project.CompilerOptionsPanel"/>
-		</Condition>
-	</Extension>
-
-	<Extension path = "/MonoDevelop/ProjectModel/Gui/ItemOptionPanels/Build/Compiler">
-		<Condition id="ProjectTypeId" value="C#">
-			<Panel id = "CSharpCodeGenerationPanel"
-			             _label = "Compiler"
-			             class = "MonoDevelop.CSharp.Project.CodeGenerationPanel"/>
-		</Condition>
-	</Extension>
-
 
 	<Extension path = "/MonoDevelop/Ide/ReferenceFinder">
 		<ReferenceFinder supportedmimetypes = "text/x-csharp"
@@ -115,10 +99,6 @@
 		<Class fileExtensions = ".cs" class = "MonoDevelop.CSharp.Formatting.CSharpTextEditorIndentation" />
 		<Class fileExtensions = ".cs" class = "MonoDevelop.CSharp.Completion.CSharpCompletionTextEditorExtension" />
 		<Class fileExtensions = ".cs" class = "MonoDevelop.CSharp.Highlighting.HighlightUsagesExtension" />
-		<Class fileExtensions = ".cs" class = "MonoDevelop.CSharp.PathedDocumentTextEditorExtension" />
-		<Class fileExtensions = ".cs" class = "MonoDevelop.CSharp.UnitTestTextEditorExtension" />
-		<Class fileExtensions = ".cs" class = "MonoDevelop.CSharp.ClassOutline.CSharpOutlineTextEditorExtension" />
-		<Class fileExtensions = ".cs" class = "MonoDevelop.CSharp.CSharpNavigationTextEditorExtension" />
 		<Class fileExtensions = ".json" class = "MonoDevelop.JSon.JSonTextEditorExtension" />
 		<Class class = "MonoDevelop.CSharp.Refactoring.CSharpFeaturesTextEditorExtension" />
 	</Extension>
@@ -183,10 +163,6 @@
 		<Policies resource="AllmanCSharpPolicy.xml" />
 	</Extension>
 
-	<Extension path = "/MonoDevelop/ProjectModel/Gui/MimeTypePolicyPanels">
-		<Panel id = "CSharpFormatting" _label = "C# Format" mimeType="text/x-csharp" class = "MonoDevelop.CSharp.Formatting.CSharpFormattingPolicyPanel" />
-	</Extension>
-
 <!--
 	<Extension path = "/MonoDevelop/Refactoring/CodeIssues">
 		<CodeIssue mimeType="text/x-csharp" severity = "Error" class="MonoDevelop.CSharp.Refactoring.CodeIssues.MonoTODOIssue"/>
@@ -209,43 +185,12 @@
 		         _label = "_Move to next usage"/>
 	</Extension>
 
-	<Extension path = "/MonoDevelop/Refactoring/CodeGenerators">
-		<Class class = "MonoDevelop.CodeGeneration.CreateConstructorGenerator" />
-		<Class class = "MonoDevelop.CodeGeneration.ReadonlyPropertyGenerator" />
-		<Class class = "MonoDevelop.CodeGeneration.PartialGenerator" />
-		<Class class = "MonoDevelop.CodeGeneration.OverrideMembersGenerator" />
-		<Class class = "MonoDevelop.CodeGeneration.ToStringGenerator" />
-		<Class class = "MonoDevelop.CodeGeneration.RaiseEventMethodGenerator" />
-<!--		<Class class = "MonoDevelop.CodeGeneration.EqualityMembersGenerator" /> -->
-		<Class class = "MonoDevelop.CodeGeneration.WriteLineGenerator" />
-	</Extension>
-
 	<Extension path = "/MonoDevelop/Ide/Editor/TooltipProviders">
 		<Provider id="CSharp" class="MonoDevelop.SourceEditor.LanguageItemTooltipProvider" mimeType="text/x-csharp" />
 	</Extension>
 
 	<Extension path = "/MonoDevelop/Ide/CompletionCharacters">
 		<Complete language="C#" commitOnSpace="True" commitChars="{}[]().,:;+-*/%&amp;|^!~=&lt;&gt;?@#'&quot;\"/>
-	</Extension>
-
-	<Extension path = "/MonoDevelop/SourceEditor2/ContextMenu/Editor">
-		<Condition id="FileType" mimeTypes="text/x-csharp">
-			<ItemSet id = "MonoDevelop.Refactoring.RefactoryCommands.QuickFixMenu" _label = "Quick Fix" autohide = "true" insertafter="MonoDevelop.SourceEditor.SourceEditorCommands.MarkerOperations" insertbefore="MonoDevelop.Debugger.DebugCommands.ExpressionEvaluator">
-				<CommandItem id = "MonoDevelop.Refactoring.RefactoryCommands.QuickFixMenu" />
-			</ItemSet>
-			<CommandItem id = "MonoDevelop.Refactoring.RefactoryCommands.CurrentRefactoryOperations" />
-
-			<ItemSet id = "Navigate" _label = "Navigate">
-				<CommandItem id = "MonoDevelop.Refactoring.RefactoryCommands.FindAllReferences"/>
-				<CommandItem id = "MonoDevelop.Refactoring.Navigation.FindBaseSymbols"/>
-				<CommandItem id = "MonoDevelop.Refactoring.Navigation.FindDerivedSymbols"/>
-				<SeparatorItem id = "Separator1" />
-
-				<CommandItem id = "MonoDevelop.CSharp.Navigation.FindExtensionMethods"/>
-				<CommandItem id = "MonoDevelop.CSharp.Navigation.FindMemberOverloads"/>
-				<CommandItem id = "MonoDevelop.CSharp.Navigation.FindImplementingMembers"/>
-			</ItemSet>
-		</Condition>
 	</Extension>
 
 	<Extension path = "/MonoDevelop/Ide/BraceMatcher">
@@ -270,19 +215,11 @@
 		<Class class="MonoDevelop.CSharp.Refactoring.CSharpJumpToDeclarationHandler" />
 	</Extension>
 
-	<Extension path = "/MonoDevelop/UnitTesting/NUnitSourceCodeLocationFinder">
-		<Class class="MonoDevelop.CSharp.UnitTests.CSharpNUnitSourceCodeLocationFinder" />
-	</Extension>
-
 	<Extension path="/MonoDevelop/Ide/TypeService/MefHostServices">
 		<Assembly file="MonoDevelop.CSharpBinding.dll"/>
 	</Extension>
 
 	<!-- Linux: no document options provider (Roslyn 4+ removed IDocumentOptionsProviderFactory). -->
-
-	<Extension path = "/MonoDevelop/Ide/GlobalOptionsDialog/TextEditor/Behavior">
-		<Section id="CSharpOnTheFlyFormattingPanel" insertbefore="Formatting" _label="C#" fill="true" class="MonoDevelop.SourceEditor.OptionPanels.OnTheFlyFormattingPanel" icon="md-prefs-code-formatting" />
-  </Extension>
 
 	<!-- Linux: no Code Style panel (Roslyn 3 option view models, see MonoDevelop.Refactoring) and no command mapping of
 	     the Cocoa/WPF TextEditor add-in (ADR 0012). -->

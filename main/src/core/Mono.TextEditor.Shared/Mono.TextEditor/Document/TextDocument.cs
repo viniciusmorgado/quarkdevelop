@@ -2168,7 +2168,7 @@ namespace Mono.TextEditor
 			return cachedLineFromLineNumber = new DocumentLineFromTextSnapshotLine(snapshot.GetLineFromLineNumber(snapshotLineNumber));
 		}
 
-		internal sealed class DocumentLineFromTextSnapshotLine : DocumentLine
+		internal sealed class DocumentLineFromTextSnapshotLine : DocumentLine, MonoDevelop.Ide.Editor.ISnapshotDocumentLine
 		{
 			public Microsoft.VisualStudio.Text.ITextSnapshotLine Line { get; }
 

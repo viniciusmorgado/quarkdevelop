@@ -24,10 +24,13 @@ using Microsoft.VisualStudio.Text;
 using Microsoft.VisualStudio.Text.Tagging;
 using Microsoft.VisualStudio.Utilities;
 using Microsoft.VisualStudio.Text.Editor;
-using static Microsoft.VisualStudio.Language.Intellisense.Implementation.MDUtils;
+
 using Microsoft.VisualStudio.Language.StandardClassification;
 using MonoDevelop.Core.Text;
 using MonoDevelop.Ide.Tasks;
+using Microsoft.CodeAnalysis.Classification;
+
+#pragma warning disable CS0618
 
 namespace Microsoft.VisualStudio.Platform
 {
@@ -67,7 +70,7 @@ namespace Microsoft.VisualStudio.Platform
 
 		public Task<HighlightedLine> GetHighlightedLineAsync (IDocumentLine line, CancellationToken cancellationToken)
 		{
-			var snapshotLine = (line as Mono.TextEditor.TextDocument.DocumentLineFromTextSnapshotLine)?.Line;
+			var snapshotLine = GetSnapshotLine (line);
 			if ((this.classifier == null) || (snapshotLine == null)) {
 				return Task.FromResult (new HighlightedLine (line, new [] { new ColoredSegment (0, line.Length, ScopeStack.Empty) }));
 			}
@@ -113,6 +116,15 @@ namespace Microsoft.VisualStudio.Platform
 				LoggingService.LogInternalError ("Error while getting highlighted line " + line, e);
 				return Task.FromResult (new HighlightedLine (line, new [] { new ColoredSegment (0, line.Length, ScopeStack.Empty) }));
 			}
+		}
+
+		ITextSnapshotLine GetSnapshotLine (IDocumentLine line)
+		{
+			if (line is ISnapshotDocumentLine snapshotDocumentLine)
+				return snapshotDocumentLine.Line;
+			var snapshot = textView.TextSnapshot;
+			var lineIndex = line.LineNumber - 1;
+			return lineIndex >= 0 && lineIndex < snapshot.LineCount ? snapshot.GetLineFromLineNumber (lineIndex) : null;
 		}
 
 		#region Tag Comment Scanning
@@ -210,12 +222,15 @@ namespace Microsoft.VisualStudio.Platform
 		{
 			var handler = _highlightingStateChanged;
 			if (handler != null) {
-				foreach (Mono.TextEditor.MdTextViewLineCollection.MdTextViewLine line in textView.TextViewLines) {
-					if (!line.HasDrawn) {
-                        line.HasDrawn = true;
-                        handler(this, new LineEventArgs(line.line));
-                        continue;
-                    }
+				foreach (var line in textView.TextViewLines) {
+					if (line is IHighlightedTextViewLine highlightedLine) {
+						if (!highlightedLine.HasDrawn) {
+							highlightedLine.HasDrawn = true;
+							handler (this, new LineEventArgs (highlightedLine.DocumentLine));
+						}
+					} else if (line.Extent.IntersectsWith (args.ChangeSpan.TranslateTo (line.Snapshot, SpanTrackingMode.EdgeInclusive))) {
+						handler (this, new LineEventArgs (new SnapshotDocumentLine (line.Snapshot.GetLineFromPosition (line.Start))));
+					}
 				}
 			}
 		}

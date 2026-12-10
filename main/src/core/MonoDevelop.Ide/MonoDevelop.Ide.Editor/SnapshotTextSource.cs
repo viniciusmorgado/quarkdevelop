@@ -237,7 +237,7 @@ namespace MonoDevelop.Ide.Editor
 		}
 	}
 
-	sealed class SnapshotDocumentLine : IDocumentLine
+	sealed class SnapshotDocumentLine : IDocumentLine, ISnapshotDocumentLine
 	{
 		public SnapshotDocumentLine (ITextSnapshotLine line)
 		{

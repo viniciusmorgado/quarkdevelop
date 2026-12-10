@@ -1,33 +1,31 @@
-     90 CA1822
-     58 VSTHRD200
-     50 RS1034
-     44 VSTHRD002
-     40 VSTHRD100
-     34 CA1305
+     82 CA1822
+     54 VSTHRD200
+     40 RS1034
+     34 VSTHRD100
      30 VSTHRD103
      28 CA2016
-     24 VSTHRD110
-     18 RS1024
+     28 CA1305
+     22 VSTHRD002
+     18 VSTHRD110
+     16 RS1024
      12 CS0436
      12 CA1859
-     10 CA2201
-      8 VSTHRD101
       6 VSTHRD114
+      6 VSTHRD101
       6 CA2208
-      6 CA1304
-      6 CA1001
       4 CA2249
       4 CA1863
-      4 CA1861
       4 CA1067
+      4 CA1001
       2 VSTHRD105
       2 RS2008
       2 RS1041
       2 RS1038
       2 RS1036
       2 RS1025
+      2 CA2201
       2 CA2009
+      2 CA1861
       2 CA1806
       2 CA1510
-      2 CA1309
       2 CA1068

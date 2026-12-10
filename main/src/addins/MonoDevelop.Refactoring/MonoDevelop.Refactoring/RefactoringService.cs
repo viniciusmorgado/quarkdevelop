@@ -31,7 +31,6 @@ using System.Collections.Generic;
 using Mono.Addins;
 using MonoDevelop.Core;
 using MonoDevelop.Ide.Gui;
-using Quark.Gtk.Gui;
 using System.Linq;
 using MonoDevelop.AnalysisCore;
 using System.Threading.Tasks;

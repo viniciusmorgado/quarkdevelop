@@ -112,9 +112,7 @@
     <Compile Include="MonoDevelop.SourceEditor/SourceEditorView.IMonoDevelopEditorOperations.cs" />
     <Compile Include="VSEditor/ConnectionManager.cs" />
     <Compile Include="VSEditor/IMdTextView.cs" />
-    <Compile Include="VSEditor/ITagBasedSyntaxHighlightingFactory.cs" />
     <Compile Include="VSEditor/MDUtils.cs" />
-    <Compile Include="VSEditor/TagBasedSyntaxHighlighting.cs" />
     <Compile Include="VSEditor/TextSelection.cs" />
     <Compile Include="VSEditor/TextViewRoleSet.cs" />
     <Compile Include="VSEditor/FakeWpf/SimulatingExtensions.cs" />
@@ -338,10 +336,12 @@
     <InternalsVisibleTo Include="MonoDevelop.VersionControl" />
     <InternalsVisibleTo Include="MonoDevelop.VersionControl.Git" />
     <InternalsVisibleTo Include="MonoDevelop.Refactoring" />
+    <InternalsVisibleTo Include="MonoDevelop.Refactoring.Gtk" />
     <InternalsVisibleTo Include="MonoDevelop.TextEditor.Tests" />
     <InternalsVisibleTo Include="FSharpBinding" />
     <InternalsVisibleTo Include="MonoDevelop.FSharp.Tests" />
     <InternalsVisibleTo Include="MonoDevelop.CSharpBinding" />
+    <InternalsVisibleTo Include="MonoDevelop.CSharpBinding.Gtk" />
     <InternalsVisibleTo Include="MonoDevelop.CSharpBinding.Tests" />
     <InternalsVisibleTo Include="MonoDevelop.Ide.Tests" />
     <InternalsVisibleTo Include="Quark.Gtk.Tests" />

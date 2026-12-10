@@ -159,21 +159,6 @@ namespace MonoDevelop.CSharp.Completion
 			src = new CancellationTokenSource ();
 		}
 
-		[CommandUpdateHandler (CodeGenerationCommands.ShowCodeGenerationWindow)]
-		public void CheckShowCodeGenerationWindow (CommandInfo info)
-		{
-			info.Enabled = Editor != null && DocumentContext.GetContent<ICompletionWidget> () != null;
-		}
-
-		[CommandHandler (CodeGenerationCommands.ShowCodeGenerationWindow)]
-		public void ShowCodeGenerationWindow ()
-		{
-			var completionWidget = DocumentContext.GetContent<ICompletionWidget> ();
-			if (completionWidget == null)
-				return;
-			CodeCompletionContext completionContext = completionWidget.CreateCodeCompletionContext (Editor.CaretOffset);
-			GenerateCodeWindow.ShowIfValid (Editor, DocumentContext, completionContext);
-		}
 
 		public override void Dispose ()
 		{
