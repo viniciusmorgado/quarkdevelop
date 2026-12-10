@@ -7,7 +7,7 @@
 
 The IDE has a toolkit-neutral editor abstraction in `MonoDevelop.Ide`:
 - `TextEditor`, the public editor object;
-- `ITextEditorImpl`, about 86 members, the contract that a concrete editor implements;
+- `ITextEditorImpl`, 101 members plus `Dispose`, the contract that a concrete editor implements;
 - `ITextEditorFactory`, registered at `/MonoDevelop/Ide/Editor/EditorFactory`, which creates the documents and the
   editors;
 - `TextEditorViewContent`, the document controller of the `TextEditor` factory, which runs the `TextEditorExtension`
@@ -44,13 +44,20 @@ interface get the editor features of GTK?
 ## Decision Outcome
 
 Option 2. Option 1 would duplicate about 25,000 lines of CSharpBinding, Refactoring and Xml features, each tested
-only in Modern, and both editors would drift apart. Option 2 implements one contract of about 86 members, and every
+only in Modern, and both editors would drift apart. Option 2 implements one contract of 101 members, and every
 feature written against it, existing or new, serves both interfaces.
 
 - **Document model.** `ITextEditorFactory` also creates `ITextDocument`s. GTK creates them with the `TextDocument` of
-  `core/Mono.TextEditor.Shared/Mono.TextEditor/Document`: about 5,400 lines over the Visual Studio `ITextBuffer`, of
-  which one file uses GTK. The GTK-free document model moves from the shared project compiled into `SourceEditor2`
-  to a neutral assembly. Both factories create the same documents from it.
+  `core/Mono.TextEditor.Shared/Mono.TextEditor/Document`: about 5,400 lines over the Visual Studio `ITextBuffer`.
+  It is a view over the buffer, not a copy. Its UI couplings are cut before it moves:
+  - `TextDocument` calls `Gtk.Application.Invoke`, which becomes `Runtime.RunInMainThread`;
+  - it holds the Cairo-drawn `TextLineMarker` and `TextSegmentMarker` and the `TagBasedSyntaxHighlighting` of
+    `SourceEditor2`, which become interfaces implemented by each view;
+  - `DocumentLine` and `DocumentUpdateRequest` reach `TextEditorData`, `MonoTextEditor` and `TextViewMargin`, and
+    those members stay in `SourceEditor2`.
+
+  The document model then moves from the shared project compiled into `SourceEditor2` to a neutral assembly, and both
+  factories create the same documents from it.
 - **Factory and view.** Quark.Modern registers `ModernEditorFactory` at `/MonoDevelop/Ide/Editor/EditorFactory`.
   The factory of the presentation that loads is the only one registered, because `SourceEditor2` does not load in
   Modern. `ModernTextEditorView` implements `ITextEditorImpl` over AvaloniaEdit:
@@ -64,6 +71,12 @@ feature written against it, existing or new, serves both interfaces.
     come from the same providers as in GTK.
   - **Content.** The view and its controller expose the content interfaces that the neutral handlers use:
     `TextEditor`, `ITextView`, `IFoldable`, `IBookmarkBuffer`, `INavigable` and `IZoomable`.
+- **Text view.** `TextEditor` asks the MEF export `ITextEditorInitializationService` for its Visual Studio
+  `ITextView`. The only export casts the implementation to `SourceEditorView`, so Modern exports its own; exactly one
+  loads per process. The Modern view implements `ITextView` over AvaloniaEdit with real `TextViewLines`, so the
+  vendored `EditorOperationsImpl` provides `IEditorOperations`. The 13 members of `IMonoDevelopEditorOperations` that
+  go beyond it, and undo, are written for Modern; AvaloniaEdit's own undo is switched off so that `TextDocument` keeps
+  the only undo stack.
 - **Controller.** The neutral `TextEditor` factory and `TextEditorViewContent` serve Modern too. They provide the
   `DocumentContext`, the extension chain, the command routing and the content lookup. `ModernTextEditorController`
   and its factory are removed once the new view passes the Modern editor smoke. Until then, `ModernTextEditor` stays
@@ -91,6 +104,16 @@ feature written against it, existing or new, serves both interfaces.
   - The Modern smoke gains an editor step: completion with an import, signature help, quick info, folding of a
     `#region`, Ctrl+click and a moved line.
 
+**Amendment, 2026-12-10: the document model of Modern.** Sizing the move showed that `TextDocument` is woven into
+the GTK editor through its markers, folds, highlighting and line type, so cutting it loose would change the GTK editor
+in many places at once. Modern instead gets `BufferTextDocument` in `MonoDevelop.Ide`: an `ITextDocument` over the
+Visual Studio `ITextBuffer`, without markers, folds or highlighting, which belong to the view. It is a view over the
+buffer, like `TextDocument`, and registers itself on the buffer the same way. The snapshot adapters that both need
+(`SnapshotTextSource`, `SnapshotTextReader`, `SnapshotTextSourceVersion`) moved out of `TextDocument` into the same
+neutral folder, so they exist once. Both documents pass the same contract tests (`TextDocumentTestBase` and
+`ReadonlyTextDocumentTestBase`), which keeps them from drifting apart. `ModernEditorFactory` creates the documents
+now; its editor methods throw `NotSupportedException` until `ModernTextEditorView` exists.
+
 ### Consequences
 
 - Good: one contract for both interfaces; the CSharpBinding, Refactoring and Ide tests cover the features that
@@ -100,3 +123,8 @@ feature written against it, existing or new, serves both interfaces.
   virtual space), partly through our own renderers. Behaviour that the GTK editor gets from Mono.TextEditor has to be
   reproduced.
 - Bad: during the change, two Modern editors exist, and the parity baseline falls only when the switch happens.
+- Bad: the implementation also carries a command surface. Commands reach `ITextEditorImpl` before the extension
+  chain, and the GTK view handles about 140 of them itself (search, scrollbar, issues and the `TextEditorCommands`).
+- Bad: Modern registers no `ITextEditorFactory` today, and `TextEditorFactory` takes the first one without a null
+  check. Paths that create documents for closed files (Roslyn changes across files, file templates, code templates)
+  therefore cannot work in Modern until the factory lands, which is the first step of the implementation.

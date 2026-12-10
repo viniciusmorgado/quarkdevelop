@@ -91,7 +91,27 @@ Done on 2026-12-10.
 
 ## Phase 1: editor foundation
 
-The largest phase; most of the later phases depend on it.
+The largest phase; most of the later phases depend on it. [ADR 0033](adr/0033-modern-text-editor-implementation.md)
+decides the approach. Sized on 2026-12-10, the work goes in this order, and every step ships on its own:
+
+1. **Neutral document and factory, no view yet.** Modern registers an `ITextEditorFactory` whose
+   `CreateNewDocument` works, over the neutral `BufferTextDocument` (ADR 0033, amendment). That alone unblocks file
+   templates, code templates and Roslyn changes to closed files in Modern. Done on 2026-12-10.
+2. **A minimal `ModernTextEditorView` behind a switch.** Load and save, dirty state, caret, selection, point and
+   location conversion, scrolling. An `ITextView` over AvaloniaEdit with real `TextViewLines`, the Modern
+   `ITextEditorInitializationService` export, `IEditorOperations` from the vendored implementation, and the content
+   interfaces `ICompletionWidget2`, `IClipboardHandler`, `IUndoHandler` and `IZoomable`. Keys go to the extension
+   chain. `TextEditorViewContent` becomes the controller when the switch is on, with the extensions of
+   `MonoDevelop.Ide` only: default commands, brace matcher, folding, URLs, line separators and TextMate.
+3. **Markers:** error and generic squiggles, gray-out, usages, URLs, line separators and the matched brace, as
+   AvaloniaEdit renderers; message bubbles from the task list.
+4. **Folding and bookmarks:** `IFoldSegment` over `FoldingManager`, `IFoldable` and `IBookmarkBuffer`.
+5. **IntelliSense windows** (below), with a neutral `TooltipProvider` base and a neutral markup model.
+6. **Edit modes:** text link mode (rename, code fixes, templates), insertion mode, `EditSession` and overlays.
+7. **The CSharpBinding and Refactoring split** (below). `TagBasedSyntaxHighlighting` first loses its casts to GTK line
+   types. Then the switch becomes the default, and `ModernTextEditorController` with its factory is removed.
+
+The scope, by area:
 
 - **`ITextEditorImpl` for Modern.** It covers:
   - caret, selection and text, with `LocationToPoint` and overlays;
@@ -138,6 +158,15 @@ The largest phase; most of the later phases depend on it.
   - the GTK suite matches the baseline.
 
 ## Phase 2: workbench essentials
+
+**Progress, 2026-12-10.** Done:
+- the options contract in `MonoDevelop.Ide`;
+- `OptionsDialogModel`;
+- the Preferences command in both interfaces;
+- in Modern, the Visual Style, Author Information, Load/Save, Build and Errors and Warnings panels, with the same
+  keys as GTK.
+
+Default Policies still only reports that it is not available in Modern.
 
 - **Options framework (ADR 0034) and the Preferences dialog.** Panels come in priority order:
   1. Text Editor (General, Markers and Rulers, Behavior), IntelliSense, Fonts, Key Bindings and Visual Style
