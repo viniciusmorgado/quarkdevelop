@@ -55,30 +55,39 @@ What is missing comes from four structural causes, not from many small gaps:
 
 ## Phase 0: parity tracking and decisions
 
-- **Parity report** (`scripts/check-parity.cs`). It loads both add-in registries and lists, for each presentation:
-  - commands with an enabled handler;
+Done on 2026-12-10.
+
+- **Parity report** (`scripts/check-parity.cs`, CI step "Parity"). It enables for each presentation the add-ins that
+  `AddinVariantFilter` enables, and compares what each one registers:
+  - commands with a handler;
   - pads;
-  - options panels, global and per item;
+  - options panels;
   - document controllers;
-  - presenter and host methods that end in `Unavailable.Notify` or in a stub.
+  - run configuration editors;
+  - editor extensions and tooltip providers.
   
-  Its output is a count of what GTK has and Modern lacks. CI keeps that count from rising (a ratchet, like the warning
-  baselines).
-- **ADR 0033: the Modern editor implements the neutral editor abstraction.**
-  - **Decision:** an Avalonia `ITextEditorImpl` over AvaloniaEdit, so that `TextEditor` and the `TextEditorExtension`
-    chain run in Modern.
-  - **Why not the alternative:** rewriting the GTK language features straight on Roslyn would mean about 25,000 lines
-    of CSharpBinding, Refactoring and Xml features. The abstraction is 86 members, and the extensions already exist
-    and are tested.
-  - **Fate of the current `CodeEditor`:** its features move into the implementation, or become extensions. Examples
-    are classification, the minimap, the breadcrumb and the code editor extensions point.
-- **ADR 0034: neutral options panels.**
-  - The `IOptionsPanel` contract moves to `MonoDevelop.Ide`. A panel creates its control through the presentation, the
-    same way pads do.
-  - Each presentation registers its panel classes under the existing section ids, so the extension paths stay the
-    same. The Options dialog, with its tree, search and per-configuration panels, becomes a presenter of each
-    presentation.
-- **Exit:** the report runs in CI with the first baseline, and both ADRs are accepted.
+  It also counts the Modern stubs (`Unavailable.Notify`, the Unavailable prompts, `NotSupportedException`). The check
+  fails on a missing item that `main/msbuild/Linux/parity-baseline.txt` does not list, so the gap cannot grow. Run
+  `-- --list` to see the items, and `-- --update` after closing some.
+
+  **Baseline on 2026-12-10:** GTK registers 576 items and Modern 186. Modern misses 420:
+
+  | Category | Missing |
+  |---|---|
+  | Commands | 248 |
+  | Pads | 7 |
+  | Options panels | 79 |
+  | Document controllers | 4 |
+  | Run configuration editors | 3 |
+  | Editor extensions | 52 |
+  | Stubs | 27 |
+- **[ADR 0033](adr/0033-modern-text-editor-implementation.md): the Modern editor implements the IDE editor
+  abstraction.** It adds an Avalonia `ITextEditorImpl` and `ITextEditorFactory`, and moves the GTK-free document
+  model into a neutral assembly. The neutral `TextEditorViewContent` becomes the Modern document controller, so the
+  existing extensions run unchanged.
+- **[ADR 0034](adr/0034-neutral-options-panels.md): neutral options panels.** `IOptionsPanel`, a neutral
+  `IOptionsDialog` and the GTK-free logic of the base panels move to `MonoDevelop.Ide`. Each presentation provides
+  its dialogs and registers its panels under the same sections and ids.
 
 ## Phase 1: editor foundation
 
