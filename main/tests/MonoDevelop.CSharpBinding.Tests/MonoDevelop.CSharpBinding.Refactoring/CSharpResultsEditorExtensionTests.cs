@@ -26,6 +26,7 @@
 using System.Linq;
 using System.Threading.Tasks;
 using Microsoft.CodeAnalysis;
+using MonoDevelop.AnalysisCore.Gui;
 using MonoDevelop.Ide;
 using MonoDevelop.Refactoring.Tests;
 using NUnit.Framework;
@@ -81,6 +82,18 @@ class MyClass
 					AssertExpectedDiagnostics (OneFromEachDiagnostics, doc);
 				}
 				return Task.CompletedTask;
+			});
+		}
+
+		[Test]
+		public async Task HoveringAnErrorShowsItsMessage ()
+		{
+			await RunTest (1, OneFromEach, async (remainingUpdates, doc) => {
+				using var provider = new DiagnosticTooltipProvider ();
+				var item = await provider.GetItem (doc.Editor, doc.DocumentContext, 249);
+
+				Assert.AreEqual ("The name 'cls' does not exist in the current context", item?.Item);
+				Assert.AreEqual (248, item.Offset);
 			});
 		}
 

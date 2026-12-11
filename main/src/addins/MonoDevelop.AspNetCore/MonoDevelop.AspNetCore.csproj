@@ -11,18 +11,13 @@
     <Compile Include="MonoDevelop.AspNetCore/AspNetCoreProjectExtension.cs" />
     <Compile Include="MonoDevelop.AspNetCore/AspNetCoreRunConfiguration.cs" />
     <Compile Include="MonoDevelop.AspNetCore/AspNetCoreExecutionCommand.cs" />
-    <Compile Include="MonoDevelop.AspNetCore/AspNetCoreRunConfigurationEditor.cs" />
     <Compile Include="MonoDevelop.AspNetCore/AspNetCoreExecutionHandler.cs" />
     <Compile Include="MonoDevelop.AspNetCore/AspNetCoreCertificateManager.cs" />
     <Compile Include="MonoDevelop.AspNetCore/DotNetCoreDevCertsTool.cs" />
     <Compile Include="MonoDevelop.AspNetCore/CertificateCheckResult.cs" />
     <Compile Include="MonoDevelop.AspNetCore.Commands/PublishCommandItem.cs" />
     <Compile Include="MonoDevelop.AspNetCore.Commands/ProjectPublishProfile.cs" />
-    <Compile Include="MonoDevelop.AspNetCore.Dialogs/PublishToFolderDialog.cs" />
     <Compile Include="MonoDevelop.AspNetCore/ProjectExtensions.cs" />
-    <Compile Include="MonoDevelop.AspNetCore.Commands/PublishToFolderCommandHandler.cs" />
-    <Compile Include="MonoDevelop.AspNetCore.Commands/PublishToFolderProfilesCommandHandler.cs" />
-    <Compile Include="MonoDevelop.AspNetCore.Commands/PublishToFolderBaseCommandHandler.cs" />
     <Compile Include="MonoDevelop.AspNetCore/Counters.cs" />
     <Compile Include="MonoDevelop.AspNetCore/LaunchProfileData.cs" />
     <Compile Include="MonoDevelop.AspNetCore/LaunchProfile.cs" />
@@ -32,15 +27,9 @@
     <Compile Include="MonoDevelop.AspNetCore/AspNetCoreNestingRulesProvider.cs" />
     <Compile Include="MonoDevelop.AspNetCore/AspNetCoreExecutionTarget.cs" />
     <Compile Include="MonoDevelop.AspNetCore/AspNetCoreTargetFrameworkExecutionTarget.cs" />
-    <Compile Include="MonoDevelop.AspNetCore.Commands/ScaffoldCommandHandler.cs" />
     <Compile Include="MonoDevelop.AspNetCore.Scaffolding/ScaffolderArgs.cs" />
     <Compile Include="MonoDevelop.AspNetCore.Scaffolding/ModelVisitor.cs" />
-    <Compile Include="MonoDevelop.AspNetCore.Scaffolding/ScaffolderWizard.cs" />
-    <Compile Include="MonoDevelop.AspNetCore.Scaffolding/ScaffolderDialogController.cs" />
-    <Compile Include="MonoDevelop.AspNetCore.Scaffolding/ScaffolderTemplateSelectPage.cs" />
-    <Compile Include="MonoDevelop.AspNetCore.Scaffolding/ScaffolderTemplateConfigurePage.cs" />
     <Compile Include="MonoDevelop.AspNetCore.Scaffolding/CommandLineArg.cs" />
-    <Compile Include="MonoDevelop.AspNetCore.Scaffolding/ScaffolderWizardPageBase.cs" />
     <Compile Include="MonoDevelop.AspNetCore.Scaffolding/Scaffolders/ApiControllerEntityFrameworkScaffolder.cs" />
     <Compile Include="MonoDevelop.AspNetCore.Scaffolding/Scaffolders/ApiControllerWithActionsScaffolder.cs" />
     <Compile Include="MonoDevelop.AspNetCore.Scaffolding/Scaffolders/ControllerScaffolder.cs" />
@@ -77,22 +66,20 @@
 
   <ItemGroup>
     <EmbeddedResource Include="Properties/MonoDevelop.AspNetCore.addin.xml" />
-    <EmbeddedResource Include="Resources/aspnet-wizard-page.png" />
     <EmbeddedResource Include="MonoDevelop.AspNetCore.Scaffolding/Configuration/ScaffoldingPackageVersions.json" />
     <None Include="Resources/AspNetCore.filenesting.json" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
 
   <ItemGroup>
     <InternalsVisibleTo Include="MonoDevelop.AspNetCore.Tests" />
+    <InternalsVisibleTo Include="MonoDevelop.AspNetCore.Gtk" />
   </ItemGroup>
 
   <ItemGroup>
     <ProjectReference Include="../../core/MonoDevelop.Core/MonoDevelop.Core.csproj" Private="false" />
     <ProjectReference Include="../../core/MonoDevelop.Ide/MonoDevelop.Ide.csproj" Private="false" />
-    <ProjectReference Include="../../ui/Quark.Gtk/Quark.Gtk.csproj" Private="false" />
     <ProjectReference Include="../MonoDevelop.DotNetCore/MonoDevelop.DotNetCore.csproj" Private="false" />
     <ProjectReference Include="../MonoDevelop.PackageManagement/MonoDevelop.PackageManagement.csproj" Private="false" />
-    <ProjectReference Include="../../../vendor/xwt/Xwt/Xwt.csproj" Private="false" />
   </ItemGroup>
 
   <ItemGroup>

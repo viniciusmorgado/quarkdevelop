@@ -54,6 +54,7 @@
     <!-- The F# Interactive process of the Interactive tests, next to the test assembly as in the add-in. -->
     <ProjectReference Include="../MonoDevelop.FSharpi.Service/MonoDevelop.FSharpInteractive.Service.fsproj" />
     <ProjectReference Include="../../MonoDevelop.Refactoring/MonoDevelop.Refactoring.csproj" />
+    <ProjectReference Include="../../MonoDevelop.Refactoring/Gtk/MonoDevelop.Refactoring.Gtk.csproj" />
     <ProjectReference Include="../../MonoDevelop.PackageManagement/MonoDevelop.PackageManagement.csproj" />
     <ProjectReference Include="../../MonoDevelop.PackageManagement/MonoDevelop.PackageManagement.Tests/MonoDevelop.PackageManagement.Tests.csproj" />
     <ProjectReference Include="../../MonoDevelop.SourceEditor2/MonoDevelop.SourceEditor.csproj" />

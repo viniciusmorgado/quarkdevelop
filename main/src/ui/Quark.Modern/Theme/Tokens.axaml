@@ -1,0 +1,199 @@
+<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+	<ResourceDictionary.ThemeDictionaries>
+			<ResourceDictionary x:Key="Dark">
+				<Color x:Key="Color.Surface.Window">#0B0B10</Color>
+				<Color x:Key="Color.Surface.Editor">#101016</Color>
+				<Color x:Key="Color.Surface.Dock">#15151C</Color>
+				<Color x:Key="Color.Surface.Raised">#1C1C26</Color>
+				<Color x:Key="Color.Surface.Hover">#242430</Color>
+				<Color x:Key="Color.Surface.Pressed">#2E2E3C</Color>
+				<Color x:Key="Color.Surface.Popup">#1E1E29</Color>
+				<Color x:Key="Color.Surface.CurrentLine">#181822</Color>
+				<Color x:Key="Color.Text.Primary">#E8E8EF</Color>
+				<Color x:Key="Color.Text.Secondary">#ABABBA</Color>
+				<Color x:Key="Color.Text.Tertiary">#8B8B9D</Color>
+				<Color x:Key="Color.Text.Disabled">#5A5A69</Color>
+				<Color x:Key="Color.Border.Subtle">#272732</Color>
+				<Color x:Key="Color.Border.Strong">#3A3A49</Color>
+				<Color x:Key="Color.Accent.Base">#8B6CFF</Color>
+				<Color x:Key="Color.Accent.Fill">#7350F2</Color>
+				<Color x:Key="Color.Accent.FillHover">#6645E0</Color>
+				<Color x:Key="Color.Accent.FillPressed">#5A3BCB</Color>
+				<Color x:Key="Color.Accent.Selection">#322A68</Color>
+				<Color x:Key="Color.Accent.Tint">#221E45</Color>
+				<Color x:Key="Color.Accent.Text">#BDAEFF</Color>
+				<Color x:Key="Color.State.Success">#3FCF8E</Color>
+				<Color x:Key="Color.State.Warning">#F2B33D</Color>
+				<Color x:Key="Color.State.Error">#F26B66</Color>
+				<Color x:Key="Color.State.Info">#5AA9FF</Color>
+				<Color x:Key="Color.Syntax.Keyword">#6FA8FF</Color>
+				<Color x:Key="Color.Syntax.Type">#5ED3C3</Color>
+				<Color x:Key="Color.Syntax.Method">#E5C07B</Color>
+				<Color x:Key="Color.Syntax.String">#E59C6C</Color>
+				<Color x:Key="Color.Syntax.Number">#C9A2FF</Color>
+				<Color x:Key="Color.Syntax.Comment">#7C8597</Color>
+				<Color x:Key="Color.Syntax.Plain">#D8D8E2</Color>
+				<Color x:Key="Color.Syntax.Punctuation">#9A9AAC</Color>
+				<Color x:Key="Color.Diff.Added">#293FCF8E</Color>
+				<Color x:Key="Color.Diff.Removed">#29F26B66</Color>
+				<SolidColorBrush x:Key="Brush.Surface.Window" Color="#0B0B10" />
+				<SolidColorBrush x:Key="Brush.Surface.Editor" Color="#101016" />
+				<SolidColorBrush x:Key="Brush.Surface.Dock" Color="#15151C" />
+				<SolidColorBrush x:Key="Brush.Surface.Raised" Color="#1C1C26" />
+				<SolidColorBrush x:Key="Brush.Surface.Hover" Color="#242430" />
+				<SolidColorBrush x:Key="Brush.Surface.Pressed" Color="#2E2E3C" />
+				<SolidColorBrush x:Key="Brush.Surface.Popup" Color="#1E1E29" />
+				<SolidColorBrush x:Key="Brush.Surface.CurrentLine" Color="#181822" />
+				<SolidColorBrush x:Key="Brush.Text.Primary" Color="#E8E8EF" />
+				<SolidColorBrush x:Key="Brush.Text.Secondary" Color="#ABABBA" />
+				<SolidColorBrush x:Key="Brush.Text.Tertiary" Color="#8B8B9D" />
+				<SolidColorBrush x:Key="Brush.Text.Disabled" Color="#5A5A69" />
+				<SolidColorBrush x:Key="Brush.Border.Subtle" Color="#272732" />
+				<SolidColorBrush x:Key="Brush.Border.Strong" Color="#3A3A49" />
+				<SolidColorBrush x:Key="Brush.Accent.Base" Color="#8B6CFF" />
+				<SolidColorBrush x:Key="Brush.Accent.Fill" Color="#7350F2" />
+				<SolidColorBrush x:Key="Brush.Accent.FillHover" Color="#6645E0" />
+				<SolidColorBrush x:Key="Brush.Accent.FillPressed" Color="#5A3BCB" />
+				<SolidColorBrush x:Key="Brush.Accent.Selection" Color="#322A68" />
+				<SolidColorBrush x:Key="Brush.Accent.Tint" Color="#221E45" />
+				<SolidColorBrush x:Key="Brush.Accent.Text" Color="#BDAEFF" />
+				<SolidColorBrush x:Key="Brush.State.Success" Color="#3FCF8E" />
+				<SolidColorBrush x:Key="Brush.State.Warning" Color="#F2B33D" />
+				<SolidColorBrush x:Key="Brush.State.Error" Color="#F26B66" />
+				<SolidColorBrush x:Key="Brush.State.Info" Color="#5AA9FF" />
+				<SolidColorBrush x:Key="Brush.Syntax.Keyword" Color="#6FA8FF" />
+				<SolidColorBrush x:Key="Brush.Syntax.Type" Color="#5ED3C3" />
+				<SolidColorBrush x:Key="Brush.Syntax.Method" Color="#E5C07B" />
+				<SolidColorBrush x:Key="Brush.Syntax.String" Color="#E59C6C" />
+				<SolidColorBrush x:Key="Brush.Syntax.Number" Color="#C9A2FF" />
+				<SolidColorBrush x:Key="Brush.Syntax.Comment" Color="#7C8597" />
+				<SolidColorBrush x:Key="Brush.Syntax.Plain" Color="#D8D8E2" />
+				<SolidColorBrush x:Key="Brush.Syntax.Punctuation" Color="#9A9AAC" />
+				<SolidColorBrush x:Key="Brush.Diff.Added" Color="#293FCF8E" />
+				<SolidColorBrush x:Key="Brush.Diff.Removed" Color="#29F26B66" />
+				<BoxShadows x:Key="Shadow.Popup">0 10 28 0 #8C000000</BoxShadows>
+			</ResourceDictionary>
+			<ResourceDictionary x:Key="Light">
+				<Color x:Key="Color.Surface.Window">#E9E9EF</Color>
+				<Color x:Key="Color.Surface.Editor">#FFFFFF</Color>
+				<Color x:Key="Color.Surface.Dock">#F5F5F8</Color>
+				<Color x:Key="Color.Surface.Raised">#ECECF2</Color>
+				<Color x:Key="Color.Surface.Hover">#E2E2EA</Color>
+				<Color x:Key="Color.Surface.Pressed">#D5D5E0</Color>
+				<Color x:Key="Color.Surface.Popup">#FFFFFF</Color>
+				<Color x:Key="Color.Surface.CurrentLine">#F3F1FF</Color>
+				<Color x:Key="Color.Text.Primary">#1A1A23</Color>
+				<Color x:Key="Color.Text.Secondary">#4A4A5A</Color>
+				<Color x:Key="Color.Text.Tertiary">#666677</Color>
+				<Color x:Key="Color.Text.Disabled">#A3A3B1</Color>
+				<Color x:Key="Color.Border.Subtle">#DADAE3</Color>
+				<Color x:Key="Color.Border.Strong">#C3C3D0</Color>
+				<Color x:Key="Color.Accent.Base">#6A4DF0</Color>
+				<Color x:Key="Color.Accent.Fill">#6246EA</Color>
+				<Color x:Key="Color.Accent.FillHover">#5438D6</Color>
+				<Color x:Key="Color.Accent.FillPressed">#472DBD</Color>
+				<Color x:Key="Color.Accent.Selection">#DDD6FF</Color>
+				<Color x:Key="Color.Accent.Tint">#ECE8FF</Color>
+				<Color x:Key="Color.Accent.Text">#5236D6</Color>
+				<Color x:Key="Color.State.Success">#12824B</Color>
+				<Color x:Key="Color.State.Warning">#9A5B00</Color>
+				<Color x:Key="Color.State.Error">#C9302C</Color>
+				<Color x:Key="Color.State.Info">#1D6FD6</Color>
+				<Color x:Key="Color.Syntax.Keyword">#1F55D0</Color>
+				<Color x:Key="Color.Syntax.Type">#0B7A72</Color>
+				<Color x:Key="Color.Syntax.Method">#7D5700</Color>
+				<Color x:Key="Color.Syntax.String">#A6431C</Color>
+				<Color x:Key="Color.Syntax.Number">#7B3FD1</Color>
+				<Color x:Key="Color.Syntax.Comment">#6B7385</Color>
+				<Color x:Key="Color.Syntax.Plain">#24242E</Color>
+				<Color x:Key="Color.Syntax.Punctuation">#5E5E70</Color>
+				<Color x:Key="Color.Diff.Added">#2412824B</Color>
+				<Color x:Key="Color.Diff.Removed">#1FC9302C</Color>
+				<SolidColorBrush x:Key="Brush.Surface.Window" Color="#E9E9EF" />
+				<SolidColorBrush x:Key="Brush.Surface.Editor" Color="#FFFFFF" />
+				<SolidColorBrush x:Key="Brush.Surface.Dock" Color="#F5F5F8" />
+				<SolidColorBrush x:Key="Brush.Surface.Raised" Color="#ECECF2" />
+				<SolidColorBrush x:Key="Brush.Surface.Hover" Color="#E2E2EA" />
+				<SolidColorBrush x:Key="Brush.Surface.Pressed" Color="#D5D5E0" />
+				<SolidColorBrush x:Key="Brush.Surface.Popup" Color="#FFFFFF" />
+				<SolidColorBrush x:Key="Brush.Surface.CurrentLine" Color="#F3F1FF" />
+				<SolidColorBrush x:Key="Brush.Text.Primary" Color="#1A1A23" />
+				<SolidColorBrush x:Key="Brush.Text.Secondary" Color="#4A4A5A" />
+				<SolidColorBrush x:Key="Brush.Text.Tertiary" Color="#666677" />
+				<SolidColorBrush x:Key="Brush.Text.Disabled" Color="#A3A3B1" />
+				<SolidColorBrush x:Key="Brush.Border.Subtle" Color="#DADAE3" />
+				<SolidColorBrush x:Key="Brush.Border.Strong" Color="#C3C3D0" />
+				<SolidColorBrush x:Key="Brush.Accent.Base" Color="#6A4DF0" />
+				<SolidColorBrush x:Key="Brush.Accent.Fill" Color="#6246EA" />
+				<SolidColorBrush x:Key="Brush.Accent.FillHover" Color="#5438D6" />
+				<SolidColorBrush x:Key="Brush.Accent.FillPressed" Color="#472DBD" />
+				<SolidColorBrush x:Key="Brush.Accent.Selection" Color="#DDD6FF" />
+				<SolidColorBrush x:Key="Brush.Accent.Tint" Color="#ECE8FF" />
+				<SolidColorBrush x:Key="Brush.Accent.Text" Color="#5236D6" />
+				<SolidColorBrush x:Key="Brush.State.Success" Color="#12824B" />
+				<SolidColorBrush x:Key="Brush.State.Warning" Color="#9A5B00" />
+				<SolidColorBrush x:Key="Brush.State.Error" Color="#C9302C" />
+				<SolidColorBrush x:Key="Brush.State.Info" Color="#1D6FD6" />
+				<SolidColorBrush x:Key="Brush.Syntax.Keyword" Color="#1F55D0" />
+				<SolidColorBrush x:Key="Brush.Syntax.Type" Color="#0B7A72" />
+				<SolidColorBrush x:Key="Brush.Syntax.Method" Color="#7D5700" />
+				<SolidColorBrush x:Key="Brush.Syntax.String" Color="#A6431C" />
+				<SolidColorBrush x:Key="Brush.Syntax.Number" Color="#7B3FD1" />
+				<SolidColorBrush x:Key="Brush.Syntax.Comment" Color="#6B7385" />
+				<SolidColorBrush x:Key="Brush.Syntax.Plain" Color="#24242E" />
+				<SolidColorBrush x:Key="Brush.Syntax.Punctuation" Color="#5E5E70" />
+				<SolidColorBrush x:Key="Brush.Diff.Added" Color="#2412824B" />
+				<SolidColorBrush x:Key="Brush.Diff.Removed" Color="#1FC9302C" />
+				<BoxShadows x:Key="Shadow.Popup">0 10 28 0 #2E1A1A23</BoxShadows>
+			</ResourceDictionary>
+	</ResourceDictionary.ThemeDictionaries>
+
+	<FontFamily x:Key="Font.UI">avares://Avalonia.Fonts.Inter/Assets#Inter</FontFamily>
+	<FontFamily x:Key="Font.Code">avares://Quark.Modern/Assets/Fonts#JetBrains Mono NL</FontFamily>
+
+	<x:Double x:Key="FontSize.WindowTitle">15</x:Double>
+	<x:Double x:Key="FontSize.UI">14</x:Double>
+	<x:Double x:Key="FontSize.Small">13</x:Double>
+	<x:Double x:Key="FontSize.Caption">12</x:Double>
+	<x:Double x:Key="FontSize.Code">14</x:Double>
+	<x:Double x:Key="FontSize.CodeSmall">13</x:Double>
+	<x:Double x:Key="LineHeight.WindowTitle">20</x:Double>
+	<x:Double x:Key="LineHeight.UI">20</x:Double>
+	<x:Double x:Key="LineHeight.Small">18</x:Double>
+	<x:Double x:Key="LineHeight.Caption">16</x:Double>
+	<x:Double x:Key="LineHeight.Code">24</x:Double>
+	<x:Double x:Key="LineHeight.CodeSmall">22</x:Double>
+
+	<x:Double x:Key="Space.2">2</x:Double>
+	<x:Double x:Key="Space.4">4</x:Double>
+	<x:Double x:Key="Space.6">6</x:Double>
+	<x:Double x:Key="Space.8">8</x:Double>
+	<x:Double x:Key="Space.10">10</x:Double>
+	<x:Double x:Key="Space.12">12</x:Double>
+	<x:Double x:Key="Space.16">16</x:Double>
+	<x:Double x:Key="Space.24">24</x:Double>
+
+	<x:Double x:Key="Height.CodeLine">24</x:Double>
+	<x:Double x:Key="Height.StatusItem">24</x:Double>
+	<x:Double x:Key="Height.Row">26</x:Double>
+	<x:Double x:Key="Height.MenuItem">28</x:Double>
+	<x:Double x:Key="Height.SmallField">28</x:Double>
+	<x:Double x:Key="Height.ToolbarControl">32</x:Double>
+	<x:Double x:Key="Height.TabStrip">36</x:Double>
+	<x:Double x:Key="Height.TitleBar">44</x:Double>
+	<x:Double x:Key="Height.Toolbar">44</x:Double>
+
+	<CornerRadius x:Key="Radius.Tag">3</CornerRadius>
+	<CornerRadius x:Key="Radius.Inline">4</CornerRadius>
+	<CornerRadius x:Key="Radius.PopupRow">5</CornerRadius>
+	<CornerRadius x:Key="Radius.Control">6</CornerRadius>
+	<CornerRadius x:Key="Radius.Popup">8</CornerRadius>
+	<CornerRadius x:Key="Radius.Window">10</CornerRadius>
+
+	<x:Double x:Key="IconSize.12">12</x:Double>
+	<x:Double x:Key="IconSize.14">14</x:Double>
+	<x:Double x:Key="IconSize.16">16</x:Double>
+	<x:Double x:Key="IconSize.18">18</x:Double>
+	<x:Double x:Key="IconStroke">1.4</x:Double>
+</ResourceDictionary>

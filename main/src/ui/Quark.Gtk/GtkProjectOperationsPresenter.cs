@@ -28,6 +28,7 @@
 
 using System;
 using System.Collections.Generic;
+using System.Threading.Tasks;
 using MonoDevelop.Components;
 using Quark.Gtk.Components;
 using MonoDevelop.Core;
@@ -80,6 +81,21 @@ namespace Quark.Gtk
 					nfd.SelectTemplate (selectedTemplateId);
 				return MessageService.ShowCustomDialog (nfd.ToDialog ()) == (int)Gtk.ResponseType.Ok;
 			}
+		}
+
+		public IReadOnlyList<FilePath> SelectFilesToInclude (string title, FilePath baseDirectory, IEnumerable<string> files)
+		{
+			using (var dialog = new IncludeNewFilesDialog (title, baseDirectory)) {
+				dialog.AddFiles (files);
+				if (MessageService.ShowCustomDialog (dialog.ToDialog ()) != (int)Gtk.ResponseType.Ok)
+					return null;
+				return dialog.SelectedFiles;
+			}
+		}
+
+		public Task<FilePath> CreateNewFolder (FilePath parentFolder)
+		{
+			return NewFolderDialog.Open (parentFolder);
 		}
 
 		public IReferencesPrompt CreateReferencesPrompt ()

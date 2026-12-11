@@ -46,7 +46,6 @@ using Microsoft.VisualStudio.Utilities;
 using MonoDevelop.Projects;
 using MonoDevelop.Ide.Editor;
 using MonoDevelop.Core.Text;
-using Gtk;
 using System.Threading;
 using System.Threading.Tasks;
 using System.Collections.Immutable;

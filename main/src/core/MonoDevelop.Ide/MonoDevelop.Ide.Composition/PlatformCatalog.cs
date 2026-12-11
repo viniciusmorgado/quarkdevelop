@@ -51,6 +51,9 @@ namespace Microsoft.VisualStudio.Platform
 
 		[Import]
 		internal IViewClassifierAggregatorService ViewClassifierAggregatorService { get; private set; }
+
+		[Import]
+		internal Microsoft.VisualStudio.Text.Operations.ITextUndoHistoryRegistry TextUndoHistoryRegistry { get; private set; }
     }
 
     // Fold back into Text.Def.TextData.TextSnapshotToTextReader

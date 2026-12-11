@@ -41,6 +41,7 @@
     <Compile Include="MonoDevelop.Projects/SharedAssetsProjectTests.cs" />
     <Compile Include="MonoDevelop.Projects/SolutionFolderTests.cs" />
     <Compile Include="MonoDevelop.Projects/SolutionTests.cs" />
+    <Compile Include="MonoDevelop.Projects/SlnxTests.cs" />
     <Compile Include="MonoDevelop.Projects/StringTagTests.cs" />
     <Compile Include="MonoDevelop.Projects/TestProjectsChecks.cs" />
     <Compile Include="MonoDevelop.Projects/TextFileTests.cs" />
@@ -72,6 +73,7 @@
     <Compile Include="MonoDevelop.Core/NativeLibraryMapTests.cs" />
     <Compile Include="MonoDevelop.Core/LinuxRuntimeTests.cs" />
     <Compile Include="MonoDevelop.Core/AddinResilienceTests.cs" />
+    <Compile Include="MonoDevelop.Core/AddinVariantFilterTests.cs" />
     <Compile Include="MonoDevelop.Core/MonoOptionsTests.cs" />
     <Compile Include="MonoDevelop.Core/TextFileUtilityTests.cs" />
     <Compile Include="MonoDevelop.Projects/MSBuildErrorParserTests.cs" />
@@ -79,6 +81,7 @@
     <Compile Include="MonoDevelop.Core.Text/TextSourceTests.cs" />
     <Compile Include="MonoDevelop.Core.Execution/ProcessArgumentBuilderTests.cs" />
     <Compile Include="MonoDevelop.Core.Execution/OperationConsoleTests.cs" />
+    <Compile Include="MonoDevelop.Core.Execution/ProcessWrapperTests.cs" />
     <Compile Include="MonoDevelop.Core.Assemblies/TargetFrameworkMonikerTests.cs" />
     <Compile Include="MonoDevelop.Projects/EnvironmentVariableCollectionTests.cs" />
     <Compile Include="MonoDevelop.Projects/CustomCommandTests.cs" />

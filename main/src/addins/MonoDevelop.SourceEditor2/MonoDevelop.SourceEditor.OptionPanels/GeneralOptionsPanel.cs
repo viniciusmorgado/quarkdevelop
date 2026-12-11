@@ -137,7 +137,7 @@ namespace MonoDevelop.SourceEditor.OptionPanels
 			DefaultSourceEditorOptions.Instance.WordWrapStyle = wrap;
 		}
 
-		public void Initialize (OptionsDialog dialog, object dataObject)
+		public void Initialize (IOptionsDialog dialog, object dataObject)
 		{
 		}
 

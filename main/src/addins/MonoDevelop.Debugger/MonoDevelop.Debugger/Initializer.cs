@@ -42,10 +42,6 @@ namespace MonoDevelop.Debugger
 {
 	public class Initializer: CommandHandler
 	{
-		Document disassemblyDoc;
-		DisassemblyView disassemblyView;
-		Document noSourceDoc;
-		NoSourceView noSourceView;
 		string symbolCachePath;
 		bool changingFrame;
 
@@ -61,7 +57,7 @@ namespace MonoDevelop.Debugger
 
 		void OnStackChanged (object s, EventArgs a)
 		{
-			if (disassemblyDoc == null || IdeApp.Workbench.ActiveDocument != disassemblyDoc) {
+			if (!DebuggerPresenter.Current.IsDisassemblyActive) {
 				// If the disassembly view is not selected, set a frame with source code
 				SetSourceCodeFrame ();
 			}
@@ -75,8 +71,9 @@ namespace MonoDevelop.Debugger
 			changingFrame = true;
 
 			try {
-				if (disassemblyDoc != null && DebuggingService.IsFeatureSupported (DebuggerFeatures.Disassembly))
-					disassemblyView.Update ();
+				var presenter = DebuggerPresenter.Current;
+				if (presenter.HasDisassembly && DebuggingService.IsFeatureSupported (DebuggerFeatures.Disassembly))
+					presenter.UpdateDisassembly ();
 
 				var frame = DebuggingService.CurrentFrame;
 				if (frame == null)
@@ -112,7 +109,7 @@ namespace MonoDevelop.Debugger
 						// ~/Library/Caches/VisualStudio/8.0/Symbols/org/projectname/git-sha/path/to/file.cs
 						if (!File.Exists (downloadLocation)) {
 							if (automaticSourceDownload == AutomaticSourceDownload.Always)
-								doc = await NoSourceView.DownloadAndOpenAsync (frame);
+								doc = await SourceLinkDownloader.DownloadAndOpenAsync (frame);
 						} else {
 							// The file has previously been downloaded for a different solution.
 							// We need to map the cached location
@@ -127,48 +124,19 @@ namespace MonoDevelop.Debugger
 				bool disassemblySupported = !string.IsNullOrEmpty (frame.AddressSpace) &&
 					DebuggingService.CurrentSessionSupportsFeature (DebuggerFeatures.Disassembly);
 
-				if (!disassemblySupported && disassemblyDoc != null) {
-					disassemblyDoc.Close ().Ignore ();
-					disassemblyDoc = null;
-					disassemblyView = null;
-				}
+				if (!disassemblySupported)
+					presenter.CloseDisassembly ();
 
-				// If disassembly is open don't show NoSourceView
-				if (disassemblyDoc == null) {
-					if (noSourceDoc == null) {
-						noSourceView = new NoSourceView ();
-						noSourceView.Update (debuggerOptions, frame, disassemblySupported);
-						noSourceDoc = await IdeApp.Workbench.OpenDocument (noSourceView, true);
-						noSourceDoc.Closed += delegate {
-							noSourceDoc = null;
-							noSourceView = null;
-						};
-					} else {
-						noSourceView.Update (debuggerOptions, frame, disassemblySupported);
-						noSourceDoc.Select ();
-					}
-				} else {
-					disassemblyDoc.Select ();
-				}
+				if (presenter.HasDisassembly)
+					presenter.SelectDisassembly ();
+				else
+					await presenter.ShowNoSourceAsync (debuggerOptions, frame, disassemblySupported);
 			} finally {
 				changingFrame = false;
 			}
 		}
 
-		async void OnShowDisassembly (object s, EventArgs a)
-		{
-			if (disassemblyDoc == null) {
-				disassemblyView = new DisassemblyView ();
-				disassemblyDoc = await IdeApp.Workbench.OpenDocument (disassemblyView, true);
-				disassemblyDoc.Closed += delegate {
-					disassemblyDoc = null;
-					disassemblyView = null;
-				};
-			} else {
-				disassemblyDoc.Select ();
-			}
-			disassemblyView.Update ();
-		}
+		void OnShowDisassembly (object s, EventArgs a) => DebuggerPresenter.Current.ShowDisassembly ();
 		
 		static void SetSourceCodeFrame ()
 		{

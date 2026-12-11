@@ -16,6 +16,15 @@ MonoDevelop 8.6: it runs on **.NET 10 LTS** (CoreCLR, no Mono) with a **GTK 3** 
 builds and debugs SDK-style .NET projects with the installed .NET SDK and netcoredbg. macOS and Windows are not
 supported.
 
+A second interface, **QuarkDevelop Modern**, is built on Avalonia and runs the same IDE core next to the GTK one
+([ADR 0031](docs/adr/0031-avalonia-presentation.md)). It is a preview: it opens, edits, builds, runs and debugs C#
+projects, while version control and the other GTK-only add-ins are not in it yet. Each release ships two Flatpaks,
+**GTK Legacy** (`monodevelop-gtk.flatpak`) and **Modern** (`monodevelop-modern.flatpak`), which install side by side.
+
+<p align="center">
+  <img src="assets/screenshots/modern-editor.png" alt="QuarkDevelop Modern editing an ASP.NET Core project" width="960">
+</p>
+
 - Removed and changed features: [`docs/BREAKING-CHANGES.md`](docs/BREAKING-CHANGES.md).
 - Decisions: [`docs/adr/`](docs/adr/); what is left to do: [`docs/future-work.md`](docs/future-work.md).
 
@@ -28,7 +37,7 @@ dotnet scripts/build.cs
 dotnet scripts/test.cs
 ```
 
-Full guide: [`docs/linux/setup.md`](docs/linux/setup.md). The Flatpak bundle is built with
+Full guide: [`docs/linux/setup.md`](docs/linux/setup.md). The Flatpak bundles of both editions are built with
 `dotnet scripts/package-flatpak.cs`.
 
 Directory organization
@@ -46,7 +55,8 @@ Building, running and debugging
 ```bash
 dotnet scripts/build.cs                 # main/build/bin and main/build/AddIns
 dotnet scripts/test.cs                  # unit tests and coverage
-dotnet scripts/run.cs                   # the IDE
+dotnet scripts/run.cs                   # the IDE, GTK interface
+dotnet scripts/run.cs -- --ui modern    # the IDE, Modern interface (or QUARK_UI=modern)
 dotnet scripts/debug.cs -- ide          # the IDE under netcoredbg
 ```
 
@@ -66,6 +76,7 @@ QuarkDevelop is licensed under the [MIT license](LICENSE), like almost all of th
 carries its own license header, and a few keep another license, whose text is in [`LICENSES/`](LICENSES/):
 [LGPL 2.1](LICENSES/LGPL-2.1.txt) for some workbench shell files, [GPL 2.0](LICENSES/GPL-2.0.txt) for two XML schemas of
 the Xml add-in (`appconfig.xsd`, `manifest.xsd`) and [Apache 2.0](LICENSES/Apache-2.0.txt) for code taken from NuGet and
-other .NET projects. Each of these files points to its license text. Vendored components record their licenses in
+other .NET projects. Each of these files points to its license text. The Flatpaks also ship netcoredbg, the debug
+adapter, under its [MIT license](LICENSES/netcoredbg-MIT.txt). Vendored components record their licenses in
 `main/vendor/*/UPSTREAM.md`.
 Authors are listed in [`docs/monodevelop/AUTHORS`](docs/monodevelop/AUTHORS).

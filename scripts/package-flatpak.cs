@@ -1,16 +1,18 @@
-// Builds the Flatpak bundle of the IDE (M7, T123, ADR 0022). Idempotent.
+// Builds the Flatpak bundles of the IDE, one per edition: GTK Legacy and Modern (M7, T123, ADR 0022, ADR 0031). Idempotent.
 // Usage: dotnet scripts/package-flatpak.cs [-- --rebuild-ide]
 //   --rebuild-ide  run dotnet scripts/build.cs -c Release (ContinuousIntegrationBuild=true) first even if main/build/bin
 //                  exists (it is also run when the IDE has not been built yet). An existing build must have been made
 //                  with ContinuousIntegrationBuild=true, as CI does: the script refuses a bundle whose files contain the
 //                  checkout path.
 // Outputs:
-//   out/monodevelop.flatpak         single-file bundle (runtime org.gnome.Platform from Flathub)
-//   out/monodevelop.flatpak.sha256  its checksum (sha256sum format)
-//   out/monodevelop.cdx.json        CycloneDX SBOM of the shipped NuGet packages and the bundled .NET SDK
-//   out/flatpak/                    logs and validator output
-// The Flatpak files (manifest, desktop entry, AppStream metadata, MIME types) are written to out/flatpak-files by the
-// "Flatpak files" step of the release workflow. The Flathub runtimes, the flatpak-builder cache and the build directory
+//   out/monodevelop-<edition>.flatpak         single-file bundle of each edition (runtime org.gnome.Platform from Flathub)
+//   out/monodevelop-<edition>.flatpak.sha256  its checksum (sha256sum format)
+//   out/monodevelop.cdx.json                  CycloneDX SBOM of the shipped NuGet packages and the bundled .NET SDK
+//   out/payload-<edition>/                    main/build pruned to the edition (the payload filter of the workflow)
+//   out/flatpak/                              logs and validator output
+// The Flatpak files (the editions, their manifests, desktop entries, AppStream metadata, MIME types and launchers, and
+// the payload filter) are written to out/flatpak-files first, by the script of the "Flatpak files" step of the release
+// workflow, so the bundles always use the manifests of this checkout. The Flathub runtimes, the flatpak-builder cache and the build directory
 // live in ~/.cache/monodevelop/flatpak (MD_FLATPAK_STORE overrides), never in the host's flatpak installation.
 // Needs flatpak, flatpak-builder, desktop-file-validate and appstreamcli (dotnet scripts/setup.cs lists what is missing).
 
@@ -23,12 +25,11 @@ using System.Text.Json.Nodes;
 using System.Text.RegularExpressions;
 using System.Xml;
 
-const string appId = "io.github.viniciusmorgado.MonoDevelop";
 const string flathub = "https://dl.flathub.org/repo/flathub.flatpakrepo";
 var root = RepoRoot ();
 var outDirectory = Path.Combine (root, "out");
 var files = Path.Combine (outDirectory, "flatpak-files");
-var manifest = Path.Combine (files, appId + ".yml");
+var editionsFile = Path.Combine (files, "editions");
 var store = Env ("MD_FLATPAK_STORE")
 	?? Path.Combine (Environment.GetFolderPath (Environment.SpecialFolder.UserProfile), ".cache", "monodevelop", "flatpak");
 var flatpakUserDirectory = Env ("FLATPAK_USER_DIR") ?? Path.Combine (store, "user");
@@ -44,82 +45,115 @@ foreach (var argument in args) {
 
 if (FindTool ("flatpak-builder") == null)
 	Die ("flatpak-builder not found; install it (dotnet scripts/setup.cs lists the packages)");
-if (!File.Exists (manifest))
-	Die ($"{manifest} not found: the release workflow writes the Flatpak files");
 Directory.CreateDirectory (store);
 Directory.CreateDirectory (work);
 var all = Stopwatch.StartNew ();
 var timings = Path.Combine (work, "timings.txt");
 File.WriteAllText (timings, "");
 
+// 0. The Flatpak files of this checkout: the script of the "Flatpak files" step of the release workflow, run from the
+// checkout root with the shell options of a GitHub Actions bash step. Files left by an older checkout are removed first.
+Timed ("flatpak-files", () => {
+	var script = Path.Combine (work, "flatpak-files.sh");
+	File.WriteAllText (script, WorkflowStepScript (Path.Combine (root, ".github", "workflows", "release.yml"), "Flatpak files"));
+	if (Directory.Exists (files))
+		Directory.Delete (files, true);
+	return Run (["bash", "--noprofile", "--norc", "-eo", "pipefail", script], null);
+});
+var editions = File.ReadAllLines (editionsFile)
+	.Select (line => line.Split (' ', StringSplitOptions.RemoveEmptyEntries))
+	.Where (fields => fields.Length == 2)
+	.Select (fields => (Name: fields[0], AppId: fields[1]))
+	.ToList ();
+
 // 1. The IDE (Release). ContinuousIntegrationBuild maps the source and PDB paths to /_/: the bundle must not carry the
 // path of the checkout it was built from.
 if (rebuildIde || !File.Exists (Path.Combine (root, "main", "build", "bin", "MonoDevelop.dll")))
 	Timed ("build-ide", () => Run (["dotnet", Path.Combine (root, "scripts", "build.cs"), "--", "-c", "Release"], new Dictionary<string, string?> { ["ContinuousIntegrationBuild"] = "true" }));
 
-// 2. Desktop entry, AppStream metadata and MIME types. The validators' output is shown and kept in validate.log, with the
-// lines of the step.
-using (var validateLog = new StreamWriter (Path.Combine (work, "validate.log")) { AutoFlush = true }) {
-	var output = new Tee (validateLog, Console.Out);
-	Timed ("validate", () => All (
-		() => RunToWriter (["desktop-file-validate", Path.Combine (files, appId + ".desktop")], output),
-		// --no-net: the screenshot URLs point at the default branch, which may not have them yet
-		() => RunToWriter (["appstreamcli", "validate", "--no-net", "--explain", Path.Combine (files, appId + ".metainfo.xml")], output),
-		() => WellFormed (Path.Combine (files, appId + ".xml"), output) ? 0 : 1), echo: validateLog);
+// 2. The payload of each edition: a copy of main/build pruned by the payload filter of the workflow.
+foreach (var edition in editions) {
+	var payload = Path.Combine (outDirectory, "payload-" + edition.Name);
+	Timed ("payload-" + edition.Name, () => {
+		if (Directory.Exists (payload))
+			Directory.Delete (payload, true);
+		Directory.CreateDirectory (payload);
+		foreach (var part in new[] { "bin", "AddIns", "data", "locale" })
+			Run (["cp", "-a", Path.Combine (root, "main", "build", part), payload + "/"], null);
+		return Run (["dotnet", Path.Combine (files, "payload.cs"), "--", payload, edition.Name], null);
+	});
 }
 
-// 3. The Flathub runtime, SDK and .NET extension (cached in the store)
+// 3. Desktop entries, AppStream metadata and MIME types. The validators' output is shown and kept in validate.log, with
+// the lines of the step.
+using (var validateLog = new StreamWriter (Path.Combine (work, "validate.log")) { AutoFlush = true }) {
+	var output = new Tee (validateLog, Console.Out);
+	foreach (var (_, appId) in editions)
+		Timed ("validate", () => All (
+			() => RunToWriter (["desktop-file-validate", Path.Combine (files, appId + ".desktop")], output),
+			// --no-net: the screenshot URLs point at the default branch, which may not have them yet
+			() => RunToWriter (["appstreamcli", "validate", "--no-net", "--explain", Path.Combine (files, appId + ".metainfo.xml")], output),
+			() => WellFormed (Path.Combine (files, appId + ".xml"), output) ? 0 : 1), echo: validateLog);
+}
+
+// 4. The Flathub runtime, SDK and .NET extension (cached in the store)
 if (Flatpak (["flatpak", "remote-add", "--user", "--if-not-exists", "flathub", flathub]) != 0)
 	Die ("flatpak remote-add failed");
 
-// 4. Build and export to a local repository. --disable-rofiles-fuse: no FUSE mounts needed.
+// 5. Each edition: build and export to a local repository (--disable-rofiles-fuse: no FUSE mounts needed), then a
+// single-file bundle; --runtime-repo lets `flatpak install` fetch the runtime from Flathub.
 var repo = Path.Combine (store, "repo");
 if (Directory.Exists (repo))
 	Directory.Delete (repo, true);
-var builderLog = Path.Combine (work, "flatpak-builder.log");
-Timed ("flatpak-build", () => {
-	using var log = new StreamWriter (builderLog);
-	var status = RunToWriter (["flatpak-builder", "--user", "--install-deps-from=flathub", "--assumeyes",
-		"--disable-rofiles-fuse", "--force-clean", "--ccache=false",
-		"--state-dir=" + Path.Combine (store, "builder"), "--repo=" + repo,
-		Path.Combine (store, "build-dir"), manifest], log, FlatpakEnvironment ());
-	if (status != 0) {
-		log.Flush ();
-		foreach (var line in File.ReadLines (builderLog).TakeLast (40))
-			Console.Error.WriteLine (line);
-	}
-	return status;
-}, "flatpak-builder failed (log: out/flatpak/flatpak-builder.log)");
-
-// No file of the app may contain the checkout path (a build without ContinuousIntegrationBuild=true)
-var appFiles = Path.Combine (store, "build-dir", "files");
 var checkout = Encoding.UTF8.GetBytes (root);
-var leaked = Directory.GetFiles (appFiles, "*", SearchOption.AllDirectories)
-	.Where (file => !new FileInfo (file).Attributes.HasFlag (FileAttributes.ReparsePoint) && File.ReadAllBytes (file).AsSpan ().IndexOf (checkout) >= 0)
-	.ToList ();
-if (leaked.Count > 0)
-	Die ($"{leaked.Count} files of the bundle contain the checkout path (e.g. {leaked[0]}); rebuild with --rebuild-ide");
+var bundles = new List<string> ();
+foreach (var (edition, appId) in editions) {
+	var buildDirectory = Path.Combine (store, "build-dir-" + edition);
+	var builderLog = Path.Combine (work, $"flatpak-builder-{edition}.log");
+	Timed ("build-" + edition, () => {
+		using var log = new StreamWriter (builderLog);
+		var status = RunToWriter (["flatpak-builder", "--user", "--install-deps-from=flathub", "--assumeyes",
+			"--disable-rofiles-fuse", "--force-clean", "--ccache=false",
+			"--state-dir=" + Path.Combine (store, "builder"), "--repo=" + repo,
+			buildDirectory, Path.Combine (files, appId + ".yml")], log, FlatpakEnvironment ());
+		if (status != 0) {
+			log.Flush ();
+			foreach (var line in File.ReadLines (builderLog).TakeLast (40))
+				Console.Error.WriteLine (line);
+		}
+		return status;
+	}, $"flatpak-builder failed (log: out/flatpak/flatpak-builder-{edition}.log)");
 
-// The exported (installed) metadata must still validate
-using (var validateLog = new StreamWriter (Path.Combine (work, "validate.log"), append: true)) {
-	if (RunToWriter (["appstreamcli", "validate", "--no-net", Path.Combine (appFiles, "share", "metainfo", appId + ".metainfo.xml")], validateLog) != 0
-		|| RunToWriter (["desktop-file-validate", Path.Combine (store, "build-dir", "export", "share", "applications", appId + ".desktop")], validateLog) != 0)
-		Die ("the exported metadata does not validate (log: out/flatpak/validate.log)");
+	// No file of the app may contain the checkout path (a build without ContinuousIntegrationBuild=true)
+	var appFiles = Path.Combine (buildDirectory, "files");
+	var leaked = Directory.GetFiles (appFiles, "*", SearchOption.AllDirectories)
+		.Where (file => !new FileInfo (file).Attributes.HasFlag (FileAttributes.ReparsePoint) && File.ReadAllBytes (file).AsSpan ().IndexOf (checkout) >= 0)
+		.ToList ();
+	if (leaked.Count > 0)
+		Die ($"{leaked.Count} files of the {edition} bundle contain the checkout path (e.g. {leaked[0]}); rebuild with --rebuild-ide");
+
+	// The exported (installed) metadata must still validate
+	using (var validateLog = new StreamWriter (Path.Combine (work, "validate.log"), append: true)) {
+		if (RunToWriter (["appstreamcli", "validate", "--no-net", Path.Combine (appFiles, "share", "metainfo", appId + ".metainfo.xml")], validateLog) != 0
+			|| RunToWriter (["desktop-file-validate", Path.Combine (buildDirectory, "export", "share", "applications", appId + ".desktop")], validateLog) != 0)
+			Die ($"the exported metadata of {edition} does not validate (log: out/flatpak/validate.log)");
+	}
+
+	var name = $"monodevelop-{edition}.flatpak";
+	var bundle = Path.Combine (outDirectory, name);
+	Timed ("bundle-" + edition, () => Flatpak (["flatpak", "build-bundle", "--runtime-repo=" + flathub, repo, bundle + ".tmp", appId]));
+	File.Move (bundle + ".tmp", bundle, overwrite: true);
+	string hash;
+	using (var stream = File.OpenRead (bundle))
+		hash = Convert.ToHexStringLower (SHA256.HashData (stream));
+	File.WriteAllText (bundle + ".sha256", $"{hash}  {name}\n");
+	bundles.Add (bundle);
 }
-
-// 5. Single-file bundle; --runtime-repo lets `flatpak install` fetch the runtime from Flathub
-var bundle = Path.Combine (outDirectory, "monodevelop.flatpak");
-Timed ("bundle", () => Flatpak (["flatpak", "build-bundle", "--runtime-repo=" + flathub, repo, bundle + ".tmp", appId]));
-File.Move (bundle + ".tmp", bundle, overwrite: true);
-string hash;
-using (var stream = File.OpenRead (bundle))
-	hash = Convert.ToHexStringLower (SHA256.HashData (stream));
-File.WriteAllText (bundle + ".sha256", $"{hash}  monodevelop.flatpak\n");
 
 // 6. SBOM: the NuGet packages of the shipped projects (tests and development-only packages excluded) plus the bundled .NET SDK
 var sbomFile = Path.Combine (outDirectory, "monodevelop.cdx.json");
 Timed ("sbom", () => {
-	var sdkVersion = Directory.GetDirectories (Path.Combine (appFiles, "lib", "dotnet", "sdk"))
+	var sdkVersion = Directory.GetDirectories (Path.Combine (store, "build-dir-" + editions[0].Name, "files", "lib", "dotnet", "sdk"))
 		.Select (Path.GetFileName)
 		.OfType<string> ()
 		.OrderBy (name => Version.TryParse (name.Split ('-')[0], out var version) ? version : new Version ())
@@ -138,7 +172,7 @@ Timed ("sbom", () => {
 			return status;
 	}
 	var bom = JsonNode.Parse (File.ReadAllText (Path.Combine (work, "sbom", "bom.json")))!;
-	bom["metadata"]!["component"]!["description"] = "MonoDevelop for Linux, Flatpak " + appId;
+	bom["metadata"]!["component"]!["description"] = "MonoDevelop for Linux, Flatpaks " + string.Join (" and ", editions.Select (edition => edition.AppId));
 	var components = bom["components"]?.AsArray () ?? [];
 	bom["components"] = components;
 	components.Add ((JsonNode)new JsonObject {
@@ -158,8 +192,11 @@ Timed ("sbom", () => {
 
 Report ($"{"total",-12} {(int)all.Elapsed.TotalSeconds,4}s");
 var componentCount = JsonNode.Parse (File.ReadAllText (sbomFile))!["components"]!.AsArray ().Count;
-Log ($"{DiskUsage (bundle)} out/monodevelop.flatpak, {componentCount} SBOM components");
-Console.Write (File.ReadAllText (bundle + ".sha256"));
+foreach (var bundle in bundles) {
+	Log ($"{DiskUsage (bundle)} out/{Path.GetFileName (bundle)}");
+	Console.Write (File.ReadAllText (bundle + ".sha256"));
+}
+Log ($"{componentCount} SBOM components");
 return 0;
 
 // A timed step. It stops the script when it fails: with its exit status, or with 1 and the failure message when there is
@@ -201,6 +238,31 @@ int Flatpak (IReadOnlyList<string> command) => Run (command, FlatpakEnvironment 
 // /_/... when the script is compiled with ContinuousIntegrationBuild=true (package-flatpak.cs sets it for build.cs).
 static string RepoRoot () => Path.GetFullPath (Path.Combine (AppContext.GetData ("EntryPointFileDirectoryPath") as string
 	?? throw new InvalidOperationException ("run the script as a file-based app: dotnet scripts/<name>.cs"), ".."));
+
+// The script of a workflow step: the block after "run: |" of the step with that name, without its indentation.
+static string WorkflowStepScript (string workflow, string name)
+{
+	var lines = File.ReadAllLines (workflow);
+	var step = Array.FindIndex (lines, line => line.Trim () == "- name: " + name);
+	var run = step < 0 ? -1 : Array.FindIndex (lines, step + 1, line => line.Trim () == "run: |");
+	if (run < 0)
+		throw new InvalidOperationException ($"{workflow} has no \"{name}\" step with a run block");
+	var indent = -1;
+	var script = new StringBuilder ();
+	foreach (var line in lines.Skip (run + 1)) {
+		if (line.Trim ().Length == 0) {
+			script.Append ('\n');
+			continue;
+		}
+		var lineIndent = line.Length - line.TrimStart ().Length;
+		if (indent < 0)
+			indent = lineIndent;
+		if (lineIndent < indent)
+			break;
+		script.Append (line[indent..]).Append ('\n');
+	}
+	return script.ToString ();
+}
 
 // An environment variable, unset when empty (as ${NAME:-default} in a shell).
 static string? Env (string name) => Environment.GetEnvironmentVariable (name) is { Length: > 0 } value ? value : null;

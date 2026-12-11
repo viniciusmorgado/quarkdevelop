@@ -703,7 +703,7 @@ namespace Quark.Gtk.Gui.OptionPanels
 			return true;
 		}
 		
-		public void Initialize (OptionsDialog dialog, object dataObject)
+		public void Initialize (IOptionsDialog dialog, object dataObject)
 		{
 		}
 

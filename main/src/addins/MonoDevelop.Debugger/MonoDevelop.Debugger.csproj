@@ -1,5 +1,8 @@
 <Project Sdk="Microsoft.NET.Sdk">
-  <!-- Converted from the legacy csproj (ADR 0003). Linux-only: GTK 3 UI. -->
+  <!--
+    Converted from the legacy csproj (ADR 0003). The debugger service, commands, execution and object value model,
+    free of any presentation (ADR 0032): the GTK pads, dialogs and visualizers are MonoDevelop.Debugger.Gtk.
+  -->
   <PropertyGroup>
     <AssemblyName>MonoDevelop.Debugger</AssemblyName>
     <RootNamespace>MonoDevelop.Debugger</RootNamespace>
@@ -20,68 +23,31 @@
 
   <ItemGroup>
     <Compile Include="AssemblyInfo.cs" />
-    <Compile Include="MonoDevelop.Debugger/StackTracePad.cs" />
-    <Compile Include="MonoDevelop.Debugger/WatchPad.cs" />
     <Compile Include="MonoDevelop.Debugger/Initializer.cs" />
-    <Compile Include="MonoDevelop.Debugger/DisassemblyView.cs" />
-    <Compile Include="MonoDevelop.Debugger/BreakpointPad.cs" />
-    <Compile Include="MonoDevelop.Debugger/LocalsPad.cs" />
-    <Compile Include="MonoDevelop.Debugger/ObjectValuePad.cs" />
-    <Compile Include="MonoDevelop.Debugger/ThreadsPad.cs" />
     <Compile Include="MonoDevelop.Debugger/DebugExecutionHandlerFactory.cs" />
     <Compile Include="MonoDevelop.Debugger/DebuggingService.cs" />
     <Compile Include="MonoDevelop.Debugger/DebugCommands.cs" />
     <Compile Include="MonoDevelop.Debugger/Extensions.cs" />
-    <Compile Include="MonoDevelop.Debugger/AttachToProcessDialog.cs" />
-    <Compile Include="MonoDevelop.Debugger/ExpressionEvaluatorDialog.cs" />
     <Compile Include="MonoDevelop.Debugger/DebugExecutionModeSet.cs" />
     <Compile Include="MonoDevelop.Debugger/IDebuggerEngine.cs" />
-    <Compile Include="MonoDevelop.Debugger/ImmediatePad.cs" />
-    <Compile Include="MonoDevelop.Debugger/BusyEvaluatorDialog.cs" />
-    <Compile Include="MonoDevelop.Debugger/DebuggerOptionsPanelWidget.cs" />
     <Compile Include="MonoDevelop.Debugger/PinnedWatch.cs" />
     <Compile Include="MonoDevelop.Debugger/PinnedWatchStore.cs" />
     <Compile Include="MonoDevelop.Debugger/DebuggerEngine.cs" />
     <Compile Include="MonoDevelop.Debugger/DebuggerEngineExtensionNode.cs" />
-    <Compile Include="MonoDevelop.Debugger/ExceptionCaughtDialog.cs" />
-    <Compile Include="MonoDevelop.Debugger.Visualizer/ValueVisualizerDialog.cs" />
-    <Compile Include="MonoDevelop.Debugger.Visualizer/TextVisualizer.cs" />
-    <Compile Include="MonoDevelop.Debugger.Visualizer/PixbufVisualizer.cs" />
     <Compile Include="MonoDevelop.Debugger/ExpressionEvaluatorExtensionNode.cs" />
-    <Compile Include="MonoDevelop.Debugger/TreePathComparer.cs" />
-    <Compile Include="MonoDevelop.Debugger/TreePathReference.cs" />
-    <Compile Include="MonoDevelop.Debugger/DebuggerConsoleView.cs" />
-    <Compile Include="MonoDevelop.Debugger.Visualizer/CStringVisualizer.cs" />
-    <Compile Include="MonoDevelop.Debugger.Visualizer/ValueVisualizer.cs" />
     <Compile Include="AddinInfo.cs" />
     <Compile Include="MonoDevelop.Debugger/IDebuggerExpressionResolver.cs" />
     <Compile Include="MonoDevelop.Debugger/DebuggerEngineBackend.cs" />
     <Compile Include="MonoDevelop.Debugger.InlineVisualizers/InlineVisualizer.cs" />
     <Compile Include="MonoDevelop.Debugger.PreviewVisualizers/PreviewVisualizer.cs" />
-    <Compile Include="MonoDevelop.Debugger.PreviewVisualizers/PreviewVisualizerWindow.cs" />
     <Compile Include="MonoDevelop.Debugger.Converters/DebugValueConverter.cs" />
-    <Compile Include="MonoDevelop.Debugger.PreviewVisualizers/PreviewWindowManager.cs" />
-    <Compile Include="MonoDevelop.Debugger.PreviewVisualizers/GenericPreviewVisualizer.cs" />
-    <Compile Include="MonoDevelop.Debugger/BreakpointPropertiesDialog.cs" />
-    <Compile Include="MonoDevelop.Debugger/TextEntryWithCodeCompletion.cs" />
     <Compile Include="MonoDevelop.Debugger/SourceCodeLookup.cs" />
-    <Compile Include="MonoDevelop.Debugger/DebugApplicationDialog.cs" />
-    <Compile Include="MonoDevelop.Debugger/Styles.cs" />
     <Compile Include="MonoDevelop.Debugger/ProcessAttacher.cs" />
-    <Compile Include="MonoDevelop.Debugger/NoSourceView.cs" />
-    <Compile Include="MonoDevelop.Debugger/DebugSourceFilesOptionsPanel.cs" />
     <Compile Include="MonoDevelop.Debugger/Counters.cs" />
-    <Compile Include="Gui/MonoDevelop.Debugger.AttachToProcessDialog.cs" />
-    <Compile Include="Gui/MonoDevelop.Debugger.BusyEvaluatorDialog.cs" />
-    <Compile Include="Gui/MonoDevelop.Debugger.DebugApplicationDialog.cs" />
-    <Compile Include="Gui/MonoDevelop.Debugger.ExpressionEvaluatorDialog.cs" />
-    <Compile Include="Gui/MonoDevelop.Debugger.Viewers.ValueVisualizerDialog.cs" />
     <Compile Include="MonoDevelop.Debugger/IDebuggerCompletionProvider.cs" />
-    <Compile Include="MonoDevelop.Debugger/DebugValueWindow.cs" />
     <Compile Include="MonoDevelop.Debugger/TextViewExtensions.cs" />
     <Compile Include="MonoDevelop.Debugger/IBreakpointSpanResolver.cs" />
     <Compile Include="MonoDevelop.Debugger/DefaultBreakpointSpanResolver.cs" />
-    <Compile Include="MonoDevelop.Debugger/ObjectValue/ObjectValueTreeView.cs" />
     <Compile Include="MonoDevelop.Debugger/ObjectValue/ObjectValueTreeViewController.cs" />
     <Compile Include="MonoDevelop.Debugger/ObjectValue/ObjectValueTreeViewFakes.cs" />
     <Compile Include="MonoDevelop.Debugger/ObjectValue/ObjectValueNode.cs" />
@@ -95,13 +61,16 @@
     <Compile Include="MonoDevelop.Debugger/ObjectValue/ObjectValueDebuggerService.cs" />
     <Compile Include="MonoDevelop.Debugger/ObjectValue/ObjectValueStackFrame.cs" />
     <Compile Include="MonoDevelop.Debugger/ObjectValue/ObjectValueNodeEventArgs.cs" />
-    <Compile Include="MonoDevelop.Debugger/ObjectValue/Gtk/GtkObjectValueTreeView.cs" />
     <Compile Include="MonoDevelop.Debugger/ObjectValue/IObjectValueTreeView.cs" />
     <Compile Include="MonoDevelop.Debugger/ObjectValue/LoadingObjectValueNode.cs" />
     <Compile Include="MonoDevelop.Debugger/ObjectValue/AddNewExpressionObjectValueNode.cs" />
     <Compile Include="MonoDevelop.Debugger/PinnedWatchLocation.cs" />
     <Compile Include="MonoDevelop.Debugger/ObjectValue/ExpressionEventArgs.cs" />
     <Compile Include="MonoDevelop.Debugger/DebuggerAsyncCompletionSource.cs" />
+    <Compile Include="MonoDevelop.Debugger/BreakpointType.cs" />
+    <Compile Include="MonoDevelop.Debugger/IDebuggerPresenter.cs" />
+    <Compile Include="MonoDevelop.Debugger/DebuggerPresenter.cs" />
+    <Compile Include="MonoDevelop.Debugger/SourceLinkDownloader.cs" />
   </ItemGroup>
 
   <ItemGroup>
@@ -344,18 +313,20 @@
 
   <ItemGroup>
     <InternalsVisibleTo Include="MonoDevelop.SourceEditor" />
+    <InternalsVisibleTo Include="MonoDevelop.Debugger.Gtk" />
+    <InternalsVisibleTo Include="MonoDevelop.Debugger.Modern" />
+    <InternalsVisibleTo Include="MonoDevelop.Debugger.Tests" />
   </ItemGroup>
 
   <ItemGroup>
     <ProjectReference Include="../../core/MonoDevelop.Core/MonoDevelop.Core.csproj" Private="false" />
     <ProjectReference Include="../../core/MonoDevelop.Ide/MonoDevelop.Ide.csproj" Private="false" />
-    <ProjectReference Include="../../ui/Quark.Gtk/Quark.Gtk.csproj" Private="false" />
     <ProjectReference Include="../../../vendor/xwt/Xwt/Xwt.csproj" Private="false" />
     <ProjectReference Include="../../../vendor/debugger-libs/Mono.Debugging/Mono.Debugging.csproj" Private="false" />
   </ItemGroup>
 
   <ItemGroup>
-    <!-- GtkSharp, MEF, VS Threading and Roslyn come transitively from MonoDevelop.Ide. -->
+    <!-- MEF, VS Threading and Roslyn come transitively from MonoDevelop.Ide. -->
     <PackageReference Include="Mono.Addins" />
   </ItemGroup>
 </Project>

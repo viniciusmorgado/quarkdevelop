@@ -30,6 +30,11 @@
 		<ExtensionNode name="Class"/>
 	</ExtensionPoint>
 
+	<ExtensionPoint path = "/MonoDevelop/Refactoring/Presenters" name = "Refactoring presenters">
+		<Description>The dialogs and previews of the refactorings in a presentation (IRefactoringPresenter).</Description>
+		<ExtensionNode name="Class"/>
+	</ExtensionPoint>
+
 	<!-- Extensions -->
 
 	<!--
@@ -41,9 +46,9 @@
 	<Extension path = "/MonoDevelop/Ide/TextEditorExtensions">
 		<Class class = "MonoDevelop.AnalysisCore.Gui.ResultsEditorExtension" />
 	</Extension>
-	
+
 	<Extension path = "/MonoDevelop/Ide/Editor/TooltipProviders">
-		<Provider id="AnalysisResults" class="MonoDevelop.AnalysisCore.Gui.ResultTooltipProvider" insertafter="CompileError" />
+		<Provider id="Diagnostics" class="MonoDevelop.AnalysisCore.Gui.DiagnosticTooltipProvider" />
 	</Extension>
 	
 	<!-- RefactoryCommands -->
@@ -115,25 +120,9 @@
 		</Category>
 	</Extension>
 	
-	<Extension path = "/MonoDevelop/Ide/TextEditorExtensions">
-		<Class class = "MonoDevelop.CodeActions.CodeActionEditorExtension" />
-	</Extension>
-	
 	<Extension path = "/MonoDevelop/Ide/MainMenu/Edit">
 		<CommandItem id = "MonoDevelop.CodeGeneration.CodeGenerationCommands.ShowCodeGenerationWindow"
 		             insertafter="MonoDevelop.Ide.Commands.TextEditorCommands.ShowParameterCompletionWindow" />
-	</Extension>
-	
-	<!-- Options panels -->
-	
-	<Extension path = "/MonoDevelop/Ide/GlobalOptionsDialog/TextEditor">
-		<Section id="Analysis" _label="Source Analysis" fill="true" class="MonoDevelop.AnalysisCore.Gui.AnalysisOptionsPanel" icon="md-prefs-code-analysis" >
-			<Section id="C#" _label="C#" icon="md-prefs-source">
-				<Panel id="CodeActions" _label="Code Actions" fill="true" class="MonoDevelop.CodeActions.CodeActionPanel" grouping="Tab" icon="md-prefs-code-actions" />
-				<Panel id="CodeGeneration" _label="Code Generation" fill="true" class="MonoDevelop.Refactoring.CodeGenerationPanel" grouping="Tab" />
-				<Panel id="CodeRules" _label="Code Rules" fill="true" class="MonoDevelop.CodeIssues.CodeRulePanel" grouping="Tab" icon="md-prefs-code-rules" />
-			</Section>
-		</Section>
 	</Extension>
 	
 	<!-- Extensions to the addin points defined by this addin -->

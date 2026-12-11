@@ -268,9 +268,9 @@ namespace MonoDevelop.SourceEditor.OptionPanels
 			}
 		}
 
-		OptionsDialog dialog;
+		IOptionsDialog dialog;
 		
-		public void Initialize (OptionsDialog dialog, object dataObject)
+		public void Initialize (IOptionsDialog dialog, object dataObject)
 		{
 			this.dialog = dialog;
 		}

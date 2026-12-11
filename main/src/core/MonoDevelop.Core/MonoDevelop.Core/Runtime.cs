@@ -63,6 +63,17 @@ namespace MonoDevelop.Core
 		static BasicServiceProvider mainServiceProvider = new BasicServiceProvider ();
 		static bool serviceProviderSealed;
 
+		static AddinVariant addinVariant;
+
+		public static void SetAddinVariant (string propertyName, string value, string registryName)
+		{
+			if (initialized)
+				throw new InvalidOperationException ("The add-in variant must be set before the runtime is initialized.");
+			addinVariant = new AddinVariant (propertyName, value, registryName);
+		}
+
+		sealed record AddinVariant (string PropertyName, string Value, string RegistryName);
+
 		public static void GetAddinRegistryLocation (out string configDir, out string addinsDir, out string databaseDir)
 		{
 			//provides a development-time way to load addins that are being developed in a asperate solution
@@ -77,6 +88,10 @@ namespace MonoDevelop.Core
 			configDir = devConfigDir ?? UserProfile.Current.ConfigDir;
 			addinsDir = devAddinDir ?? UserProfile.Current.LocalInstallDir.Combine ("Addins");
 			databaseDir = devAddinDir ?? UserProfile.Current.CacheDir;
+			if (addinVariant?.RegistryName is string registryName) {
+				configDir = System.IO.Path.Combine (configDir, "AddinRegistry-" + registryName);
+				databaseDir = System.IO.Path.Combine (databaseDir, "AddinRegistry-" + registryName);
+			}
 		}
 
 		public static void Initialize (bool updateAddinRegistry)
@@ -129,6 +144,8 @@ namespace MonoDevelop.Core
 				
 				if (updateAddinRegistry)
 					AddinManager.Registry.Update (null);
+				if (addinVariant != null)
+					AddinVariantFilter.Apply (AddinManager.Registry, addinVariant.PropertyName, addinVariant.Value, configDir);
 				setupService = new AddinSetupService (AddinManager.Registry);
 				initTimer.Trace ("Initialized Addin Manager");
 				

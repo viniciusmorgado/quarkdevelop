@@ -58,8 +58,9 @@ namespace MonoDevelop.Ide
 			if (platforms.Length > 0)
 				platformService = (PlatformService)platforms [0];
 			else {
+				// Expected on macOS, which has no platform add-in yet.
 				platformService = new DefaultPlatformService ();
-				LoggingService.LogFatalError ("A platform service implementation has not been found.");
+				LoggingService.LogWarning ("No platform service for this operating system; using the default one.");
 			}
 			PlatformService.Initialize ();
 

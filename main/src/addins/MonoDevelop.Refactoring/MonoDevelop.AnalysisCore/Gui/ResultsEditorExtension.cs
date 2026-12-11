@@ -43,14 +43,12 @@ using MonoDevelop.AnalysisCore.Gui;
 using MonoDevelop.CodeActions;
 using MonoDevelop.CodeIssues;
 using MonoDevelop.Components;
-using Quark.Gtk.Components;
 using MonoDevelop.Core;
 using MonoDevelop.Core.Text;
 using MonoDevelop.Ide.Editor;
 using MonoDevelop.Ide.Editor.Extension;
 using MonoDevelop.Ide.Editor.Highlighting;
 using MonoDevelop.Ide.Gui;
-using Quark.Gtk.Gui;
 
 
 namespace MonoDevelop.AnalysisCore.Gui
@@ -309,20 +307,20 @@ namespace MonoDevelop.AnalysisCore.Gui
 					lock (ext.tasks) {
 						ext.tasks.Remove (id);
 					}
-				GLib.Idle.Add (IdleHandler);
+				Xwt.Application.TimeoutInvoke (0, IdleHandler);
 			}
 
-			static Cairo.Color GetColor (Ide.Editor.TextEditor editor, Result result)
+			static HslColor GetColor (Ide.Editor.TextEditor editor, Result result)
 			{
 				switch (result.Level) {
 				case DiagnosticSeverity.Hidden:
-					return SyntaxHighlightingService.GetColor (DefaultSourceEditorOptions.Instance.GetEditorTheme (), EditorThemeColors.Background).ToCairoColor ();
+					return SyntaxHighlightingService.GetColor (DefaultSourceEditorOptions.Instance.GetEditorTheme (), EditorThemeColors.Background);
 				case DiagnosticSeverity.Error:
-					return SyntaxHighlightingService.GetColor (DefaultSourceEditorOptions.Instance.GetEditorTheme (), EditorThemeColors.UnderlineError).ToCairoColor ();
+					return SyntaxHighlightingService.GetColor (DefaultSourceEditorOptions.Instance.GetEditorTheme (), EditorThemeColors.UnderlineError);
 				case DiagnosticSeverity.Warning:
-					return SyntaxHighlightingService.GetColor (DefaultSourceEditorOptions.Instance.GetEditorTheme (), EditorThemeColors.UnderlineWarning).ToCairoColor ();
+					return SyntaxHighlightingService.GetColor (DefaultSourceEditorOptions.Instance.GetEditorTheme (), EditorThemeColors.UnderlineWarning);
 				case DiagnosticSeverity.Info:
-					return SyntaxHighlightingService.GetColor (DefaultSourceEditorOptions.Instance.GetEditorTheme (), EditorThemeColors.UnderlineSuggestion).ToCairoColor ();
+					return SyntaxHighlightingService.GetColor (DefaultSourceEditorOptions.Instance.GetEditorTheme (), EditorThemeColors.UnderlineSuggestion);
 				default:
 					throw new System.ArgumentOutOfRangeException ();
 				}
@@ -403,7 +401,7 @@ namespace MonoDevelop.AnalysisCore.Gui
 							marker.IsVisible = currentResult.Underline;
 
 							if (currentResult.InspectionMark != IssueMarker.GrayOut) {
-								marker.Color = GetColor (editor, currentResult).ToHslColor ();
+								marker.Color = GetColor (editor, currentResult);
 								marker.IsVisible &= currentResult.Level != DiagnosticSeverity.Hidden;
 							}
 							editor.AddMarker (marker);

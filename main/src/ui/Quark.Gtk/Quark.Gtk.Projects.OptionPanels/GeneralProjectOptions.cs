@@ -42,11 +42,13 @@ namespace Quark.Gtk.Projects.OptionPanels
 
 	internal class GeneralProjectOptions : ItemOptionsPanel
 	{
+		OptionsDialog Dialog => (OptionsDialog)ParentDialog;
+
 		GeneralProjectOptionsWidget widget;
 
 		public override Control CreatePanelWidget()
 		{
-			return (widget = new GeneralProjectOptionsWidget (ConfiguredProject, ParentDialog)).ToControl ();
+			return (widget = new GeneralProjectOptionsWidget (ConfiguredProject, Dialog)).ToControl ();
 		}
 
 		public override void ApplyChanges()

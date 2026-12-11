@@ -1,0 +1,55 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!--
+    The GTK presentation of DesignerSupport (ADR 0030): property pad, toolbox and document outline. A separate add-in
+    that depends on Quark.Gtk, built into the add-in directory of MonoDevelop.DesignerSupport.
+  -->
+  <PropertyGroup>
+    <AssemblyName>MonoDevelop.DesignerSupport.Gtk</AssemblyName>
+    <RootNamespace>MonoDevelop.DesignerSupport</RootNamespace>
+    <AddinBuildDir>MonoDevelop.DesignerSupport</AddinBuildDir>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Compile Include="AddinInfo.cs" />
+    <Compile Include="AssemblyInfo.cs" />
+    <!-- Stetic output, frozen as hand-maintained GTK3 code (ADR 0011); gui.stetic is deleted. -->
+    <Compile Include="gtk-gui/generated.cs" />
+    <Compile Include="gtk-gui/MonoDevelop.DesignerSupport.Toolbox.ComponentSelectorDialog.cs" />
+    <Compile Include="MonoDevelop.DesignerSupport.Toolbox/ComponentSelectorDialog.cs" />
+    <Compile Include="MonoDevelop.DesignerSupport/PropertyPad.cs" />
+    <Compile Include="MonoDevelop.DesignerSupport/DesignerSupportService.cs" />
+    <Compile Include="MonoDevelop.DesignerSupport/ToolboxPad.cs" />
+    <Compile Include="MonoDevelop.DesignerSupport.Toolbox/IToolboxConsumer.cs" />
+    <Compile Include="MonoDevelop.DesignerSupport.Toolbox/ToolboxItemToolboxLoader.cs" />
+    <Compile Include="MonoDevelop.DesignerSupport/ToolboxService.cs" />
+    <Compile Include="MonoDevelop.DesignerSupport/RemoteDesignerProcess.cs" />
+    <Compile Include="MonoDevelop.DesignerSupport.Toolbox/ToolboxWidget.cs" />
+    <Compile Include="MonoDevelop.DesignerSupport/DocumentOutlinePad.cs" />
+    <Compile Include="MonoDevelop.DesignerSupport/IOutlinedDocument.cs" />
+    <Compile Include="MonoDevelop.DesignerSupport.Toolbox/CodeTemplateToolboxProvider.cs" />
+    <Compile Include="MonoDevelop.DesignerSupport.Toolbox/TemplateToolboxNode.cs" />
+    <Compile Include="MonoDevelop.DesignerSupport/PropertyPadVisitor.cs" />
+    <Compile Include="MonoDevelop.DesignerSupport.Toolbox/Toolbox.cs" />
+    <Compile Include="MonoDevelop.DesignerSupport.Toolbox/IToolboxProvider.cs" />
+    <Compile Include="MonoDevelop.DesignerSupport.Toolbox/IToolboxWidget.cs" />
+    <Compile Include="MonoDevelop.DesignerSupport.Toolbox/ToolboxExtensions.cs" />
+    <Compile Include="MonoDevelop.DesignerSupport/ICustomPropertyPadProvider.cs" />
+    <Compile Include="MonoDevelop.DesignerSupport/SelectItemsCommandHandler.cs" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <EmbeddedResource Include="MonoDevelop.DesignerSupport.Gtk.addin.xml" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="MonoDevelop.DesignerSupport.Tests" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="../../../core/MonoDevelop.Core/MonoDevelop.Core.csproj" Private="false" />
+    <ProjectReference Include="../../../core/MonoDevelop.Ide/MonoDevelop.Ide.csproj" Private="false" />
+    <ProjectReference Include="../../../ui/Quark.Gtk/Quark.Gtk.csproj" Private="false" />
+    <ProjectReference Include="../../../../vendor/xwt/Xwt/Xwt.csproj" Private="false" />
+    <ProjectReference Include="../MonoDevelop.DesignerSupport.csproj" Private="false" />
+  </ItemGroup>
+</Project>

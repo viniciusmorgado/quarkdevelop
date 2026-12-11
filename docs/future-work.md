@@ -30,6 +30,13 @@ tasks of the migration that were not done.
   that is not practical.
 - An ADR with the decision.
 
+## Quark.Modern parity with GTK
+
+- **Recorded:** 2026-12-09.
+- **Goal:** every feature of the GTK interface works in Modern, so that Modern can become the default.
+- **Plan:** [modern-parity-roadmap.md](modern-parity-roadmap.md), in phases from the editor foundation to the switch of
+  the default interface.
+
 ## MSBuild evaluation through `ProjectInstance`
 
 - **Recorded:** 2026-09-23 (ADR 0008, research D7), named here on 2026-09-25.

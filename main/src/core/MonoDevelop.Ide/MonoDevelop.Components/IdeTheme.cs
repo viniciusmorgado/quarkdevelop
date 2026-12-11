@@ -89,6 +89,11 @@ namespace MonoDevelop.Components
 			Xwt.Toolkit.CurrentEngine.Defaults.MessageDialog.QuestionIcon = ImageService.GetIcon ("gtk-dialog-question", StockIconSize.Dialog);
 			Xwt.Toolkit.CurrentEngine.Defaults.MessageDialog.ConfirmationIcon = ImageService.GetIcon ("gtk-dialog-question", StockIconSize.Dialog);
 
+			if (!UsesNativeXwtToolkit) {
+				Xwt.Toolkit.CurrentEngine.Defaults.FallbackLinkColor = Styles.LinkForegroundColor;
+				return;
+			}
+
 			if (Platform.IsMac && UserInterfaceTheme == Theme.Dark) {
 				// dark NSAppearance can not handle custom drawn images in dialogs
 				Xwt.Toolkit.NativeEngine.Defaults.MessageDialog.InformationIcon = ImageService.GetIcon ("gtk-dialog-info", StockIconSize.Dialog).ToBitmap (NativeTheme.Host.ScaleFactor);
@@ -107,5 +112,7 @@ namespace MonoDevelop.Components
 			Xwt.Toolkit.CurrentEngine.Defaults.FallbackLinkColor = Styles.LinkForegroundColor;
 			Xwt.Toolkit.NativeEngine.Defaults.FallbackLinkColor = Styles.LinkForegroundColor;
 		}
+
+		static bool UsesNativeXwtToolkit => Enum.IsDefined (Xwt.Toolkit.CurrentEngine.Type);
 	}
 }

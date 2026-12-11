@@ -1,0 +1,51 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!--
+    The GTK presentation of AspNetCore (ADR 0030): the run configuration editor, the publish commands and dialog and the
+    scaffolding wizard. A separate add-in that depends on Quark.Gtk, built into the add-in directory of
+    MonoDevelop.AspNetCore.
+  -->
+  <PropertyGroup>
+    <AssemblyName>MonoDevelop.AspNetCore.Gtk</AssemblyName>
+    <RootNamespace>MonoDevelop.AspNetCore</RootNamespace>
+    <AddinBuildDir>MonoDevelop.AspNetCore</AddinBuildDir>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Compile Include="Properties/AddinInfo.cs" />
+    <Compile Include="Properties/AssemblyInfo.cs" />
+    <Compile Include="MonoDevelop.AspNetCore/AspNetCoreRunConfigurationEditor.cs" />
+    <Compile Include="MonoDevelop.AspNetCore.Commands/PublishToFolderBaseCommandHandler.cs" />
+    <Compile Include="MonoDevelop.AspNetCore.Commands/PublishToFolderCommandHandler.cs" />
+    <Compile Include="MonoDevelop.AspNetCore.Commands/PublishToFolderProfilesCommandHandler.cs" />
+    <Compile Include="MonoDevelop.AspNetCore.Commands/ScaffoldCommandHandler.cs" />
+    <Compile Include="MonoDevelop.AspNetCore.Dialogs/PublishToFolderDialog.cs" />
+    <Compile Include="MonoDevelop.AspNetCore.Scaffolding/ScaffolderWizard.cs" />
+    <Compile Include="MonoDevelop.AspNetCore.Scaffolding/ScaffolderWizardPageBase.cs" />
+    <Compile Include="MonoDevelop.AspNetCore.Scaffolding/ScaffolderTemplateSelectPage.cs" />
+    <Compile Include="MonoDevelop.AspNetCore.Scaffolding/ScaffolderTemplateConfigurePage.cs" />
+    <Compile Include="MonoDevelop.AspNetCore.Scaffolding/ScaffolderDialogController.cs" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <EmbeddedResource Include="Properties/MonoDevelop.AspNetCore.Gtk.addin.xml" />
+    <EmbeddedResource Include="Resources/aspnet-wizard-page.png" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="MonoDevelop.AspNetCore.Tests" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="../../../core/MonoDevelop.Core/MonoDevelop.Core.csproj" Private="false" />
+    <ProjectReference Include="../../../core/MonoDevelop.Ide/MonoDevelop.Ide.csproj" Private="false" />
+    <ProjectReference Include="../../../ui/Quark.Gtk/Quark.Gtk.csproj" Private="false" />
+    <ProjectReference Include="../../MonoDevelop.DotNetCore/MonoDevelop.DotNetCore.csproj" Private="false" />
+    <ProjectReference Include="../../MonoDevelop.PackageManagement/MonoDevelop.PackageManagement.csproj" Private="false" />
+    <ProjectReference Include="../../../../vendor/xwt/Xwt/Xwt.csproj" Private="false" />
+    <ProjectReference Include="../MonoDevelop.AspNetCore.csproj" Private="false" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Mono.Addins" />
+  </ItemGroup>
+</Project>

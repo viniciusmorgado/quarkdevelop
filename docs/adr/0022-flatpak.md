@@ -114,8 +114,6 @@ Options 1 and A.
 
 ### Not included
 
-- netcoredbg: the IDE's netcoredbg engine is not in the build yet (T112); when it is, the adapter can
-  be added to the manifest as a pinned, checksummed archive source (as in the `Dockerfile`).
 - An external terminal for "Run in external console" (no host terminal in the sandbox).
 - Compiled translations (`main/po` is not compiled yet; the IDE runs in English).
 - Flathub submission: `flatpak-builder-lint` reports `finish-args-home-filesystem-access` (needs a
@@ -150,3 +148,9 @@ the `md-flatpak` volume. The test runs in its own D-Bus session (`dbus-run-sessi
 exported to the activation environment as before) and gives the app a home directory of its own. The host's flatpak
 installation, its session bus and the data of an installed IDE are never used. The release workflow is unchanged:
 it builds its own Flatpak image with `--security-opt unmask=/proc/*`.
+
+**Amendment (2026-12-09): netcoredbg.** The manifest has a `netcoredbg` module: the release pinned by
+`scripts/setup.cs` as a checksummed archive source per architecture (linux-amd64 for x86_64, linux-arm64 for
+aarch64), installed in `/app/lib/netcoredbg` and linked from `/app/bin/netcoredbg`. Its license is
+`LICENSES/netcoredbg-MIT.txt` ([ADR 0032](0032-debugger-presentations.md)). That archive is the build's only
+download; it is checked by SHA-256.

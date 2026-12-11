@@ -74,7 +74,9 @@
     <ProjectReference Include="../Ide.Tests/MonoDevelop.Ide.Tests.csproj" />
     <ProjectReference Include="../MonoDevelop.Refactoring.Tests/MonoDevelop.Refactoring.Tests.csproj" />
     <ProjectReference Include="../../src/addins/CSharpBinding/CSharpBinding.csproj" />
+    <ProjectReference Include="../../src/addins/CSharpBinding/Gtk/MonoDevelop.CSharpBinding.Gtk.csproj" />
     <ProjectReference Include="../../src/addins/MonoDevelop.Refactoring/MonoDevelop.Refactoring.csproj" />
+    <ProjectReference Include="../../src/addins/MonoDevelop.Refactoring/Gtk/MonoDevelop.Refactoring.Gtk.csproj" />
     <ProjectReference Include="../../src/addins/MonoDevelop.SourceEditor2/MonoDevelop.SourceEditor.csproj" />
     <ProjectReference Include="../../src/addins/MonoDevelop.Debugger/MonoDevelop.Debugger.csproj" />
     <ProjectReference Include="../../vendor/debugger-libs/Mono.Debugging/Mono.Debugging.csproj" />

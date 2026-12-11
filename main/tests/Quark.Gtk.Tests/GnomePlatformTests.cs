@@ -89,6 +89,25 @@ namespace Quark.Gtk.Tests
 		}
 
 		[Test]
+		public void GSettingsReturnsNullForASchemaThatIsNotInstalled ()
+		{
+			Assert.IsNull (MonoDevelop.Platform.Gio.GetGSettingsString ("io.github.viniciusmorgado.QuarkDevelop.NotInstalled", "monospace-font-name"));
+		}
+
+		[Test]
+		public void GSettingsReturnsNullForAKeyThatIsNotInTheSchema ()
+		{
+			Assume.That (MonoDevelop.Platform.Gio.GetGSettingsString ("org.gnome.desktop.interface", "monospace-font-name"), Is.Not.Null);
+			Assert.IsNull (MonoDevelop.Platform.Gio.GetGSettingsString ("org.gnome.desktop.interface", "no-such-key"));
+		}
+
+		[Test]
+		public void DefaultMonospaceFontIsNeverEmpty ()
+		{
+			Assert.IsNotEmpty (new TestPlatform ().DefaultMonospaceFont);
+		}
+
+		[Test]
 		public void ShowUrlRunsXdgOpen ()
 		{
 			var dir = Path.Combine (Path.GetTempPath (), "md-xdg-open-" + Guid.NewGuid ().ToString ("N"));

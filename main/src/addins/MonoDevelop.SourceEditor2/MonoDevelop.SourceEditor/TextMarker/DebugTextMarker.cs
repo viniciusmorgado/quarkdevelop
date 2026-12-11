@@ -247,8 +247,8 @@ namespace MonoDevelop.SourceEditor
 
 	class BreakpointTextMarker : DebugMarkerPair
 	{
-		static readonly Image breakpoint = Image.FromResource (typeof (BreakpointPad), "gutter-breakpoint-15.png");
-		static readonly Image tracepoint = Image.FromResource (typeof (BreakpointPad), "gutter-tracepoint-15.png");
+		static readonly Image breakpoint = Image.FromResource (typeof (DebuggingService), "gutter-breakpoint-15.png");
+		static readonly Image tracepoint = Image.FromResource (typeof (DebuggingService), "gutter-tracepoint-15.png");
 
 		public BreakpointTextMarker (MonoTextEditor editor, int offset, int length, bool isTracepoint)
 		{
@@ -260,8 +260,8 @@ namespace MonoDevelop.SourceEditor
 
 	class DisabledBreakpointTextMarker : DebugMarkerPair
 	{
-		static readonly Image breakpoint = Image.FromResource (typeof (BreakpointPad), "gutter-breakpoint-disabled-15.png");
-		static readonly Image tracepoint = Image.FromResource (typeof (BreakpointPad), "gutter-tracepoint-disabled-15.png");
+		static readonly Image breakpoint = Image.FromResource (typeof (DebuggingService), "gutter-breakpoint-disabled-15.png");
+		static readonly Image tracepoint = Image.FromResource (typeof (DebuggingService), "gutter-tracepoint-disabled-15.png");
 
 		public DisabledBreakpointTextMarker (MonoTextEditor editor, int offset, int length, bool isTracepoint)
 		{
@@ -272,8 +272,8 @@ namespace MonoDevelop.SourceEditor
 
 	class InvalidBreakpointTextMarker : DebugMarkerPair
 	{
-		static readonly Image breakpoint = Image.FromResource (typeof (BreakpointPad), "gutter-breakpoint-invalid-15.png");
-		static readonly Image tracepoint = Image.FromResource (typeof (BreakpointPad), "gutter-tracepoint-invalid-15.png");
+		static readonly Image breakpoint = Image.FromResource (typeof (DebuggingService), "gutter-breakpoint-invalid-15.png");
+		static readonly Image tracepoint = Image.FromResource (typeof (DebuggingService), "gutter-tracepoint-invalid-15.png");
 
 		public InvalidBreakpointTextMarker (MonoTextEditor editor, int offset, int length, bool isTracepoint)
 		{
@@ -284,7 +284,7 @@ namespace MonoDevelop.SourceEditor
 
 	class DebugStackLineTextMarker : DebugMarkerPair
 	{
-		static readonly Image stackLine = Image.FromResource (typeof (BreakpointPad), "gutter-stack-15.png");
+		static readonly Image stackLine = Image.FromResource (typeof (DebuggingService), "gutter-stack-15.png");
 
 		public DebugStackLineTextMarker (MonoTextEditor editor, int offset, int length)
 		{
@@ -295,7 +295,7 @@ namespace MonoDevelop.SourceEditor
 
 	class CurrentDebugLineTextMarker : DebugMarkerPair, ICurrentDebugLineTextMarker
 	{
-		internal static readonly Image currentLine = Image.FromResource (typeof (BreakpointPad), "gutter-execution-15.png");
+		internal static readonly Image currentLine = Image.FromResource (typeof (DebuggingService), "gutter-execution-15.png");
 
 		public CurrentDebugLineTextMarker (MonoTextEditor editor, int offset, int length)
 		{

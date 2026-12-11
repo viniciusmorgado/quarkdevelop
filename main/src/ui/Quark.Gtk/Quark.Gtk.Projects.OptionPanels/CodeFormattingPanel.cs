@@ -31,7 +31,6 @@ using Mono.Addins;
 using MonoDevelop.Ide.Gui.Dialogs;
 using Quark.Gtk.Gui.Dialogs;
 using MonoDevelop.Ide.Extensions;
-using Quark.Gtk.Extensions;
 using MonoDevelop.Projects;
 using MonoDevelop.Core;
 using MonoDevelop.Projects.Policies;
@@ -47,6 +46,8 @@ namespace Quark.Gtk.Projects.OptionPanels
 
 	class CodeFormattingPanel: OptionsPanel
 	{
+		OptionsDialog Dialog => (OptionsDialog)ParentDialog;
+
 		PolicyContainer policyContainer;
 		PolicyContainer defaultPolicyContainer;
 		Dictionary<string,MimeTypePanelData> typeSections = new Dictionary<string, MimeTypePanelData> ();
@@ -55,7 +56,7 @@ namespace Quark.Gtk.Projects.OptionPanels
 		bool internalPolicyUpdate;
 		CodeFormattingPanelWidget widget;
 		
-		public override void Initialize (Quark.Gtk.Gui.Dialogs.OptionsDialog dialog, object dataObject)
+		public override void Initialize (MonoDevelop.Ide.Gui.Dialogs.IOptionsDialog dialog, object dataObject)
 		{
 			base.Initialize (dialog, dataObject);
 			
@@ -136,7 +137,7 @@ namespace Quark.Gtk.Projects.OptionPanels
 			sec.Label = data.TypeDescription;
 			LoadPolicyTypeData (data, mt, chain);
 			typeSections [mt] = data;
-			ParentDialog.AddChildSection (this, sec, data);
+			Dialog.AddChildSection (this, sec, data);
 			return data;
 		}
 		
@@ -144,7 +145,7 @@ namespace Quark.Gtk.Projects.OptionPanels
 		{
 			MimeTypePanelData data = typeSections [mt];
 			typeSections.Remove (mt);
-			ParentDialog.RemoveSection (data.Section);
+			Dialog.RemoveSection (data.Section);
 		}
 		
 		internal MimeTypePanelData AddGlobalMimeType (string mt)
@@ -199,7 +200,7 @@ namespace Quark.Gtk.Projects.OptionPanels
 		
 		public override Control CreatePanelWidget ()
 		{
-			return (widget = new CodeFormattingPanelWidget (this, ParentDialog)).ToControl ();
+			return (widget = new CodeFormattingPanelWidget (this, Dialog)).ToControl ();
 		}
 		
 		public override void ApplyChanges ()

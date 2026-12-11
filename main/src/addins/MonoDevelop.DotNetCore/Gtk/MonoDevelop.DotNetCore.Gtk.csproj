@@ -1,0 +1,54 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!--
+    The GTK presentation of DotNetCore (ADR 0030): the .NET Core options panels, the SDK location panel, the run
+    configuration editor and the project migration command. A separate add-in that depends on Quark.Gtk, built into
+    the add-in directory of MonoDevelop.DotNetCore.
+  -->
+  <PropertyGroup>
+    <AssemblyName>MonoDevelop.DotNetCore.Gtk</AssemblyName>
+    <RootNamespace>MonoDevelop.DotNetCore</RootNamespace>
+    <AddinBuildDir>MonoDevelop.DotNetCore</AddinBuildDir>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Compile Include="Properties/AssemblyInfo.cs" />
+    <Compile Include="Properties/AddinInfo.cs" />
+    <Compile Include="MonoDevelop.DotNetCore/DotNetCoreRuntimeOptionsPanel.cs" />
+    <Compile Include="MonoDevelop.DotNetCore.Gui/DotNetCoreRuntimeOptionsPanelWidget.cs" />
+    <Compile Include="MonoDevelop.DotNetCore.Gui/DotNetCoreRuntimeOptionsPanelWidget.Gui.cs" />
+    <Compile Include="MonoDevelop.DotNetCore/DummyMSBuildOptionsPanel.cs" />
+    <Compile Include="MonoDevelop.DotNetCore/DotNetMigrate.cs" />
+    <Compile Include="MonoDevelop.DotNetCore/DotNetCoreRunConfigurationEditor.cs" />
+    <Compile Include="MonoDevelop.DotNetCore.Gui/DotNetCoreSdkLocationPanel.cs" />
+    <Compile Include="MonoDevelop.DotNetCore.Gui/DotNetCoreSdkLocationWidget.cs" />
+    <Compile Include="MonoDevelop.DotNetCore.Gui/DotNetCoreSdkLocationWidget.UI.cs" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <EmbeddedResource Include="Properties/MonoDevelop.DotNetCore.Gtk.addin.xml" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="MonoDevelop.DotNetCore.Tests" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!--
+      The debugger add-ins are add-in dependencies (the .NET debugger engine, netcoredbg, is T112); the add-in does not
+      register a debugger engine yet.
+    -->
+    <ProjectReference Include="../../../core/MonoDevelop.Core/MonoDevelop.Core.csproj" Private="false" />
+    <ProjectReference Include="../../../core/MonoDevelop.Ide/MonoDevelop.Ide.csproj" Private="false" />
+    <ProjectReference Include="../../../ui/Quark.Gtk/Quark.Gtk.csproj" Private="false" />
+    <ProjectReference Include="../../MonoDevelop.Debugger/MonoDevelop.Debugger.csproj" Private="false" />
+    <ProjectReference Include="../../../../vendor/debugger-libs/Mono.Debugging/Mono.Debugging.csproj" Private="false" />
+    <ProjectReference Include="../../MonoDevelop.Debugger.VSCodeDebugProtocol/MonoDevelop.Debugger.VsCodeDebugProtocol/MonoDevelop.Debugger.VsCodeDebugProtocol.csproj" Private="false" />
+    <ProjectReference Include="../../MonoDevelop.PackageManagement/MonoDevelop.PackageManagement.csproj" Private="false" />
+    <ProjectReference Include="../../../../vendor/xwt/Xwt/Xwt.csproj" Private="false" />
+    <ProjectReference Include="../MonoDevelop.DotNetCore.csproj" Private="false" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Mono.Addins" />
+  </ItemGroup>
+</Project>

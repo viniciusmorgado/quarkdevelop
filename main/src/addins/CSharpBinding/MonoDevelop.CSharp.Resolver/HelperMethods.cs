@@ -42,7 +42,6 @@ using MonoDevelop.Ide.CodeCompletion;
 using MonoDevelop.Refactoring;
 using MonoDevelop.CSharp.Parser;
 using MonoDevelop.Core.Text;
-using Quark.Gtk.Components.PropertyGrid.PropertyEditors;
 using MonoDevelop.Ide.Editor;
 using Microsoft.CodeAnalysis.Options;
 using Roslyn.Utilities;

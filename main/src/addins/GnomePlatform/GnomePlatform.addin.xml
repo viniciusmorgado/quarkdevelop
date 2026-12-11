@@ -1,7 +1,10 @@
 <ExtensionModel>
 
+	<!-- GIO and GSettings exist on Linux only; elsewhere the Ide falls back to DefaultPlatformService. -->
 	<Extension path = "/MonoDevelop/Core/PlatformService">
-		<Class class = "MonoDevelop.Platform.GnomePlatform"/>
+		<Condition id = "Platform" value = "linux">
+			<Class class = "MonoDevelop.Platform.GnomePlatform"/>
+		</Condition>
 	</Extension>
 	
 </ExtensionModel>

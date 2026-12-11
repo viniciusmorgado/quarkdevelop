@@ -69,21 +69,6 @@ namespace MonoDevelop.CodeActions
 
 		public bool FloatingWidgetShown { get; internal set; }
 
-		internal SourceEditor.SmartTagSeverity GetSmartTagSeverity ()
-		{
-			var result = SourceEditor.SmartTagSeverity.OnlyActions;
-			foreach (var fix in CodeFixActions) {
-				foreach (var codeFix in fix.Fixes) {
-					var severity = codeFix.Diagnostics [0].Severity;
-					if (severity == DiagnosticSeverity.Error) {
-						return SourceEditor.SmartTagSeverity.ErrorFixes;
-					}
-					result = SourceEditor.SmartTagSeverity.Fixes;
-				}
-			}
-
-			return result;
-		}
 
 		internal CodeActionContainer (ImmutableArray<CodeFixCollection> codeDiagnosticActions, ImmutableArray<CodeRefactoring> codeRefactoringActions)
 		{

@@ -87,7 +87,7 @@ namespace MonoDevelop.SourceEditor
 		DebugMarkerPair debugStackLineMarker;
 		BreakpointStore breakpoints;
 		DebugIconMarker hoverDebugLineMarker;
-		static readonly Xwt.Drawing.Image hoverBreakpointIcon = Xwt.Drawing.Image.FromResource (typeof (BreakpointPad), "gutter-breakpoint-disabled-15.png");
+		static readonly Xwt.Drawing.Image hoverBreakpointIcon = Xwt.Drawing.Image.FromResource (typeof (DebuggingService), "gutter-breakpoint-disabled-15.png");
 		List<DebugMarkerPair> breakpointSegments = new List<DebugMarkerPair> ();
 		List<PinnedWatchInfo> pinnedWatches = new List<PinnedWatchInfo> ();
 		bool writeAllowed;
@@ -3046,14 +3046,14 @@ namespace MonoDevelop.SourceEditor
 					var wrapper = p as TooltipProviderWrapper;
 					if (wrapper == null)
 						continue;
-					yield return wrapper.OriginalProvider;
+					yield return Quark.Gtk.Editor.TooltipItemAdapter.Unwrap (wrapper.OriginalProvider);
 				}
 			}
 		}
 
 		void ITextEditorImpl.AddTooltipProvider (ITooltipProvider provider)
 		{
-			TextEditor.AddTooltipProvider (new TooltipProviderWrapper ((Quark.Gtk.Editor.TooltipProvider)provider));
+			TextEditor.AddTooltipProvider (new TooltipProviderWrapper (Quark.Gtk.Editor.TooltipItemAdapter.For (provider)));
 		}
 
 		void ITextEditorImpl.RemoveTooltipProvider (ITooltipProvider provider)
@@ -3062,7 +3062,7 @@ namespace MonoDevelop.SourceEditor
 				var wrapper = p as TooltipProviderWrapper;
 				if (wrapper == null)
 					continue;
-				if (wrapper.OriginalProvider == provider) {
+				if (Quark.Gtk.Editor.TooltipItemAdapter.Unwrap (wrapper.OriginalProvider) == provider) {
 					TextEditor.RemoveTooltipProvider (p);
 					return;
 				}

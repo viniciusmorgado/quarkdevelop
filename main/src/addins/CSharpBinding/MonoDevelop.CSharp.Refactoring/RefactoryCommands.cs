@@ -140,8 +140,6 @@ namespace MonoDevelop.CSharp.Refactoring
 				return;
 			var info = await RefactoringSymbolInfo.GetSymbolInfoAsync (doc.DocumentContext, doc.Editor, cancelToken);
 
-			var ext = doc.GetContent<CodeActionEditorExtension> ();
-
 			bool canRename = RenameHandler.CanRename (info.Symbol ?? info.DeclaredSymbol);
 			if (canRename) {
 				ainfo.Add (IdeApp.CommandService.GetCommandInfo (MonoDevelop.Ide.Commands.EditCommands.Rename), new Action (async delegate {

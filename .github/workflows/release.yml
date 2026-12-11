@@ -4,8 +4,8 @@ name: release
 # script or support file of the repository, only the code it builds and the icons in assets/icons. The version comes
 # from the newest v* tag and the commit subjects since it: "BREAKING CHANGE:" -> major, "feat" -> minor, anything else
 # -> patch. A merge that changes nothing that goes into the Flatpak releases nothing. The gate is the ci workflow; the
-# package job builds the Flatpak, its checksum and SBOM; the publish job, the only one allowed to write, creates the
-# tag and the GitHub release together, then fast-forwards develop to main.
+# package job builds the two Flatpaks (GTK Legacy and Modern, ADR 0031), their checksums and the SBOM; the publish job,
+# the only one allowed to write, creates the tag and the GitHub release together, then fast-forwards develop to main.
 
 on:
   push:
@@ -92,8 +92,9 @@ jobs:
           key: nuget-${{ runner.os }}-${{ hashFiles('**/packages.lock.json', 'main/Directory.Packages.props', 'global.json') }}
           restore-keys: nuget-${{ runner.os }}-
 
-      # The Flatpak files are written here on every release, from the heredocs below: the packaging container,
-      # the manifest, desktop entry, AppStream metadata, MIME types and launcher. The icons come from assets/icons.
+      # The Flatpak files are written here on every release, from the heredocs below: the packaging container, the
+      # payload filter and, for each edition (ADR 0031), the manifest, desktop entry, AppStream metadata, MIME types and
+      # launcher, rendered from one template each. The icons come from assets/icons.
       - name: Flatpak files
         run: |
           dir=out/flatpak-files
@@ -133,16 +134,16 @@ jobs:
           WORKDIR /src
           EOF
 
-          cat > "$dir/io.github.viniciusmorgado.MonoDevelop.yml" <<'EOF'
-          # Flatpak manifest of MonoDevelop for Linux (ADR 0022).
+          cat > "$dir/edition.yml.in" <<'EOF'
+          # Flatpak manifest of the @EDITION_NAME@ edition of QuarkDevelop for Linux (ADR 0022, ADR 0031).
           #
-          # A "binary" manifest: the IDE is built beforehand by the release workflow (Release -> main/build) and
-          # copied in as a directory source, so
-          # flatpak-builder never needs network access or a NuGet restore. The .NET 10 SDK of the
-          # org.freedesktop.Sdk.Extension.dotnet10 extension is copied into /app/lib/dotnet: it runs the IDE and
-          # builds user projects (MSBuild and NuGet are loaded from it, ADR 0008 and ADR 0020).
+          # A "binary" manifest: the IDE is built beforehand by the release workflow (Release -> main/build), pruned to
+          # the edition's payload (out/payload-@EDITION@) and copied in as a directory source, so
+          # flatpak-builder needs no NuGet restore; its only download is the pinned, checksummed netcoredbg archive.
+          # The .NET 10 SDK of the org.freedesktop.Sdk.Extension.dotnet10 extension is copied into /app/lib/dotnet: it
+          # runs the IDE and builds user projects (MSBuild and NuGet are loaded from it, ADR 0008 and ADR 0020).
 
-          id: io.github.viniciusmorgado.MonoDevelop
+          id: @APP_ID@
           runtime: org.gnome.Platform
           runtime-version: '51'
           sdk: org.gnome.Sdk
@@ -154,8 +155,7 @@ jobs:
             # NuGet feeds, package downloads, `dotnet new`/workload installs
             - --share=network
             - --share=ipc
-            - --socket=wayland
-            - --socket=fallback-x11
+            - @DISPLAY_SOCKETS@
             - --device=dri
             # Projects live anywhere in the home directory; ~/.nuget and ~/.dotnet are shared with a host SDK.
             - --filesystem=home
@@ -185,15 +185,32 @@ jobs:
                     touch "/app/lib/dotnet/metadata/workloads/$band/userlocal"
                   done
 
+            # netcoredbg, the debug adapter of the IDE (ADR 0016, ADR 0032), pinned like scripts/setup.cs:
+            # /app/bin is on the PATH, where NetCoreDbgLocator finds it.
+            - name: netcoredbg
+              buildsystem: simple
+              sources:
+                - type: archive
+                  url: https://github.com/Samsung/netcoredbg/releases/download/3.2.0-1092/netcoredbg-linux-amd64.tar.gz
+                  sha256: 080eb3b2d2152465f599d3b33d1ee6e747794e11cc0a3773ec689f5e5f2c5afa
+                  only-arches:
+                    - x86_64
+                - type: archive
+                  url: https://github.com/Samsung/netcoredbg/releases/download/3.2.0-1092/netcoredbg-linux-arm64.tar.gz
+                  sha256: 065ff49badec8a695dbea2de6ab6a330c774a191e426a217ab8cc05250627ccb
+                  only-arches:
+                    - aarch64
+              build-commands:
+                - mkdir -p /app/lib/netcoredbg /app/bin
+                - cp -a . /app/lib/netcoredbg/
+                - ln -s ../lib/netcoredbg/netcoredbg /app/bin/netcoredbg
+
             - name: monodevelop
               buildsystem: simple
               sources:
                 - type: dir
-                  path: ../../main/build
+                  path: ../payload-@EDITION@
                   dest: build
-                  skip:
-                    - tests
-                    - samples
                 - type: dir
                   path: ../../assets/icons
                   dest: icons
@@ -203,13 +220,13 @@ jobs:
                   path: ../../LICENSES
                   dest: LICENSES
                 - type: file
-                  path: monodevelop.sh
+                  path: monodevelop-@EDITION@.sh
                 - type: file
-                  path: io.github.viniciusmorgado.MonoDevelop.desktop
+                  path: @APP_ID@.desktop
                 - type: file
-                  path: io.github.viniciusmorgado.MonoDevelop.metainfo.xml
+                  path: @APP_ID@.metainfo.xml
                 - type: file
-                  path: io.github.viniciusmorgado.MonoDevelop.xml
+                  path: @APP_ID@.xml
               build-commands:
                 - mkdir -p /app/lib/monodevelop
                 - cp -a build/bin build/AddIns build/data build/locale /app/lib/monodevelop/
@@ -225,24 +242,24 @@ jobs:
                       *) rm -rf "$dir" ;;
                     esac
                   done
-                - install -Dm755 monodevelop.sh /app/bin/monodevelop
+                - install -Dm755 monodevelop-@EDITION@.sh /app/bin/monodevelop
                 - ln -s monodevelop /app/bin/mdtool
-                - install -Dm644 io.github.viniciusmorgado.MonoDevelop.desktop -t /app/share/applications
-                - install -Dm644 io.github.viniciusmorgado.MonoDevelop.metainfo.xml -t /app/share/metainfo
-                - install -Dm644 io.github.viniciusmorgado.MonoDevelop.xml -t /app/share/mime/packages
-                - install -Dm644 LICENSE LICENSES/* -t /app/share/licenses/io.github.viniciusmorgado.MonoDevelop
+                - install -Dm644 @APP_ID@.desktop -t /app/share/applications
+                - install -Dm644 @APP_ID@.metainfo.xml -t /app/share/metainfo
+                - install -Dm644 @APP_ID@.xml -t /app/share/mime/packages
+                - install -Dm644 LICENSE LICENSES/* -t /app/share/licenses/@APP_ID@
                 # The QuarkDevelop logo (assets/quark_logo.png) scaled to the hicolor PNG sizes.
                 - |
                   for size in 16 22 24 32 48 64 128 256 512; do
                     install -Dm644 "icons/quarkdevelop-$size.png" \
-                      "/app/share/icons/hicolor/${size}x${size}/apps/io.github.viniciusmorgado.MonoDevelop.png"
+                      "/app/share/icons/hicolor/${size}x${size}/apps/@APP_ID@.png"
                   done
           EOF
 
-          cat > "$dir/io.github.viniciusmorgado.MonoDevelop.desktop" <<'EOF'
+          cat > "$dir/edition.desktop.in" <<'EOF'
           [Desktop Entry]
           Type=Application
-          Name=QuarkDevelop
+          Name=QuarkDevelop @EDITION_NAME@
           GenericName=Integrated Development Environment
           GenericName[ja]=統合開発環境
           GenericName[ru]=Интегрированная среда разработки
@@ -252,22 +269,22 @@ jobs:
           Keywords=C#;CSharp;.NET;dotnet;IDE;
           Exec=monodevelop %F
           TryExec=monodevelop
-          Icon=io.github.viniciusmorgado.MonoDevelop
+          Icon=@APP_ID@
           StartupNotify=true
           Terminal=false
           MimeType=text/x-csharp;application/x-sln;application/x-csproj;
-          Categories=Development;IDE;GTK;
+          Categories=@CATEGORIES@
           EOF
 
-          cat > "$dir/io.github.viniciusmorgado.MonoDevelop.metainfo.xml" <<'EOF'
+          cat > "$dir/edition.metainfo.xml.in" <<'EOF'
           <?xml version="1.0" encoding="UTF-8"?>
-          <!-- AppStream metadata of the Flatpak (ADR 0022). -->
+          <!-- AppStream metadata of the @EDITION_NAME@ Flatpak (ADR 0022, ADR 0031). -->
           <component type="desktop-application">
-            <id>io.github.viniciusmorgado.MonoDevelop</id>
+            <id>@APP_ID@</id>
             <metadata_license>CC0-1.0</metadata_license>
             <project_license>MIT AND LGPL-2.1-or-later AND GPL-2.0-or-later AND Apache-2.0</project_license>
 
-            <name>QuarkDevelop</name>
+            <name>QuarkDevelop @EDITION_NAME@</name>
             <summary>Integrated development environment for C# and .NET</summary>
             <developer id="io.github.viniciusmorgado">
               <name>Vinicius Donatto Morgado</name>
@@ -275,19 +292,14 @@ jobs:
 
             <description>
               <p>
-                QuarkDevelop is an integrated development environment for C# and .NET. This edition runs on
-                .NET 10 with a GTK 3 user interface and is made for Linux.
+                QuarkDevelop is an integrated development environment for C# and .NET. @DESCRIPTION@
               </p>
               <ul>
-                <li>C# editor with code completion, navigation and refactoring</li>
-                <li>Build and run SDK-style .NET projects and solutions with the bundled .NET 10 SDK</li>
-                <li>NuGet package management</li>
-                <li>Git status, diff and history</li>
-                <li>Unit test runner</li>
+                @FEATURES@
               </ul>
             </description>
 
-            <launchable type="desktop-id">io.github.viniciusmorgado.MonoDevelop.desktop</launchable>
+            <launchable type="desktop-id">@APP_ID@.desktop</launchable>
 
             <url type="homepage">https://github.com/viniciusmorgado/quarkdevelop</url>
             <url type="bugtracker">https://github.com/viniciusmorgado/quarkdevelop/issues</url>
@@ -296,11 +308,11 @@ jobs:
             <screenshots>
               <screenshot type="default">
                 <caption>A C# solution open in the editor</caption>
-                <image>https://raw.githubusercontent.com/viniciusmorgado/quarkdevelop/main/assets/screenshots/theme-light.png</image>
+                <image>https://raw.githubusercontent.com/viniciusmorgado/quarkdevelop/main/assets/screenshots/@SCREENSHOTS@-light.png</image>
               </screenshot>
               <screenshot>
                 <caption>The dark theme</caption>
-                <image>https://raw.githubusercontent.com/viniciusmorgado/quarkdevelop/main/assets/screenshots/theme-dark.png</image>
+                <image>https://raw.githubusercontent.com/viniciusmorgado/quarkdevelop/main/assets/screenshots/@SCREENSHOTS@-dark.png</image>
               </screenshot>
             </screenshots>
 
@@ -334,7 +346,7 @@ jobs:
           </component>
           EOF
 
-          cat > "$dir/io.github.viniciusmorgado.MonoDevelop.xml" <<'EOF'
+          cat > "$dir/mime.xml" <<'EOF'
           <?xml version="1.0" encoding="UTF-8"?>
           <!-- MIME types the Linux build opens (ADR 0022). text/x-csharp comes
                from shared-mime-info; legacy MonoDevelop/SharpDevelop, VB.NET and ASP.NET Web Forms types are
@@ -353,11 +365,12 @@ jobs:
           </mime-info>
           EOF
 
-          cat > "$dir/monodevelop.sh" <<'EOF'
+          cat > "$dir/monodevelop.sh.in" <<'EOF'
           #!/bin/sh
-          # Flatpak launcher, installed as /app/bin/monodevelop (ADR 0022). The IDE runs on the .NET 10 SDK
-          # bundled in /app/lib/dotnet, which also builds user projects (MSBuild, NuGet: ADR 0008, ADR 0020).
-          # `flatpak run --command=mdtool io.github.viniciusmorgado.MonoDevelop` runs the command-line tool.
+          # Flatpak launcher of the @EDITION_NAME@ edition, installed as /app/bin/monodevelop (ADR 0022, ADR 0031). The
+          # IDE runs on the .NET 10 SDK bundled in /app/lib/dotnet, which also builds user projects (MSBuild, NuGet:
+          # ADR 0008, ADR 0020).
+          # `flatpak run --command=mdtool @APP_ID@` runs the command-line tool.
           set -eu
 
           tool=MonoDevelop
@@ -369,12 +382,289 @@ jobs:
           export DOTNET_CLI_TELEMETRY_OPTOUT="${DOTNET_CLI_TELEMETRY_OPTOUT:-1}"
           export DOTNET_NOLOGO="${DOTNET_NOLOGO:-1}"
           export MONODEVELOP_LOCALE_PATH="${MONODEVELOP_LOCALE_PATH:-/app/lib/monodevelop/locale}"
+          # The payload carries one presentation only: the edition's.
+          export QUARK_UI=@EDITION@
           # .NET global tools (`dotnet tool install -g`) and user-local workloads live in the home directory.
           export PATH="/app/lib/dotnet:$PATH:${HOME}/.dotnet/tools"
 
           exec /app/lib/dotnet/dotnet "/app/lib/monodevelop/bin/$tool.dll" "$@"
           EOF
-          chmod 755 "$dir/monodevelop.sh"
+
+          # The payload of an edition: a copy of main/build pruned to that edition's presentation (ADR 0031).
+          cat > "$dir/payload.cs" <<'EOF'
+          // Prunes a copy of main/build to the payload of one Flatpak edition (ADR 0031).
+          // Usage: dotnet payload.cs -- <directory> gtk|modern
+          //   gtk     removes the Modern presentation (Quark.Modern) and what only it uses (Avalonia, Skia, TextMate)
+          //   modern  removes the GTK presentation (Quark.Gtk, GTK#, Xwt.Gtk3, Mono.Addins.GuiGtk3), the add-ins that need it and
+          //           what only they use
+          // An assembly goes when it is one of the edition's roots or references one, except the launcher (MonoDevelop.dll),
+          // which starts either presentation, and so does an add-in that depends on an add-in that goes. A package goes when the deps.json files of the assemblies that stay no longer reach
+          // it, with its native libraries. An add-in directory goes when none of its add-in assemblies stays. Fails when a root is
+          // still there afterwards.
+
+          using System.Reflection.Metadata;
+          using System.Reflection.PortableExecutable;
+          using System.Text.Json.Nodes;
+          using System.Xml.Linq;
+
+          if (args.Length != 2 || args[1] is not ("gtk" or "modern")) {
+          	Console.Error.WriteLine ("usage: dotnet payload.cs -- <directory> gtk|modern");
+          	return 2;
+          }
+          var root = Path.GetFullPath (args[0]);
+          var edition = args[1];
+          string[] gtkRoots = ["GtkSharp", "GdkSharp", "GLibSharp", "GioSharp", "PangoSharp", "CairoSharp", "AtkSharp", "Xwt.Gtk3", "Mono.Addins.GuiGtk3", "Quark.Gtk"];
+          string[] modernRoots = ["Quark.Modern"];
+          var roots = new HashSet<string> (edition == "modern" ? gtkRoots : modernRoots, StringComparer.OrdinalIgnoreCase);
+          const string launcher = "MonoDevelop";
+
+          var assemblies = Directory.EnumerateFiles (root, "*.dll", SearchOption.AllDirectories)
+          	.Where (file => !file.EndsWith (".resources.dll", StringComparison.OrdinalIgnoreCase))
+          	.Select (Read)
+          	.OfType<Assembly> ()
+          	.ToList ();
+          var byName = assemblies.GroupBy (a => a.Name, StringComparer.OrdinalIgnoreCase).ToDictionary (g => g.Key, g => g.ToList (), StringComparer.OrdinalIgnoreCase);
+
+          var removed = new HashSet<string> (roots, StringComparer.OrdinalIgnoreCase);
+          var removedAddIns = new HashSet<string> (StringComparer.OrdinalIgnoreCase);
+          for (var changed = true; changed;) {
+          	changed = false;
+          	foreach (var assembly in assemblies) {
+          		if (assembly.Name.Equals (launcher, StringComparison.OrdinalIgnoreCase))
+          			continue;
+          		if (!removed.Contains (assembly.Name) && (assembly.References.Any (removed.Contains) || assembly.AddInDependencies.Any (removedAddIns.Contains)))
+          			changed |= removed.Add (assembly.Name);
+          		if (removed.Contains (assembly.Name) && assembly.AddInId != null)
+          			changed |= removedAddIns.Add (assembly.AddInId);
+          	}
+          }
+
+          var deletions = new HashSet<string> (StringComparer.Ordinal);
+          foreach (var assembly in assemblies.Where (a => removed.Contains (a.Name)))
+          	DeleteAssembly (assembly.Path);
+
+          var reachable = new HashSet<string> (StringComparer.Ordinal);
+          var listed = new HashSet<string> (StringComparer.Ordinal);
+          foreach (var deps in Directory.EnumerateFiles (root, "*.deps.json", SearchOption.AllDirectories)) {
+          	var owner = Path.GetFileName (deps)[..^".deps.json".Length];
+          	var directory = Path.GetDirectoryName (deps)!;
+          	var document = JsonNode.Parse (File.ReadAllText (deps))!;
+          	var target = document["targets"]!.AsObject ().First ().Value!.AsObject ();
+          	foreach (var (_, library) in target)
+          		foreach (var asset in Assets (library!.AsObject ()))
+          			listed.Add (Path.Combine (directory, asset));
+          	if (removed.Contains (owner))
+          		continue;
+          	var start = target.FirstOrDefault (entry => entry.Key.Split ('/')[0].Equals (owner, StringComparison.OrdinalIgnoreCase));
+          	if (start.Value == null) {
+          		foreach (var (_, library) in target)
+          			foreach (var asset in Assets (library!.AsObject ()))
+          				reachable.Add (Path.Combine (directory, asset));
+          		continue;
+          	}
+          	var pending = new Stack<string> ([start.Key]);
+          	var seen = new HashSet<string> (StringComparer.OrdinalIgnoreCase);
+          	while (pending.Count > 0) {
+          		var key = pending.Pop ();
+          		if (!seen.Add (key) || target[key] is not JsonObject library)
+          			continue;
+          		var name = key.Split ('/')[0];
+          		if (removed.Contains (name) || RuntimeNames (library).Any () && RuntimeNames (library).All (removed.Contains))
+          			continue;
+          		foreach (var asset in Assets (library))
+          			reachable.Add (Path.Combine (directory, asset));
+          		foreach (var (dependency, version) in library["dependencies"]?.AsObject () ?? [])
+          			pending.Push (dependency + "/" + version);
+          	}
+          }
+          foreach (var file in listed.Where (file => !reachable.Contains (file) && File.Exists (file)))
+          	DeleteAssembly (file);
+
+          if (edition == "modern")
+          	foreach (var file in Directory.EnumerateFiles (Path.Combine (root, "bin"), "gtkrc*"))
+          		Delete (file);
+
+          var addIns = Path.Combine (root, "AddIns");
+          if (Directory.Exists (addIns))
+          	foreach (var directory in AddInDirectories (addIns)) {
+          		var addInAssemblies = assemblies.Where (a => a.IsAddIn && Path.GetDirectoryName (a.Path) == directory).ToList ();
+          		if (addInAssemblies.Count > 0 && addInAssemblies.All (a => removed.Contains (a.Name)))
+          			DeleteDirectory (directory);
+          	}
+          foreach (var directory in Directory.EnumerateDirectories (root, "*", SearchOption.AllDirectories).OrderByDescending (d => d.Length))
+          	if (Directory.Exists (directory) && !Directory.EnumerateFileSystemEntries (directory).Any ())
+          		Directory.Delete (directory);
+
+          var left = Directory.EnumerateFiles (root, "*.dll", SearchOption.AllDirectories)
+          	.Where (file => roots.Contains (Path.GetFileNameWithoutExtension (file)))
+          	.ToList ();
+          Console.WriteLine ($"{edition}: {removed.Count} assemblies removed, {deletions.Count} files and directories deleted");
+          foreach (var name in removed.Order (StringComparer.OrdinalIgnoreCase))
+          	Console.WriteLine ("  - " + name);
+          if (left.Count > 0) {
+          	Console.Error.WriteLine ($"error: {string.Join (", ", left)} still in the {edition} payload");
+          	return 1;
+          }
+          return 0;
+
+          void DeleteAssembly (string path)
+          {
+          	var directory = Path.GetDirectoryName (path)!;
+          	var name = Path.GetFileNameWithoutExtension (path);
+          	Delete (path);
+          	if (!path.EndsWith (".dll", StringComparison.OrdinalIgnoreCase))
+          		return;
+          	foreach (var extension in new[] { ".pdb", ".xml", ".deps.json", ".runtimeconfig.json" })
+          		Delete (Path.Combine (directory, name + extension));
+          	foreach (var culture in Directory.EnumerateDirectories (directory))
+          		Delete (Path.Combine (culture, name + ".resources.dll"));
+          }
+
+          void Delete (string path)
+          {
+          	if (File.Exists (path)) {
+          		File.Delete (path);
+          		deletions.Add (path);
+          	}
+          }
+
+          void DeleteDirectory (string path)
+          {
+          	Directory.Delete (path, true);
+          	deletions.Add (path);
+          }
+
+          static IEnumerable<string> AddInDirectories (string addIns) =>
+          	Directory.EnumerateDirectories (addIns, "*", SearchOption.AllDirectories).Prepend (addIns);
+
+          static IEnumerable<string> Assets (JsonObject library)
+          {
+          	foreach (var section in new[] { "runtime", "native", "runtimeTargets", "resources" })
+          		foreach (var (asset, _) in library[section]?.AsObject () ?? [])
+          			yield return section is "runtime" or "resources" && !asset.StartsWith ("runtimes/", StringComparison.Ordinal)
+          				? section == "resources" ? Path.Combine (Path.GetFileName (Path.GetDirectoryName (asset))!, Path.GetFileName (asset)) : Path.GetFileName (asset)
+          				: asset;
+          }
+
+          static IEnumerable<string> RuntimeNames (JsonObject library) =>
+          	(library["runtime"]?.AsObject () ?? []).Select (entry => Path.GetFileNameWithoutExtension (entry.Key));
+
+          static Assembly? Read (string path)
+          {
+          	try {
+          		using var stream = File.OpenRead (path);
+          		using var pe = new PEReader (stream);
+          		if (!pe.HasMetadata)
+          			return null;
+          		var metadata = pe.GetMetadataReader ();
+          		if (!metadata.IsAssembly)
+          			return null;
+          		var name = metadata.GetString (metadata.GetAssemblyDefinition ().Name);
+          		var references = metadata.AssemblyReferences.Select (handle => metadata.GetString (metadata.GetAssemblyReference (handle).Name)).ToList ();
+          		var (addInId, dependencies) = AddInOf (pe, metadata);
+          		return new Assembly (name, path, references, addInId, dependencies);
+          	} catch (BadImageFormatException) {
+          		return null;
+          	}
+          }
+
+          static (string? Id, IReadOnlyList<string> Dependencies) AddInOf (PEReader pe, MetadataReader metadata)
+          {
+          	foreach (var handle in metadata.ManifestResources) {
+          		var resource = metadata.GetManifestResource (handle);
+          		var name = metadata.GetString (resource.Name);
+          		if (!resource.Implementation.IsNil || !(name.EndsWith (".addin.xml", StringComparison.OrdinalIgnoreCase) || name.EndsWith (".addin", StringComparison.OrdinalIgnoreCase)))
+          			continue;
+          		var section = pe.GetSectionData (pe.PEHeaders.CorHeader!.ResourcesDirectory.RelativeVirtualAddress);
+          		var reader = section.GetReader ((int)resource.Offset, section.Length - (int)resource.Offset);
+          		var length = reader.ReadInt32 ();
+          		var manifest = XElement.Parse (reader.ReadUTF8 (length).TrimStart ('﻿'));
+          		if (manifest.Name.LocalName != "Addin")
+          			continue;
+          		var space = (string?)manifest.Attribute ("namespace") ?? "";
+          		var dependencies = manifest.Elements ("Dependencies").Elements ("Addin")
+          			.Select (dependency => FullId (space, (string?)dependency.Attribute ("id") ?? ""))
+          			.ToList ();
+          		return (FullId (space, (string?)manifest.Attribute ("id") ?? ""), dependencies);
+          	}
+          	string? id = null;
+          	var addInNamespace = "";
+          	var ids = new List<string> ();
+          	foreach (var handle in metadata.GetAssemblyDefinition ().GetCustomAttributes ()) {
+          		var attribute = metadata.GetCustomAttribute (handle);
+          		var type = AttributeType (metadata, attribute);
+          		if (type is not ("Mono.Addins.AddinAttribute" or "Mono.Addins.AddinDependencyAttribute"))
+          			continue;
+          		var value = attribute.DecodeValue (new AttributeTypes ());
+          		var first = value.FixedArguments.Length > 0 ? value.FixedArguments[0].Value as string : null;
+          		if (type == "Mono.Addins.AddinDependencyAttribute") {
+          			if (first != null)
+          				ids.Add (first);
+          			continue;
+          		}
+          		id = first ?? "";
+          		addInNamespace = value.NamedArguments.FirstOrDefault (argument => argument.Name == "Namespace").Value as string ?? "";
+          	}
+          	return id == null ? (null, []) : (FullId (addInNamespace, id), ids.Select (dependency => FullId (addInNamespace, dependency)).ToList ());
+          }
+
+          static string FullId (string space, string id) =>
+          	id.StartsWith ("::", StringComparison.Ordinal) ? id[2..] : space.Length == 0 ? id : space + "." + id;
+
+          static string? AttributeType (MetadataReader metadata, CustomAttribute attribute)
+          {
+          	if (attribute.Constructor.Kind != HandleKind.MemberReference)
+          		return null;
+          	var parent = metadata.GetMemberReference ((MemberReferenceHandle)attribute.Constructor).Parent;
+          	if (parent.Kind != HandleKind.TypeReference)
+          		return null;
+          	var type = metadata.GetTypeReference ((TypeReferenceHandle)parent);
+          	return metadata.GetString (type.Namespace) + "." + metadata.GetString (type.Name);
+          }
+
+          sealed record Assembly (string Name, string Path, IReadOnlyList<string> References, string? AddInId, IReadOnlyList<string> AddInDependencies)
+          {
+          	public bool IsAddIn => AddInId != null;
+          }
+
+          sealed class AttributeTypes : ICustomAttributeTypeProvider<string>
+          {
+          	public string GetPrimitiveType (PrimitiveTypeCode typeCode) => typeCode.ToString ();
+          	public string GetSystemType () => "System.Type";
+          	public string GetSZArrayType (string elementType) => elementType + "[]";
+          	public string GetTypeFromDefinition (MetadataReader reader, TypeDefinitionHandle handle, byte rawTypeKind) => reader.GetString (reader.GetTypeDefinition (handle).Name);
+          	public string GetTypeFromReference (MetadataReader reader, TypeReferenceHandle handle, byte rawTypeKind) => reader.GetString (reader.GetTypeReference (handle).Name);
+          	public string GetTypeFromSerializedName (string name) => name;
+          	public PrimitiveTypeCode GetUnderlyingEnumType (string type) => PrimitiveTypeCode.Int32;
+          	public bool IsSystemType (string type) => type == "System.Type";
+          }
+          EOF
+
+          # The editions (ADR 0031): GTK Legacy keeps the app id of the first releases; Modern has its own, so both can
+          # be installed side by side. Avalonia draws through X11 (XWayland on a Wayland desktop).
+          render () {
+            local edition="$1" app_id="$2" name="$3"
+            local -a substitutions=(-e "s|@EDITION@|$edition|g" -e "s|@EDITION_NAME@|$name|g" -e "s|@APP_ID@|$app_id|g"
+              -e "s|@DISPLAY_SOCKETS@|$4|g" -e "s|@CATEGORIES@|$5|g" -e "s|@SCREENSHOTS@|$6|g" -e "s|@DESCRIPTION@|$7|g"
+              -e "s|@FEATURES@|$8|g")
+            sed "${substitutions[@]}" "$dir/edition.yml.in" > "$dir/$app_id.yml"
+            sed "${substitutions[@]}" "$dir/edition.desktop.in" > "$dir/$app_id.desktop"
+            sed "${substitutions[@]}" "$dir/edition.metainfo.xml.in" > "$dir/$app_id.metainfo.xml"
+            sed "${substitutions[@]}" "$dir/monodevelop.sh.in" > "$dir/monodevelop-$edition.sh"
+            chmod 755 "$dir/monodevelop-$edition.sh"
+            cp "$dir/mime.xml" "$dir/$app_id.xml"
+            echo "$edition $app_id" >> "$dir/editions"
+          }
+          rm -f "$dir/editions"
+          render gtk io.github.viniciusmorgado.MonoDevelop "GTK Legacy" \
+            '--socket=wayland\n  - --socket=fallback-x11' 'Development;IDE;GTK;' theme \
+            'This edition runs on .NET 10 with the GTK 3 user interface and is made for Linux.' \
+            '<li>C# editor with code completion, navigation and refactoring</li>\n      <li>Build and run SDK-style .NET projects and solutions with the bundled .NET 10 SDK</li>\n      <li>NuGet package management</li>\n      <li>Git status, diff and history</li>\n      <li>Unit test runner</li>'
+          render modern io.github.viniciusmorgado.MonoDevelop.Modern Modern \
+            '--socket=x11' 'Development;IDE;' modern \
+            'This edition runs on .NET 10 with a new Avalonia user interface and is made for Linux.' \
+            '<li>C# editor with Roslyn highlighting, diagnostics and code completion</li>\n      <li>Build and run SDK-style .NET projects and solutions with the bundled .NET 10 SDK</li>\n      <li>Error list, build output and quick search over files and commands</li>\n      <li>Light and dark themes</li>'
+          rm "$dir"/*.in "$dir/mime.xml"
 
       # The Flatpak container, from the Dockerfile written above, and in-container, which runs the script read from its
       # standard input inside it, in the checkout. bubblewrap (flatpak-builder) mounts a new /proc in its sandbox; the
@@ -405,59 +695,74 @@ jobs:
           dotnet build main/MonoDevelop.Linux.sln -c Release --no-restore -nologo
           EOF
 
+      # One payload per edition (ADR 0031): GTK Legacy without the Modern presentation and Avalonia, Modern without
+      # GTK#, Quark.Gtk and the add-ins that need it. The filter fails when a GTK assembly is left in Modern.
+      - name: Payloads
+        run: |
+          in-container <<'EOF'
+          while read -r edition app_id; do
+            rm -rf "out/payload-$edition"
+            mkdir -p "out/payload-$edition"
+            cp -a main/build/bin main/build/AddIns main/build/data main/build/locale "out/payload-$edition/"
+            dotnet out/flatpak-files/payload.cs -- "out/payload-$edition" "$edition"
+          done < out/flatpak-files/editions
+          EOF
+
       - name: Validate the desktop files
         run: |
           in-container <<'EOF'
-          app_id=io.github.viniciusmorgado.MonoDevelop
-          desktop-file-validate "out/flatpak-files/$app_id.desktop"
-          # --no-net: the screenshot URLs may not exist yet on the default branch
-          appstreamcli validate --no-net --explain "out/flatpak-files/$app_id.metainfo.xml"
-          python3 -c 'import sys, xml.dom.minidom; xml.dom.minidom.parse(sys.argv[1])' "out/flatpak-files/$app_id.xml"
+          while read -r edition app_id; do
+            desktop-file-validate "out/flatpak-files/$app_id.desktop"
+            # --no-net: the screenshot URLs may not exist yet on the default branch
+            appstreamcli validate --no-net --explain "out/flatpak-files/$app_id.metainfo.xml"
+            python3 -c 'import sys, xml.dom.minidom; xml.dom.minidom.parse(sys.argv[1])' "out/flatpak-files/$app_id.xml"
+          done < out/flatpak-files/editions
           EOF
 
       # flatpak-builder with the GNOME runtime, SDK and .NET extension from Flathub, exported to a local repository and
-      # bundled in one file; --runtime-repo lets `flatpak install` fetch the runtime from Flathub. No file of the app may
-      # contain the checkout path.
-      - name: Build the Flatpak
+      # bundled in one file per edition (monodevelop-<edition>.flatpak); --runtime-repo lets `flatpak install` fetch the
+      # runtime from Flathub. No file of the app may contain the checkout path.
+      - name: Build the Flatpaks
         run: |
           in-container <<'EOF'
-          app_id=io.github.viniciusmorgado.MonoDevelop
           store=/var/lib/md-flatpak
           flathub=https://dl.flathub.org/repo/flathub.flatpakrepo
           mkdir -p out/release
           flatpak remote-add --user --if-not-exists flathub "$flathub"
           rm -rf "$store/repo"
-          flatpak-builder --user --install-deps-from=flathub --assumeyes \
-            --disable-rofiles-fuse --force-clean --ccache=false \
-            --state-dir="$store/builder" --repo="$store/repo" \
-            "$store/build-dir" "out/flatpak-files/$app_id.yml"
-          leaked="$(grep -rlF "$PWD" "$store/build-dir/files" || true)"
-          if [[ -n "$leaked" ]]; then
-            echo "::error::$(wc -l <<< "$leaked") files of the bundle contain the checkout path, e.g. $(head -1 <<< "$leaked")"
-            exit 1
-          fi
-          appstreamcli validate --no-net "$store/build-dir/files/share/metainfo/$app_id.metainfo.xml"
-          desktop-file-validate "$store/build-dir/export/share/applications/$app_id.desktop"
-          flatpak build-bundle --runtime-repo="$flathub" "$store/repo" out/release/monodevelop.flatpak "$app_id"
-          (cd out/release && sha256sum monodevelop.flatpak > monodevelop.flatpak.sha256)
-          cat out/release/monodevelop.flatpak.sha256
+          while read -r edition app_id; do
+            build_dir="$store/build-dir-$edition"
+            flatpak-builder --user --install-deps-from=flathub --assumeyes \
+              --disable-rofiles-fuse --force-clean --ccache=false \
+              --state-dir="$store/builder" --repo="$store/repo" \
+              "$build_dir" "out/flatpak-files/$app_id.yml"
+            leaked="$(grep -rlF "$PWD" "$build_dir/files" || true)"
+            if [[ -n "$leaked" ]]; then
+              echo "::error::$(wc -l <<< "$leaked") files of the $edition bundle contain the checkout path, e.g. $(head -1 <<< "$leaked")"
+              exit 1
+            fi
+            appstreamcli validate --no-net "$build_dir/files/share/metainfo/$app_id.metainfo.xml"
+            desktop-file-validate "$build_dir/export/share/applications/$app_id.desktop"
+            flatpak build-bundle --runtime-repo="$flathub" "$store/repo" "out/release/monodevelop-$edition.flatpak" "$app_id"
+            (cd out/release && sha256sum "monodevelop-$edition.flatpak" > "monodevelop-$edition.flatpak.sha256")
+            cat "out/release/monodevelop-$edition.flatpak.sha256"
+          done < out/flatpak-files/editions
           EOF
 
       # CycloneDX SBOM of the NuGet packages of the shipped projects (tests and development-only packages excluded),
-      # plus the .NET SDK bundled in the Flatpak.
+      # plus the .NET SDK bundled in the Flatpaks. One SBOM covers both editions: each ships a subset of these packages.
       - name: SBOM
         run: |
           in-container <<'EOF'
-          app_id=io.github.viniciusmorgado.MonoDevelop
           store=/var/lib/md-flatpak
-          sdk_version="$(basename "$(find "$store/build-dir/files/lib/dotnet/sdk" -mindepth 1 -maxdepth 1 -type d | sort -V | tail -1)")"
+          sdk_version="$(basename "$(find "$store/build-dir-gtk/files/lib/dotnet/sdk" -mindepth 1 -maxdepth 1 -type d | sort -V | tail -1)")"
           [[ -x "$HOME/.ci-tools/dotnet-CycloneDX" ]] || dotnet tool install CycloneDX --version 6.2.0 --tool-path "$HOME/.ci-tools" > /dev/null
           sbom="$(mktemp -d)"
           "$HOME/.ci-tools/dotnet-CycloneDX" main/MonoDevelop.Linux.sln --output "$sbom" --filename bom.json --output-format Json \
             --exclude-test-projects --exclude-dev --disable-package-restore \
             --set-name QuarkDevelop --set-version "$MD_VERSION"
-          jq --arg sdk "$sdk_version" --arg id "$app_id" '
-            .metadata.component.description = "QuarkDevelop for Linux, Flatpak " + $id
+          jq --arg sdk "$sdk_version" --arg ids "$(cut -d' ' -f2 out/flatpak-files/editions | paste -sd' ' | sed 's/ / and /g')" '
+            .metadata.component.description = "QuarkDevelop for Linux, Flatpaks " + $ids
             | .components += [{
               "type": "framework",
               "bom-ref": ("pkg:generic/microsoft/dotnet-sdk@" + $sdk),

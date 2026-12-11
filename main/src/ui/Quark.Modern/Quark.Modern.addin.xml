@@ -1,0 +1,78 @@
+<ExtensionModel>
+
+<Extension path = "/MonoDevelop/Ide/Pads">
+	<Pad id = "MonoDevelop.Ide.Gui.Pads.ErrorListPad"
+		_label = "Error List"
+		icon = "md-errors-list"
+		group = "Logs"
+		class = "Quark.Modern.Pads.ErrorListPad"
+		defaultPlacement = "Bottom"
+		defaultStatus = "Dockable"
+		defaultLayout = "*"/>
+	<Pad id = "MonoDevelop.DesignerSupport.PropertyPad"
+		_label = "Properties"
+		icon = "md-properties-pad"
+		class = "Quark.Modern.Pads.PropertiesPad"
+		defaultPlacement = "Right"
+		defaultStatus = "Dockable"
+		defaultLayout = "*"/>
+	<Pad id = "MonoDevelop.DesignerSupport.DocumentOutlinePad"
+		_label = "Structure"
+		icon = "md-document-outline-pad"
+		class = "Quark.Modern.Pads.StructurePad"
+		defaultPlacement = "Right"
+		defaultStatus = "Dockable"
+		defaultLayout = "*"/>
+</Extension>
+
+<ExtensionPoint path = "/MonoDevelop/Modern/CodeEditor/Extensions" name = "Modern code editor extensions">
+	<Description>Extensions of the code editor of the Modern interface (margins, renderers, editor commands). One instance per editor; subclasses of Quark.Modern.Editor.CodeEditorExtension.</Description>
+	<ExtensionNode name="Class" objectType="Quark.Modern.Editor.CodeEditorExtension"/>
+</ExtensionPoint>
+
+<ExtensionPoint path = "/MonoDevelop/Ide/ContextMenu/ModernEditor" name = "Modern editor context menu">
+	<Description>The context menu of the code editor of the Modern interface.</Description>
+	<ExtensionNodeSet id="MonoDevelop.Components.Commands.ItemSet"/>
+</ExtensionPoint>
+
+<Extension path = "/MonoDevelop/Ide/MainMenu/Search">
+	<CommandItem id = "MonoDevelop.Refactoring.RefactoryCommands.GotoDeclaration" insertbefore = "Bookmarks" />
+	<CommandItem id = "MonoDevelop.Refactoring.RefactoryCommands.FindReferences" insertbefore = "Bookmarks" />
+	<CommandItem id = "MonoDevelop.Ide.Commands.EditCommands.Rename" insertbefore = "Bookmarks" />
+	<SeparatorItem id = "CodeNavigationSeparator" insertbefore = "Bookmarks" />
+</Extension>
+
+<Extension path = "/MonoDevelop/Ide/ContextMenu/ModernEditor">
+	<CommandItem id = "MonoDevelop.Refactoring.RefactoryCommands.GotoDeclaration" />
+	<CommandItem id = "MonoDevelop.Refactoring.RefactoryCommands.FindReferences" />
+	<CommandItem id = "MonoDevelop.Ide.Commands.EditCommands.Rename" />
+	<SeparatorItem id = "NavigationSeparator" />
+	<CommandItem id = "MonoDevelop.Ide.Commands.EditCommands.Cut" />
+	<CommandItem id = "MonoDevelop.Ide.Commands.EditCommands.Copy" />
+	<CommandItem id = "MonoDevelop.Ide.Commands.EditCommands.Paste" />
+	<SeparatorItem id = "ClipboardSeparator" />
+	<CommandItem id = "MonoDevelop.Ide.Commands.EditCommands.ToggleCodeComment" />
+	<CommandItem id = "MonoDevelop.Ide.CodeFormatting.CodeFormattingCommands.FormatBuffer" />
+</Extension>
+
+<Extension path = "/MonoDevelop/Ide/GlobalOptionsDialog/Preferences">
+	<Section id = "Style" _label = "Visual Style" class = "Quark.Modern.Options.Panels.VisualStylePanel" />
+	<Section id = "GeneralAuthorInfo" _label = "Author Information" class = "Quark.Modern.Options.Panels.AuthorInformationPanel" />
+</Extension>
+
+<Extension path = "/MonoDevelop/Ide/GlobalOptionsDialog/Projects">
+	<Section id = "LoadSave" _label = "Load/Save" class = "Quark.Modern.Options.Panels.LoadSavePanel" />
+	<Section id = "Build" _label = "Build" class = "Quark.Modern.Options.Panels.BuildPanel">
+		<Panel id = "BuildMessages" _label = "Errors and Warnings" class = "Quark.Modern.Options.Panels.BuildMessagePanel" />
+	</Section>
+</Extension>
+
+<Extension path = "/MonoDevelop/Ide/Composition">
+	<Assembly file = "Quark.Modern.dll" />
+</Extension>
+
+<Extension path = "/MonoDevelop/Ide/Editor/EditorFactory">
+	<Class id = "ModernEditor" class = "Quark.Modern.Editor.ModernEditorFactory" />
+</Extension>
+
+</ExtensionModel>

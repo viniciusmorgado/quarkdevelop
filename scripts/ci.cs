@@ -4,7 +4,8 @@
 // add-in manifest type check, tests with coverage, vulnerability audit, mdtool smoke (build linux-smoke/Hello and
 // linux-smoke/Modern and run them),
 // GUI smoke (the IDE's --smoke-test under Xvfb and Wayland: Smoke.sln, the Broken project, the C# 8 to 14 Modern.sln and a
-// debug session of Smoke.sln stopped at a breakpoint).
+// debug session of Smoke.sln stopped at a breakpoint), a debug session of Smoke.sln in the Modern interface and the
+// Modern text editor view (edit and save, IntelliSense, folding, navigation, rename, comment and format).
 // Writes out/ci/summary.txt (step, status, seconds) and fails when the total exceeds the budget of 15 minutes
 // (MD_CI_BUDGET_SECONDS overrides). Needs Xvfb, Weston and ImageMagick (dotnet scripts/setup.cs lists what is missing).
 // Usage: dotnet scripts/ci.cs
@@ -35,6 +36,7 @@ Step ("lint", log => Script (log, "lint.cs"));
 Step ("build", log => Script (log, "build.cs", "-c", "Release", "--check"));
 Step ("assemblies", log => Script (log, "check-assemblies.cs"));
 Step ("manifests", log => Script (log, "check-manifests.cs"));
+Step ("parity", log => Script (log, "check-parity.cs"));
 Step ("test", log => Script (log, "test.cs", "--no-build", "--parallel"));
 Step ("audit", log => Script (log, "audit.cs"));
 Step ("mdtool-smoke", MdtoolSmoke);
@@ -42,6 +44,8 @@ Step ("gui-smoke", GuiSmoke);
 Step ("gui-smoke-debug", GuiSmokeDebug);
 Step ("gui-smoke-errors", GuiSmokeErrors);
 Step ("gui-smoke-modern", GuiSmokeModern);
+Step ("modern-smoke-debug", ModernSmokeDebug);
+Step ("modern-smoke-editor", ModernSmokeEditor);
 Step ("wayland-smoke", WaylandSmoke);
 
 var total = (int)all.Elapsed.TotalSeconds;
@@ -178,6 +182,67 @@ bool GuiSmokeDebug (StreamWriter log)
 		Directory.Delete (copy, true);
 	}
 	return IdeLog ("gui-smoke-debug").Contains ("the debugger stopped at the breakpoint") && status == 0;
+}
+
+bool ModernSmokeDebug (StreamWriter log)
+{
+	// ADR 0032: the Modern interface debugs Hello (Smoke.sln) with netcoredbg: a breakpoint on the first line of
+	// Program.cs, Locals, Step Over and the end of the session, without loading any GTK assembly. Then it runs Hello
+	// twice (MD_SMOKE_RUN), and the second run reuses the Application Output pad of the first. Before that, ADR 0034:
+	// the Preferences dialog shows the Modern panels (MD_SMOKE_PREFERENCES).
+	var copy = SmokeCopy ();
+	int status;
+	try {
+		var environment = SmokeEnvironment (copy, "modern-smoke-debug");
+		environment["QUARK_UI"] = "modern";
+		environment["MD_SMOKE_DEBUG"] = "1";
+		environment["MD_SMOKE_PREFERENCES"] = "1";
+		environment["MD_SMOKE_RUN"] = "1";
+		environment["MD_SMOKE_RUN_EXPECT"] = "Hello, MonoDevelop!";
+		status = RunToWriter ([.. xvfb, "dotnet", ide, "--ui=modern", "--smoke-test", "-no-redirect", Path.Combine (copy, "Smoke.sln")], log, environment);
+	} finally {
+		Directory.Delete (copy, true);
+	}
+	var ideLog = IdeLog ("modern-smoke-debug");
+	return ideLog.Contains ("the debugger stopped at the breakpoint Program.cs:1")
+		&& ideLog.Contains ("the debug session ended")
+		&& ideLog.Contains ("after running twice there are 1 application output pads")
+		&& ScreenshotHasContent (Path.Combine (ci, "modern-smoke-debug", "debug.png"))
+		&& ideLog.Contains ("Smoke test: preferences show")
+		&& ScreenshotHasContent (Path.Combine (ci, "modern-smoke-debug", "preferences.png"))
+		&& status == 0;
+}
+
+bool ModernSmokeEditor (StreamWriter log)
+{
+	// ADR 0033: the Modern interface opens Program.cs in the text editor view over the IDE editor contract, edits, saves
+	// and restores it (MD_SMOKE_EDIT also checks the error marker of a misspelled call while typing, completion with an
+	// import, signature help, quick info, #region folding, the indentation of Return after a C# block opener and moving
+	// a line); MD_SMOKE_NAV Ctrl+clicks to the declaration in Greetings.cs, finds the references, renames,
+	// toggles a comment and formats, loading no GTK assembly.
+	var copy = SmokeCopy ();
+	int status;
+	try {
+		var environment = SmokeEnvironment (copy, "modern-smoke-editor");
+		environment["QUARK_UI"] = "modern";
+		environment["MD_SMOKE_EDIT"] = "1";
+		environment["MD_SMOKE_NAV"] = "1";
+		environment["MD_SMOKE_NO_BUILD"] = "1";
+		status = RunToWriter ([.. xvfb, "dotnet", ide, "--ui=modern", "--smoke-test", "-no-redirect", Path.Combine (copy, "Smoke.sln")], log, environment);
+	} finally {
+		Directory.Delete (copy, true);
+	}
+	var ideLog = IdeLog ("modern-smoke-editor");
+	return ideLog.Contains ("Smoke test: text editor view edited and saved Program.cs")
+		&& ideLog.Contains ("adds the using: True")
+		&& ideLog.Contains ("a misspelled call is underlined without a build: True")
+		&& ideLog.Contains ("hovering the misspelled call shows \"'Console' does not contain a definition for 'WriteLinee'")
+		&& ideLog.Contains ("Smoke test: #region folds as")
+		&& System.Text.RegularExpressions.Regex.IsMatch (ideLog, "Return after a C# block opener indents to \"[^\"]+\": True")
+		&& ideLog.Contains ("Smoke test: Ctrl+click on Hello opened Greetings.cs")
+		&& ideLog.Contains ("changed the declaration and the call: True")
+		&& ScreenshotHasContent (Path.Combine (ci, "modern-smoke-editor", "text-editor-view.png"))
+		&& status == 0;
 }
 
 bool GuiSmokeErrors (StreamWriter log)

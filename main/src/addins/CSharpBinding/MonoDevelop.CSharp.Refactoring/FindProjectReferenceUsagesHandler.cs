@@ -27,7 +27,6 @@ using System;
 using MonoDevelop.Components.Commands;
 using MonoDevelop.Ide;
 using MonoDevelop.Ide.Gui.Pads.ProjectPad;
-using Quark.Gtk.Gui.Pads.ProjectPad;
 using MonoDevelop.Projects;
 using MonoDevelop.Ide.TypeSystem;
 using System.Linq;
@@ -50,13 +49,7 @@ namespace MonoDevelop.CSharp.Refactoring
 				return;
 			}
 
-			var pad = IdeApp.Workbench.GetPad<ProjectSolutionPad> ().Content as ProjectSolutionPad;
-			var selectedNodes = pad.TreeView.GetSelectedNodes ();
-			if (selectedNodes == null || selectedNodes.Length != 1) {
-				info.Enabled = false;
-				return;
-			}
-			info.Enabled = true;
+			info.Enabled = IdeApp.ProjectOperations.CurrentSelectedItem is ProjectReference;
 		}
 
 		protected async override void Run ()
@@ -64,14 +57,7 @@ namespace MonoDevelop.CSharp.Refactoring
 			var currentProject = IdeApp.ProjectOperations.CurrentSelectedProject;
 			if (currentProject == null)
 				return;
-			var pad = IdeApp.Workbench.GetPad<ProjectSolutionPad> ().Content as ProjectSolutionPad;
-			var selectedNodes = pad.TreeView.GetSelectedNodes ();
-			if (selectedNodes == null || selectedNodes.Length != 1)
-				return;
-			var dataItem = selectedNodes[0].DataItem;
-
-			var projectRef = dataItem as ProjectReference;
-			if (projectRef != null) {
+			if (IdeApp.ProjectOperations.CurrentSelectedItem is ProjectReference projectRef) {
 				await RefactoringService.FindReferenceUsagesAsync(projectRef);
 			}
 		}

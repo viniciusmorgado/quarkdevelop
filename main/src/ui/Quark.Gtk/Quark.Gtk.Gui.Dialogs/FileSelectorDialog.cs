@@ -31,7 +31,6 @@ using System.Collections.Generic;
 using MonoDevelop.Components;
 using Quark.Gtk.Components;
 using MonoDevelop.Ide.Codons;
-using Quark.Gtk.Codons;
 using MonoDevelop.Ide.Gui.Content;
 using Quark.Gtk.Gui.Content;
 using MonoDevelop.Core;

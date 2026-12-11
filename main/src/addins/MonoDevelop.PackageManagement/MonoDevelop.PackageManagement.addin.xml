@@ -139,13 +139,6 @@
 		<StockIcon stockid="md-package-update" resource="package-update-16.png" />
 	</Extension>
 
-	<Extension path="/MonoDevelop/Ide/GlobalOptionsDialog">
-		<Section id="NuGetPackageManagement" _label="NuGet" insertafter="VersionControl">
-			<Section id="NuGetGeneral" _label="General" fill="true" class="MonoDevelop.PackageManagement.Gui.PackageManagementOptionsPanel" icon="md-prefs-package" />
-			<Section id="PackageSources" _label="Sources" fill="true" class="MonoDevelop.PackageManagement.Gui.PackageSourcesOptionsPanel" icon="md-prefs-package-source" />
-		</Section>
-	</Extension>
-
 	<Extension path="/MonoDevelop/Ide/ProjectTemplatePackageInstallers">
 		<Class id="NuGet" class="MonoDevelop.PackageManagement.ProjectTemplateNuGetPackageInstaller" />
 	</Extension>
@@ -159,6 +152,11 @@
 		<NodeBuilder class="MonoDevelop.PackageManagement.NodeBuilders.ProjectReferencesNodeBuilderExtension" />
 		<NodeBuilder class="MonoDevelop.PackageManagement.NodeBuilders.ProjectReferencesFromPackagesFolderNodeBuilder" />
 	</Extension>
+
+	<ExtensionPoint path = "/MonoDevelop/PackageManagement/ManagePackagesDialogPresenters" name = "Manage NuGet Packages dialog presenters">
+		<Description>Shows the Manage NuGet Packages dialog. Must implement MonoDevelop.PackageManagement.IManagePackagesDialogPresenter</Description>
+		<ExtensionNode name="Class" />
+	</ExtensionPoint>
 
 	<ExtensionPoint path = "/MonoDevelop/PackageManagement/ContextMenu/ProjectPad/PackageReference">
 		<ExtensionNodeSet id="MonoDevelop.Components.Commands.ItemSet"/>

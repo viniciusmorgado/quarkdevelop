@@ -1,51 +1,47 @@
 <ExtensionModel>
 
-<Extension path = "/MonoDevelop/Ide/GlobalOptionsDialog">
-	<Section id = "Preferences" _label = "Environment">
-		<Section id = "Style" _label = "Visual Style" fill="true" class = "Quark.Gtk.Gui.OptionPanels.IDEStyleOptionsPanel" icon="md-prefs-visual-style" />
-		<Section id = "GeneralAuthorInfo" _label = "Author Information" fill="true" class = "Quark.Gtk.Gui.OptionPanels.GlobalAuthorInformationPanel" icon="md-prefs-author-information" />
-		<Section id = "KeyBindings" _label = "Key Bindings" fill="true" class = "Quark.Gtk.Gui.OptionPanels.KeyBindingsPanel" icon="md-prefs-key-bindings" />
-		<Section id = "Fonts" _label = "Fonts" fill="true" class = "Quark.Gtk.Fonts.FontChooserPanel" icon = "md-prefs-fonts" />
-		<Section id = "Updates" _label = "Updates" class = "Quark.Gtk.Gui.OptionPanels.AddInsOptionsPanel" icon="md-prefs-updates" />
-		<Section id = "TaskList" _label = "Tasks" fill="true" class = "Quark.Gtk.Gui.OptionPanels.TasksOptionsPanel" icon="md-prefs-task-list" />
-		<Section id = "ExternalTools" _label = "External Tools" fill="true" class = "Quark.Gtk.ExternalTools.ExternalToolPane" icon="md-prefs-external-tools" />
-	</Section>
+<Extension path = "/MonoDevelop/Ide/GlobalOptionsDialog/Preferences">
+	<Section id = "Style" _label = "Visual Style" fill="true" class = "Quark.Gtk.Gui.OptionPanels.IDEStyleOptionsPanel" icon="md-prefs-visual-style" />
+	<Section id = "GeneralAuthorInfo" _label = "Author Information" fill="true" class = "Quark.Gtk.Gui.OptionPanels.GlobalAuthorInformationPanel" icon="md-prefs-author-information" />
+	<Section id = "KeyBindings" _label = "Key Bindings" fill="true" class = "Quark.Gtk.Gui.OptionPanels.KeyBindingsPanel" icon="md-prefs-key-bindings" />
+	<Section id = "Fonts" _label = "Fonts" fill="true" class = "Quark.Gtk.Fonts.FontChooserPanel" icon = "md-prefs-fonts" />
+	<Section id = "Updates" _label = "Updates" class = "Quark.Gtk.Gui.OptionPanels.AddInsOptionsPanel" icon="md-prefs-updates" />
+	<Section id = "TaskList" _label = "Tasks" fill="true" class = "Quark.Gtk.Gui.OptionPanels.TasksOptionsPanel" icon="md-prefs-task-list" />
+	<Section id = "ExternalTools" _label = "External Tools" fill="true" class = "Quark.Gtk.ExternalTools.ExternalToolPane" icon="md-prefs-external-tools" />
+</Extension>
 
-	<Section id = "Projects" _label = "Projects">
-		<Section id = "LoadSave" _label = "Load/Save" class = "Quark.Gtk.Gui.OptionPanels.LoadSavePanel" icon="md-prefs-load-save" />
-		<Section id = "Build" _label = "Build" class = "Quark.Gtk.Gui.OptionPanels.BuildPanel" icon="md-prefs-build">
-			<Panel id = "BuildMessages" _label = "Errors and Warnings" class = "Quark.Gtk.Gui.OptionPanels.BuildMessagePanel" />
-		</Section>
-		<Condition id="FeatureSwitch" name="RUNTIME_SELECTOR" optIn="true">
-			<Section id = "MonoRuntime" _label = ".NET Runtimes" fill="true" class = "Quark.Gtk.Gui.OptionPanels.MonoRuntimePanel" />
-		</Condition>
-		<Section id = "SdkLocations" _label = "SDK Locations" icon = "md-prefs-sdk-locations" />
+<Extension path = "/MonoDevelop/Ide/GlobalOptionsDialog/Projects">
+	<Section id = "LoadSave" _label = "Load/Save" class = "Quark.Gtk.Gui.OptionPanels.LoadSavePanel" icon="md-prefs-load-save" />
+	<Section id = "Build" _label = "Build" class = "Quark.Gtk.Gui.OptionPanels.BuildPanel" icon="md-prefs-build">
+		<Panel id = "BuildMessages" _label = "Errors and Warnings" class = "Quark.Gtk.Gui.OptionPanels.BuildMessagePanel" />
 	</Section>
+	<Condition id="FeatureSwitch" name="RUNTIME_SELECTOR" optIn="true">
+		<Section id = "MonoRuntime" _label = ".NET Runtimes" fill="true" class = "Quark.Gtk.Gui.OptionPanels.MonoRuntimePanel" />
+	</Condition>
+	<Section id = "SdkLocations" _label = "SDK Locations" icon = "md-prefs-sdk-locations" />
+</Extension>
 
-	<Section id = "TextEditor" _label = "Text Editor">
-		<Section id = "Formatting" _label = "Formatting" icon="md-prefs-code-formatting" />
-		<Section id = "CodeTemplates" _label = "Code Snippets" fill="true" class = "Quark.Gtk.CodeTemplates.CodeTemplatePane" icon="md-prefs-code-templates" />
-		<Section id = "LanguageBundles" _label = "Language Bundles" fill="true" class = "Quark.Gtk.Editor.TextMate.TextMateBundleOptionsPanel" />
+<Extension path = "/MonoDevelop/Ide/GlobalOptionsDialog/TextEditor">
+	<Section id = "Formatting" _label = "Formatting" icon="md-prefs-code-formatting" />
+	<Section id = "CodeTemplates" _label = "Code Snippets" fill="true" class = "Quark.Gtk.CodeTemplates.CodeTemplatePane" icon="md-prefs-code-templates" />
+	<Section id = "LanguageBundles" _label = "Language Bundles" fill="true" class = "Quark.Gtk.Editor.TextMate.TextMateBundleOptionsPanel" />
+</Extension>
+
+<Extension path = "/MonoDevelop/Ide/GlobalOptionsDialog/SourceCode">
+	<Section id="DefaultDotNetNamingPolicies" _label=".NET Naming Policies" icon="md-prefs-dotnet-naming-policies">
+		<Panel id = "NamespaceSynchronisationPanel" class = "Quark.Gtk.Projects.OptionPanels.NamespaceSynchronisationPanel" />
 	</Section>
+	<Section id="CodeFormattingPolicies" _label="Code Formatting" fill="true" class="Quark.Gtk.Projects.OptionPanels.CodeFormattingPanel" icon="md-prefs-code-formatting" />
+	<Section id="DefaultStandardHeader" _label="Standard Header" fill="true" class="Quark.Gtk.StandardHeader.StandardHeaderPolicyPanel" icon="md-prefs-header" />
+</Extension>
 
-	<Section id="SourceCode" _label="Source Code">
-		<Section id="DefaultDotNetNamingPolicies" _label=".NET Naming Policies" icon="md-prefs-dotnet-naming-policies">
-			<Panel id = "NamespaceSynchronisationPanel" class = "Quark.Gtk.Projects.OptionPanels.NamespaceSynchronisationPanel" />
-		</Section>
-		<Section id="CodeFormattingPolicies" _label="Code Formatting" fill="true" class="Quark.Gtk.Projects.OptionPanels.CodeFormattingPanel" icon="md-prefs-code-formatting" />
-		<Section id="DefaultStandardHeader" _label="Standard Header" fill="true" class="Quark.Gtk.StandardHeader.StandardHeaderPolicyPanel" icon="md-prefs-header" />
-	</Section>
-
-	<Section id = "VersionControl" _label = "Version Control" />
-
-	<Section id = "Other" _label = "Other">
-		<Condition id = "Branding" value = "MonoDevelop">
-			<Section id = "LogAgent" _label = "Feedback" class = "Quark.Gtk.Gui.OptionPanels.LogAgentOptionsPanel" icon="md-prefs-feedback" fill="true" />
-			<Section id = "MonoDevelopMaintenance" _label = "MonoDevelop Maintenance" class = "Quark.Gtk.Gui.OptionPanels.MaintenanceOptionsPanel" icon="md-prefs-maintenance" />
-		</Condition>
-		<Condition id="Platform" value="mac">
-			<Section id = "Accessibility" _label = "Accessibility" class = "MonoDevelop.Ide.Gui.OptionPanels.D152AccessibilityPanel" fill="true" />
-		</Condition>
-	</Section>
+<Extension path = "/MonoDevelop/Ide/GlobalOptionsDialog/Other">
+	<Condition id = "Branding" value = "MonoDevelop">
+		<Section id = "LogAgent" _label = "Feedback" class = "Quark.Gtk.Gui.OptionPanels.LogAgentOptionsPanel" icon="md-prefs-feedback" fill="true" />
+		<Section id = "MonoDevelopMaintenance" _label = "MonoDevelop Maintenance" class = "Quark.Gtk.Gui.OptionPanels.MaintenanceOptionsPanel" icon="md-prefs-maintenance" />
+	</Condition>
+	<Condition id="Platform" value="mac">
+		<Section id = "Accessibility" _label = "Accessibility" class = "MonoDevelop.Ide.Gui.OptionPanels.D152AccessibilityPanel" fill="true" />
+	</Condition>
 </Extension>
 </ExtensionModel>

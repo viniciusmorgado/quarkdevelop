@@ -66,7 +66,7 @@ namespace Quark.Gtk.Tests
 		public void EditorPlatformServicesAreExported ()
 		{
 			var exports = CompositionManager.Instance.ExportProvider;
-			// Upstream these came from the closed-source VS editor; SourceEditor2 exports them on Linux.
+			// Upstream these came from the closed-source VS editor; on Linux MonoDevelop.Ide and SourceEditor2 export them.
 			Assert.IsNotNull (exports.GetExportedValue<ISmartIndentationService> ());
 			Assert.IsNotNull (exports.GetExportedValue<IToolTipService> ());
 			Assert.IsInstanceOf<EditorObscuringTipManager> (exports.GetExportedValue<IObscuringTipManager> ());
