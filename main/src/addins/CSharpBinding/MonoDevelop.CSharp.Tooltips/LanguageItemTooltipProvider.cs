@@ -30,25 +30,21 @@ using MonoDevelop.Ide;
 using MonoDevelop.CSharp;
 using MonoDevelop.Core;
 using MonoDevelop.Ide.CodeCompletion;
-using Quark.Gtk.CodeCompletion;
 using MonoDevelop.CSharp.Completion;
 using MonoDevelop.Components;
-using Quark.Gtk.Components;
 using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.CSharp.Syntax;
 using Microsoft.CodeAnalysis.CSharp;
 using MonoDevelop.Projects;
 using MonoDevelop.Ide.Editor;
-using Quark.Gtk.Editor;
 using MonoDevelop.Core.Text;
-using Gtk;
 using System.Threading;
 using System.Threading.Tasks;
 using MonoDevelop.Ide.Editor.Highlighting;
 
 namespace MonoDevelop.SourceEditor
 {
-	class LanguageItemTooltipProvider : TooltipProvider, IDisposable
+	class LanguageItemTooltipProvider : TooltipItemProvider
 	{
 		#region ITooltipProvider implementation 
 		public override async Task<TooltipItem> GetItem (Ide.Editor.TextEditor editor, DocumentContext ctx, int offset, CancellationToken token = default(CancellationToken))
@@ -97,42 +93,6 @@ namespace MonoDevelop.SourceEditor
 			return node;
 		}
 
-		static TooltipInformationWindow lastWindow;
-
-		static void DestroyLastTooltipWindow ()
-		{
-			if (lastWindow != null) {
-				lastWindow.Destroy ();
-				lastWindow = null;
-			}
-		}
-
-		#region IDisposable implementation
-
-		public override void Dispose ()
-		{
-			if (IsDisposed)
-				return;
-			DestroyLastTooltipWindow ();
-			base.Dispose ();
-		}
-
-		#endregion
-
-
-		public override Components.Window CreateTooltipWindow (Ide.Editor.TextEditor editor, DocumentContext ctx, TooltipItem item, int offset, Xwt.ModifierKeys modifierState)
-		{
-			var doc = ctx;
-			if (doc == null)
-				return null;
-
-			var result = new TooltipInformationWindow ();
-			result.ShowArrow = true;
-			result.AddOverload ((TooltipInformation)item.Item);
-			result.RepositionWindow ();
-			return result;
-		}
-
 		async Task<TooltipInformation> CreateTooltip (ISymbol symbol, SyntaxToken token, int caretOffset, EditorTheme theme, DocumentContext doc, int offset)
 		{
 			try {
@@ -159,12 +119,6 @@ namespace MonoDevelop.SourceEditor
 			}
 		}
 
-		public override void GetRequiredPosition (Ide.Editor.TextEditor editor, Components.Window tipWindow, out int requiredWidth, out double xalign)
-		{
-			var win = (TooltipInformationWindow)tipWindow;
-			requiredWidth = (int)win.Width;
-			xalign = 0.5;
-		}
 		#endregion
 
 		public static Task<TooltipInformation> CreateTooltipInformation (CancellationToken ctoken, MonoDevelop.Ide.Editor.TextEditor editor, MonoDevelop.Ide.Editor.DocumentContext ctx, ISymbol entity, bool smartWrap, bool createFooter = false, SemanticModel model = null)

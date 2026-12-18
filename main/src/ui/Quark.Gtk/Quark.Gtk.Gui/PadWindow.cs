@@ -32,7 +32,6 @@ using System.Drawing;
 using MonoDevelop.Ide.Gui;
 using Quark.Gtk.Gui;
 using MonoDevelop.Ide.Codons;
-using Quark.Gtk.Codons;
 using MonoDevelop.Core;
 using MonoDevelop.Components.Docking;
 using Quark.Gtk.Components.Docking;

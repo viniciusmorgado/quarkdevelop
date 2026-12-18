@@ -74,6 +74,8 @@ namespace Quark.Gtk
 
 		public IFindInFilesPresenter FindInFiles { get; } = new GtkFindInFilesPresenter ();
 
+		public IOptionsPresenter Options { get; } = new GtkOptionsPresenter ();
+
 		public ProgressMonitor CreateMessageDialogProgressMonitor (bool showProgress, bool allowCancel, bool showDetails, bool hideWhenDone, Window parent)
 		{
 			return new MessageDialogProgressMonitor (showProgress, allowCancel, showDetails, hideWhenDone, parent);

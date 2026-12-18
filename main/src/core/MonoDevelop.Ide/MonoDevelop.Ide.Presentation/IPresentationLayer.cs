@@ -28,6 +28,10 @@ namespace MonoDevelop.Ide.Presentation
 {
 	public interface IPresentationLayer
 	{
+		string Id { get; }
+
+		string AddinRegistryName { get; }
+
 		void HandleUnhandledExceptions (Action<Exception, bool> handler);
 
 		void InitializeTypeSystem ();
@@ -63,6 +67,8 @@ namespace MonoDevelop.Ide.Presentation
 		internal IImageHost ImageHost { get; }
 
 		internal IThemeHost ThemeHost { get; }
+
+		internal ISolutionPadHost SolutionPadHost { get; }
 
 		void RegisterServices ();
 

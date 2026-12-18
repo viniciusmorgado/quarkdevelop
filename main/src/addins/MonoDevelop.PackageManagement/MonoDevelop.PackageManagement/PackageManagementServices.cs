@@ -79,7 +79,6 @@ namespace MonoDevelop.PackageManagement
 			nuGetConfigFileChangedMonitor.MonitorFileChanges ();
 
 			//analyzerPackageMonitor = new AnalyzerPackageMonitor ();
-			MonoDevelop.Refactoring.PackageInstaller.PackageInstallerServiceFactory.PackageServices = new MonoDevelop.PackageManagement.Refactoring.NuGetPackageServicesProxy ();
 		}
 
 		static PluginManager CreatePluginManager ()

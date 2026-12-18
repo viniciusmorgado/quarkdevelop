@@ -36,7 +36,6 @@ using MonoDevelop.Ide.Editor;
 using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.Options;
 using MonoDevelop.Projects;
-using GLib;
 using MonoDevelop.CodeIssues;
 using MonoDevelop.Core;
 using System.Linq;

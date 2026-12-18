@@ -665,12 +665,6 @@ namespace MonoDevelop.Ide.Editor.Highlighting
 			languageBundles.Add (builtInBundle);
 
 			LoadStylesAndModes (typeof (SyntaxHighlightingService).Assembly);
-			var textEditorAssembly = AppDomain.CurrentDomain.GetAssemblies ().FirstOrDefault (a => a.GetName ().Name.StartsWith ("MonoDevelop.SourceEditor", StringComparison.Ordinal));
-			if (textEditorAssembly != null) {
-				LoadStylesAndModes (textEditorAssembly);
-			} else {
-				LoggingService.LogError ("Can't lookup Mono.TextEditor assembly. Default styles won't be loaded.");
-			}
 
 			bool success = true;
 			if (!Directory.Exists (LanguageBundlePath)) {

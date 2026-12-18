@@ -32,6 +32,7 @@ using System.ComponentModel;
 
 using Gtk;
 using Gdk;
+using MonoDevelop.Components.PropertyGrid;
 
 namespace Quark.Gtk.Components.PropertyGrid.PropertyEditors
 {
@@ -304,17 +305,5 @@ namespace Quark.Gtk.Components.PropertyGrid.PropertyEditors
 			}
 		}
 
-	}
-	
-	public class StandardValuesSeparatorAttribute : Attribute
-	{
-		readonly string separator;
-		
-		public string Separator { get { return separator; } }
-		
-		public StandardValuesSeparatorAttribute (string separator)
-		{
-			this.separator = separator;
-		}
 	}
 }

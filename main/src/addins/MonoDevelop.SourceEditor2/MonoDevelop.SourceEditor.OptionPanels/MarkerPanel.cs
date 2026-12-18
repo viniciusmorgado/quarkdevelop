@@ -222,7 +222,7 @@ namespace MonoDevelop.SourceEditor.OptionPanels
 			base.OnDestroyed ();
 		}
 
-		public void Initialize (OptionsDialog dialog, object dataObject)
+		public void Initialize (IOptionsDialog dialog, object dataObject)
 		{
 		}
 

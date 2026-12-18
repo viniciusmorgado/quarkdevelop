@@ -36,50 +36,6 @@
 		<DataType class = "MonoDevelop.DesignerSupport.Toolbox.ItemToolboxNode" name = "item" />
 	</Extension>
 
-	<Extension path = "/MonoDevelop/Ide/Pads">
-		<Pad id = "MonoDevelop.DesignerSupport.ToolboxPad"
-			class = "MonoDevelop.DesignerSupport.ToolboxPad"
-			_label="Toolbox"
-			icon = "md-toolbox-pad"
-			group = "Designer"
-			defaultLayout="*"
-			defaultPlacement="Right"
-			defaultStatus="AutoHide"
-			/>
-		<Pad id = "MonoDevelop.DesignerSupport.PropertyPad"
-			class = "MonoDevelop.DesignerSupport.PropertyPad"
-			_label="Properties"
-			icon = "md-properties-pad"
-			group = "Designer"
-			defaultLayout="*"
-			defaultPlacement="MonoDevelop.DesignerSupport.ToolboxPad/bottom; right"
-			defaultStatus="AutoHide"
-			/>
-		<Pad id = "MonoDevelop.DesignerSupport.DocumentOutlinePad"
-			class = "MonoDevelop.DesignerSupport.DocumentOutlinePad"
-			_label="Document Outline"
-			icon="md-pad-document-outline"
-			group = "Designer"
-			defaultLayout="*"
-			defaultPlacement="MonoDevelop.DesignerSupport.PropertyPad/center; bottom"
-			defaultStatus="AutoHide"
-			/>
-	</Extension>
-
-	<Extension path="/MonoDevelop/Ide/WorkbenchLayouts">
-		<Layout id="VisualDesign" _name="Visual Design">
-			<LayoutPad id="MonoDevelop.DesignerSupport.ToolboxPad" status="Dockable" />
-			<LayoutPad id="MonoDevelop.DesignerSupport.PropertyPad" status="Dockable" />
-			<LayoutPad id="MonoDevelop.DesignerSupport.DocumentOutlinePad" status="Dockable" />
-		</Layout>
-	</Extension>
-
-	<Extension path="/MonoDevelop/Ide/WorkbenchLayouts/Solution">
-		<LayoutPad id="MonoDevelop.DesignerSupport.ToolboxPad" placement="Right" status="AutoHide" />
-		<LayoutPad id="MonoDevelop.DesignerSupport.PropertyPad" placement="Right" status="AutoHide" />
-		<LayoutPad id="MonoDevelop.DesignerSupport.DocumentOutlinePad" placement="Right" status="AutoHide" />
-	</Extension>
-
 	<Extension path = "/MonoDevelop/Core/StockIcons">
 		<StockIcon stockid = "md-compact-display" resource = "compact-display-16.png" />
 		<StockIcon stockid = "md-properties-pad" resource = "pad-properties-16.png" size="Menu" />
@@ -91,14 +47,9 @@
 		<NodeBuilder class = "MonoDevelop.DesignerSupport.Projects.ComponentNodeBuilder"/>
 	</Extension>
 
-	<Extension path = "/MonoDevelop/Ide/Pads/ClassPad">
-		<NodeBuilder class = "MonoDevelop.DesignerSupport.Projects.ComponentNodeBuilder"/>
-	</Extension>
-
 	<Extension path = "/MonoDevelop/Ide/Commands">
 		<Category _name = "Designer" id = "Designer">
 		<Command id = "MonoDevelop.DesignerSupport.Commands.SelectItems"
-				defaultHandler = "MonoDevelop.DesignerSupport.SelectItemsCommandHandler"
 				_label = "Add Items..."
 				_displayName = "Add Toolbox Items..." />
 		<Command id = "MonoDevelop.DesignerSupport.Commands.SwitchBetweenRelatedFiles"
@@ -121,10 +72,6 @@
 
 	<Extension path = "/MonoDevelop/Ide/TextEditorExtensions">
 		<Class class = "MonoDevelop.DesignerSupport.Projects.PropertyPadTextEditorExtension" />
-	</Extension>
-
-	<Extension path = "/MonoDevelop/DesignerSupport/ToolboxProviders">
-		<Class class="MonoDevelop.DesignerSupport.Toolbox.CodeTemplateToolboxProvider" />
 	</Extension>
 
 	<Extension path = "/MonoDevelop/Core/UserDataMigration">

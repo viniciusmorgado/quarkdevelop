@@ -7,6 +7,7 @@ using Mono.Addins;
 	Category = "MonoDevelop Core")]
 
 [assembly: AddinName ("Quark GTK")]
+[assembly: AddinProperty ("PresentationLayer", "Gtk")]
 [assembly: AddinDescription ("The GTK 3 user interface of the IDE")]
 
 [assembly: AddinDependency ("Core", MonoDevelop.BuildInfo.Version)]

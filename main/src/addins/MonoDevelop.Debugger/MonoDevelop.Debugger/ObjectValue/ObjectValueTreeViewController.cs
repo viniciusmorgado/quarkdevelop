@@ -33,8 +33,6 @@ using System.Collections.Generic;
 using Mono.Debugging.Client;
 
 using MonoDevelop.Core;
-using MonoDevelop.Components;
-using Quark.Gtk.Components;
 
 using Microsoft.VisualStudio.Imaging;
 using Microsoft.VisualStudio.Core.Imaging;
@@ -195,22 +193,12 @@ namespace MonoDevelop.Debugger
 			view.NodeShowVisualiser += OnViewNodeShowVisualiser;
 		}
 
-		public GtkObjectValueTreeView GetGtkControl (ObjectValueTreeViewFlags flags)
+		public void Attach (IObjectValueTreeView control)
 		{
 			if (view != null)
 				throw new InvalidOperationException ("You can only get the control once for each controller instance");
 
-			var control = new GtkObjectValueTreeView (this, this, AllowEditing, flags);
-
 			ConfigureView (control);
-
-			return control;
-		}
-
-		// Linux: GetMacControl (the macOS NSOutlineView tree view) was removed.
-		public Control GetControl (ObjectValueTreeViewFlags flags)
-		{
-			return GetGtkControl (flags).ToControl ();
 		}
 
 		public void CancelAsyncTasks ()

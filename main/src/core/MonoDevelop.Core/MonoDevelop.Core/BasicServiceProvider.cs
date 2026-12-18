@@ -158,16 +158,15 @@ namespace MonoDevelop.Core
 			List<object> callbacks = null;
 
 			lock (servicesByType) {
-				if (completionTask != null) {
-					// Remove the task before completing it: SetResult runs the continuations of GetService inline,
-					// and PeekService called from them would still see the service as being initialized.
+				// Remove the task before completing it: SetResult runs the continuations of GetService inline,
+				// and PeekService called from them would still see the service as being initialized.
+				if (completionTask != null)
 					initializationTasks.Remove (service);
-					completionTask.SetResult (service);
-				}
 				if (initializationCallbacks.TryGetValue (typeof (T), out callbacks))
 					initializationCallbacks.Remove (typeof (T));
 			}
 
+			// The callbacks run before the task completes, so that whoever awaits GetService finds them applied.
 			if (callbacks != null) {
 				foreach (Action<T> action in callbacks) {
 					try {
@@ -177,6 +176,8 @@ namespace MonoDevelop.Core
 					}
 				}
 			}
+
+			completionTask?.SetResult (service);
 		}
 
 		Type GetImplementationType (Type serviceType)

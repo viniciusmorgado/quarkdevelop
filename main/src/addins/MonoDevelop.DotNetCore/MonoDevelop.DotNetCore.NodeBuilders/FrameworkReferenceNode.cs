@@ -25,6 +25,7 @@
 // THE SOFTWARE.
 
 using MonoDevelop.Core;
+using MonoDevelop.Ide;
 using MonoDevelop.Projects;
 
 namespace MonoDevelop.DotNetCore.NodeBuilders
@@ -51,7 +52,7 @@ namespace MonoDevelop.DotNetCore.NodeBuilders
 
 		public string GetLabel ()
 		{
-			return GLib.Markup.EscapeText (Name);
+			return TextMarkup.Escape (Name);
 		}
 
 		public string GetSecondaryLabel ()

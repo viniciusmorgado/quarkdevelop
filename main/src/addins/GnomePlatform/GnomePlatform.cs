@@ -85,7 +85,7 @@ namespace MonoDevelop.Platform
 		public override string DefaultMonospaceFont {
 			get {
 				try {
-					return (string) (Gio.GetGSettingsString ("org.gnome.desktop.interface","monospace-font-name"));
+					return Gio.GetGSettingsString ("org.gnome.desktop.interface", "monospace-font-name") ?? "Monospace 11";
 				} catch (Exception) {
 					return "Monospace 11";
 				}

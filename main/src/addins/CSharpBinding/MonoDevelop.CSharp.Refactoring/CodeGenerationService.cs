@@ -42,7 +42,6 @@ using MonoDevelop.Ide.Editor;
 using Microsoft.CodeAnalysis.Formatting;
 using Microsoft.CodeAnalysis.Simplification;
 using System.Threading;
-using Gtk;
 using MonoDevelop.Ide.CodeFormatting;
 using Microsoft.CodeAnalysis.CSharp.Formatting;
 using MonoDevelop.CSharp.Formatting;
@@ -168,7 +167,7 @@ namespace MonoDevelop.Refactoring
 			var node = root.GetAnnotatedNodes (insertedMemberAnnotation).Single ();
 			var model = await doc.DocumentContext.AnalysisDocument.GetSemanticModelAsync (cancellationToken);
 
-			Application.Invoke ((o, args) => {
+			Runtime.RunInMainThread (() => {
 
 				var editor = doc.Editor;
 				if (editor == null) {
@@ -199,7 +198,7 @@ namespace MonoDevelop.Refactoring
 				);
 
 				editor.StartInsertionMode (options);
-			});
+			}).Ignore ();
 		}
 
 		//public static Task<bool> InsertMemberWithCursor (string operation, ITypeSymbol type, Location part, SyntaxNode newMember, bool implementExplicit = false)

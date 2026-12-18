@@ -295,7 +295,7 @@
 	<Extension path = "/MonoDevelop/Ide/ProjectFileFilters">
 		<FileFilter id = "SlnCombine"
 		            _label = "Solution Files"
-		            extensions = "*.sln"/>
+		            extensions = "*.sln,*.slnx"/>
 		<FileFilter id = "MSBuildProject"
 		            _label = "Project Files"
 		            extensions = "*.*proj"/>

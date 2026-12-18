@@ -124,6 +124,7 @@
     <ProjectReference Include="../../core/MonoDevelop.Ide/MonoDevelop.Ide.csproj" Private="false" />
     <ProjectReference Include="../../ui/Quark.Gtk/Quark.Gtk.csproj" Private="false" />
     <ProjectReference Include="../MonoDevelop.DesignerSupport/MonoDevelop.DesignerSupport.csproj" Private="false" />
+    <ProjectReference Include="../MonoDevelop.DesignerSupport/Gtk/MonoDevelop.DesignerSupport.Gtk.csproj" Private="false" />
     <ProjectReference Include="../../../vendor/xwt/Xwt/Xwt.csproj" Private="false" />
     <!--
       Dropped: MonoDevelop.TextEditor (Cocoa/WPF VS editor host, excluded by ADR 0012; only

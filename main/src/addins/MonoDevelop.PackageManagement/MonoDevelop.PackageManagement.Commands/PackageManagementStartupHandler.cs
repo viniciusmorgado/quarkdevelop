@@ -173,7 +173,7 @@ namespace MonoDevelop.PackageManagement.Commands
 			}
 
 			//queue up in a timeout in case this was kicked off from a command
-			GLib.Timeout.Add (0, () => {
+			DispatchService.Timeout (0, () => {
 				if (projects.Count == 1) {
 					var project = projects [0];
 					//check the project is still open

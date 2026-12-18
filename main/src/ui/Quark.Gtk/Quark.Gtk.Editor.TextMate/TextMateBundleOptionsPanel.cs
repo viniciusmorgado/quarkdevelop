@@ -52,7 +52,7 @@ namespace Quark.Gtk.Editor.TextMate
 			return widget.ToControl ();
 		}
 
-		void IOptionsPanel.Initialize (OptionsDialog dialog, object dataObject)
+		void IOptionsPanel.Initialize (IOptionsDialog dialog, object dataObject)
 		{
 		}
 

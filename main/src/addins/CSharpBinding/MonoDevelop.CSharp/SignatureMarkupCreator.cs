@@ -43,14 +43,12 @@ using Microsoft.CodeAnalysis.Shared.Extensions;
 using Microsoft.CodeAnalysis.CSharp;
 using MonoDevelop.Ide.Editor;
 using MonoDevelop.Components;
-using Quark.Gtk.Components;
 using MonoDevelop.Ide.Editor.Highlighting;
 using ICSharpCode.NRefactory6.CSharp;
 using MonoDevelop.Ide.TypeSystem;
 using MonoDevelop.CSharp.Completion;
 using System.Threading;
 using MonoDevelop.Ide;
-using Quark.Gtk;
 
 namespace MonoDevelop.CSharp
 {
@@ -396,7 +394,7 @@ namespace MonoDevelop.CSharp
 			result.Append (highlightedTypeName);
 
 			var color = AlphaBlend (SyntaxHighlightingService.GetColor (colorStyle, EditorThemeColors.Foreground), SyntaxHighlightingService.GetColor (colorStyle,EditorThemeColors.Background), optionalAlpha);
-			var colorString = Quark.Gtk.Components.HelperMethods.GetColorString (color.ToGdkColor ());
+			var colorString = color.ToPangoString ();
 
 			result.Append ("<span foreground=\"").Append (colorString).Append ("\">").Append (" (type parameter)</span>");
 			var tp = t as ITypeParameterSymbol;
@@ -984,7 +982,7 @@ namespace MonoDevelop.CSharp
 			var result = new TooltipInformation ();
 
 			var color = AlphaBlend (SyntaxHighlightingService.GetColor (colorStyle, EditorThemeColors.Foreground), SyntaxHighlightingService.GetColor (colorStyle, EditorThemeColors.Background), optionalAlpha);
-			var colorString = Quark.Gtk.Components.HelperMethods.GetColorString (color.ToGdkColor ());
+			var colorString = color.ToPangoString ();
 
 			var keywordSign = "<span foreground=\"" + colorString + "\"> " + GettextCatalog.GetString ("(keyword)") + "</span>";
 
@@ -1483,7 +1481,7 @@ namespace MonoDevelop.CSharp
 			var result = new TooltipInformation ();
 
 			var color = AlphaBlend (SyntaxHighlightingService.GetColor (colorStyle,EditorThemeColors.Foreground), SyntaxHighlightingService.GetColor (colorStyle,EditorThemeColors.Background), optionalAlpha);
-			var colorString = Quark.Gtk.Components.HelperMethods.GetColorString (color.ToGdkColor ());
+			var colorString = color.ToPangoString ();
 
 			var keywordSign = "<span foreground=\"" + colorString + "\"> " + GettextCatalog.GetString ("(keyword)") + "</span>";
 
@@ -1790,24 +1788,14 @@ namespace MonoDevelop.CSharp
 			}
 		}
 
-		Gdk.Color AlphaBlend (Gdk.Color color, Gdk.Color color2, double alpha)
+		static HslColor AlphaBlend (HslColor color, HslColor color2, double alpha)
 		{
-			return new Gdk.Color (
-				(byte)((alpha * color.Red + (1 - alpha) * color2.Red) / 256),
-				(byte)((alpha * color.Green + (1 - alpha) * color2.Green) / 256),
-				(byte)((alpha * color.Blue + (1 - alpha) * color2.Blue) / 256)
-			);
+			var (r1, g1, b1, _) = color.ToRgba ();
+			var (r2, g2, b2, _) = color2.ToRgba ();
+			return new HslColor (Blend (r1, r2, alpha), Blend (g1, g2, alpha), Blend (b1, b2, alpha));
 		}
 
-		Gdk.Color AlphaBlend (Cairo.Color color, Cairo.Color color2, double alpha)
-		{
-			return AlphaBlend ((color.ToHslColor ()).ToGdkColor (), (color2.ToHslColor ()).ToGdkColor (), alpha);
-		}
-
-		HslColor AlphaBlend (HslColor color, HslColor color2, double alpha)
-		{
-			return AlphaBlend (color.ToGdkColor (), color2.ToGdkColor (), alpha).ToHslColor ();
-		}
+		static double Blend (byte value, byte value2, double alpha) => Math.Floor (alpha * value + (1 - alpha) * value2) / 255.0;
 
 		public string GetArrayIndexerMarkup (IArrayTypeSymbol arrayType)
 		{
@@ -1850,7 +1838,7 @@ namespace MonoDevelop.CSharp
 		string Highlight (string str, HslColor color)
 		{
 			if (grayOut) {
-				color = AlphaBlend (color.ToGdkColor (), GetThemeColor (EditorThemeColors.Background).ToGdkColor (), optionalAlpha).ToHslColor ();
+				color = AlphaBlend (color, GetThemeColor (EditorThemeColors.Background), optionalAlpha);
 			}
 			return "<span foreground=\"" + color.ToPangoString () + "\">" + str + "</span>";
 		}

@@ -38,7 +38,6 @@ using Quark.Gtk.Gui;
 using MonoDevelop.Ide.Tasks;
 using Quark.Gtk.Tasks;
 using MonoDevelop.Ide.Codons;
-using Quark.Gtk.Codons;
 using MonoDevelop.Projects;
 
 using Gtk;

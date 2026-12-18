@@ -46,6 +46,10 @@ namespace Quark.Gtk
 
 	public sealed class GtkPresentationLayer : IPresentationLayer
 	{
+		public string Id => "Gtk";
+
+		public string AddinRegistryName => null;
+
 		public void HandleUnhandledExceptions (Action<Exception, bool> handler)
 		{
 			GLib.ExceptionManager.UnhandledException += delegate (GLib.UnhandledExceptionArgs args) {
@@ -121,6 +125,8 @@ namespace Quark.Gtk
 		IImageHost IPresentationLayer.ImageHost => GtkImageHost.Instance;
 
 		IThemeHost IPresentationLayer.ThemeHost => GtkThemeHost.Instance;
+
+		ISolutionPadHost IPresentationLayer.SolutionPadHost { get; } = new GtkSolutionPadHost ();
 
 		public void RegisterServices ()
 		{

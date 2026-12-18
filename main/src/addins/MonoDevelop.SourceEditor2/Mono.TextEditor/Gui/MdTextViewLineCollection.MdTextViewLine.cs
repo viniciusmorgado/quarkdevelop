@@ -38,7 +38,7 @@ namespace Mono.TextEditor
 {
 	partial class MdTextViewLineCollection
 	{
-		internal sealed class MdTextViewLine : ITextViewLine
+		internal sealed class MdTextViewLine : ITextViewLine, MonoDevelop.Ide.Editor.IHighlightedTextViewLine
 		{
 			internal readonly DocumentLine line;
 			internal readonly TextViewMargin.LayoutWrapper layoutWrapper;
@@ -50,6 +50,8 @@ namespace Mono.TextEditor
 			/// </summary>
 			public int LineNumber { get; private set; }
 			public bool HasDrawn { get; set; }
+
+			MonoDevelop.Ide.Editor.IDocumentLine MonoDevelop.Ide.Editor.IHighlightedTextViewLine.DocumentLine => line;
 
 			public MdTextViewLine(MdTextViewLineCollection collection, MonoTextEditor textEditor, DocumentLine line, int lineNumber, TextViewMargin.LayoutWrapper layoutWrapper)
 			{

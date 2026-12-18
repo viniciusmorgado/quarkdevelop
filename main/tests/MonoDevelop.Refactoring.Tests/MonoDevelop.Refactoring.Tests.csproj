@@ -22,6 +22,7 @@
     <Compile Include="ResultsEditorExtensionTestBase.cs" />
     <Compile Include="CodeActionEditorExtensionTestBase.cs" />
     <Compile Include="MonoDevelop.Refactoring/RenameRefactoringTests.cs" />
+    <Compile Include="MonoDevelop.AnalysisCore/DiagnosticTooltipProviderTests.cs" />
     <Compile Include="RefactoringTestsSetUp.cs" />
   </ItemGroup>
 
@@ -29,6 +30,7 @@
     <ProjectReference Include="../../src/core/MonoDevelop.Core/MonoDevelop.Core.csproj" />
     <ProjectReference Include="../../src/core/MonoDevelop.Ide/MonoDevelop.Ide.csproj" />
     <ProjectReference Include="../../src/addins/MonoDevelop.Refactoring/MonoDevelop.Refactoring.csproj" />
+    <ProjectReference Include="../../src/addins/MonoDevelop.Refactoring/Gtk/MonoDevelop.Refactoring.Gtk.csproj" />
     <ProjectReference Include="../../src/addins/MonoDevelop.SourceEditor2/MonoDevelop.SourceEditor.csproj" />
     <ProjectReference Include="../../src/addins/MonoDevelop.Debugger/MonoDevelop.Debugger.csproj" />
     <!-- The C# projects of the editor extension tests, and the add-in dependencies of Refactoring (RegexToolkit) in the

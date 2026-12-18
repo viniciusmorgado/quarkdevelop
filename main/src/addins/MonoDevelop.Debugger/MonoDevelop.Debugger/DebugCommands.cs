@@ -30,20 +30,16 @@ using System.Collections.Generic;
 using MonoDevelop.Core;
 using Mono.Debugging.Client;
 using MonoDevelop.Components;
-using Quark.Gtk.Components;
 using MonoDevelop.Ide.Gui;
-using Quark.Gtk.Gui;
 using MonoDevelop.Components.Commands;
 using MonoDevelop.Projects;
 using MonoDevelop.Ide;
-using Quark.Gtk;
 using System.Linq;
 using System.IO;
 using MonoDevelop.Core.Execution;
 using MonoDevelop.Ide.Commands;
 using Microsoft.VisualStudio.Text.Editor;
 using Microsoft.VisualStudio.Text;
-using Quark.Gtk.Components.AtkCocoaHelper;
 
 namespace MonoDevelop.Debugger
 {
@@ -158,74 +154,24 @@ namespace MonoDevelop.Debugger
 	
 	class DebugApplicationHandler: CommandHandler
 	{
-		protected override void Run ()
-		{
-			var dlg = new DebugApplicationDialog ();
+		protected override void Run () => DebuggerPresenter.Current.DebugApplication ();
 
-			try {
-				bool isOK;
-
-				while ((isOK = (MessageService.RunCustomDialog (dlg.ToDialog ()) == (int)Gtk.ResponseType.Ok)) 
-					&& !Validate (dlg));
-
-				if (isOK)
-					IdeApp.ProjectOperations.DebugApplication (dlg.SelectedFile, dlg.Arguments, dlg.WorkingDirectory, dlg.EnvironmentVariables);
-
-			} finally {
-				dlg.Destroy ();
-				dlg.Dispose ();
-			}
-
-
-		}
-
-		bool Validate (DebugApplicationDialog dlg)
-		{
-			if (String.IsNullOrEmpty (dlg.SelectedFile)) {
-				MessageService.ShowError (GettextCatalog.GetString ("Please select the application to debug"));
-				return false;
-			}
-
-			if (!File.Exists (dlg.SelectedFile)) {
-				MessageService.ShowError (GettextCatalog.GetString ("The file '{0}' does not exist", dlg.SelectedFile));
-				return false;
-			}
-
-			if (!IdeApp.ProjectOperations.CanDebugFile (dlg.SelectedFile)) {
-				MessageService.ShowError (GettextCatalog.GetString ("The file '{0}' can't be debugged", dlg.SelectedFile));
-				return false;
-			}
-
-			return true;
-		}
-		
 		protected override void Update (CommandInfo info)
 		{
 			info.Enabled = info.Visible = DebuggingService.IsFeatureSupported (DebuggerFeatures.DebugFile);
 		}
 	}
-	
+
 	class AttachToProcessHandler: CommandHandler
 	{
-		protected override void Run ()
-		{
-			var dlg = new AttachToProcessDialog ();
-			try {
-				if (MessageService.RunCustomDialog (dlg.ToDialog ()) == (int) Gtk.ResponseType.Ok)
-					IdeApp.ProjectOperations.AttachToProcess (dlg.SelectedDebugger, dlg.SelectedProcess);
-			}
-			finally {
-				dlg.Destroy ();
-				dlg.Dispose ();
-			}
-		}
-		
+		protected override void Run () => DebuggerPresenter.Current.AttachToProcess ();
+
 		protected override void Update (CommandInfo info)
 		{
 			info.Enabled = info.Visible = DebuggingService.IsFeatureSupported (DebuggerFeatures.Attaching);
 		}
 	}
-	
+
 	class DetachFromProcessHandler: CommandHandler
 	{
 		protected override void Run ()
@@ -362,7 +308,7 @@ namespace MonoDevelop.Debugger
 			var msg = bp == null
 				? GettextCatalog.GetString ("Removed breakpoint, line {0}, file {1}", caretLine, IdeApp.Workbench.ActiveDocument.FileName)
 				: GettextCatalog.GetString ("Added breakpoint, line {0}, file {1}", caretLine, IdeApp.Workbench.ActiveDocument.FileName);
-			IdeApp.Workbench.RootWindow.Accessible.MakeAccessibilityAnnouncement (msg);
+			DebuggerPresenter.Current.Announce (msg);
 			// If the breakpoint could not be inserted in the caret location, move the caret
 			// to the real line of the breakpoint, so that if the Toggle command is run again,
 			// this breakpoint will be removed

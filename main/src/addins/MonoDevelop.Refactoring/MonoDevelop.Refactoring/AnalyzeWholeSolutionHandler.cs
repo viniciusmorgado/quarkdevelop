@@ -39,7 +39,6 @@ using MonoDevelop.Core;
 using MonoDevelop.Ide.Tasks;
 using MonoDevelop.Ide;
 using MonoDevelop.Ide.Gui.Pads;
-using Quark.Gtk.Gui.Pads;
 using System.Collections.Immutable;
 using System.Linq;
 using MonoDevelop.Ide.Gui.Components;
@@ -174,8 +173,7 @@ namespace MonoDevelop.Refactoring
 		static void ShowAnalyzationResults ()
 		{
 			IdeServices.TaskService.ShowErrors ();
-			var errorsPad = IdeApp.Workbench.GetPad<ErrorListPad> ().Content as ErrorListPad;
-			errorsPad.SetFilter (true, true, true);
+			RefactoringPresenter.Current.ShowAllErrors ();
 		}
 
 #pragma warning disable RECS0083 // Shows NotImplementedException throws in the quick task bar

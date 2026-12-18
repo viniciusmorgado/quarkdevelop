@@ -38,15 +38,14 @@ namespace MonoDevelop.Refactoring
 		protected override async Task UpdateAsync (CommandArrayInfo info, CancellationToken cancelToken)
 		{
 			var editor = IdeApp.Workbench.ActiveDocument?.Editor;
-			var ext = editor?.GetContent<CodeActionEditorExtension> ();
-			if (ext == null)
+			if (editor == null)
 				return;
 				
 			var metadata = new Counters.FixesMenuMetadata ();
 			using (var timer = Counters.FixesMenu.BeginTiming ("Quick Fix menu", metadata)) {
 				try {
 					info.Add (new CommandInfo (GettextCatalog.GetString ("Loading..."), false, false), null);
-					var currentFixes = await ext.GetCurrentFixesAsync (cancelToken);
+					var currentFixes = await RefactoringPresenter.Current.GetCurrentFixesAsync (editor, cancelToken);
 					var menu = CodeFixMenuService.CreateFixMenu (editor, currentFixes, cancelToken);
 					info.Clear ();
 					foreach (var item in menu.Items) {

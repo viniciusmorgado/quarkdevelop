@@ -31,7 +31,6 @@ using Mono.Addins;
 using MonoDevelop.Ide.Gui.Dialogs;
 using Quark.Gtk.Gui.Dialogs;
 using MonoDevelop.Ide.Extensions;
-using Quark.Gtk.Extensions;
 using MonoDevelop.Projects;
 using MonoDevelop.Core;
 using MonoDevelop.Projects.Policies;
@@ -48,12 +47,14 @@ namespace Quark.Gtk.Projects.OptionPanels
 
 	class RunConfigurationsPanel: OptionsPanel
 	{
+		OptionsDialog Dialog => (OptionsDialog)ParentDialog;
+
 		List<RunConfigInfo> configs = new List<RunConfigInfo> ();
 		Dictionary<RunConfigInfo, RunConfigurationOptionsDialogSection> sections = new Dictionary<RunConfigInfo, RunConfigurationOptionsDialogSection> ();
 		RunConfigurationsPanelWidget widget;
 		XwtControl control;
 
-		public override void Initialize (OptionsDialog dialog, object dataObject)
+		public override void Initialize (IOptionsDialog dialog, object dataObject)
 		{
 			base.Initialize (dialog, dataObject);
 
@@ -67,7 +68,7 @@ namespace Quark.Gtk.Projects.OptionPanels
 		
 			foreach (var c in configs)
 				AddPanel (c);
-			ParentDialog.ExpandChildren (this);
+			Dialog.ExpandChildren (this);
 		}
 
 		public override bool IsVisible ()
@@ -98,14 +99,14 @@ namespace Quark.Gtk.Projects.OptionPanels
 			var sec = new RunConfigurationOptionsDialogSection (configInfo);
 			sec.Fill = true;
 			sections [configInfo] = sec;
-			ParentDialog.AddChildSection (this, sec, configInfo);
+			Dialog.AddChildSection (this, sec, configInfo);
 		}
 		
 		void RemovePanel (RunConfigInfo rc)
 		{
 			var section = sections [rc];
 			sections.Remove (rc);
-			ParentDialog.RemoveSection (section);
+			Dialog.RemoveSection (section);
 		}
 		
 		internal void RemoveConfiguration (ProjectRunConfiguration editedConfig)
@@ -136,13 +137,13 @@ namespace Quark.Gtk.Projects.OptionPanels
 		{
 			var rc = configs.First (ci => ci.EditedConfig == editedConfig);
 			var section = sections [rc];
-			ParentDialog.ShowPage (section);
-			ParentDialog.Child?.GrabFocus ();
+			Dialog.ShowPage (section);
+			Dialog.Child?.GrabFocus ();
 		}
 
 		public override Control CreatePanelWidget ()
 		{
-			widget = new RunConfigurationsPanelWidget (this, ParentDialog);
+			widget = new RunConfigurationsPanelWidget (this, Dialog);
 			return control = new XwtControl (widget);
 		}
 		

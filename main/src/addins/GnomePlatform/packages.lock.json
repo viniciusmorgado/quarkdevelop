@@ -2,20 +2,6 @@
   "version": 2,
   "dependencies": {
     "net10.0": {
-      "GtkSharp": {
-        "type": "Direct",
-        "requested": "[3.24.24.95, )",
-        "resolved": "3.24.24.95",
-        "contentHash": "RRUY45hAa5gsMcadvVjcLUzMjVtmuHSYTcIwM6j8LNgKhzFFHk69qM1D5ULfGxaWmVjicqNWiFtOtk8WsvPqaQ==",
-        "dependencies": {
-          "AtkSharp": "3.24.24.95",
-          "CairoSharp": "3.24.24.95",
-          "GLibSharp": "3.24.24.95",
-          "GdkSharp": "3.24.24.95",
-          "GioSharp": "3.24.24.95",
-          "PangoSharp": "3.24.24.95"
-        }
-      },
       "Microsoft.NET.StringTools": {
         "type": "Direct",
         "requested": "[18.9.6, )",
@@ -129,43 +115,6 @@
         "requested": "[7.9.0, )",
         "resolved": "7.9.0",
         "contentHash": "r4sZuVpVqwSBLe4qYDrnpScqdyctlRXg0HSF5OoCGkeBc8b+o8BBYHuI/u1RoWYX78PbieijU13TBt71/Xf3lw=="
-      },
-      "AtkSharp": {
-        "type": "Transitive",
-        "resolved": "3.24.24.95",
-        "contentHash": "LnSfsc0y11gfzczZj5bnpwcFkXFZuVTSSd92ML/FcHIM7FU+cAfm1UkAonv5BdwTRhzDbNDE39vihao/k75sUA==",
-        "dependencies": {
-          "GLibSharp": "3.24.24.95"
-        }
-      },
-      "CairoSharp": {
-        "type": "Transitive",
-        "resolved": "3.24.24.95",
-        "contentHash": "EZ9KT3pwVAol35XbZW0Uwdg2LqhDvPnWdhqIrsedhDx+Omnu56hLzxh8mZGqmQvEwJE8Opbda4w9CqDtXbX6Vw=="
-      },
-      "GdkSharp": {
-        "type": "Transitive",
-        "resolved": "3.24.24.95",
-        "contentHash": "rABpIGkxr8lOdyhEmrKXzjih3z3932kjqUmm5qaQhWVSvu9YepEk3J1FApgnKCW/EWEzlerzxnJArsyOlgMsZQ==",
-        "dependencies": {
-          "CairoSharp": "3.24.24.95",
-          "GLibSharp": "3.24.24.95",
-          "GioSharp": "3.24.24.95",
-          "PangoSharp": "3.24.24.95"
-        }
-      },
-      "GioSharp": {
-        "type": "Transitive",
-        "resolved": "3.24.24.95",
-        "contentHash": "avYEDFlYgbogb+Y7ZhIXQpyJfL83bnPpBKY642YEW9PQ+pRK3qf2k0opvd5oHccXfByj6kAQjmRUSIS0pj19Fg==",
-        "dependencies": {
-          "GLibSharp": "3.24.24.95"
-        }
-      },
-      "GLibSharp": {
-        "type": "Transitive",
-        "resolved": "3.24.24.95",
-        "contentHash": "1viZRMVjddf2HUCW7WDXT47rHssteHkAOimXQ2/pI8oGrPGNFuuw5MbX8BOIy73hCWVqo7JEMONv3z32OrCoCQ=="
       },
       "Humanizer.Core": {
         "type": "Transitive",
@@ -305,15 +254,6 @@
         "dependencies": {
           "Microsoft.VisualStudio.Threading.Only": "17.13.61",
           "Microsoft.VisualStudio.Validation": "17.8.8"
-        }
-      },
-      "PangoSharp": {
-        "type": "Transitive",
-        "resolved": "3.24.24.95",
-        "contentHash": "H7JeyEvLsgvsbamGpRgoNtdvzPiGwwsUuoeTobN1C/JRjw1J8Snw0yf2WBr7CKx5GLwbrwpQYOb7N/HD17ME8A==",
-        "dependencies": {
-          "CairoSharp": "3.24.24.95",
-          "GLibSharp": "3.24.24.95"
         }
       },
       "PolyType": {
@@ -505,14 +445,6 @@
           "System.ComponentModel.Composition": "[10.0.12, )"
         }
       },
-      "mono.addins.guigtk3": {
-        "type": "Project",
-        "dependencies": {
-          "GtkSharp": "[3.24.24.95, )",
-          "Mono.Addins": "[1.4.1, )",
-          "Mono.Addins.Setup": "[1.4.1, )"
-        }
-      },
       "monodevelop.core": {
         "type": "Project",
         "dependencies": {
@@ -532,7 +464,6 @@
       "monodevelop.ide": {
         "type": "Project",
         "dependencies": {
-          "GtkSharp": "[3.24.24.95, )",
           "Microsoft.CodeAnalysis.CSharp.Features": "[5.9.0, 5.9.0]",
           "Microsoft.CodeAnalysis.CSharp.Workspaces": "[5.9.0, 5.9.0]",
           "Microsoft.TemplateEngine.Edge": "[10.0.401, )",
@@ -554,14 +485,12 @@
           "Microsoft.VisualStudio.Text.UI.Utilities": "[1.0.0, )",
           "Microsoft.VisualStudio.Threading": "[18.7.23, )",
           "Mono.Addins": "[1.4.1, )",
-          "Mono.Addins.GuiGtk3": "[1.0.0, )",
           "Mono.Addins.Setup": "[1.4.1, )",
           "MonoDevelop.Core": "[1.0.0, )",
           "MonoDevelop.Wpf.Primitives": "[1.0.0, )",
           "Newtonsoft.Json": "[13.0.4, )",
           "System.ComponentModel.Composition": "[10.0.12, )",
           "Xwt": "[1.0.0, )",
-          "Xwt.Gtk3": "[1.0.0, )",
           "YamlDotNet": "[18.1.0, )"
         }
       },
@@ -570,13 +499,6 @@
       },
       "xwt": {
         "type": "Project"
-      },
-      "xwt.gtk3": {
-        "type": "Project",
-        "dependencies": {
-          "GtkSharp": "[3.24.24.95, )",
-          "Xwt": "[1.0.0, )"
-        }
       },
       "MessagePack": {
         "type": "CentralTransitive",

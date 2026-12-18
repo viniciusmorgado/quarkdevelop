@@ -1,7 +1,8 @@
 // Starts the IDE from the build output.
-// Usage: dotnet scripts/run.cs [-- [--headless] [IDE arguments...]]
+// Usage: dotnet scripts/run.cs [-- [--headless] [--ui gtk|modern] [IDE arguments...]]
 //   --headless  run under Xvfb (xvfb-run), also on a Wayland desktop, e.g. for the smoke tests; otherwise the IDE
 //               opens on the desktop
+//   --ui        the user interface: gtk (the default) or modern; QUARK_UI sets the default
 // The tools that dotnet scripts/setup.cs installs in ~/.local/bin (netcoredbg) are on the IDE's PATH.
 
 using System.Diagnostics;

@@ -31,7 +31,6 @@ using System.Threading.Tasks;
 using MonoDevelop.Core;
 using MonoDevelop.Core.FeatureConfiguration;
 using MonoDevelop.Ide;
-using Quark.Gtk;
 
 namespace MonoDevelop.PackageManagement
 {

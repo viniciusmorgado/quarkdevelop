@@ -118,7 +118,7 @@ namespace MonoDevelop.SourceEditor.OptionPanels
 			DefaultSourceEditorOptions.Instance.SmartBackspace = smartBackspaceCheckbutton.Active;
 		}
 
-		public void Initialize (OptionsDialog dialog, object dataObject)
+		public void Initialize (IOptionsDialog dialog, object dataObject)
 		{
 		}
 

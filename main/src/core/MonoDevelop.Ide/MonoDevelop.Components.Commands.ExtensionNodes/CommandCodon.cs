@@ -105,8 +105,6 @@ namespace MonoDevelop.Components.Commands.ExtensionNodes
 						break;
 
 					case "custom":
-						if (widget == null)
-							throw new InvalidOperationException ("Widget type not specified in custom command.");
 						custom = true;
 						break;
 						
@@ -130,9 +128,8 @@ namespace MonoDevelop.Components.Commands.ExtensionNodes
 					
 				CustomCommand ccmd = new CustomCommand ();
 				ccmd.Text = label;
-				ccmd.WidgetType = Addin.GetType (widget);
-				if (ccmd.WidgetType == null)
-					throw new InvalidOperationException ("Could not find command type '" + widget + "'.");
+				if (widget != null)
+					ccmd.WidgetType = Addin.GetType (widget, true);
 				cmd = ccmd;
 			} else {
 				if (widget != null)

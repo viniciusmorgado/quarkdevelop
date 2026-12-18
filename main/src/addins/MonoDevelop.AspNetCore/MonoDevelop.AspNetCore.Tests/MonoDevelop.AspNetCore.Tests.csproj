@@ -27,6 +27,7 @@
     <ProjectReference Include="../../../ui/Quark.Gtk/Quark.Gtk.csproj" />
     <ProjectReference Include="../../MonoDevelop.DotNetCore/MonoDevelop.DotNetCore.csproj" />
     <ProjectReference Include="../MonoDevelop.AspNetCore.csproj" />
+    <ProjectReference Include="../Gtk/MonoDevelop.AspNetCore.Gtk.csproj" />
     <!-- Brings NuGet.PackageManagement / NuGet.Resolver into the test's deps.json (the rest of NuGet comes from the SDK). -->
     <ProjectReference Include="../../MonoDevelop.PackageManagement/MonoDevelop.PackageManagement.csproj" />
     <!-- C# project support (the language binding add-in of the project model), registered from the test folder. -->

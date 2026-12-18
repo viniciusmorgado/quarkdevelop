@@ -31,7 +31,6 @@ using Gtk;
 using Mono.Addins;
 using MonoDevelop.Core;
 using MonoDevelop.Ide.Extensions;
-using Quark.Gtk.Extensions;
 using MonoDevelop.Ide.Gui.Components;
 using Quark.Gtk.Gui.Components;
 using MonoDevelop.Components;
@@ -45,7 +44,7 @@ namespace Quark.Gtk.Gui.Dialogs
 	using MonoDevelop.Ide.Gui;
 	using MonoDevelop.Ide;
 	
-	public partial class OptionsDialog : IdeDialog
+	public partial class OptionsDialog : IdeDialog, IOptionsDialog
 	{
 		Gtk.HBox mainHBox;
 		Gtk.TreeView tree;

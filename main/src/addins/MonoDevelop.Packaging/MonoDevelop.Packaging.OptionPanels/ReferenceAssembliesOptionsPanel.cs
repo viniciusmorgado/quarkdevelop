@@ -44,7 +44,7 @@ namespace MonoDevelop.Packaging.OptionPanels
 			return widget;
 		}
 
-		public override void Initialize (OptionsDialog dialog, object dataObject)
+		public override void Initialize (IOptionsDialog dialog, object dataObject)
 		{
 			project = dataObject as PackagingProject;
 			base.Initialize (dialog, dataObject);

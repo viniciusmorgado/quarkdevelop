@@ -1,0 +1,67 @@
+<ExtensionModel>
+
+<Extension path = "/MonoDevelop/Debugging/Presenters">
+	<Class class = "MonoDevelop.Debugger.Modern.ModernDebuggerPresenter" />
+</Extension>
+
+<Extension path = "/MonoDevelop/Modern/CodeEditor/Extensions">
+	<Class class = "MonoDevelop.Debugger.Modern.DebuggerEditorExtension" />
+</Extension>
+
+<Extension path = "/MonoDevelop/Ide/StartupHandlers">
+	<Class class = "MonoDevelop.Debugger.Modern.DebugStatusStartup" />
+</Extension>
+
+<Extension path = "/MonoDevelop/Ide/Pads">
+	<Pad id = "MonoDevelop.Debugger.LocalsPad"
+		_label = "Locals"
+		icon = "md-view-debug-locals"
+		class = "MonoDevelop.Debugger.Modern.LocalsPad"
+		defaultPlacement = "Bottom"
+		defaultLayout = "Debug"
+		group = "main"/>
+	<Pad id = "MonoDevelop.Debugger.WatchPad"
+		_label = "Watch"
+		icon = "md-view-debug-watch"
+		class = "MonoDevelop.Debugger.Modern.WatchPad"
+		defaultPlacement = "Bottom"
+		defaultLayout = "Debug"
+		group = "main"/>
+	<Pad id = "MonoDevelop.Debugger.StackTracePad"
+		_label = "Call Stack"
+		icon = "md-view-debug-call-stack"
+		class = "MonoDevelop.Debugger.Modern.CallStackPad"
+		defaultPlacement = "Bottom"
+		defaultLayout = "Debug"/>
+	<Pad id = "MonoDevelop.Debugger.BreakpointPad"
+		_label = "Breakpoints"
+		icon = "md-view-debug-breakpoints"
+		class = "MonoDevelop.Debugger.Modern.BreakpointsPad"
+		defaultPlacement = "Bottom"
+		defaultLayout = "Debug"
+		group = "main"/>
+	<Pad id = "MonoDevelop.Debugger.ThreadsPad"
+		_label = "Threads"
+		icon = "md-view-debug-threads"
+		class = "MonoDevelop.Debugger.Modern.ThreadsPad"
+		defaultPlacement = "Bottom"
+		defaultLayout = "Debug"
+		group = "main"/>
+	<Pad id = "MonoDevelop.Debugger.ImmediatePad"
+		_label = "Immediate"
+		icon = "md-view-debug-immediate"
+		class = "MonoDevelop.Debugger.Modern.ImmediatePad"
+		defaultPlacement = "Bottom"
+		defaultLayout = "Debug"/>
+</Extension>
+
+<Extension path = "/MonoDevelop/Ide/ContextMenu/ModernEditor">
+	<SeparatorItem id = "DebuggerSeparator" />
+	<CommandItem id = "MonoDevelop.Debugger.DebugCommands.ToggleBreakpoint" />
+	<CommandItem id = "MonoDevelop.Debugger.DebugCommands.EnableDisableBreakpoint" />
+	<CommandItem id = "MonoDevelop.Debugger.DebugCommands.RunToCursor" />
+	<CommandItem id = "MonoDevelop.Debugger.DebugCommands.SetNextStatement" />
+	<CommandItem id = "MonoDevelop.Debugger.DebugCommands.AddWatch" />
+</Extension>
+
+</ExtensionModel>

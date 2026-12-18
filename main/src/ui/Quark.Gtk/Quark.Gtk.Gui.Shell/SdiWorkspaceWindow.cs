@@ -34,7 +34,6 @@ using MonoDevelop.Components.Commands;
 using Quark.Gtk.Components.Commands;
 using Quark.Gtk.Components.DockNotebook;
 using MonoDevelop.Ide.Extensions;
-using Quark.Gtk.Extensions;
 using MonoDevelop.Ide.Gui.Documents;
 using Quark.Gtk.Gui.Documents;
 

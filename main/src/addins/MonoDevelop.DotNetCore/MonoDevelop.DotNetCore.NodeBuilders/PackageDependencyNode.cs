@@ -28,6 +28,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using MonoDevelop.Core;
+using MonoDevelop.Ide;
 using MonoDevelop.Ide.Tasks;
 using MonoDevelop.PackageManagement;
 using MonoDevelop.Projects;
@@ -136,7 +137,7 @@ namespace MonoDevelop.DotNetCore.NodeBuilders
 
 		public string GetLabel ()
 		{
-			return GLib.Markup.EscapeText (Name);
+			return TextMarkup.Escape (Name);
 		}
 
 		public string GetSecondaryLabel ()

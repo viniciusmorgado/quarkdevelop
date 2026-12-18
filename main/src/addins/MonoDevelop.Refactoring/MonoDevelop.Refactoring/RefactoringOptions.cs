@@ -25,7 +25,6 @@
 // THE SOFTWARE.
 
 using MonoDevelop.Ide.Gui;
-using Quark.Gtk.Gui;
  
 using System.Text;
 using MonoDevelop.Projects.Text;

@@ -39,7 +39,7 @@ namespace Quark.Gtk.Gui.Dialogs
 	using MonoDevelop.Ide.Gui;
 	using MonoDevelop.Ide;
 
-	public class MultiConfigItemOptionsDialog: ItemOptionsDialog
+	public class MultiConfigItemOptionsDialog: ItemOptionsDialog, IMultiConfigOptionsDialog
 	{
 		ConfigurationData configData;
 		string currentConfig;

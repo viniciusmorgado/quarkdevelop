@@ -664,11 +664,10 @@ namespace MonoDevelop.Ide.Gui.Documents
 			if (info.Line < 1 && info.Offset < 0)
 				return;
 
-			if (editorOperationsFactoryService == null)
-				editorOperationsFactoryService = CompositionManager.Instance.GetExportedValue<IEditorOperationsFactoryService> ();
-
 			FileSettingsStore.Remove (doc.FileName);
 			doc.DisableAutoScroll ();
+
+			doc.RunWhenContentAdded<ICaretNavigator> (navigator => navigator.MoveCaret (info.Line, info.Column, info.Offset));
 
 			doc.RunWhenContentAdded<ITextView> (textView => {
 				var ipos = doc.Editor;
@@ -703,6 +702,8 @@ namespace MonoDevelop.Ide.Gui.Documents
 							return;
 						}
 					}
+					if (editorOperationsFactoryService == null)
+						editorOperationsFactoryService = CompositionManager.Instance.GetExportedValue<IEditorOperationsFactoryService> ();
 					if (editorOperationsFactoryService != null) {
 						var editorOperations = editorOperationsFactoryService.GetEditorOperations (textView);
 						var point = new VirtualSnapshotPoint (textView.TextSnapshot, offset);

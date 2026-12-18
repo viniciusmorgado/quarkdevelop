@@ -24,9 +24,7 @@
 // OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 // THE SOFTWARE.
 using System;
-using GLib;
 using MonoDevelop.Components;
-using Quark.Gtk.Components.Theming;
 
 namespace MonoDevelop.Refactoring.Options
 {
@@ -45,15 +43,15 @@ namespace MonoDevelop.Refactoring.Options
 					}
 
 					title =
-						Markup.EscapeText (title.Substring (0, idx)) +
+						System.Security.SecurityElement.Escape (title.Substring (0, idx)) +
 						"<span bgcolor=\"" + color + "\">" +
-						Markup.EscapeText (title.Substring (idx, filter.Length)) +
+						System.Security.SecurityElement.Escape (title.Substring (idx, filter.Length)) +
 						"</span>" +
-						Markup.EscapeText (title.Substring (idx + filter.Length));
+						System.Security.SecurityElement.Escape (title.Substring (idx + filter.Length));
 					return;
 				}
 			}
-			title = Markup.EscapeText (title);
+			title = System.Security.SecurityElement.Escape (title);
 		}
 	} 
 }

@@ -1,0 +1,312 @@
+command MonoDevelop.AspNetCore.Commands.AspNetCoreCommands.Scaffold
+command MonoDevelop.AspNetCore.Commands.PublishToFolder
+command MonoDevelop.AspNetCore.Commands.PublishToFolderProfiles
+command MonoDevelop.AssemblyBrowser.ShowAssemblyBrowser
+command MonoDevelop.ChangeLogAddIn.ChangeLogCommands.InsertEntry
+command MonoDevelop.CodeGeneration.CodeGenerationCommands.ShowCodeGenerationWindow
+command MonoDevelop.Components.MainToolbar.Commands.NavigateTo
+command MonoDevelop.DesignerSupport.Commands.SelectItems
+command MonoDevelop.DocFood.Commands.DocumentBuffer
+command MonoDevelop.DotNetCore.Commands.DotNetMigrate
+command MonoDevelop.FSharp.CurrentRefactoringOperations
+command MonoDevelop.FSharp.Editor.DebugScriptExternal
+command MonoDevelop.FSharp.Editor.DebugScriptInternal
+command MonoDevelop.FSharp.FSharpCommands.ClearFsi
+command MonoDevelop.FSharp.FSharpCommands.RestartFsi
+command MonoDevelop.FSharp.FSharpCommands.SendFile
+command MonoDevelop.FSharp.FSharpCommands.SendLine
+command MonoDevelop.FSharp.FSharpCommands.SendReferences
+command MonoDevelop.FSharp.FSharpCommands.SendSelection
+command MonoDevelop.FSharp.FSharpCommands.ShowFSharpInteractive
+command MonoDevelop.FSharp.QuickFixMenu
+command MonoDevelop.FSharp.SignatureHelp.Toggle
+command MonoDevelop.FSharp.SolutionPad.DebugScriptExternal
+command MonoDevelop.FSharp.SolutionPad.DebugScriptInternal
+command MonoDevelop.Gettext.Commands.AddTranslation
+command MonoDevelop.Gettext.Commands.ScanForTranslations
+command MonoDevelop.Gettext.Commands.UpdateTranslation
+command MonoDevelop.Gettext.Commands.UpdateTranslations
+command MonoDevelop.Ide.BuildOutputView.BuildOutputCommands.CollapseAll
+command MonoDevelop.Ide.BuildOutputView.BuildOutputCommands.ExpandAll
+command MonoDevelop.Ide.BuildOutputView.BuildOutputCommands.JumpTo
+command MonoDevelop.Ide.Commands.FileCommands.NewFile
+command MonoDevelop.Ide.Commands.FileCommands.PrintDocument
+command MonoDevelop.Ide.Commands.FileCommands.PrintPageSetup
+command MonoDevelop.Ide.Commands.FileCommands.PrintPreviewDocument
+command MonoDevelop.Ide.Commands.FileCommands.RecentFileList
+command MonoDevelop.Ide.Commands.FileCommands.RecentProjectList
+command MonoDevelop.Ide.Commands.FileTabCommands.CloseAll
+command MonoDevelop.Ide.Commands.FileTabCommands.CloseAllButThis
+command MonoDevelop.Ide.Commands.FileTabCommands.CloseAllExceptPinned
+command MonoDevelop.Ide.Commands.FileTabCommands.CloseAllToTheRight
+command MonoDevelop.Ide.Commands.FileTabCommands.CopyPathName
+command MonoDevelop.Ide.Commands.FileTabCommands.PinTab
+command MonoDevelop.Ide.Commands.FileTabCommands.ReopenClosedTab
+command MonoDevelop.Ide.Commands.FileTabCommands.ToggleMaximize
+command MonoDevelop.Ide.Commands.HelpCommands.About
+command MonoDevelop.Ide.Commands.HelpCommands.DumpA11yTree
+command MonoDevelop.Ide.Commands.HelpCommands.DumpA11yTreeDelayed
+command MonoDevelop.Ide.Commands.HelpCommands.DumpUITree
+command MonoDevelop.Ide.Commands.HelpCommands.Help
+command MonoDevelop.Ide.Commands.HelpCommands.MarkLog
+command MonoDevelop.Ide.Commands.HelpCommands.OpenLogDirectory
+command MonoDevelop.Ide.Commands.HelpCommands.TipOfTheDay
+command MonoDevelop.Ide.Commands.ProjectCommands.ApplyPolicy
+command MonoDevelop.Ide.Commands.ProjectCommands.ConfigurationSelector
+command MonoDevelop.Ide.Commands.ProjectCommands.ExportPolicy
+command MonoDevelop.Ide.Commands.SearchCommands.EmacsFindNext
+command MonoDevelop.Ide.Commands.SearchCommands.EmacsFindPrevious
+command MonoDevelop.Ide.Commands.SearchCommands.FindPreviousSelection
+command MonoDevelop.Ide.Commands.SearchCommands.GotoFile
+command MonoDevelop.Ide.Commands.SearchCommands.GotoType
+command MonoDevelop.Ide.Commands.SearchCommands.RunCommand
+command MonoDevelop.Ide.Commands.SearchCommands.UseSelectionForReplace
+command MonoDevelop.Ide.Commands.TextEditorCommands.DeleteToLineStart
+command MonoDevelop.Ide.Commands.TextEditorCommands.ScrollBottom
+command MonoDevelop.Ide.Commands.TextEditorCommands.ScrollTop
+command MonoDevelop.Ide.Commands.TextEditorCommands.ShowTextMateScopesHandler
+command MonoDevelop.Ide.Commands.ToolCommands.EditCustomTools
+command MonoDevelop.Ide.Commands.ToolCommands.ReplaySession
+command MonoDevelop.Ide.Commands.ToolCommands.ToggleSessionRecorder
+command MonoDevelop.Ide.Commands.ViewCommands.CollapseAllTreeNodes
+command MonoDevelop.Ide.Commands.ViewCommands.LayoutSelector
+command MonoDevelop.Ide.Commands.ViewCommands.NewLayout
+command MonoDevelop.Ide.Commands.ViewCommands.NextNotebook
+command MonoDevelop.Ide.Commands.ViewCommands.Open
+command MonoDevelop.Ide.Commands.ViewCommands.PreviousNotebook
+command MonoDevelop.Ide.Commands.ViewCommands.RefreshTree
+command MonoDevelop.Ide.Commands.ViewCommands.ResetTreeDisplayOptions
+command MonoDevelop.Ide.Commands.ViewCommands.SideBySideMode
+command MonoDevelop.Ide.Commands.ViewCommands.SingleMode
+command MonoDevelop.Ide.Commands.ViewCommands.TreeDisplayOptionList
+command MonoDevelop.Ide.Commands.WindowCommands.NextDocument
+command MonoDevelop.Ide.Commands.WindowCommands.OpenDocument1
+command MonoDevelop.Ide.Commands.WindowCommands.OpenDocument2
+command MonoDevelop.Ide.Commands.WindowCommands.OpenDocument3
+command MonoDevelop.Ide.Commands.WindowCommands.OpenDocument4
+command MonoDevelop.Ide.Commands.WindowCommands.OpenDocument5
+command MonoDevelop.Ide.Commands.WindowCommands.OpenDocument6
+command MonoDevelop.Ide.Commands.WindowCommands.OpenDocument7
+command MonoDevelop.Ide.Commands.WindowCommands.OpenDocument8
+command MonoDevelop.Ide.Commands.WindowCommands.OpenDocument9
+command MonoDevelop.Ide.Commands.WindowCommands.OpenDocumentList
+command MonoDevelop.Ide.Commands.WindowCommands.OpenWindowList
+command MonoDevelop.Ide.Commands.WindowCommands.PrevDocument
+command MonoDevelop.Ide.Commands.WindowCommands.SwitchNextDocument
+command MonoDevelop.Ide.Commands.WindowCommands.SwitchNextPad
+command MonoDevelop.Ide.Commands.WindowCommands.SwitchPreviousDocument
+command MonoDevelop.Ide.Commands.WindowCommands.SwitchPreviousPad
+command MonoDevelop.Refactoring.RefactoryCommands.FindDerivedClasses
+command MonoDevelop.Refactoring.RefactoryCommands.QuickFix
+command MonoDevelop.RegexToolkit.Commands.ShowRegexToolkit
+command MonoDevelop.SourceEditor.QuickTasks.ScrollbarCommand.Bottom
+command MonoDevelop.SourceEditor.QuickTasks.ScrollbarCommand.PgDown
+command MonoDevelop.SourceEditor.QuickTasks.ScrollbarCommand.PgUp
+command MonoDevelop.SourceEditor.QuickTasks.ScrollbarCommand.ShowMinimap
+command MonoDevelop.SourceEditor.QuickTasks.ScrollbarCommand.Top
+command MonoDevelop.SourceEditor.SourceEditorCommands.MarkerOperations
+command MonoDevelop.SourceEditor.SourceEditorCommands.NextIssue
+command MonoDevelop.SourceEditor.SourceEditorCommands.NextIssueError
+command MonoDevelop.SourceEditor.SourceEditorCommands.PrevIssue
+command MonoDevelop.SourceEditor.SourceEditorCommands.PrevIssueError
+command MonoDevelop.UnitTesting.Commands.TestChartCommands.ShowFailedTests
+command MonoDevelop.UnitTesting.Commands.TestChartCommands.ShowIgnoredTests
+command MonoDevelop.UnitTesting.Commands.TestChartCommands.ShowResults
+command MonoDevelop.UnitTesting.Commands.TestChartCommands.ShowSuccessfulTests
+command MonoDevelop.UnitTesting.Commands.TestChartCommands.ShowTime
+command MonoDevelop.UnitTesting.Commands.TestChartCommands.SingleDayResult
+command MonoDevelop.UnitTesting.Commands.TestChartCommands.UseTimeScale
+command MonoDevelop.UnitTesting.Commands.TestCommands.DebugAllTests
+command MonoDevelop.UnitTesting.Commands.TestCommands.DebugTest
+command MonoDevelop.UnitTesting.Commands.TestCommands.GoToFailure
+command MonoDevelop.UnitTesting.Commands.TestCommands.RerunTest
+command MonoDevelop.UnitTesting.Commands.TestCommands.RunAllTests
+command MonoDevelop.UnitTesting.Commands.TestCommands.RunTest
+command MonoDevelop.UnitTesting.Commands.TestCommands.RunTestWith
+command MonoDevelop.UnitTesting.Commands.TestCommands.SelectTestInTree
+command MonoDevelop.UnitTesting.Commands.TestCommands.ShowTestCode
+command MonoDevelop.UnitTesting.Commands.TestCommands.ShowTestDetails
+command MonoDevelop.UnitTesting.Commands.TextEditorCommands.DebugTestAtCaret
+command MonoDevelop.UnitTesting.Commands.TextEditorCommands.RunTestAtCaret
+command MonoDevelop.UnitTesting.Commands.TextEditorCommands.SelectTestAtCaret
+command MonoDevelop.VersionControl.Commands.Add
+command MonoDevelop.VersionControl.Commands.Annotate
+command MonoDevelop.VersionControl.Commands.Checkout
+command MonoDevelop.VersionControl.Commands.CreatePatch
+command MonoDevelop.VersionControl.Commands.Diff
+command MonoDevelop.VersionControl.Commands.Ignore
+command MonoDevelop.VersionControl.Commands.Lock
+command MonoDevelop.VersionControl.Commands.Log
+command MonoDevelop.VersionControl.Commands.Publish
+command MonoDevelop.VersionControl.Commands.Remove
+command MonoDevelop.VersionControl.Commands.ResolveConflicts
+command MonoDevelop.VersionControl.Commands.Revert
+command MonoDevelop.VersionControl.Commands.SolutionStatus
+command MonoDevelop.VersionControl.Commands.Status
+command MonoDevelop.VersionControl.Commands.Unignore
+command MonoDevelop.VersionControl.Commands.Unlock
+command MonoDevelop.VersionControl.Commands.Update
+command MonoDevelop.VersionControl.Commands.UpdateSolution
+command MonoDevelop.VersionControl.Git.Commands.ManageBranches
+command MonoDevelop.VersionControl.Git.Commands.ManageStashes
+command MonoDevelop.VersionControl.Git.Commands.Merge
+command MonoDevelop.VersionControl.Git.Commands.Push
+command MonoDevelop.VersionControl.Git.Commands.Rebase
+command MonoDevelop.VersionControl.Git.Commands.Stash
+command MonoDevelop.VersionControl.Git.Commands.StashPop
+command MonoDevelop.VersionControl.Git.Commands.SwitchToBranch
+command MonoDevelop.VersionControl.Views.BlameCommands.CopyRevision
+command MonoDevelop.VersionControl.Views.BlameCommands.ShowBlameBefore
+command MonoDevelop.VersionControl.Views.BlameCommands.ShowDiff
+command MonoDevelop.VersionControl.Views.BlameCommands.ShowLog
+command MonoDevelop.VersionControl.Views.BlameCommands.ShowPreviousBlame
+command MonoDevelop.Xml.Editor.XmlCommands.AssignStylesheet
+command MonoDevelop.Xml.Editor.XmlCommands.CreateSchema
+command MonoDevelop.Xml.Editor.XmlCommands.GoToSchemaDefinition
+command MonoDevelop.Xml.Editor.XmlCommands.OpenStylesheet
+command MonoDevelop.Xml.Editor.XmlCommands.RunXslTransform
+command MonoDevelop.Xml.Editor.XmlCommands.Validate
+document controller AssemblyBrowser
+document controller MonoDevelop.Gettext.Editor.CatalogEditorView
+document controller MonoDevelop.HexEditor.HexEditorView
+document controller Quark.Gtk.BuildOutputView.BuildOutputViewContent
+editor extension AnalysisResults
+editor extension CompileError
+editor extension Debug
+editor extension FSharp
+editor extension MSBuildTextEditorExtension
+editor extension MonoDevelop.CSharp.CSharpNavigationTextEditorExtension
+editor extension MonoDevelop.CSharp.ClassOutline.CSharpOutlineTextEditorExtension
+editor extension MonoDevelop.CSharp.CodeGeneration.CodeGenerationTextEditorExtension
+editor extension MonoDevelop.CSharp.PathedDocumentTextEditorExtension
+editor extension MonoDevelop.CSharp.UnitTestTextEditorExtension
+editor extension MonoDevelop.CodeActions.CodeActionEditorExtension
+editor extension MonoDevelop.Debugger.ExceptionCaughtTextEditorExtension
+editor extension MonoDevelop.DocFood.DocFoodTextEditorExtension
+editor extension MonoDevelop.FSharp.ExpandSelectionTextEditorExtension
+editor extension MonoDevelop.FSharp.FSharpCommandsTextEditorExtension
+editor extension MonoDevelop.FSharp.FSharpDebugScriptTextEditorExtension
+editor extension MonoDevelop.FSharp.FSharpDebuggerExpressionResolver
+editor extension MonoDevelop.FSharp.FSharpFsiEditorCompletion
+editor extension MonoDevelop.FSharp.FSharpNavigationTextEditorExtension
+editor extension MonoDevelop.FSharp.FSharpOutlineTextEditorExtension
+editor extension MonoDevelop.FSharp.FSharpPathExtension
+editor extension MonoDevelop.FSharp.FSharpTextEditorCompletion
+editor extension MonoDevelop.FSharp.FSharpUnitTestTextEditorExtension
+editor extension MonoDevelop.FSharp.HighlightUnusedCode
+editor extension MonoDevelop.FSharp.HighlightUsagesExtension
+editor extension MonoDevelop.FSharp.IndentationTextEditorExtension
+editor extension MonoDevelop.FSharp.SignatureHelp
+editor extension MonoDevelop.SourceEditor.Braces.BraceCompletionEditorExtension
+editor extension XmlTextEditorExtension
+options panel /MonoDevelop/Ide/GlobalOptionsDialog/NuGetPackageManagement/NuGetGeneral
+options panel /MonoDevelop/Ide/GlobalOptionsDialog/NuGetPackageManagement/PackageSources
+options panel /MonoDevelop/Ide/GlobalOptionsDialog/Other/Accessibility
+options panel /MonoDevelop/Ide/GlobalOptionsDialog/Other/FSharpSettings
+options panel /MonoDevelop/Ide/GlobalOptionsDialog/Other/LogAgent
+options panel /MonoDevelop/Ide/GlobalOptionsDialog/Other/MonoDevelopMaintenance
+options panel /MonoDevelop/Ide/GlobalOptionsDialog/Preferences/ExternalTools
+options panel /MonoDevelop/Ide/GlobalOptionsDialog/Preferences/Fonts
+options panel /MonoDevelop/Ide/GlobalOptionsDialog/Preferences/KeyBindings
+options panel /MonoDevelop/Ide/GlobalOptionsDialog/Preferences/TaskList
+options panel /MonoDevelop/Ide/GlobalOptionsDialog/Preferences/Updates
+options panel /MonoDevelop/Ide/GlobalOptionsDialog/Projects/Debugger
+options panel /MonoDevelop/Ide/GlobalOptionsDialog/Projects/MonoRuntime
+options panel /MonoDevelop/Ide/GlobalOptionsDialog/Projects/SdkLocations/DotNetCore/DotNetCoreSdkSettings
+options panel /MonoDevelop/Ide/GlobalOptionsDialog/SourceCode/CodeFormattingPolicies
+options panel /MonoDevelop/Ide/GlobalOptionsDialog/SourceCode/DefaultDotNetNamingPolicies/NamespaceSynchronisationPanel
+options panel /MonoDevelop/Ide/GlobalOptionsDialog/SourceCode/DefaultStandardHeader
+options panel /MonoDevelop/Ide/GlobalOptionsDialog/TextEditor/Analysis
+options panel /MonoDevelop/Ide/GlobalOptionsDialog/TextEditor/Analysis/C#/CodeActions
+options panel /MonoDevelop/Ide/GlobalOptionsDialog/TextEditor/Analysis/C#/CodeGeneration
+options panel /MonoDevelop/Ide/GlobalOptionsDialog/TextEditor/Analysis/C#/CodeRules
+options panel /MonoDevelop/Ide/GlobalOptionsDialog/TextEditor/Behavior
+options panel /MonoDevelop/Ide/GlobalOptionsDialog/TextEditor/Behavior/CSharpOnTheFlyFormattingPanel
+options panel /MonoDevelop/Ide/GlobalOptionsDialog/TextEditor/Behavior/XmlFormattingOptions
+options panel /MonoDevelop/Ide/GlobalOptionsDialog/TextEditor/CodeCompletion/CompletionAppearance
+options panel /MonoDevelop/Ide/GlobalOptionsDialog/TextEditor/CodeCompletion/CompletionBehavior
+options panel /MonoDevelop/Ide/GlobalOptionsDialog/TextEditor/CodeTemplates
+options panel /MonoDevelop/Ide/GlobalOptionsDialog/TextEditor/General
+options panel /MonoDevelop/Ide/GlobalOptionsDialog/TextEditor/LanguageBundles
+options panel /MonoDevelop/Ide/GlobalOptionsDialog/TextEditor/Markers
+options panel /MonoDevelop/Ide/GlobalOptionsDialog/TextEditor/SyntaxHighlighting
+options panel /MonoDevelop/Ide/GlobalOptionsDialog/TextEditor/XmlSchemas
+options panel /MonoDevelop/Ide/GlobalOptionsDialog/VersionControl/DefaultChangeLogIntegration
+options panel /MonoDevelop/Ide/GlobalOptionsDialog/VersionControl/Git
+options panel /MonoDevelop/Ide/GlobalOptionsDialog/VersionControl/VersionControlGeneral
+options panel /MonoDevelop/ProjectModel/Gui/DefaultPolicyPanels/SourceCode/CodeFormattingPolicies
+options panel /MonoDevelop/ProjectModel/Gui/DefaultPolicyPanels/SourceCode/DefaultDotNetNamingPolicies/NamespaceSynchronisationPanel
+options panel /MonoDevelop/ProjectModel/Gui/DefaultPolicyPanels/SourceCode/DefaultStandardHeader
+options panel /MonoDevelop/ProjectModel/Gui/DefaultPolicyPanels/VersionControl/DefaultChangeLogIntegration
+options panel /MonoDevelop/ProjectModel/Gui/DefaultPolicyPanels/VersionControl/VersionControlGeneral
+options panel /MonoDevelop/ProjectModel/Gui/ItemOptionPanels/Build/CodeAnalysis/CodeAnalysisPanel
+options panel /MonoDevelop/ProjectModel/Gui/ItemOptionPanels/Build/Compiler/CSharpCodeGenerationPanel
+options panel /MonoDevelop/ProjectModel/Gui/ItemOptionPanels/Build/Compiler/FSharpCodeGenerationPanel
+options panel /MonoDevelop/ProjectModel/Gui/ItemOptionPanels/Build/Compiler/VisualStudioDotNetCoreCSharpCodeGenerationPanel
+options panel /MonoDevelop/ProjectModel/Gui/ItemOptionPanels/Build/CustomCommands
+options panel /MonoDevelop/ProjectModel/Gui/ItemOptionPanels/Build/General/CSharpCompilerOptionsPanel
+options panel /MonoDevelop/ProjectModel/Gui/ItemOptionPanels/Build/General/DotNetCoreMSBuildOptionsPanel
+options panel /MonoDevelop/ProjectModel/Gui/ItemOptionPanels/Build/General/DotNetCoreRuntimeOptionsPanel
+options panel /MonoDevelop/ProjectModel/Gui/ItemOptionPanels/Build/General/FSharpCompilerOptionsPanel
+options panel /MonoDevelop/ProjectModel/Gui/ItemOptionPanels/Build/General/PortableRuntimeOptionsPanel
+options panel /MonoDevelop/ProjectModel/Gui/ItemOptionPanels/Build/General/RuntimeOptionsPanel
+options panel /MonoDevelop/ProjectModel/Gui/ItemOptionPanels/Build/General/SolutionGeneral
+options panel /MonoDevelop/ProjectModel/Gui/ItemOptionPanels/Build/General/VisualStudioDotNetCoreCSharpCompilerOptionsPanel
+options panel /MonoDevelop/ProjectModel/Gui/ItemOptionPanels/Build/OutputOptionsPanel
+options panel /MonoDevelop/ProjectModel/Gui/ItemOptionPanels/Build/ProjectConfigurations
+options panel /MonoDevelop/ProjectModel/Gui/ItemOptionPanels/Build/SigningPreferences
+options panel /MonoDevelop/ProjectModel/Gui/ItemOptionPanels/Build/SolutionConfigurations/Configurations
+options panel /MonoDevelop/ProjectModel/Gui/ItemOptionPanels/Build/SolutionConfigurations/EntryConfigurations
+options panel /MonoDevelop/ProjectModel/Gui/ItemOptionPanels/Common/AuthorInfo
+options panel /MonoDevelop/ProjectModel/Gui/ItemOptionPanels/Common/DebugSourceFiles
+options panel /MonoDevelop/ProjectModel/Gui/ItemOptionPanels/Common/General/BaseDirectoryPanel
+options panel /MonoDevelop/ProjectModel/Gui/ItemOptionPanels/Common/General/GeneralProjectPanel
+options panel /MonoDevelop/ProjectModel/Gui/ItemOptionPanels/Common/General/GeneralSolutionPanel
+options panel /MonoDevelop/ProjectModel/Gui/ItemOptionPanels/Run/General/RunConfigurationsPanel
+options panel /MonoDevelop/ProjectModel/Gui/ItemOptionPanels/Run/General/SolutionRunConfigurationsPanel
+options panel /MonoDevelop/ProjectModel/Gui/ItemOptionPanels/SourceCode/CodeFormattingPolicies
+options panel /MonoDevelop/ProjectModel/Gui/ItemOptionPanels/SourceCode/DefaultStandardHeader
+options panel /MonoDevelop/ProjectModel/Gui/ItemOptionPanels/SourceCode/DotNetNamingPolicies/NamespaceSynchronisationPanel
+options panel /MonoDevelop/ProjectModel/Gui/ItemOptionPanels/VersionControl/ChangeLogIntegration
+options panel /MonoDevelop/ProjectModel/Gui/ItemOptionPanels/VersionControl/VersionControlGeneral
+options panel /MonoDevelop/ProjectModel/Gui/MimeTypePolicyPanels/CSharpFormatting
+options panel /MonoDevelop/ProjectModel/Gui/MimeTypePolicyPanels/FSharpFormatting
+options panel /MonoDevelop/ProjectModel/Gui/MimeTypePolicyPanels/TextStylePolicy
+options panel /MonoDevelop/ProjectModel/Gui/MimeTypePolicyPanels/XmlFormatting
+pad ClassPad
+pad MonoDevelop.DesignerSupport.ToolboxPad
+pad MonoDevelop.FSharp.FSharpInteractivePad
+pad MonoDevelop.Ide.Gui.Pads.HelpTree
+pad MonoDevelop.Ide.Gui.Pads.TaskListPad
+pad MonoDevelop.UnitTesting.TestPad
+pad MonoDevelop.UnitTesting.TestResultsPad
+run configuration editor MonoDevelop.AspNetCore.AspNetCoreRunConfigurationEditor
+run configuration editor MonoDevelop.DotNetCore.DotNetCoreRunConfigurationEditor
+run configuration editor Quark.Gtk.Projects.OptionPanels.AssemblyRunConfigurationEditor
+stub addins/MonoDevelop.Debugger/Modern/ModernDebuggerPresenter.cs: Unavailable.Notify (GettextCatalog.GetString ("Breakpoint properties"));
+stub addins/MonoDevelop.Debugger/Modern/ModernDebuggerPresenter.cs: Unavailable.Notify (GettextCatalog.GetString ("Value visualizers"));
+stub addins/MonoDevelop.Debugger/Modern/ModernDebuggerPresenter.cs: public void AttachToProcess () => Unavailable.Notify (GettextCatalog.GetString ("Attach to Process"));
+stub addins/MonoDevelop.Debugger/Modern/ModernDebuggerPresenter.cs: public void DebugApplication () => Unavailable.Notify (GettextCatalog.GetString ("Debug Application"));
+stub addins/MonoDevelop.Debugger/Modern/ModernDebuggerPresenter.cs: public void ShowDisassembly () => Unavailable.Notify (GettextCatalog.GetString ("Disassembly"));
+stub ui/Quark.Modern/Drawing/AvaloniaEngine.cs: public override object GetNativeWidget (Widget w) => throw new NotSupportedException ("Xwt widgets are not hosted by the Modern presentation.");
+stub ui/Quark.Modern/Editor/View/ModernEditorOperations.cs: public void ShowQuickInfo () => Hosting.Unavailable.Notify (MonoDevelop.Core.GettextCatalog.GetString ("Quick info"));
+stub ui/Quark.Modern/Editor/View/ModernTextView.cs: => throw new NotSupportedException ("The Modern text view has no space reservation managers yet (ADR 0033, IntelliSense windows).");
+stub ui/Quark.Modern/Hosting/ModernDialogHost.cs: Unavailable.Notify (GettextCatalog.GetString ("This dialog"));
+stub ui/Quark.Modern/Hosting/ModernDialogHost.cs: Unavailable.Notify (GettextCatalog.GetString ("This wizard"));
+stub ui/Quark.Modern/Hosting/ModernDialogHost.cs: public void RunAddinManager () => Unavailable.Notify (GettextCatalog.GetString ("The extension manager"));
+stub ui/Quark.Modern/Hosting/ModernDialogHost.cs: throw new NotSupportedException ($"No Modern dialog for {typeof (T).Name}.");
+stub ui/Quark.Modern/Hosting/ModernPresenters.cs: Unavailable.Notify (GettextCatalog.GetString ("Run with custom parameters"));
+stub ui/Quark.Modern/Hosting/ModernPresenters.cs: Unavailable.Notify (feature);
+stub ui/Quark.Modern/Hosting/ModernPresenters.cs: public IConfirmProjectDeletePrompt CreateConfirmProjectDeletePrompt (IWorkspaceFileObject item) => new UnavailablePrompt (GettextCatalog.GetString ("Delete project"));
+stub ui/Quark.Modern/Hosting/ModernPresenters.cs: public ICustomExecutionModePrompt CreateCustomExecutionModePrompt () => new UnavailablePrompt (GettextCatalog.GetString ("Custom execution modes"));
+stub ui/Quark.Modern/Hosting/ModernPresenters.cs: public IExecutionModeSelectorPrompt CreateExecutionModeSelectorPrompt () => new UnavailableCommandPrompt ();
+stub ui/Quark.Modern/Hosting/ModernPresenters.cs: public IExportSolutionPrompt CreateExportSolutionPrompt (IMSBuildFileObject item, MSBuildFileFormat format) => new UnavailablePrompt (GettextCatalog.GetString ("Export"));
+stub ui/Quark.Modern/Hosting/ModernPresenters.cs: public IFileFormatPrompt CreateFileFormatPrompt (IMSBuildFileObject item) => new UnavailablePrompt (GettextCatalog.GetString ("File format selection"));
+stub ui/Quark.Modern/Hosting/ModernPresenters.cs: public IMultiConfigOptionsPrompt CreateProjectOptionsPrompt (SolutionItem project) => new UnavailablePrompt (GettextCatalog.GetString ("Project options"));
+stub ui/Quark.Modern/Hosting/ModernPresenters.cs: public IOptionsPrompt CreateItemOptionsPrompt (WorkspaceObject item) => new UnavailablePrompt (GettextCatalog.GetString ("Options"));
+stub ui/Quark.Modern/Hosting/ModernPresenters.cs: public IReferencesPrompt CreateReferencesPrompt () => new UnavailablePrompt (GettextCatalog.GetString ("Edit references"));
+stub ui/Quark.Modern/Hosting/ModernPresenters.cs: public IRunWithCustomParametersPrompt CreateRunWithCustomParametersPrompt (Project project) => new UnavailableCommandPrompt ();
+stub ui/Quark.Modern/Hosting/ModernPresenters.cs: public ISolutionOptionsPrompt CreateSolutionOptionsPrompt (Solution solution) => new UnavailablePrompt (GettextCatalog.GetString ("Solution options"));
+stub ui/Quark.Modern/Hosting/ModernPresenters.cs: public void ShowExecutionModeManager (CommandExecutionContext context) => Unavailable.Notify (GettextCatalog.GetString ("Custom execution modes"));
+stub ui/Quark.Modern/Options/ModernOptionsPresenter.cs: Unavailable.Notify (GettextCatalog.GetString ("Default policies"));
+stub ui/Quark.Modern/Shell/ModernWorkbench.cs: Unavailable.Notify (padWindow.Codon.Label);

@@ -91,6 +91,22 @@ namespace MonoDevelop.Ide.Commands
 		}
 	}
 	
+	internal class MonodevelopPreferencesHandler : CommandHandler
+	{
+		protected override void Run ()
+		{
+			Presentation.NativeDialogs.Host.Options.ShowPreferences (null);
+		}
+	}
+
+	internal class DefaultPoliciesHandler : CommandHandler
+	{
+		protected override void Run ()
+		{
+			Presentation.NativeDialogs.Host.Options.ShowDefaultPolicies (null);
+		}
+	}
+
 	internal class InsertStandardHeaderHandler: CommandHandler
 	{
 		protected override void Run ()

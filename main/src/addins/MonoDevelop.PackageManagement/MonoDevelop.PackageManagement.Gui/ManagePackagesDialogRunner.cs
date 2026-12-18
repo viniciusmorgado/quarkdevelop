@@ -24,9 +24,8 @@
 // OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 // THE SOFTWARE.
 
-using System;
-using MonoDevelop.Ide;
-using Quark.Gtk;
+using System.Linq;
+using Mono.Addins;
 using MonoDevelop.Core;
 using MonoDevelop.Projects;
 
@@ -34,27 +33,16 @@ namespace MonoDevelop.PackageManagement
 {
 	internal class ManagePackagesDialogRunner
 	{
-		static RecentManagedNuGetPackagesRepository recentPackagesRepository = new RecentManagedNuGetPackagesRepository ();
+		const string PresentersPath = "/MonoDevelop/PackageManagement/ManagePackagesDialogPresenters";
 
 		public void Run (IDotNetProject project = null, string initialSearch = null)
 		{
-			try {
-				PackageManagementCredentialService.Reset ();
-				bool configurePackageSources = false;
-				do {
-					using (ManagePackagesDialog dialog = CreateDialog (initialSearch, project)) {
-						dialog.ShowWithParent ();
-						configurePackageSources = dialog.ShowPreferencesForPackageSources;
-						initialSearch = dialog.SearchText;
-					}
-					if (configurePackageSources) {
-						ShowPreferencesForPackageSources ();
-					}
-				} while (configurePackageSources);
-
-			} catch (Exception ex) {
-				LoggingService.LogInternalError (ex);
+			var presenter = AddinManager.GetExtensionObjects<IManagePackagesDialogPresenter> (PresentersPath).FirstOrDefault ();
+			if (presenter == null) {
+				LoggingService.LogError ("No presenter is registered at {0}", PresentersPath);
+				return;
 			}
+			presenter.Run (project, initialSearch);
 		}
 
 		public void Run (Project project, string initialSearch = null)
@@ -69,19 +57,5 @@ namespace MonoDevelop.PackageManagement
 
 			return null;
 		}
-
-		ManagePackagesDialog CreateDialog (string initialSearch, IDotNetProject project)
-		{
-			var viewModel = ManagePackagesViewModel.Create (recentPackagesRepository, project);
-			return new ManagePackagesDialog (
-				viewModel,
-				initialSearch);
-		}
-
-		void ShowPreferencesForPackageSources ()
-		{
-			IdeApp.Workbench.ShowGlobalPreferencesDialog (null, "PackageSources");
-		}
 	}
 }
-

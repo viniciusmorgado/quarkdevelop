@@ -1,9 +1,12 @@
-// Install test of the Flatpak bundle in a clean flatpak installation (ADR 0022).
-// Usage: dotnet scripts/test-flatpak.cs [-- bundle]   (default out/monodevelop.flatpak)
+// Install test of a Flatpak bundle in a clean flatpak installation (ADR 0022, ADR 0031).
+// Usage: dotnet scripts/test-flatpak.cs [-- gtk|modern|bundle]   (default gtk: out/monodevelop-gtk.flatpak)
+// The edition is gtk, or modern for a bundle named monodevelop-modern*.flatpak.
 // Steps (timed, the first failure stops the run; results in out/flatpak-test/summary.txt): checksum, install (fresh
 // user installation; the GNOME runtime comes from Flathub), desktop integration (exported desktop entry, icon, MIME),
-// `monodevelop --version`, `mdtool build` of a copy of main/tests/linux-smoke/Hello and running the result, the IDE's
-// --smoke-test on a copy of Smoke.sln under Xvfb (screenshot).
+// payload (the Modern edition carries no GTK assembly, GTK Legacy no Avalonia one; both carry the debugger and its
+// engines), `monodevelop --version`, `netcoredbg --version`,
+// `mdtool build` of a copy of main/tests/linux-smoke/Hello and running the result, the IDE's --smoke-test on a copy of
+// Smoke.sln under Xvfb (screenshot).
 // Isolated from the desktop: its own D-Bus session (dbus-run-session), the installation
 // ~/.cache/monodevelop/flatpak/test-user (MD_FLATPAK_STORE overrides the parent) and a home directory of its own for
 // the app (test-home next to it, where ~/.var/app/<app id> lives), all wiped first. The host's flatpak installation and
@@ -17,7 +20,6 @@ using System.Text.RegularExpressions;
 // Linux only, like the IDE (Unix file modes)
 [assembly: System.Runtime.Versioning.SupportedOSPlatform ("linux")]
 
-const string appId = "io.github.viniciusmorgado.MonoDevelop";
 var root = RepoRoot ();
 var store = Env ("MD_FLATPAK_STORE")
 	?? Path.Combine (Environment.GetFolderPath (Environment.SpecialFolder.UserProfile), ".cache", "monodevelop", "flatpak");
@@ -25,7 +27,15 @@ var userDirectory = Path.Combine (store, "test-user");
 var home = Path.Combine (store, "test-home");
 // The bundle as the caller named it (relative to the caller's directory, symbolic links resolved): the D-Bus session
 // below runs this script again, in the repository root.
-var bundle = RealPath (args.Length > 0 && args[0].Length > 0 ? args[0] : Path.Combine (root, "out", "monodevelop.flatpak"));
+var bundle = RealPath (args.Length > 0 && args[0] is not ("" or "gtk" or "modern") ? args[0]
+	: Path.Combine (root, "out", $"monodevelop-{(args.Length > 0 && args[0].Length > 0 ? args[0] : "gtk")}.flatpak"));
+var modern = Path.GetFileName (bundle).StartsWith ("monodevelop-modern", StringComparison.Ordinal);
+var appId = modern ? "io.github.viniciusmorgado.MonoDevelop.Modern" : "io.github.viniciusmorgado.MonoDevelop";
+string[] foreignAssemblies = modern
+	? ["GtkSharp", "GdkSharp", "GLibSharp", "GioSharp", "PangoSharp", "CairoSharp", "AtkSharp", "Xwt.Gtk3", "Mono.Addins.GuiGtk3", "Quark.Gtk"]
+	: ["Quark.Modern", "Avalonia", "Avalonia.Base", "SkiaSharp", "HarfBuzzSharp", "MonoDevelop.Debugger.Modern"];
+string[] debuggerAssemblies = ["MonoDevelop.Debugger", "MonoDevelop.Debugger.NetCoreDbg", "MonoDevelop.Debugger.VsCodeDebugProtocol",
+	modern ? "MonoDevelop.Debugger.Modern" : "MonoDevelop.Debugger.Gtk"];
 
 // `flatpak run` needs a session bus and a runtime directory. The test runs in a D-Bus session of its own, so that the
 // activation environment it changes (FLATPAK_USER_DIR, for the services D-Bus activates: the Flatpak portal runs the
@@ -93,10 +103,26 @@ Step ("desktop", log => {
 		() => Check (NotEmpty (Path.Combine (exports, "mime", "packages", appId + ".xml"))),
 		() => RunToWriter (["appstreamcli", "validate", "--no-net", Path.Combine (exports, "metainfo", appId + ".metainfo.xml")], log, environment));
 });
+Step ("payload", log => {
+	// The other presentation stays out of the edition's payload (the payload filter of the release workflow)
+	var files = Path.Combine (userDirectory, "app", appId, "current", "active", "files", "lib", "monodevelop");
+	var found = Directory.EnumerateFiles (files, "*.dll", SearchOption.AllDirectories)
+		.Where (file => foreignAssemblies.Contains (Path.GetFileNameWithoutExtension (file)) || Path.GetFileName (file).EndsWith (".Gtk.dll", StringComparison.Ordinal) && modern)
+		.ToList ();
+	foreach (var file in found)
+		log.WriteLine ($"not of this edition: {file}");
+	// Both editions debug (ADR 0032): the debugger, its engines and the edition's debugger presentation
+	var shipped = Directory.EnumerateFiles (files, "*.dll", SearchOption.AllDirectories).Select (Path.GetFileNameWithoutExtension).ToHashSet ();
+	var missing = debuggerAssemblies.Where (name => !shipped.Contains (name)).ToList ();
+	foreach (var name in missing)
+		log.WriteLine ($"missing from this edition: {name}");
+	return Check (Directory.Exists (Path.Combine (files, "bin")) && found.Count == 0 && missing.Count == 0);
+});
 Step ("version", log => All (
 	() => Tee (["flatpak", "run", appId, "--version"], Path.Combine (output, "version.txt"), log, environment),
 	() => Check (Regex.IsMatch (File.ReadAllText (Path.Combine (output, "version.txt")), "^MonoDevelop ", RegexOptions.Multiline)),
-	() => Flatpak (log, "run", "--command=dotnet", appId, "--list-sdks")));
+	() => Flatpak (log, "run", "--command=dotnet", appId, "--list-sdks"),
+	() => Flatpak (log, "run", "--command=netcoredbg", appId, "--version")));
 Step ("mdtool-build", log => All (
 	() => Flatpak (log, "run", "--command=mdtool", appId, "build", Path.Combine (work, "Hello", "Hello.csproj")),
 	() => Tee (["flatpak", "run", "--command=dotnet", appId, Path.Combine (work, "Hello", "bin", "Debug", "net10.0", "Hello.dll")],

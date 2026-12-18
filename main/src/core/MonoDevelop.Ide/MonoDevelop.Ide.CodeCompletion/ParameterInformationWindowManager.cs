@@ -283,9 +283,12 @@ namespace MonoDevelop.Ide.CodeCompletion
 
 		static async void PositionParameterInfoWindow ()
 		{
-			var geometry = window.Visible ? window.Screen.VisibleBounds : Xwt.MessageDialog.RootWindow.Screen.VisibleBounds;
+			var screen = window.Visible ? window.Screen : Xwt.MessageDialog.RootWindow?.Screen ?? window.Screen;
+			var maxWidth = screen == null ? int.MaxValue : (int)screen.VisibleBounds.Width;
 			int cparam = window.Ext != null ? await window.Ext.GetCurrentParameterIndex (currentMethodGroup.MethodProvider.ParameterListStart) : 0;
-			window.ShowParameterInfo (currentMethodGroup.MethodProvider, currentMethodGroup.CurrentOverload, cparam - 1, (int)geometry.Width);
+			if (currentMethodGroup == null || window == null)
+				return;
+			window.ShowParameterInfo (currentMethodGroup.MethodProvider, currentMethodGroup.CurrentOverload, cparam - 1, maxWidth);
 			window.UpdateParameterInfoLocation ();
 			lastW = (int)window.Width;
 			lastH = (int)window.Height;

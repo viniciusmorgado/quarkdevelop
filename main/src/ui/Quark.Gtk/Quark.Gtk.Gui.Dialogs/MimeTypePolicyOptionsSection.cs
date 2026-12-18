@@ -39,7 +39,6 @@ using Quark.Gtk.Gui.Dialogs;
 using MonoDevelop.Projects;
 using MonoDevelop.Projects.Policies;
 using MonoDevelop.Ide.Extensions;
-using Quark.Gtk.Extensions;
 
 namespace Quark.Gtk.Gui.Dialogs
 {
@@ -74,7 +73,7 @@ namespace Quark.Gtk.Gui.Dialogs
 		{
 		}
 		
-		public override void Initialize (Quark.Gtk.Gui.Dialogs.OptionsDialog dialog, object dataObject)
+		public override void Initialize (MonoDevelop.Ide.Gui.Dialogs.IOptionsDialog dialog, object dataObject)
 		{
 			base.Initialize (dialog, dataObject);
 			panelData = (MimeTypePanelData) dataObject;

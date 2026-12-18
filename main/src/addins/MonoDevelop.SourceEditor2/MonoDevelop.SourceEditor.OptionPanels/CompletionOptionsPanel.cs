@@ -55,7 +55,7 @@ namespace MonoDevelop.SourceEditor.OptionPanels
 
 		#region IOptionsPanel implementation
 
-		void IOptionsPanel.Initialize (OptionsDialog dialog, object dataObject)
+		void IOptionsPanel.Initialize (IOptionsDialog dialog, object dataObject)
 		{
 		}
 

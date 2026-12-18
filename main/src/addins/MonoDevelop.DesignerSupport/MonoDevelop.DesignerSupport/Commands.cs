@@ -30,7 +30,6 @@
 //
 
 using System;
-using MonoDevelop.Components.Commands;
 
 namespace MonoDevelop.DesignerSupport
 {
@@ -38,13 +37,5 @@ namespace MonoDevelop.DesignerSupport
 	{
 		SelectItems,
 		SwitchBetweenRelatedFiles
-	}
-	
-	public class SelectItemsCommandHandler: CommandHandler
-	{
-		protected override async void Run ()
-		{
-			await MonoDevelop.DesignerSupport.DesignerSupport.Service.ToolboxService.AddUserItems ();
-		}
 	}
 }

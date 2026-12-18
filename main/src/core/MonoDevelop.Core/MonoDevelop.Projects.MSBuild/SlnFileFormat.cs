@@ -47,11 +47,13 @@ namespace MonoDevelop.Projects.MSBuild
 
 		public string GetValidFormatName (object obj, string fileName, MSBuildFileFormat format)
 		{
-			return Path.ChangeExtension (fileName, ".sln");
+			return SlnxFile.IsSlnx (fileName) ? fileName : Path.ChangeExtension (fileName, ".sln");
 		}
 		
 		public bool CanReadFile (string file, MSBuildFileFormat format)
 		{
+			if (SlnxFile.IsSlnx (file))
+				return format.SupportsSlnVersion (SlnxFile.SlnVersion);
 			if (String.Compare (Path.GetExtension (file), ".sln", StringComparison.OrdinalIgnoreCase) == 0) {
 				string version = SlnFile.GetFileVersion (file);
 				return format.SupportsSlnVersion (version);
@@ -103,7 +105,7 @@ namespace MonoDevelop.Projects.MSBuild
 			sln.FileName = file;
 			if (File.Exists (sourceFile)) {
 				try {
-					sln.Read (sourceFile);
+					sln = await ReadSlnAsync (sourceFile).ConfigureAwait (false);
 				} catch (Exception ex) {
 					LoggingService.LogError ("Existing solution can't be updated since it can't be read", ex);
 				}
@@ -117,7 +119,10 @@ namespace MonoDevelop.Projects.MSBuild
 
 			solution.WriteSolution (monitor, sln);
 
-			sln.Write (file);
+			if (SlnxFile.IsSlnx (file))
+				await SlnxFile.WriteAsync (sln, file).ConfigureAwait (false);
+			else
+				sln.Write (file);
 			monitor.EndTask ();
 		}
 
@@ -363,6 +368,15 @@ namespace MonoDevelop.Projects.MSBuild
 		}
 
 		//Reader
+		static async Task<SlnFile> ReadSlnAsync (string file)
+		{
+			if (SlnxFile.IsSlnx (file))
+				return await SlnxFile.ReadAsync (file).ConfigureAwait (false);
+			var sln = new SlnFile ();
+			sln.Read (file);
+			return sln;
+		}
+
 		public async Task<object> ReadFile (string fileName, ProgressMonitor monitor)
 		{
 			if (fileName == null || monitor == null)
@@ -379,7 +393,7 @@ namespace MonoDevelop.Projects.MSBuild
 				var projectLoadMonitor = monitor as ProjectLoadProgressMonitor;
 				if (projectLoadMonitor != null)
 					projectLoadMonitor.CurrentSolution = sol;
-				sol.ReadSolution (monitor);
+				sol.ReadSolution (monitor, await ReadSlnAsync (fileName).ConfigureAwait (false));
 			} catch (Exception ex) {
 				monitor.ReportError (GettextCatalog.GetString ("Could not load solution: {0}", fileName), ex);
 				await sol.OnEndLoad ().ConfigureAwait (false);

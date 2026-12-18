@@ -17,6 +17,14 @@ namespace MonoDevelop.Core.Execution
 		IDisposable customCancelToken;
 		IDisposable completionRegistration;
 		readonly TaskCompletionSource<int> taskCompletionSource = new TaskCompletionSource<int> ();
+		readonly TaskCompletionSource started = new TaskCompletionSource (TaskCreationOptions.RunContinuationsAsynchronously);
+		Task outputCapture = Task.CompletedTask;
+		Task errorCapture = Task.CompletedTask;
+		static readonly TimeSpan CaptureDrainTimeout = TimeSpan.FromSeconds (2);
+		const int SIGTERM = 15;
+
+		[System.Runtime.InteropServices.DllImport ("libc", SetLastError = true)]
+		static extern int kill (int pid, int signal);
 		
 		public ProcessWrapper ()
 		{
@@ -26,6 +34,8 @@ namespace MonoDevelop.Core.Execution
 
 		public bool CancelRequested { get; private set; }
 
+		public TimeSpan StopGracePeriod { get; set; } = TimeSpan.FromSeconds (5);
+
 		public Task Task => taskCompletionSource.Task;
 		public ProcessAsyncOperation ProcessAsyncOperation => operation;
 
@@ -33,27 +43,23 @@ namespace MonoDevelop.Core.Execution
 		{
 			CheckDisposed ();
 
-			base.Start ();
-
 			var cs = new CancellationTokenSource ();
-			completionRegistration = cs.Token.Register (() => {
-				taskCompletionSource.TrySetResult (operation.ExitCode);
-				Cancel ();
-			});
+			operation = new ProcessAsyncOperation (Task, cs);
+			try {
+				base.Start ();
+				operation.ProcessId = Id;
+				completionRegistration = cs.Token.Register (Cancel);
 
-			// We need these wrappers, as the alternatives are not good enough.
-			// OutputDataReceived does not persist newlines.
-			if (OutputStreamChanged != null) {
-				Task.Run (CaptureOutput, cs.Token).Ignore ();
+				// We need these wrappers, as the alternatives are not good enough.
+				// OutputDataReceived does not persist newlines.
+				if (OutputStreamChanged != null)
+					outputCapture = Task.Run (CaptureOutput);
+
+				if (ErrorStreamChanged != null)
+					errorCapture = Task.Run (CaptureError);
+			} finally {
+				started.TrySetResult ();
 			}
-
-			if (ErrorStreamChanged != null) {
-				Task.Run (CaptureError, cs.Token).Ignore ();
-			}
-
-			operation = new ProcessAsyncOperation (Task, cs) {
-				ProcessId = Id,
-			};
 		}
 
 		async Task CaptureOutput ()
@@ -93,7 +99,7 @@ namespace MonoDevelop.Core.Execution
 		protected override void Dispose (bool disposing)
 		{
 			lock (lockObj) {
-				Cancel ();
+				KillNow ();
 				disposed = true;
 			}
 
@@ -108,6 +114,36 @@ namespace MonoDevelop.Core.Execution
 		}
 		
 		public void Cancel ()
+		{
+			try {
+				lock (lockObj) {
+					if (disposed || HasExited)
+						return;
+					CancelRequested = true;
+					if (!AskToStop ()) {
+						this.KillProcessTree ();
+						return;
+					}
+				}
+				KillAfterGracePeriodAsync ().Ignore ();
+			} catch (Exception ex) {
+				LoggingService.LogError (ex.ToString ());
+			}
+		}
+
+		bool AskToStop () => !Platform.IsWindows && StopGracePeriod > TimeSpan.Zero && kill (Id, SIGTERM) == 0;
+
+		async Task KillAfterGracePeriodAsync ()
+		{
+			if (await Task.WhenAny (Task, Task.Delay (StopGracePeriod)).ConfigureAwait (false) == Task)
+				return;
+			lock (lockObj) {
+				if (!disposed)
+					KillNow ();
+			}
+		}
+
+		void KillNow ()
 		{
 			try {
 				if (!HasExited) {
@@ -131,16 +167,26 @@ namespace MonoDevelop.Core.Execution
 			customCancelToken = null;
 
 			try {
+				started.Task.Wait ();
 				if (!HasExited)
 					WaitForExit ();
+				DrainCaptures ();
 				taskCompletionSource.TrySetResult (operation.ExitCode = ExitCode);
 			} catch {
-				// Ignore
+				taskCompletionSource.TrySetResult (operation?.ExitCode ?? -1);
 			}
 			completionRegistration?.Dispose ();
 			completionRegistration = null;
 		}
 		
+		void DrainCaptures ()
+		{
+			try {
+				Task.WaitAll (new[] { outputCapture, errorCapture }, CaptureDrainTimeout);
+			} catch (AggregateException) {
+			}
+		}
+
 		public event ProcessEventHandler OutputStreamChanged;
 		public event ProcessEventHandler ErrorStreamChanged;
 	}

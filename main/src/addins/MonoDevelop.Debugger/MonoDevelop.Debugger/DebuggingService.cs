@@ -48,17 +48,13 @@ using Microsoft.CodeAnalysis.Text;
 using Microsoft.VisualStudio.Text;
 
 using MonoDevelop.Ide;
-using Quark.Gtk;
 using MonoDevelop.Core;
 using MonoDevelop.Ide.Gui;
-using Quark.Gtk.Gui;
 using MonoDevelop.Projects;
 using MonoDevelop.Components;
-using Quark.Gtk.Components;
 using MonoDevelop.Core.Execution;
 using MonoDevelop.Ide.Gui.Content;
 using MonoDevelop.Ide.TextEditing;
-using MonoDevelop.Debugger.Viewers;
 using MonoDevelop.Core.Instrumentation;
 
 namespace MonoDevelop.Debugger
@@ -81,9 +77,6 @@ namespace MonoDevelop.Debugger
 		static SessionManager currentSession;
 		static int currentFrame;
 
-		static ExceptionCaughtMessage exceptionDialog;
-
-		static BusyEvaluator busyEvaluator;
 		static StatusBarIcon busyStatusIcon;
 		static bool isBusy;
 
@@ -109,7 +102,6 @@ namespace MonoDevelop.Debugger
 				IdeApp.Workspace.StoringUserPreferences += OnStoreUserPrefs;
 				IdeApp.Workspace.LoadingUserPreferences += OnLoadUserPrefs;
 				IdeApp.Workspace.LastWorkspaceItemClosed += OnSolutionClosed;
-				busyEvaluator = new BusyEvaluator ();
 			};
 			AddinManager.AddExtensionNodeHandler (FactoriesPath, delegate {
 				// Refresh the engines list
@@ -224,21 +216,7 @@ namespace MonoDevelop.Debugger
 			}
 		}
 
-		internal static IEnumerable<ValueVisualizer> GetValueVisualizers (ObjectValue val)
-		{
-			foreach (object v in AddinManager.GetExtensionObjects ("/MonoDevelop/Debugging/ValueVisualizers", false)) {
-				if (v is ValueVisualizer) {
-					var vv = (ValueVisualizer)v;
-					if (vv.CanVisualize (val))
-						yield return vv;
-				}
-			}
-		}
-
-		internal static bool HasValueVisualizers (ObjectValue val)
-		{
-			return GetValueVisualizers (val).Any ();
-		}
+		internal static bool HasValueVisualizers (ObjectValue val) => DebuggerPresenter.Current.HasValueVisualizers (val);
 
 		internal static InlineVisualizer GetInlineVisualizer (ObjectValue val)
 		{
@@ -304,38 +282,12 @@ namespace MonoDevelop.Debugger
 			return GetSetConverter<T> (val) != null;
 		}
 
-		public static bool ShowValueVisualizer (ObjectValue val)
-		{
-			using (var dlg = new ValueVisualizerDialog ()) {
-				dlg.Show (val);
-				return MessageService.ShowCustomDialog (dlg.ToDialog ()) == (int)Gtk.ResponseType.Ok;
-			}
-		}
+		public static bool ShowValueVisualizer (ObjectValue val) => DebuggerPresenter.Current.ShowValueVisualizer (val);
 
-		public static void ShowPreviewVisualizer (ObjectValue val, MonoDevelop.Components.Control widget, Gdk.Rectangle previewButtonArea)
-		{
-			PreviewWindowManager.Show (val, widget, previewButtonArea);
-		}
+		public static bool ShowBreakpointProperties (ref BreakEvent bp, BreakpointType breakpointType = BreakpointType.Location) =>
+			DebuggerPresenter.Current.ShowBreakpointProperties (ref bp, breakpointType);
 
-		public static bool ShowBreakpointProperties (ref BreakEvent bp, BreakpointType breakpointType = BreakpointType.Location)
-		{
-			using (var dlg = new BreakpointPropertiesDialog (bp, breakpointType)) {
-				Xwt.WindowFrame parentWindow = Xwt.Toolkit.CurrentEngine.WrapWindow (IdeApp.Workbench.RootWindow);
-				Xwt.Command response = dlg.Run (parentWindow);
-				if (bp == null)
-					bp = dlg.GetBreakEvent ();
-				return response == Xwt.Command.Ok;
-			}
-		}
-
-		public static void AddWatch (string expression)
-		{
-			var pad = IdeApp.Workbench.GetPad<WatchPad> ();
-			var wp = (WatchPad)pad.Content;
-
-			pad.BringToFront (false);
-			wp.AddWatch (expression);
-		}
+		public static void AddWatch (string expression) => DebuggerPresenter.Current.AddWatch (expression);
 
 		public static bool IsFeatureSupported (IBuildTarget target, DebuggerFeatures feature)
 		{
@@ -378,15 +330,7 @@ namespace MonoDevelop.Debugger
 			return engine != null ? engine.SupportedFeatures : DebuggerFeatures.None;
 		}
 
-		public static void ShowExpressionEvaluator (string expression)
-		{
-			var dlg = new ExpressionEvaluatorDialog ();
-			if (expression != null)
-				dlg.Expression = expression;
-			dlg.TransientFor = MessageService.RootWindow.ToGtkWindow ();
-			dlg.Show ();
-			MessageService.PlaceDialog (dlg.ToWindow (), MessageService.RootWindow);
-		}
+		public static void ShowExpressionEvaluator (string expression) => DebuggerPresenter.Current.ShowExpressionEvaluator (expression);
 
 		public static void ShowExceptionCaughtDialog ()
 		{
@@ -398,29 +342,12 @@ namespace MonoDevelop.Debugger
 			var val = CurrentFrame.GetException (ops);
 			if (val != null) {
 				HideExceptionCaughtDialog ();
-				exceptionDialog = new ExceptionCaughtMessage (val, CurrentFrame.SourceLocation.FileName, CurrentFrame.SourceLocation.Line, CurrentFrame.SourceLocation.Column);
-				if (CurrentFrame.SourceLocation.FileName != null) {
-					exceptionDialog.ShowButton ();
-				} else {
-					exceptionDialog.ShowDialog ();
-				}
-				exceptionDialog.Closed += (o, args) => exceptionDialog = null;
+				var location = CurrentFrame.SourceLocation;
+				DebuggerPresenter.Current.ShowExceptionCaught (val, location.FileName, location.Line, location.Column);
 			}
 		}
 
-		static void HideExceptionCaughtDialog ()
-		{
-			if (exceptionDialog != null) {
-				exceptionDialog.Dispose ();
-				exceptionDialog = null;
-			}
-		}
-
-		internal static ExceptionCaughtMessage ExceptionCaughtMessage {
-			get {
-				return exceptionDialog;
-			}
-		}
+		static void HideExceptionCaughtDialog () => DebuggerPresenter.Current.HideExceptionCaught ();
 
 		static void SetupSession (SessionManager sessionManager)
 		{
@@ -764,9 +691,12 @@ namespace MonoDevelop.Debugger
 			return sessionManager.debugOperation;
 		}
 
+		internal static void PostToMainThread (Action action) =>
+			Task.Factory.StartNew (action, CancellationToken.None, TaskCreationOptions.None, Runtime.MainTaskScheduler).Ignore ();
+
 		static bool ExceptionHandler (Exception ex)
 		{
-			Gtk.Application.Invoke ((o, args) => {
+			PostToMainThread (() => {
 				if (ex is DebuggerException)
 					MessageService.ShowError (ex.Message, ex);
 				else
@@ -937,7 +867,7 @@ namespace MonoDevelop.Debugger
 		{
 			isBusy = args.IsBusy;
 			await Runtime.RunInMainThread (delegate {
-				busyEvaluator.UpdateBusyState (args);
+				DebuggerPresenter.Current.UpdateBusyState (args);
 				if (args.IsBusy) {
 					var session = (DebuggerSession) s;
 
@@ -957,7 +887,7 @@ namespace MonoDevelop.Debugger
 					}
 
 					if (busyStatusIcon == null) {
-						busyStatusIcon = IdeApp.Workbench.StatusBar.ShowStatusIcon (ImageService.GetIcon ("md-bug", Gtk.IconSize.Menu));
+						busyStatusIcon = IdeApp.Workbench.StatusBar.ShowStatusIcon (ImageService.GetIcon ("md-bug", StockIconSize.Menu));
 						busyStatusIcon.SetAlertMode (100);
 						busyStatusIcon.Title = GettextCatalog.GetString ("Debugger");
 						busyStatusIcon.ToolTip = GettextCatalog.GetString ("The debugger runtime is not responding. You can wait for it to recover, or stop debugging.");
@@ -974,15 +904,12 @@ namespace MonoDevelop.Debugger
 			});
 		}
 
-		static void OnBusyStatusIconClicked (object sender, StatusBarIconClickedEventArgs args)
-		{
-			MessageService.PlaceDialog (busyEvaluator.Dialog.ToWindow (), MessageService.RootWindow);
-		}
+		static void OnBusyStatusIconClicked (object sender, StatusBarIconClickedEventArgs args) => DebuggerPresenter.Current.ShowBusyEvaluator ();
 
 		static bool CheckIsBusy ()
 		{
-			if (isBusy && !busyEvaluator.Dialog.Visible)
-				MessageService.PlaceDialog (busyEvaluator.Dialog.ToWindow (), MessageService.RootWindow);
+			if (isBusy && !DebuggerPresenter.Current.IsBusyEvaluatorVisible)
+				DebuggerPresenter.Current.ShowBusyEvaluator ();
 			return isBusy;
 		}
 
@@ -1600,14 +1527,14 @@ namespace MonoDevelop.Debugger
 
 		public void SetMessage (DebuggerStartInfo dsi, string message, bool listening, int attemptNumber)
 		{
-			Gtk.Application.Invoke ((o, args) => {
+			DebuggingService.PostToMainThread (() => {
 				IdeApp.Workbench.StatusBar.ShowMessage (Ide.Gui.Stock.StatusConnecting, message);
 			});
 		}
 
 		public void Dispose ()
 		{
-			Gtk.Application.Invoke ((o, args) => {
+			DebuggingService.PostToMainThread (() => {
 				IdeApp.Workbench.StatusBar.ShowReady ();
 			});
 		}
@@ -1630,7 +1557,7 @@ namespace MonoDevelop.Debugger
 			cts = new System.Threading.CancellationTokenSource ();
 
 			//MessageService is threadsafe but we want this to be async
-			Gtk.Application.Invoke ((o, args) => {
+			DebuggingService.PostToMainThread (() => {
 				RunDialog (message);
 			});
 		}

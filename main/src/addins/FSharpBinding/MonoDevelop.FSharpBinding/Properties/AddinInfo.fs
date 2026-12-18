@@ -16,6 +16,7 @@ open Mono.Addins
 [<AddinDependency ("Quark.Gtk", MonoDevelop.BuildInfo.Version)>]
 [<AddinDependency ("SourceEditor2", MonoDevelop.BuildInfo.Version)>]
 [<AddinDependency ("Refactoring", MonoDevelop.BuildInfo.Version)>]
+[<AddinDependency ("Refactoring.Gtk", MonoDevelop.BuildInfo.Version)>]
 [<AddinDependency ("UnitTesting", MonoDevelop.BuildInfo.Version)>]
 // Linux: no dependency on the Cocoa/WPF TextEditor add-in (excluded, ADR 0012).
 ()

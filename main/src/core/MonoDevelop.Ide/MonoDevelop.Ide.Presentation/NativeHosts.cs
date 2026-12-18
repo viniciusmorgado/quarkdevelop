@@ -25,8 +25,11 @@ namespace MonoDevelop.Ide.Presentation
 {
 	static class NativeHosts
 	{
+		internal static string PresentationId { get; private set; }
+
 		internal static void Initialize (IPresentationLayer presentation)
 		{
+			PresentationId = presentation.Id;
 			NativeWidgets.Initialize (presentation.NativeWidgetHost);
 			NativeDialogs.Initialize (presentation.DialogHost);
 			NativeKeyboard.Initialize (presentation.KeyboardHost);
@@ -37,6 +40,7 @@ namespace MonoDevelop.Ide.Presentation
 			NativeWelcomePage.Initialize (presentation.WelcomePageHost);
 			NativeImages.Initialize (presentation.ImageHost);
 			NativeTheme.Initialize (presentation.ThemeHost);
+			NativeSolutionPads.Initialize (presentation.SolutionPadHost);
 		}
 	}
 }

@@ -106,3 +106,8 @@ The only non-.NET code left is test data: the Razor page of `main/tests/test-pro
   images that the workflows build. Option 3 rejected: a project for all the commands adds a project file and a
   command dispatcher, while each file-based script can be read and run on its own. Option 4 rejected: the maintainer
   chose to drop the container.
+
+**Amendment (2026-12-09): the Flatpak files.** `package-flatpak.cs` no longer expects `out/flatpak-files` to be written
+by hand: it extracts the script of the "Flatpak files" step from `.github/workflows/release.yml` and runs it first, from
+the checkout root with the shell options of a bash step (`-eo pipefail`). A bundle built with files left by an older
+checkout had no netcoredbg after the manifest gained it.

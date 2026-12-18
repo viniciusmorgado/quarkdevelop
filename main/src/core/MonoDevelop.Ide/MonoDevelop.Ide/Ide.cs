@@ -270,7 +270,7 @@ namespace MonoDevelop.Ide
 			monitor.Step (1);
 
 			MessageService.RootWindow = workbench.Shell.ToplevelWindow;
-			Xwt.MessageDialog.RootWindow = Xwt.Toolkit.CurrentEngine.WrapWindow (workbench.Shell);
+			Xwt.MessageDialog.RootWindow = MonoDevelop.Ide.Presentation.NativeWidgets.Host.ToXwtWindowFrame (workbench.Shell.ToplevelWindow);
 		
 			commandService.EnableIdleUpdate = true;
 

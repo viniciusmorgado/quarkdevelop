@@ -1,0 +1,58 @@
+<ExtensionModel>
+
+	<Extension path = "/MonoDevelop/Ide/Pads">
+		<Pad id = "MonoDevelop.DesignerSupport.ToolboxPad"
+			class = "MonoDevelop.DesignerSupport.ToolboxPad"
+			_label="Toolbox"
+			icon = "md-toolbox-pad"
+			group = "Designer"
+			defaultLayout="*"
+			defaultPlacement="Right"
+			defaultStatus="AutoHide"
+			/>
+		<Pad id = "MonoDevelop.DesignerSupport.PropertyPad"
+			class = "MonoDevelop.DesignerSupport.PropertyPad"
+			_label="Properties"
+			icon = "md-properties-pad"
+			group = "Designer"
+			defaultLayout="*"
+			defaultPlacement="MonoDevelop.DesignerSupport.ToolboxPad/bottom; right"
+			defaultStatus="AutoHide"
+			/>
+		<Pad id = "MonoDevelop.DesignerSupport.DocumentOutlinePad"
+			class = "MonoDevelop.DesignerSupport.DocumentOutlinePad"
+			_label="Document Outline"
+			icon="md-pad-document-outline"
+			group = "Designer"
+			defaultLayout="*"
+			defaultPlacement="MonoDevelop.DesignerSupport.PropertyPad/center; bottom"
+			defaultStatus="AutoHide"
+			/>
+	</Extension>
+
+	<Extension path="/MonoDevelop/Ide/WorkbenchLayouts">
+		<Layout id="VisualDesign" _name="Visual Design">
+			<LayoutPad id="MonoDevelop.DesignerSupport.ToolboxPad" status="Dockable" />
+			<LayoutPad id="MonoDevelop.DesignerSupport.PropertyPad" status="Dockable" />
+			<LayoutPad id="MonoDevelop.DesignerSupport.DocumentOutlinePad" status="Dockable" />
+		</Layout>
+	</Extension>
+
+	<Extension path="/MonoDevelop/Ide/WorkbenchLayouts/Solution">
+		<LayoutPad id="MonoDevelop.DesignerSupport.ToolboxPad" placement="Right" status="AutoHide" />
+		<LayoutPad id="MonoDevelop.DesignerSupport.PropertyPad" placement="Right" status="AutoHide" />
+		<LayoutPad id="MonoDevelop.DesignerSupport.DocumentOutlinePad" placement="Right" status="AutoHide" />
+	</Extension>
+
+	<Extension path = "/MonoDevelop/Ide/Pads/ClassPad">
+		<NodeBuilder class = "MonoDevelop.DesignerSupport.Projects.ComponentNodeBuilder"/>
+	</Extension>
+
+	<Extension path = "/MonoDevelop/Ide/CommandHandlers">
+		<Handler command = "MonoDevelop.DesignerSupport.Commands.SelectItems" class = "MonoDevelop.DesignerSupport.SelectItemsCommandHandler" />
+	</Extension>
+
+	<Extension path = "/MonoDevelop/DesignerSupport/ToolboxProviders">
+		<Class class="MonoDevelop.DesignerSupport.Toolbox.CodeTemplateToolboxProvider" />
+	</Extension>
+</ExtensionModel>

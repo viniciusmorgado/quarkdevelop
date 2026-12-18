@@ -45,7 +45,6 @@ using MonoDevelop.CodeIssues;
 using MonoDevelop.Core;
 using MonoDevelop.Core.Text;
 using MonoDevelop.Ide;
-using Quark.Gtk;
 using MonoDevelop.Ide.Composition;
 using MonoDevelop.Ide.Editor;
 using MonoDevelop.Refactoring;
@@ -164,7 +163,7 @@ namespace MonoDevelop.CodeActions
 			});
 
 			item.ShowPreviewTooltip = delegate (Xwt.Rectangle rect) {
-				RefactoringPreviewTooltipWindow.ShowPreviewTooltip (editor, fix, rect);
+				RefactoringPresenter.Current.ShowCodeFixPreview (editor, fix, rect);
 			};
 
 			return item;
@@ -193,17 +192,7 @@ namespace MonoDevelop.CodeActions
 					var fix = await provider.GetFixAsync (context);
 
 					var previewOperations = await fix.GetPreviewOperationsAsync (token);
-					return await Runtime.RunInMainThread (() => {
-						var engine = Xwt.Toolkit.CurrentEngine; // NativeEngine
-						return engine.Invoke (async () => {
-							using (var dialog = new FixAllPreviewDialog (string.Join (", ", fixState.DiagnosticIds), doc.Name, fixState.Scope, previewOperations, editor)) {
-								await dialog.InitializeEditor ();
-								var parent = Xwt.Toolkit.CurrentEngine.WrapWindow (IdeApp.Workbench.RootWindow);
-								var changes = dialog.Run (parent) == Xwt.Command.Apply ? dialog.GetApplicableChanges ().ToArray () : Array.Empty<Microsoft.CodeAnalysis.Text.TextChange> ();
-								return changes;
-							}
-						});
-					});
+					return await Runtime.RunInMainThread (() => RefactoringPresenter.Current.ShowFixAllPreviewAsync (fixState, doc.Name, previewOperations, editor));
 				});
 
 				if (result.Length == 0)

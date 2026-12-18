@@ -194,6 +194,19 @@ namespace MonoDevelop.Core
 		}
 
 		[Test]
+		public async Task WhenInitialized_CallbacksRunBeforeGetServiceReturns ()
+		{
+			TestService gotService = null;
+
+			var serviceProvider = new BasicServiceProvider ();
+			serviceProvider.WhenServiceInitialized<TestService> (ns => gotService = ns);
+
+			var s = await serviceProvider.GetService<TestService> ();
+
+			Assert.AreSame (s, gotService);
+		}
+
+		[Test]
 		public async Task WhenInitialized_NotImplementingIService ()
 		{
 			ServiceObject gotService = null;

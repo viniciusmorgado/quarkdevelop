@@ -228,12 +228,14 @@ namespace Quark.Gtk.CodeTemplates
 
 	internal class CodeTemplatePane : OptionsPanel
 	{
+		OptionsDialog Dialog => (OptionsDialog)ParentDialog;
+
 		CodeTemplatePanelWidget codeTemplatePanelWidget;
 		
 		public override Control CreatePanelWidget ()
 		{
 			
-			return (codeTemplatePanelWidget = new CodeTemplatePanelWidget (this.ParentDialog)).ToControl ();
+			return (codeTemplatePanelWidget = new CodeTemplatePanelWidget (Dialog)).ToControl ();
 		}
 		
 		public override void ApplyChanges ()

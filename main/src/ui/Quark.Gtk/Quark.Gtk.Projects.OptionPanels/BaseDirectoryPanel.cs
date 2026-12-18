@@ -47,7 +47,7 @@ namespace Quark.Gtk.Projects.OptionPanels
 		{
 		}
 
-		public void Initialize (OptionsDialog dialog, object dataObject)
+		public void Initialize (IOptionsDialog dialog, object dataObject)
 		{
 			obj = dataObject as WorkspaceObject;
 		}

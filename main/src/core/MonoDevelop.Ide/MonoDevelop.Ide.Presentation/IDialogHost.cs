@@ -50,5 +50,7 @@ namespace MonoDevelop.Ide.Presentation
 		IExecutionModePresenter ExecutionModes { get; }
 
 		IFindInFilesPresenter FindInFiles { get; }
+
+		IOptionsPresenter Options { get; }
 	}
 }

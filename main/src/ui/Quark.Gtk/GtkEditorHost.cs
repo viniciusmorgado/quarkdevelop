@@ -43,7 +43,7 @@ namespace Quark.Gtk
 		[Obsolete ("Use the Microsoft.VisualStudio.Language.Intellisense IAsyncQuickInfo* APIs")]
 		public ITooltipProvider CreateProjectedTooltipProvider (Projection projection, ITooltipProvider projectedProvider)
 		{
-			return new ProjectedTooltipProvider (projection, (TooltipProvider)projectedProvider);
+			return new ProjectedTooltipProvider (projection, TooltipItemAdapter.For (projectedProvider));
 		}
 	}
 }
